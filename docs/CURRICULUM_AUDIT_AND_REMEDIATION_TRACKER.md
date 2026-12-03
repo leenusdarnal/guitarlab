@@ -38,7 +38,7 @@
 | All-Round Musician | 12 / 12 | 0 |
 | **Total** | **48 / 48** | **0** |
 
-**Current blockers:** The 35 skill assessment profiles remain draft and need curriculum-owner / guitar-instructor review. The v1.0.8 candidate has 393 unique lesson-to-skill links; 41 of 152 lesson rows have documented provisional or prior dispositions, while 111 still need explicit review. All 152 lessons still have empty formal prerequisite arrays; 60 now identify prior topics to refresh. The broader skill progression/retention audit and human musical review remain open. Structural validation does not prove musical accuracy or instructional quality.
+**Current blockers:** The 35 skill assessment profiles remain draft and need curriculum-owner / guitar-instructor review. The v1.0.8 candidate has 393 unique lesson-to-skill links; 41 of 152 lesson rows have documented provisional or prior dispositions, while 111 still need explicit review. All 152 lessons still have empty formal prerequisite arrays; 44 identify prior topics to refresh. The broader skill progression/retention audit and human musical review remain open. Structural validation does not prove musical accuracy or instructional quality.
 
 ## 2. Priority definitions and workflow
 
@@ -387,7 +387,7 @@ CURR-003 and CURR-004 are priority corrections within this list.
 
 ### CURR-P1-08 — Build the prerequisite model
 
-**Current finding:** All 152 lessons still have empty `prerequisites` arrays. The v1.0.8 candidate now has 60 lessons with `priorTopicsToRefresh`; refresh topics are not a substitute for formal dependencies.
+**Current finding:** All 152 lessons still have empty `prerequisites` arrays. The v1.0.8 candidate now has 44 lessons with `priorTopicsToRefresh`; refresh topics are not a substitute for formal dependencies.
 
 - [ ] Define a documented prerequisite vocabulary and reference model using stable skill IDs.
 - [ ] For each lesson, decide whether it has no prerequisite, a recommended prerequisite, or an essential mastery prerequisite.
