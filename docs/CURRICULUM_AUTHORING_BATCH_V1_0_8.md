@@ -48,7 +48,7 @@ Year 1 remains 11/52 task-specific and Year 2 remains 5/52. This batch does not 
 | `y3-all-round-musician-w11-lesson` | Teach C-major root-position and first-inversion triads using explain–demonstrate–check–correct |
 | `y3-all-round-musician-w12-lesson` | Original/learner-owned 16-bar capstone with form, chord map, arrangement, performance and reflection |
 
-Each updated lesson has three distinct objectives, a task-specific explanation and worked example, ordered demonstration, five lesson blocks, four exercises, five task-specific criteria, corrective feedback, an accessible alternative, retrieval prompts, review guidance and flexible practice options.
+Each updated lesson has three distinct objectives, a task-specific explanation and worked example, a lesson-specific reference suggestion, ordered demonstration, five lesson blocks, four exercises with task-specific reflection criteria, five task-specific lesson criteria, corrective feedback, an accessible alternative, retrieval prompts, review guidance and flexible practice options.
 
 ## 3. Skill mapping decisions
 
@@ -96,7 +96,7 @@ All-Round Week 3 now teaches guitar TAB and rhythmic values explicitly. It does 
 - Skill catalogue version remains 1.0.1; assessment profile version remains 0.2.0 and all profiles remain draft. Their release references now identify v1.0.8.
 - Practice taxonomy scope version remains 0.4.0 because its 24 curated scope records did not change; its active release reference is aligned to v1.0.8. Release-version test assertions are updated accordingly.
 - Immutable migration `0008_curriculum_release_1_0_8.sql`, snapshot and journal entry are added.
-- The seed fingerprint is `ddd34a69c64b30ec74c186d2f5c3b2fa3fd34f6cbe90c952be5d1c304a69af73`.
+- The seed fingerprint is `9598231d4ea336864ac2c88b50cd2b46383b1a859955f2ce32cf718ae02650aa`.
 - Migration seeds lookup metadata for 152 lessons and 35 skills. It does not alter or migrate learner evidence.
 - No remote D1 migration or production change was run.
 
