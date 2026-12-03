@@ -25,7 +25,7 @@
 | Year 2 task-specific lessons | 5 / 52; 47 remain |
 | Year 3+ task-specific lessons | 48 / 48; 0 remain |
 | Skill catalogue | 35 stable identifiers |
-| Lesson-to-skill associations | 395 unique links |
+| Lesson-to-skill associations | 393 unique links |
 | Draft assessment profiles | 35; none approved for automated grading |
 
 ### Year 3 specialist authoring
@@ -38,7 +38,7 @@
 | All-Round Musician | 12 / 12 | 0 |
 | **Total** | **48 / 48** | **0** |
 
-**Current blockers:** The 35 skill assessment profiles remain draft and need curriculum-owner / guitar-instructor review. The v1.0.8 candidate has 395 unique lesson-to-skill links; 41 of 152 lesson rows have documented provisional or prior dispositions, while 111 still need explicit review. All 152 lessons still have empty formal prerequisite arrays; 60 now identify prior topics to refresh. The broader skill progression/retention audit and human musical review remain open. Structural validation does not prove musical accuracy or instructional quality.
+**Current blockers:** The 35 skill assessment profiles remain draft and need curriculum-owner / guitar-instructor review. The v1.0.8 candidate has 393 unique lesson-to-skill links; 41 of 152 lesson rows have documented provisional or prior dispositions, while 111 still need explicit review. All 152 lessons still have empty formal prerequisite arrays; 60 now identify prior topics to refresh. The broader skill progression/retention audit and human musical review remain open. Structural validation does not prove musical accuracy or instructional quality.
 
 ## 2. Priority definitions and workflow
 
@@ -358,10 +358,10 @@ CURR-003 and CURR-004 are priority corrections within this list.
 - [x] Capture the source evidence for the sixteen new lesson mappings: objectives, teaching passage, exercises, worked examples and checkpoint.
 - [x] Use explicit disposition labels and keep human review pending where required.
 - [x] Separate prior advisory lexical flags from the new evidence-based provisional reviews.
-- [x] Record candidate totals: 152 lessons, 35 IDs and 395 unique associations.
+- [x] Record candidate totals: 152 lessons, 35 IDs and 393 unique associations.
 - [x] Update the live tracker to distinguish v1.0.7 merged from v1.0.8 candidate.
 
-**Acceptance evidence:** The register matches all 152 candidate lessons and 395 unique links. Full per-association disposition remains open.
+**Acceptance evidence:** The register matches all 152 candidate lessons and 393 unique links. Full per-association disposition remains open.
 
 **Status:** In progress — 41 / 152 lesson-level dispositions recorded; instructor review pending
 
@@ -377,7 +377,7 @@ CURR-003 and CURR-004 are priority corrections within this list.
 - [ ] Obtain curriculum-owner approval for disputed or consequential changes.
 - [ ] Add mapping decisions to a versioned release and preserve historical learner evidence.
 
-**Acceptance evidence:** All 395 candidate associations have a disposition and rationale, unsupported mappings are removed only through approved changes, and missing capabilities are recorded without forced mappings.
+**Acceptance evidence:** All 393 candidate associations have a disposition and rationale, unsupported mappings are removed only through approved changes, and missing capabilities are recorded without forced mappings.
 
 **Status:** Not started
 
@@ -572,7 +572,7 @@ Append one entry for every implementation batch. Keep entries chronological; do 
 |---|---|---|---|---|---|
 | 2026-11-18 | Audit baseline | 152 lessons / 391 mappings | Source metrics inspected | Pending | Tracker created; no curriculum data changed by the audit |
 | 2026-11-18 | PR #180 / merged release v1.0.7 | P0: y1-w02, y1-w20, y2-w01, y2-w02; add `instrument.fretting`; octave mapping correction | Curriculum validation [#44287911106](https://github.com/leenusdarnal/guitarlab/actions/runs/44287911106) and required PR CI [#44287911608](https://github.com/leenusdarnal/guitarlab/actions/runs/44287911608) passed | Curriculum-owner / guitar-instructor review pending | Four P0 corrections merged in v1.0.7; stable lesson/week IDs preserved; manual content review remains open |
-| 2026-12-03 | Candidate v1.0.8 / branch `curriculum/complete-year3-authoring` | Author 16 lessons: Jazz & Harmony W9–12 and All-Round Musician W1–12; update mappings and immutable release seed | Curriculum validator / formatting / full CI pending at PR creation | Qualified guitar-instructor review pending | 64/152 task-specific; 48/48 Year 3+ complete; 395 unique associations; stable lesson/week/skill IDs preserved; learner history untouched |
+| 2026-12-03 | Candidate v1.0.8 / branch `curriculum/complete-year3-authoring` | Author 16 lessons: Jazz & Harmony W9–12 and All-Round Musician W1–12; update mappings and immutable release seed | Curriculum validator / formatting / full CI pending at PR creation | Qualified guitar-instructor review pending | 64/152 task-specific; 48/48 Year 3+ complete; 393 unique associations; stable lesson/week/skill IDs preserved; learner history untouched |
 
 ### Decision log
 
@@ -597,7 +597,7 @@ The curriculum audit can be closed only when:
 - [ ] All 48 Year 3 lessons are fully task-specific and reviewed (task-specific authoring is complete in candidate v1.0.8; human review remains open).
 - [ ] All 104 Year 1 / Year 2 lessons meet the authoring standard.
 - [ ] All 152 lessons have an explicit prerequisite / no-prerequisite decision.
-- [ ] All 395 candidate skill associations have an evidence-backed disposition.
+- [ ] All 393 candidate skill associations have an evidence-backed disposition.
 - [ ] All 35 skills have a reviewed introduction → practice → independent performance → retention → transfer progression, or a documented reason why a stage is not applicable.
 - [ ] Candidate taxonomy gaps have approved decisions.
 - [ ] Assessment profiles have appropriate human review and remain non-automated until justified.
