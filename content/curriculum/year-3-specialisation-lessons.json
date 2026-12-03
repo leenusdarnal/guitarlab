@@ -7899,7 +7899,7 @@
       },
       "demonstrationOrReference": {
         "kind": "guided-demonstration",
-        "referenceSuggestion": "Use the original GuitarLab example and the learner's own instrument. A teacher, partner or permitted reference recording may support the demonstration; do not reproduce protected tablature, scores, course material or recordings.",
+        "referenceSuggestion": "Use the original Dm7–G7–Cmaj7 chord-tone map and the Gm7–C7–Fmaj7 transfer example; sing the target guide tones before choosing a fretboard position.",
         "steps": [
           "Write the notes of Dm7, G7 and Cmaj7. Circle each chord's third and seventh: F/C, B/F and E/B.",
           "Play or arpeggiate one compact voicing per chord. Sing the chosen target tone before finding it on the guitar.",
@@ -8004,7 +8004,7 @@
             "Describe one note movement that connected two chord changes.",
             "Record which phrase ending sounded most resolved and what you will change next time."
           ],
-          "successCriterion": "The learner recalls the lesson's key idea without the original prompt and records one specific next action.",
+          "successCriterion": "The learner names the selected targets in both progressions and identifies one phrase adjustment for the next practice session.",
           "evidenceType": "self_reported"
         }
       ],
@@ -8143,7 +8143,7 @@
       },
       "demonstrationOrReference": {
         "kind": "guided-demonstration",
-        "referenceSuggestion": "Use the original GuitarLab example and the learner's own instrument. A teacher, partner or permitted reference recording may support the demonstration; do not reproduce protected tablature, scores, course material or recordings.",
+        "referenceSuggestion": "Use the original eight-bar GuitarLab tune map, its complete chord sequence and the high-E-string melody/fret reference. Listen to the whole tune before opening the written map.",
         "steps": [
           "Listen to all eight bars and tap four steady beats per bar. Mark the phrase boundaries and the repeated G–A–C / B–A–G contour.",
           "Speak or sing the bass roots C–A–D–G–E–A–D–C. Check that the bass changes align with the chord symbols.",
@@ -8247,7 +8247,7 @@
             "Which rhythm or pitch needed a correction after the final listen?",
             "What will you learn first next time: form, bass, melody, or harmony—and why?"
           ],
-          "successCriterion": "The learner recalls the lesson's key idea without the original prompt and records one specific next action.",
+          "successCriterion": "The learner recalls the bass-root sequence or a melody fragment after the pause and identifies one specific correction made after checking the reference.",
           "evidenceType": "self_reported"
         }
       ],
@@ -8386,7 +8386,7 @@
       },
       "demonstrationOrReference": {
         "kind": "guided-demonstration",
-        "referenceSuggestion": "Use the original GuitarLab example and the learner's own instrument. A teacher, partner or permitted reference recording may support the demonstration; do not reproduce protected tablature, scores, course material or recordings.",
+        "referenceSuggestion": "Compare the original Cmaj7–Am7–Dm7–G7 chart with the A7 reharmonisation; use the chord spellings and C#–D / G–F guide-tone example as the reference.",
         "steps": [
           "Write the original progression and label its C-major functions: Imaj7–vi7–ii7–V7.",
           "Spell A7 as A–C#–E–G. Compare it with Am7 (A–C–E–G) and identify the single pitch change from C to C#.",
@@ -8490,7 +8490,7 @@
             "Which guide-tone movement made the resolution into Dm7 audible?",
             "When might the added tension be useful, and when might the original Am7 be preferable?"
           ],
-          "successCriterion": "The learner recalls the lesson's key idea without the original prompt and records one specific next action.",
+          "successCriterion": "The learner explains the Am7-to-A7 change, identifies the resolution into Dm7 and states whether the added tension suited the phrase.",
           "evidenceType": "self_reported"
         }
       ],
@@ -8628,7 +8628,7 @@
       },
       "demonstrationOrReference": {
         "kind": "guided-demonstration",
-        "referenceSuggestion": "Use the original GuitarLab example and the learner's own instrument. A teacher, partner or permitted reference recording may support the demonstration; do not reproduce protected tablature, scores, course material or recordings.",
+        "referenceSuggestion": "Use the original 16-bar A/B/A' form map and chord symbols; prepare the count-in, comping voicings, short guide-tone phrase and ending cue before recording or presenting.",
         "steps": [
           "Choose the suggested progression or an original/learner-owned progression with a clear 16-bar form. Write the chord symbols and mark A, B and return sections.",
           "Create a count-in and play one comping pass using simple, comfortable voicings. Keep the pulse and bar count more important than chord density.",
@@ -8732,7 +8732,7 @@
             "If a slip occurred, where did you recover and what cue helped?",
             "What single practice action would most improve the next performance?"
           ],
-          "successCriterion": "The learner recalls the lesson's key idea without the original prompt and records one specific next action.",
+          "successCriterion": "The learner names one audible strength, one recovery decision and one concrete next practice target from the performance review.",
           "evidenceType": "self_reported"
         }
       ],
@@ -8872,7 +8872,7 @@
       },
       "demonstrationOrReference": {
         "kind": "guided-demonstration",
-        "referenceSuggestion": "Use the original GuitarLab example and the learner's own instrument. A teacher, partner or permitted reference recording may support the demonstration; do not reproduce protected tablature, scores, course material or recordings.",
+        "referenceSuggestion": "Choose a short instrumental passage from a public-domain, licensed, learner-created or otherwise permitted source; use the journal template to mark pulse, texture, register and section changes.",
         "steps": [
           "Choose a 30–60 second instrumental excerpt that you are allowed to use for personal listening analysis. Note the source and duration; do not upload or redistribute protected audio.",
           "Listen once without pausing. Describe the overall pulse, mood and whether the texture sounds sparse or layered.",
@@ -8976,7 +8976,7 @@
             "Which sentence in your journal is an interpretation rather than a directly audible observation?",
             "What would you listen for if you had another minute?"
           ],
-          "successCriterion": "The learner recalls the lesson's key idea without the original prompt and records one specific next action.",
+          "successCriterion": "The learner writes one evidence-based observation tied to a moment in the passage and one follow-up listening question.",
           "evidenceType": "self_reported"
         }
       ],
@@ -9113,7 +9113,7 @@
       },
       "demonstrationOrReference": {
         "kind": "guided-demonstration",
-        "referenceSuggestion": "Use the original GuitarLab example and the learner's own instrument. A teacher, partner or permitted reference recording may support the demonstration; do not reproduce protected tablature, scores, course material or recordings.",
+        "referenceSuggestion": "Use a confirmed C4 or G3 reference from an instrument or pitch source, then hide the display while singing and identifying the interval relationships.",
         "steps": [
           "Establish C4 as the reference with a piano, pitch source, instrument or sung note. Confirm the reference once, then hide the display.",
           "Hear C4 followed by D4, E4, F4, G4 and C5. Sing each pair and label major second, major third, perfect fourth, perfect fifth or octave.",
@@ -9217,7 +9217,7 @@
             "Which pair was confused with another interval?",
             "How did changing the starting note test whether you heard an interval rather than memorised a fret number?"
           ],
-          "successCriterion": "The learner recalls the lesson's key idea without the original prompt and records one specific next action.",
+          "successCriterion": "The learner identifies one interval confusion and explains how changing the reference pitch tested interval transfer rather than fret-number memory.",
           "evidenceType": "self_reported"
         }
       ],
@@ -9354,7 +9354,7 @@
       },
       "demonstrationOrReference": {
         "kind": "guided-demonstration",
-        "referenceSuggestion": "Use the original GuitarLab example and the learner's own instrument. A teacher, partner or permitted reference recording may support the demonstration; do not reproduce protected tablature, scores, course material or recordings.",
+        "referenceSuggestion": "Use a standard-tuning guitar or fretboard diagram and the two original TAB cells; count four quarter-note beats per bar before playing.",
         "steps": [
           "Confirm standard tuning E–A–D–G–B–E. Remember that the bottom TAB line represents the low E string and the top line represents the high E string.",
           "Read the original cell aloud as string 1, frets 0–2–3–2 | 0–0–2–3. Count four quarter-note beats in each bar.",
@@ -9458,7 +9458,7 @@
             "What did you do when a note was missed?",
             "What information does TAB provide, and what does the rhythmic marking/count provide?"
           ],
-          "successCriterion": "The learner recalls the lesson's key idea without the original prompt and records one specific next action.",
+          "successCriterion": "The learner explains TAB line versus fret number and states the recovery action used after a missed note.",
           "evidenceType": "self_reported"
         }
       ],
@@ -9596,7 +9596,7 @@
       },
       "demonstrationOrReference": {
         "kind": "guided-demonstration",
-        "referenceSuggestion": "Use the original GuitarLab example and the learner's own instrument. A teacher, partner or permitted reference recording may support the demonstration; do not reproduce protected tablature, scores, course material or recordings.",
+        "referenceSuggestion": "Use the C-major scale and the original C–Am–F–G triad map; write root, third and fifth before playing the progression.",
         "steps": [
           "Write the C-major scale C–D–E–F–G–A–B and build a three-note chord by taking every other scale note from each root.",
           "Spell C = C–E–G, Am = A–C–E, F = F–A–C and G = G–B–D. Mark major or minor quality.",
@@ -9700,7 +9700,7 @@
             "Which notes are shared by C and Am, and by Am and F?",
             "What does the V chord do before the progression returns to I?"
           ],
-          "successCriterion": "The learner recalls the lesson's key idea without the original prompt and records one specific next action.",
+          "successCriterion": "The learner spells one triad from memory and explains one shared-tone connection or the G-to-C dominant/tonic movement.",
           "evidenceType": "self_reported"
         }
       ],
@@ -9837,7 +9837,7 @@
       },
       "demonstrationOrReference": {
         "kind": "guided-demonstration",
-        "referenceSuggestion": "Use the original GuitarLab example and the learner's own instrument. A teacher, partner or permitted reference recording may support the demonstration; do not reproduce protected tablature, scores, course material or recordings.",
+        "referenceSuggestion": "Use the G-major and A-major progression maps with all four source/target triad spellings; verify root locations on the instrument before forming full chords.",
         "steps": [
           "Label G–D–Em–C as I–V–vi–IV in G major and spell each chord's root and quality.",
           "Move each root up two semitones: G to A, D to E, E to F-sharp and C to D.",
@@ -9941,7 +9941,7 @@
             "What interval moved each root from G to A?",
             "Which fretboard location helped you verify a transposed root?"
           ],
-          "successCriterion": "The learner recalls the lesson's key idea without the original prompt and records one specific next action.",
+          "successCriterion": "The learner transposes one chord back to G and explains how root, third and fifth preserve major/minor quality.",
           "evidenceType": "self_reported"
         }
       ],
@@ -10079,7 +10079,7 @@
       },
       "demonstrationOrReference": {
         "kind": "guided-demonstration",
-        "referenceSuggestion": "Use the original GuitarLab example and the learner's own instrument. A teacher, partner or permitted reference recording may support the demonstration; do not reproduce protected tablature, scores, course material or recordings.",
+        "referenceSuggestion": "Use the four review station prompts in order: heard rhythm, high-E TAB cell, C-major triads and the eight-bar C–Am–F–G performance map.",
         "steps": [
           "Station 1—Ear/rhythm: hear the original pattern quarter, two eighths, quarter, quarter; speak '1, 2-and, 3, 4' and clap it back.",
           "Station 2—TAB: read high E frets 0–2–3–2 as four quarter notes. Keep the pulse and continue if one note is missed.",
@@ -10183,7 +10183,7 @@
             "Which task needed the most correction, and what was the specific issue?",
             "What will you practise next, and what observable result will show improvement?"
           ],
-          "successCriterion": "The learner recalls the lesson's key idea without the original prompt and records one specific next action.",
+          "successCriterion": "The learner identifies the least secure strand and chooses a repeatable task with an observable success condition.",
           "evidenceType": "self_reported"
         }
       ],
@@ -10321,7 +10321,7 @@
       },
       "demonstrationOrReference": {
         "kind": "guided-demonstration",
-        "referenceSuggestion": "Use the original GuitarLab example and the learner's own instrument. A teacher, partner or permitted reference recording may support the demonstration; do not reproduce protected tablature, scores, course material or recordings.",
+        "referenceSuggestion": "Use the original C–Am–F–G melody seed and compare one light-strum version with the bass-plus-upper-note broken-chord pattern.",
         "steps": [
           "Write the four-bar chord seed C | Am | F | G and the melody contour C–E–G–E. Identify which part is melody and which part is accompaniment.",
           "Play the A texture with one light down-strum per bar, leaving room for the melody. Keep the chord attacks controlled.",
@@ -10425,7 +10425,7 @@
             "What changed at the A-to-B transition: note density, articulation, register or dynamic?",
             "Which section order best supported the musical idea and why?"
           ],
-          "successCriterion": "The learner recalls the lesson's key idea without the original prompt and records one specific next action.",
+          "successCriterion": "The learner explains which texture kept the melody clearest and identifies the feature changed at the A-to-B boundary.",
           "evidenceType": "self_reported"
         }
       ],
@@ -10563,7 +10563,7 @@
       },
       "demonstrationOrReference": {
         "kind": "guided-demonstration",
-        "referenceSuggestion": "Use the original GuitarLab example and the learner's own instrument. A teacher, partner or permitted reference recording may support the demonstration; do not reproduce protected tablature, scores, course material or recordings.",
+        "referenceSuggestion": "Use the same 20–40 second passage and device position for both takes; select one review criterion before recording and keep all other conditions consistent.",
         "steps": [
           "Choose a 20–40 second passage and one review criterion: pulse, chord clarity, balance, phrase continuity or ending.",
           "Place the recording device in a stable position and keep the distance, gain and room setup consistent for both takes. Check that the recording is permitted and private.",
@@ -10667,7 +10667,7 @@
             "What exact moment in the recording supports your observation?",
             "Did the single change help, and what would you test next?"
           ],
-          "successCriterion": "The learner recalls the lesson's key idea without the original prompt and records one specific next action.",
+          "successCriterion": "The learner cites the same section in both takes and explains whether the one controlled change helped the chosen criterion.",
           "evidenceType": "self_reported"
         }
       ],
@@ -10803,7 +10803,7 @@
       },
       "demonstrationOrReference": {
         "kind": "guided-demonstration",
-        "referenceSuggestion": "Use the original GuitarLab example and the learner's own instrument. A teacher, partner or permitted reference recording may support the demonstration; do not reproduce protected tablature, scores, course material or recordings.",
+        "referenceSuggestion": "Use the original A-minor motif and eight-bar A–A'–B–A' map; keep the motif stable while changing one feature in A' and one feature in B.",
         "steps": [
           "Create a two-bar motif using three to five notes or a short rhythm. Keep its contour simple enough to sing back.",
           "Label bars 1–2 as A. Repeat the motif in bars 3–4 as A', changing only one feature such as the final note, rhythm or register.",
@@ -10907,7 +10907,7 @@
             "Which feature created the strongest contrast in B?",
             "Could a listener hear the return without seeing your labels? What would you adjust?"
           ],
-          "successCriterion": "The learner recalls the lesson's key idea without the original prompt and records one specific next action.",
+          "successCriterion": "The learner explains what remained recognisable in A' and how the B contrast made the return meaningful.",
           "evidenceType": "self_reported"
         }
       ],
@@ -11045,7 +11045,7 @@
       },
       "demonstrationOrReference": {
         "kind": "guided-demonstration",
-        "referenceSuggestion": "Use the original GuitarLab example and the learner's own instrument. A teacher, partner or permitted reference recording may support the demonstration; do not reproduce protected tablature, scores, course material or recordings.",
+        "referenceSuggestion": "Use the original G–D–Em–C eight-bar ensemble map with a one-bar count-in, assigned guitar role, bar-5 return cue and bar-8 ending cue.",
         "steps": [
           "Write the eight-bar progression G–D–Em–C repeated twice. Mark the count-in, the return at bar 5 and the ending cue before bar 8.",
           "Choose one role: chordal accompaniment, bass pulse or melody. Keep the part simple enough to listen to the other players.",
@@ -11149,7 +11149,7 @@
             "Did your guitar role support or cover the melody?",
             "Where did you recover after a missed entry and what cue helped?"
           ],
-          "successCriterion": "The learner recalls the lesson's key idea without the original prompt and records one specific next action.",
+          "successCriterion": "The learner identifies the external cue, agreed recovery bar and one role-balance adjustment for the next run.",
           "evidenceType": "self_reported"
         }
       ],
@@ -11287,7 +11287,7 @@
       },
       "demonstrationOrReference": {
         "kind": "guided-demonstration",
-        "referenceSuggestion": "Use the original GuitarLab example and the learner's own instrument. A teacher, partner or permitted reference recording may support the demonstration; do not reproduce protected tablature, scores, course material or recordings.",
+        "referenceSuggestion": "Use the C-major triad note map and the two top-three-string voicings; pick each string separately before strumming or teaching the shape.",
         "steps": [
           "Explain that a C-major triad contains C (root), E (major third) and G (perfect fifth). Ask the learner to say the three notes before showing the shape.",
           "Demonstrate root position on G-string fret 5, B-string fret 5 and high-E fret 3. Pick the strings separately to verify C–E–G.",
@@ -11391,7 +11391,7 @@
             "What did the learner do correctly and what exact correction did you give?",
             "How did you check understanding rather than simply asking whether the learner understood?"
           ],
-          "successCriterion": "The learner recalls the lesson's key idea without the original prompt and records one specific next action.",
+          "successCriterion": "The learner explains the lowest chord tone in both voicings and states the specific correction given to the learner.",
           "evidenceType": "self_reported"
         }
       ],
@@ -11533,7 +11533,7 @@
       },
       "demonstrationOrReference": {
         "kind": "guided-demonstration",
-        "referenceSuggestion": "Use the original GuitarLab example and the learner's own instrument. A teacher, partner or permitted reference recording may support the demonstration; do not reproduce protected tablature, scores, course material or recordings.",
+        "referenceSuggestion": "Use the original 16-bar C-major capstone map or a learner-owned piece of similar scope; prepare the form, chord map, guitar role, transition and ending cue.",
         "steps": [
           "Choose an original idea or learner-owned/permitted repertoire fragment. Write a 16-bar A–A'–B–A' map and a chord progression that supports the intended key or tonal centre.",
           "Create a short motif and mark one variation in A'. Decide how B will contrast through rhythm, register, harmony or texture.",
@@ -11637,7 +11637,7 @@
             "What arrangement or harmony choice most changed the feel of the B section?",
             "Which skill is secure enough to use independently, and which needs another focused practice task?"
           ],
-          "successCriterion": "The learner recalls the lesson's key idea without the original prompt and records one specific next action.",
+          "successCriterion": "The learner describes the form, one arrangement choice, one review finding and the next practice action.",
           "evidenceType": "self_reported"
         }
       ],
