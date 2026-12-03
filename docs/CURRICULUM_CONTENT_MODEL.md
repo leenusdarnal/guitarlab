@@ -92,13 +92,13 @@ Use only IDs present in `content/curriculum/skill-catalog.json`; the following t
 
 | Domain | Example skill IDs | Evidence |
 |---|---|---|
-| Instrument foundations | `instrument.tuning`, `instrument.posture`, `instrument.fretting`, `instrument.clean-tone` | Correct tuning; relaxed setup; clean separate notes |
-| Picking and coordination | `technique.alternate-picking`, `technique.string-crossing`, `technique.legato`, `technique.bends`, `technique.slides` | Consistent strokes, even tone, string-crossing control, target-pitch accuracy |
-| Rhythm and groove | `rhythm.pulse`, `rhythm.subdivision`, `rhythm.strumming`, `rhythm.muting`, `rhythm.dynamics` | Pulse continuity, subdivision accuracy, clean starts/stops and rests |
+| Instrument foundations | `instrument.tuning`, `instrument.posture`, `instrument.fretting` | Correct tuning; relaxed setup; clean separate notes |
+| Picking and coordination | `technique.alternate-picking`, `technique.string-crossing`, `technique.legato`, `technique.bends` | Consistent strokes, even tone, string-crossing control, target-pitch accuracy |
+| Rhythm and groove | `rhythm.pulse`, `rhythm.subdivision`, `rhythm.strumming`, `rhythm.muting` | Pulse continuity, subdivision accuracy, clean starts/stops and rests |
 | Fretboard and notation | `fretboard.string-map`, `fretboard.natural-notes`, `fretboard.octaves`, `notation.tab` | Correct note/string/fret identification and phrase reading |
 | Chords and harmony | `harmony.open-chords`, `harmony.transitions`, `harmony.power-chords`, `harmony.barre-chords`, `harmony.triads`, `harmony.seventh-chords`, `harmony.voice-leading` | Clear chord tones, accurate changes, correct construction and progression |
 | Scales and lead | `lead.major-scale`, `lead.pentatonic`, `lead.phrasing` | Accurate maps, chord-tone targeting, intentional motifs and resolution |
-| Fingerstyle and arranging | `fingerstyle.thumb-independence`, `fingerstyle.patterns`, `arrangement.song-form`, `arrangement.chord-melody` | Stable bass, balanced melody, coherent form and voice movement |
+| Fingerstyle and arranging | `fingerstyle.thumb-independence`, `fingerstyle.patterns`, `arrangement.song-form` | Stable bass, balanced melody, coherent form and voice movement |
 | Ear and musicianship | `ear.pitch`, `ear.intervals`, `ear.rhythm`, `ear.melody-transcription` | Identification, singing, reproduction and transcription |
 | Repertoire and performance | `repertoire.song-learning`, `performance.recording`, `performance.recovery` | Complete sections, continuity, prepared endings and recovery |
 
