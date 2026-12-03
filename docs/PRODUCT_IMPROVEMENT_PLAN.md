@@ -286,20 +286,21 @@ Do not copy task-level engineering or curriculum checklists into this plan. Upda
 
 ### 10.1 Baseline freshness warning
 
-At preparation time, `main` is `43399c1d85f0fe351fab36692b6858ebb971c4d1`. The engineering tracker still names an earlier audit baseline (`c7b90942ed6fbf88eb3f55860623f287de82c875`), so its task states and CI evidence must be reconciled against current `main` before release decisions.
+The 3 December 2026 read-only refresh confirms `main` at `43399c1d85f0fe351fab36692b6858ebb971c4d1`. The Engineering Quality & Release Tracker has now been updated on this documentation branch to use that audit baseline and to distinguish current `main` from the latest confirmed production deployment SHA. Historical CI/deployment evidence remains historical; it is not treated as validation or deployment of current `main`.
 
 ### 10.2 Existing open pull requests checked
 
-These PRs were open when this plan was prepared. Their state is a snapshot and must be rechecked before action.
+Open-PR snapshot refreshed on 3 December 2026. Eight PRs were open: three named product/accessibility/documentation PRs and five dependency-update PRs. This is a point-in-time snapshot; recheck state, branch head and checks before taking action.
 
-| PR | Scope | Observed state |
+| PR | Scope | Observed state on 3 December 2026 |
 |---|---|---|
-| [#241](https://github.com/leenusdarnal/guitarlab/pull/241) | Skip-link focus visibility fix | Open; required validation and Node 26 checks passed on inspected head |
-| [#240](https://github.com/leenusdarnal/guitarlab/pull/240) | Tailwind completion evidence reconciliation | Open; validation jobs were cancelled on inspected run |
-| [#235](https://github.com/leenusdarnal/guitarlab/pull/235) | Cloudflare adapter upgrade | Open; validation and Node 26 checks failed on inspected run |
+| [#242](https://github.com/leenusdarnal/guitarlab/pull/242) | This product improvement plan | Draft and open; Node 26 compatibility passed; application/curriculum validation was still running at inspection |
+| [#241](https://github.com/leenusdarnal/guitarlab/pull/241) | Skip-link focus visibility fix | Open; all three required checks passed on inspected head |
+| [#240](https://github.com/leenusdarnal/guitarlab/pull/240) | Tailwind completion evidence reconciliation | Open; application/curriculum and Node 26 jobs were cancelled on inspected run |
+| [#235](https://github.com/leenusdarnal/guitarlab/pull/235) | Cloudflare adapter dependency update | Open; application/curriculum validation and Node 26 compatibility checks failed on inspected run |
+| Five other dependency-update PRs | Dependency maintenance | Open in the snapshot; individual status/checks must be rechecked before action |
 
-This plan does not approve merging, closing or changing any of these PRs.
-
+The failed PR #235 checks are recorded as failures, not as a diagnosed root cause; log/annotation review is still needed before proposing a fix. No PR is approved for merge by this plan.
 ## 11. Audit work still required before implementation approval
 
 The following checks have not been represented as completed in this plan:
