@@ -83,7 +83,7 @@ All-Round Week 3 now teaches guitar TAB and rhythmic values explicitly. It does 
 
 - Stable lesson IDs, week IDs and existing skill IDs are preserved.
 - All 152 lessons still have empty formal prerequisite arrays; this batch does not add hard gates.
-- The v1.0.8 candidate has 44 lessons with `priorTopicsToRefresh`, including the 16 newly authored lessons.
+- The v1.0.8 candidate retains 44 lessons with `priorTopicsToRefresh`; the entries in the 16 changed lessons were made task-specific.
 - No learner progress, completion, practice evidence, recording, assessment attempt or mastery record is changed or carried forward.
 - No assessment profile is promoted and no automatic grading or mastery rule is introduced.
 - Original GuitarLab examples are used; protected tabs, scores, recordings and paid-course material are not reproduced.
