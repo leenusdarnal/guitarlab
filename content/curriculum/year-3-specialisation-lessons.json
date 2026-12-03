@@ -9821,7 +9821,7 @@
       "estimatedMinutes": 30,
       "startingTempoBpm": 72,
       "learningObjectives": [
-        "Identify the I–V–vi–IV progression G–D–Em–C and spell its chord roots and qualities.",
+        "Identify the I–V–vi–IV progression G–D–Em–C and spell each chord as a root, third and fifth.",
         "Transpose each chord up a whole tone to A–E–F#m–D while preserving the I–V–vi–IV function.",
         "Verify the new roots on the fretboard and perform both progressions with the same rhythm and form."
       ],
@@ -9831,9 +9831,9 @@
         "Major/minor triad spelling and Roman-numeral functions from Week 4."
       ],
       "explanation": {
-        "keyIdea": "Transposition moves every note and chord by the same interval while preserving the relationships between them. Moving from G major to A major is a whole tone upward: G→A, D→E, E→F# and C→D. The chord qualities and Roman-numeral functions stay the same, even though the fretboard locations change.",
-        "plainLanguage": "Do not just move one shape by guesswork. Name the original root, move it up two semitones, keep the chord quality, and check the new chord spelling. Then play the old and new progressions with the same rhythm so you can hear that the music has moved key but kept its structure.",
-        "workedExample": "Original in G: | G | D | Em | C | = I–V–vi–IV. Up a whole tone to A: | A | E | F#m | D | = I–V–vi–IV. Root movement: G→A, D→E, E→F#, C→D. The minor chord remains minor; the major chords remain major."
+        "keyIdea": "Transposition moves every note and chord by the same interval while preserving the relationships between them. Moving from G major to A major is a whole tone upward: G→A, D→E, E→F# and C→D. The triad spellings move with the roots: G–B–D becomes A–C#–E; D–F#–A becomes E–G#–B; E–G–B becomes F#–A–C#; C–E–G becomes D–F#–A. Chord qualities and Roman-numeral functions stay the same.",
+        "plainLanguage": "Do not just move one shape by guesswork. Spell each chord as root, third and fifth, move every note up a whole tone, and check that the major or minor quality stays the same. Then play the old and new progressions with the same rhythm so you can hear that the music has moved key but kept its structure.",
+        "workedExample": "Original in G: | G | D | Em | C | = I–V–vi–IV. Triads: G–B–D; D–F#–A; E–G–B; C–E–G. Up a whole tone to A: | A | E | F#m | D | = I–V–vi–IV. Triads: A–C#–E; E–G#–B; F#–A–C#; D–F#–A. Root movement: G→A, D→E, E→F# and C→D. The minor chord remains minor; the major chords remain major."
       },
       "demonstrationOrReference": {
         "kind": "guided-demonstration",
@@ -9858,15 +9858,15 @@
           "id": "y3-all-round-musician-w05-lesson-concept",
           "type": "explanation",
           "title": "Understand the musical idea",
-          "content": "Transposition moves every note and chord by the same interval while preserving the relationships between them. Moving from G major to A major is a whole tone upward: G→A, D→E, E→F# and C→D. The chord qualities and Roman-numeral functions stay the same, even though the fretboard locations change."
+          "content": "Transposition moves every note and chord by the same interval while preserving the relationships between them. Moving from G major to A major is a whole tone upward: G→A, D→E, E→F# and C→D. The triad spellings move with the roots: G–B–D becomes A–C#–E; D–F#–A becomes E–G#–B; E–G–B becomes F#–A–C#; C–E–G becomes D–F#–A. Chord qualities and Roman-numeral functions stay the same."
         },
         {
           "id": "y3-all-round-musician-w05-lesson-demo",
           "type": "guided-demonstration",
           "title": "Work through the demonstration",
           "content": [
-            "Label G–D–Em–C as I–V–vi–IV in G major and spell each chord's root and quality.",
-            "Move each root up two semitones: G to A, D to E, E to F-sharp and C to D.",
+            "Spell each source triad as root, third and fifth: G–B–D, D–F#–A, E–G–B and C–E–G. Label the progression I–V–vi–IV in G major.",
+            "Move every note up two semitones: G–B–D becomes A–C#–E; D–F#–A becomes E–G#–B; E–G–B becomes F#–A–C#; C–E–G becomes D–F#–A.",
             "Preserve the chord qualities: G major becomes A major; D major becomes E major; E minor becomes F-sharp minor; C major becomes D major.",
             "Find each new root on the low E or A string where practical. Say the note name before playing the chord shape.",
             "Play both four-chord progressions with the same one-bar-per-chord rhythm. Compare the contour and confirm that only the key has changed.",
@@ -9909,9 +9909,9 @@
           "type": "focused-practice",
           "durationMinutes": 10,
           "instructions": [
-            "Spell G, D, Em and C and label I–V–vi–IV in G major.",
-            "Write the whole-tone root moves G→A, D→E, E→F# and C→D.",
-            "Preserve quality to form A, E, F#m and D; check that only the vi chord remains minor.",
+            "Spell each source triad as root, third and fifth: G–B–D, D–F#–A, E–G–B and C–E–G. Label I–V–vi–IV in G major.",
+            "Move every note up two semitones to form A–C#–E, E–G#–B, F#–A–C# and D–F#–A; preserve the major/minor quality.",
+            "Locate the new roots A, E, F# and D on the fretboard. Say each note name before playing the chord.",
             "Locate the new roots on the fretboard and play the two progressions with identical rhythm."
           ],
           "successCriterion": "The learner produces A–E–F#m–D with correct roots and chord qualities and can explain the whole-tone transposition.",
@@ -9925,7 +9925,7 @@
           "instructions": [
             "Play G–D–Em–C for four bars with a steady pattern.",
             "Move to A–E–F#m–D without changing the rhythm or order.",
-            "Name the new root of each chord and verify two roots on the fretboard.",
+            "Spell or name the chord tones in the new key, then verify at least two roots on the fretboard.",
             "Transpose back to G from the A progression without consulting the original list."
           ],
           "successCriterion": "The learner performs both progressions with the same form and rhythm, preserves I–V–vi–IV and independently returns to the original key.",
@@ -9950,7 +9950,7 @@
         "instructions": [
           "Play G–D–Em–C for four bars with a steady pattern.",
           "Move to A–E–F#m–D without changing the rhythm or order.",
-          "Name the new root of each chord and verify two roots on the fretboard.",
+          "Spell or name the chord tones in the new key, then verify at least two roots on the fretboard.",
           "Transpose back to G from the A progression without consulting the original list."
         ],
         "sourcePolicy": "Use original GuitarLab examples, learner-created material or properly licensed/public-domain repertoire. Link to commercial song tabs or scores rather than copying them; do not upload or redistribute protected recordings."
@@ -9966,7 +9966,7 @@
         },
         {
           "dimension": "quality-preservation",
-          "criterion": "Preserves major/minor quality to produce A, E, F#m and D."
+          "criterion": "Spells the source and transposed triads accurately and preserves major/minor quality to produce A, E, F#m and D."
         },
         {
           "dimension": "fretboard-verification",
@@ -10035,14 +10035,13 @@
       "checkpoint": "Transpose G–D–Em–C up a whole tone to A–E–F#m–D, preserve I–V–vi–IV, verify the new roots on the fretboard and perform both versions with the same rhythm.",
       "skillIds": [
         "fretboard.string-map",
-        "fretboard.natural-notes",
         "harmony.triads"
       ],
       "workedExamples": [
         {
           "kind": "progression-transposition",
           "label": "I–V–vi–IV from G to A",
-          "content": "G | D | Em | C | becomes A | E | F#m | D |. Every root rises two semitones; chord qualities and function remain unchanged."
+          "content": "Original in G: G–B–D | D–F#–A | E–G–B | C–E–G. Transposed up a whole tone to A: A–C#–E | E–G#–B | F#–A–C# | D–F#–A. The progression remains I–V–vi–IV."
         },
         {
           "kind": "root-map",
@@ -11485,8 +11484,7 @@
       },
       "checkpoint": "Teach C-major root-position and first-inversion triads on the top three strings, verify the notes, check a learner's independent attempt and give one specific correction.",
       "skillIds": [
-        "harmony.triads",
-        "harmony.voice-leading"
+        "harmony.triads"
       ],
       "workedExamples": [
         {
