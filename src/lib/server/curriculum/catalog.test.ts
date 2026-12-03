@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import year3LessonContent from '../../../../content/curriculum/year-3-specialisation-lessons.json';
 import {
   findCurriculumLesson,
   findCurriculumRoute,
@@ -91,8 +92,47 @@ describe('versioned authored curriculum catalogue', () => {
     const result = findCurriculumLesson('y3-jazz-harmony-w01-lesson');
     expect(result?.route.id).toBe('jazz-harmony');
     expect(result?.week.id).toBe('y3-jazz-harmony-w01');
-    expect(result?.route.contentVersion).toBe('1.0.6');
+    expect(result?.route.contentVersion).toBe(year3LessonContent.version);
     expect(result?.lesson.route).toBe('jazz-harmony');
+  });
+
+
+  it('keeps all 48 specialist lessons task-specific rather than reverting to generic templates', () => {
+    const specialistRouteIds = [
+      'rock-blues',
+      'fingerstyle-acoustic',
+      'jazz-harmony',
+      'all-round-musician'
+    ];
+    const specialistLessons = specialistRouteIds.flatMap((routeId) =>
+      (findCurriculumRoute(routeId)?.weeks ?? [])
+        .map((week) => findCurriculumLesson(week.lessonId)?.lesson)
+        .filter((lesson) => lesson !== undefined)
+    );
+
+    expect(specialistLessons).toHaveLength(48);
+    for (const lesson of specialistLessons) {
+      expect(lesson.learningObjectives).toHaveLength(3);
+      expect(
+        lesson.learningObjectives.some(
+          (objective) =>
+            objective.startsWith('Explain or demonstrate the main idea:') ||
+            objective ===
+              'Perform the target task accurately at a comfortable, controlled tempo.' ||
+            objective ===
+              'Apply the skill in a short musical context and identify one next improvement.'
+        )
+      ).toBe(false);
+      expect(lesson.explanation.plainLanguage).not.toContain(
+        'First understand the sound or movement'
+      );
+      expect(lesson.checkpoint).not.toMatch(
+        /^Demonstrate .* in a short musical example, explain the key choice and identify one next improvement\.$/
+      );
+      expect(lesson.lessonBlocks).toHaveLength(5);
+      expect(lesson.exercises).toHaveLength(4);
+      expect(lesson.successCriteria).toHaveLength(5);
+    }
   });
 
   it('returns null for unknown routes and lesson IDs', () => {

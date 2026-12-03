@@ -2,7 +2,7 @@
 
 ## Curriculum promise
 
-GuitarLab provides a complete, self-contained learning route from first contact with the guitar through intermediate musicianship and optional advanced specialisation. The curriculum contains **152 authored lessons**: 52 in Year 1, 52 in Year 2 and 48 across four optional Year 3 routes. Every weekly curriculum card has a corresponding authored lesson with an explanation, guided demonstration, focused exercises, musical application, success criteria, corrections, accessible alternatives and retrieval prompts.
+GuitarLab provides a self-contained learning route from first contact with the guitar through intermediate musicianship and optional advanced specialisation. The curriculum contains **152 lesson records**: 52 in Year 1, 52 in Year 2 and 48 across four optional Year 3 routes. Every weekly card maps to a lesson record with the full instructional schema, but task-specific authoring depth varies. The latest merged release v1.0.7 has 48/152 task-specific lessons; the v1.0.8 candidate completes all 48 specialist lessons, bringing candidate coverage to 64/152. The remaining 88 Year 1/2 lessons still need task-specific authoring.
 
 The route is progress-based rather than calendar-bound. A numbered week is an ordering aid: it may take one session or several. Advance when the checkpoint is reliable, not because seven days have passed.
 
@@ -18,7 +18,7 @@ The route is progress-based rather than calendar-bound. A numbered week is an or
 
 Machine-readable weekly outline: [year-1.json](../content/curriculum/year-1.json).
 
-Fully authored lesson content: [year-1-lessons.json](../content/curriculum/year-1-lessons.json).
+Authored lesson records: [year-1-lessons.json](../content/curriculum/year-1-lessons.json).
 
 | Phase | Weeks | Coverage |
 |---|---:|---|
@@ -27,13 +27,13 @@ Fully authored lesson content: [year-1-lessons.json](../content/curriculum/year-
 | Early intermediate | 25–36 | Roots, octaves, triads, keys, capo/transposition, chord colour, sixteenth rhythm, legato, phrasing and review |
 | Intermediate bridge | 37–52 | Ear learning, songwriting, blues/rock/jazz vocabulary, sight-reading, position shifts, chord melody, composition and year-end performance |
 
-The outline preserves stable week IDs, focus areas, observable checkpoints, practice examples and starting BPM references. Each weekly record maps to one fully authored lesson by its stable week ID. BPM values are starting references, not pass marks.
+The outline preserves stable week IDs, focus areas, observable checkpoints, practice examples and starting BPM references. Each weekly record maps to one lesson record by its stable week ID. The live authoring and review status is maintained in the Curriculum Audit & Remediation Tracker. BPM values are starting references, not pass marks.
 
 ## Year 2 — Intermediate musicianship
 
 Machine-readable weekly outline: [year-2.json](../content/curriculum/year-2.json).
 
-Fully authored lesson content: [year-2-lessons.json](../content/curriculum/year-2-lessons.json).
+Authored lesson records: [year-2-lessons.json](../content/curriculum/year-2-lessons.json).
 
 The route covers fretboard and triads (Weeks 1–6), rhythm guitar (7–11), scales and melody (12–16), blues (17–22), fingerstyle and acoustic arranging (23–28), repertoire and ear learning (29–34), harmony (35–39), jazz (40–45), and independent musicianship and performance (46–52).
 
@@ -43,7 +43,7 @@ Year 2 is a structured next stage, not an automatic calendar unlock. The learner
 
 Outline: [year-3-specialisations.json](../content/curriculum/year-3-specialisations.json).
 
-Fully authored content for all 48 specialist lessons: [year-3-specialisation-lessons.json](../content/curriculum/year-3-specialisation-lessons.json). Each specialist week has a stable ID in the route's `weekRecords` array.
+Authored content for all 48 specialist lessons: [year-3-specialisation-lessons.json](../content/curriculum/year-3-specialisation-lessons.json). The v1.0.8 candidate makes all 48 task-specific; the latest merged v1.0.7 release has 32/48 task-specific. Each specialist week has a stable ID in the route's `weekRecords` array.
 
 Four optional 12-week routes are available:
 
@@ -56,7 +56,7 @@ The routes are selectable extensions, not a mandatory fourth calendar year. Choo
 
 ## The authored lesson format
 
-Each of the 152 lesson records includes:
+Each of the 152 lesson records has the following schema fields; the level of topic-specific detail is tracked separately:
 
 1. Learner-facing objectives.
 2. A plain-language explanation and worked example.
