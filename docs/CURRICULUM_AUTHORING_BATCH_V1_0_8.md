@@ -94,6 +94,7 @@ All-Round Week 3 now teaches guitar TAB and rhythmic values explicitly. It does 
 - Year 3 specialist lesson dataset version increments from 1.0.6 to 1.0.7; its source outline version remains 1.1.0.
 - Release manifest advances from `curriculum-v1.0.7` to candidate `curriculum-v1.0.8`, parented to v1.0.7.
 - Skill catalogue version remains 1.0.1; assessment profile version remains 0.2.0 and all profiles remain draft. Their release references now identify v1.0.8.
+- Practice taxonomy scope version remains 0.4.0 because its 24 curated scope records did not change; its active release reference is aligned to v1.0.8. Release-version test assertions are updated accordingly.
 - Immutable migration `0008_curriculum_release_1_0_8.sql`, snapshot and journal entry are added.
 - The seed fingerprint is `ddd34a69c64b30ec74c186d2f5c3b2fa3fd34f6cbe90c952be5d1c304a69af73`.
 - Migration seeds lookup metadata for 152 lessons and 35 skills. It does not alter or migrate learner evidence.
@@ -110,7 +111,7 @@ Source-level checks on the candidate confirm:
 - All stable lesson/week identifiers remain unchanged.
 
 **Pending before merge:**
-- Run `node scripts/validate-curriculum.mjs` and the full repository formatting, type, unit and CI checks.
+- Curriculum validator passed on the initial PR commit. The first Node.js 26 unit-test run exposed stale hard-coded release/version assertions in practice-taxonomy, skill-catalog and curriculum-catalog tests; the taxonomy release reference and assertions were updated. The rerun and full repository formatting, type, unit and CI checks remain pending.
 - Verify the exact release fingerprint and Drizzle migration/snapshot/journal consistency in CI.
 - Review all new chord spellings, fret locations, rhythm counts, interval examples, TAB and voice-leading with a qualified guitar instructor.
 - Perform browser/learner acceptance for the updated specialist lesson content.
