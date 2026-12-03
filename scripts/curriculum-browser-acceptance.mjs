@@ -379,6 +379,7 @@ try {
     );
   });
   assert.ok(savedAssessment, 'The objective assessment must be saved locally');
+  // Keep the browser contract aligned with the active content release.
   assert.equal(savedAssessment.curriculumReleaseId, curriculumRelease.id);
   assert.equal(savedAssessment.skillId, 'instrument.tuning');
   assert.equal(savedAssessment.score, 100);
