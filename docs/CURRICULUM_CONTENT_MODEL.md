@@ -26,11 +26,11 @@ Learning route
 | File | Records | Role |
 |---|---:|---|
 | `content/curriculum/year-1.json` | 52 | Year 1 weekly outline and stable week IDs |
-| `content/curriculum/year-1-lessons.json` | 52 | Fully authored Year 1 lessons |
+| `content/curriculum/year-1-lessons.json` | 52 | Year 1 lesson records; task-specific authoring remains in progress |
 | `content/curriculum/year-2.json` | 52 | Year 2 weekly outline and stable week IDs |
-| `content/curriculum/year-2-lessons.json` | 52 | Fully authored Year 2 lessons |
+| `content/curriculum/year-2-lessons.json` | 52 | Year 2 lesson records; task-specific authoring remains in progress |
 | `content/curriculum/year-3-specialisations.json` | 4 routes × 12 weeks | Optional specialist route outline |
-| `content/curriculum/year-3-specialisation-lessons.json` | 48 | Fully authored specialist lessons |
+| `content/curriculum/year-3-specialisation-lessons.json` | 48 | Specialist lesson records; v1.0.8 candidate completes task-specific authoring across all four routes |
 | `content/curriculum/learning-framework.json` | 1 framework | Spiral teaching, practice, review and assessment rules |
 
 Each authored lesson has its own stable ID and a `curriculumWeekId` that points to its outline record. The week ID is the source of truth for ordering and cross-file matching. Do not reuse an ID for a different skill or lesson.
@@ -88,19 +88,21 @@ An exercise should always tell the learner what to do and how to recognise a suc
 
 ## Skill taxonomy
 
-Use stable IDs grouped into these domains:
+Use only IDs present in `content/curriculum/skill-catalog.json`; the following table lists active identifiers, not a list of every possible guitar-learning capability:
 
 | Domain | Example skill IDs | Evidence |
 |---|---|---|
 | Instrument foundations | `instrument.tuning`, `instrument.posture`, `instrument.fretting`, `instrument.clean-tone` | Correct tuning; relaxed setup; clean separate notes |
 | Picking and coordination | `technique.alternate-picking`, `technique.string-crossing`, `technique.legato`, `technique.bends`, `technique.slides` | Consistent strokes, even tone, string-crossing control, target-pitch accuracy |
 | Rhythm and groove | `rhythm.pulse`, `rhythm.subdivision`, `rhythm.strumming`, `rhythm.muting`, `rhythm.dynamics` | Pulse continuity, subdivision accuracy, clean starts/stops and rests |
-| Fretboard and notation | `fretboard.string-map`, `fretboard.natural-notes`, `fretboard.octaves`, `notation.tab`, `notation.staff` | Correct note/string/fret identification and phrase reading |
+| Fretboard and notation | `fretboard.string-map`, `fretboard.natural-notes`, `fretboard.octaves`, `notation.tab` | Correct note/string/fret identification and phrase reading |
 | Chords and harmony | `harmony.open-chords`, `harmony.transitions`, `harmony.power-chords`, `harmony.barre-chords`, `harmony.triads`, `harmony.seventh-chords`, `harmony.voice-leading` | Clear chord tones, accurate changes, correct construction and progression |
-| Scales and lead | `lead.major-scale`, `lead.pentatonic`, `lead.arpeggios`, `lead.improvisation`, `lead.phrasing` | Accurate maps, chord-tone targeting, intentional motifs and resolution |
+| Scales and lead | `lead.major-scale`, `lead.pentatonic`, `lead.phrasing` | Accurate maps, chord-tone targeting, intentional motifs and resolution |
 | Fingerstyle and arranging | `fingerstyle.thumb-independence`, `fingerstyle.patterns`, `arrangement.song-form`, `arrangement.chord-melody` | Stable bass, balanced melody, coherent form and voice movement |
 | Ear and musicianship | `ear.pitch`, `ear.intervals`, `ear.rhythm`, `ear.melody-transcription` | Identification, singing, reproduction and transcription |
 | Repertoire and performance | `repertoire.song-learning`, `performance.recording`, `performance.recovery` | Complete sections, continuity, prepared endings and recovery |
+
+The content model has previously mentioned `notation.staff`, `lead.arpeggios`, `lead.improvisation`, `instrument.clean-tone`, `technique.slides`, `rhythm.dynamics` and `arrangement.chord-melody` as conceptual examples. These are not active catalogue IDs in v1.0.8; do not use them in lesson `skillIds` until a separately reviewed catalogue/profile/schema release adds them.
 
 Skill IDs are independent of week numbers. One skill can be trained and reviewed in many lessons.
 
