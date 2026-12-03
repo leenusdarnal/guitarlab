@@ -1,7 +1,7 @@
 {
   "version": "6",
   "dialect": "sqlite",
-  "id": "9a42a43e-7c65-5933-a65c-0284367c8235",
+  "id": "90ee8f26-ff36-5214-ad4a-ac92f321b494",
   "prevId": "73403118-0d09-56d7-a4fc-957e0976345b",
   "tables": {
     "curriculum_lessons": {
