@@ -7895,7 +7895,7 @@
       "explanation": {
         "keyIdea": "Chord-tone soloing makes the harmony audible in a melody. Over Dm7 (D–F–A–C), G7 (G–B–D–F) and Cmaj7 (C–E–G–B), the thirds and sevenths are especially useful guide tones: F and C in Dm7, B and F in G7, and E and B in Cmaj7. A solo does not need to play every chord tone; it needs to make deliberate choices that connect to the changing harmony.",
         "plainLanguage": "Start by naming the chord tones, not by running a scale. Choose one target note for the next chord, approach it by a nearby step or common tone, and leave a little space after the phrase. The goal is to hear the chord change in the line, not to fit as many notes as possible.",
-        "workedExample": "Original eight-bar study: | Dm7 | Dm7 | G7 | G7 | Cmaj7 | Cmaj7 | Cmaj7 | Cmaj7 |. Target guide tones: F or C over Dm7; B or F over G7; E or B over Cmaj7. Transfer: | Gm7 | Gm7 | C7 | C7 | Fmaj7 | Fmaj7 | Fmaj7 | Fmaj7 |, targeting Bb/F, E/Bb and A/E respectively."
+        "workedExample": "Original eight-bar study: | Dm7 | Dm7 | G7 | G7 | Cmaj7 | Cmaj7 | Cmaj7 | Cmaj7 |. Target guide tones: C (seventh) over Dm7, B (third) over G7, then B (major seventh) or E (third) over Cmaj7. C–B is a semitone and B can remain as a common tone into Cmaj7. Transfer: | Gm7 | Gm7 | C7 | C7 | Fmaj7 | Fmaj7 | Fmaj7 | Fmaj7 |, targeting F, E and E respectively."
       },
       "demonstrationOrReference": {
         "kind": "guided-demonstration",
@@ -7928,8 +7928,8 @@
           "title": "Work through the demonstration",
           "content": [
             "Write the notes of Dm7, G7 and Cmaj7. Circle each chord's third and seventh: F/C, B/F and E/B.",
-            "Play or arpeggiate one compact voicing per chord. Sing the chosen target tone before finding it on the guitar.",
-            "Choose a two-note approach into the next target: use a nearby scale tone or a common tone, then land on the target on beat 1 of the new chord.",
+            "Choose C over Dm7, B over G7 and B or E over Cmaj7. Find each target in one comfortable register and sing it first.",
+            "Connect C to B by a semitone, then hold B as a common tone into Cmaj7 or move to E when the chord arrives.",
             "Make a two-bar phrase using only three or four notes. Repeat it with a changed rhythm, then leave one beat or one bar of space.",
             "Play the eight-bar progression and change only the target note when the chord changes. Keep the bar count and pulse steady.",
             "Move the same process to Gm7–C7–Fmaj7. Name the target notes aloud before playing the transferred phrase."
@@ -7972,8 +7972,8 @@
           "durationMinutes": 10,
           "instructions": [
             "Write Dm7 = D–F–A–C, G7 = G–B–D–F and Cmaj7 = C–E–G–B; mark the thirds and sevenths.",
-            "Choose F over Dm7, B over G7 and E over Cmaj7. Find each target in one comfortable register and sing it first.",
-            "Connect F to B, then B to E, using the nearest practical note movement; do not force a large leap when a closer voicing is available.",
+            "Choose C over Dm7, B over G7 and B or E over Cmaj7. Find each target in one comfortable register and sing it first.",
+            "Connect C to B by a semitone, then hold B as a common tone into Cmaj7 or move to E when the chord arrives.",
             "Create a two-bar phrase with three or four notes, land on the target at each chord change and preserve a clear rest.",
             "Repeat over Gm7–C7–Fmaj7, targeting Bb or F, E or Bb, and A or E."
           ],
@@ -8110,7 +8110,7 @@
         {
           "kind": "phrase-plan",
           "label": "Original three-target phrase",
-          "content": "Over the eight-bar study, sing F on Dm7, B on G7 and E on Cmaj7. Connect F–B by a semitone and B–E by a fourth or a nearby register choice. Add one passing note only after the targets are secure."
+          "content": "Over the eight-bar study, sing C over Dm7, B over G7 and B or E over Cmaj7. C–B is a semitone; B can remain as a common tone into Cmaj7. Transfer to Gm7–C7–Fmaj7 by targeting F, E and E."
         }
       ]
     },
@@ -8139,7 +8139,7 @@
       "explanation": {
         "keyIdea": "A reliable tune-learning workflow moves from the whole to manageable parts: listen for form, locate the pulse, hear the bass roots, sing the melody, find it on the instrument, then add chord quality and verify by listening again. Singing before searching the fretboard helps separate what you hear from the shape your fingers already know.",
         "plainLanguage": "Do not try to learn every note at once. First know where the tune repeats and where it changes. Then learn the bass and melody in small pieces, join them, and test what you can remember without replaying the reference immediately.",
-        "workedExample": "Original eight-bar GuitarLab study in C major, 4/4: chords | Cmaj7 | Am7 | Dm7 | G7 | Em7 | A7 | Dm7 G7 | Cmaj7 |. Melody idea in concert pitch: bar 1 G4–A4–C5 (quarter, quarter, half); bar 2 B4–A4–G4 (dotted quarter, eighth, half); bar 3 F4–A4–C5 (quarter, quarter, half); bar 4 B4–A4–G4 (quarter, quarter, half). Treat this as an original study, not a transcription."
+        "workedExample": "Original eight-bar GuitarLab study in C major, 4/4: chords | Cmaj7 | Am7 | Dm7 | G7 | Em7 | A7 | Dm7 G7 | Cmaj7 |, with Dm7 on beats 1–2 and G7 on beats 3–4 of bar 7. Melody on the high E string: bar 1 G4–A4–C5 (quarter, quarter, half); bar 2 B4–A4–G4 (dotted quarter, eighth, half); bar 3 F4–A4–C5 (quarter, quarter, half); bar 4 B4–A4–G4 (quarter, quarter, half); bar 5 E4–G4–B4 (quarter, quarter, half); bar 6 C#5–B4–A4 (dotted quarter, eighth, half); bar 7 D5–C5–A4 (quarter, quarter, half); bar 8 G4–E4–C5 (quarter, quarter, half). Fret map on high E: E4 open, F4 fret 1, G4 fret 3, A4 fret 5, B4 fret 7, C5 fret 8, C#5 fret 9, D5 fret 10."
       },
       "demonstrationOrReference": {
         "kind": "guided-demonstration",
@@ -8173,8 +8173,8 @@
           "content": [
             "Listen to all eight bars and tap four steady beats per bar. Mark the phrase boundaries and the repeated G–A–C / B–A–G contour.",
             "Speak or sing the bass roots C–A–D–G–E–A–D–C. Check that the bass changes align with the chord symbols.",
-            "Sing the first two-bar melody fragment without the guitar. Find G4, A4 and C5 on the high E string at frets 3, 5 and 8; sing the next fragment before locating it.",
-            "Learn one two-bar fragment at a time. Keep the rhythm as well as the pitch contour; do not flatten dotted-quarter/eighth movement into equal notes.",
+            "Sing the full eight-bar melody before locating it. On the high E string use E4 open, F4 fret 1, G4 fret 3, A4 fret 5, B4 fret 7, C5 fret 8, C#5 fret 9 and D5 fret 10.",
+            "Clap or speak each bar's rhythm, including the dotted-quarter/eighth figure in bars 2 and 6, before playing it.",
             "Join the four fragments, then add the chord roots or simple chord shells only after the melody is stable.",
             "Pause for two minutes without replaying the reference. Reconstruct the melody and bass from memory, then listen again and note one correction."
           ]
@@ -8216,8 +8216,8 @@
           "durationMinutes": 10,
           "instructions": [
             "Speak the bass-root sequence C–A–D–G–E–A–D–C while counting four beats per bar.",
-            "Sing G4–A4–C5, then locate the notes on the high E string at frets 3–5–8; repeat for B4–A4–G4.",
-            "Clap or speak the melody rhythm, including the dotted-quarter/eighth figure in bar 2, before playing it.",
+            "Sing the full eight-bar melody before locating it. On the high E string use E4 open, F4 fret 1, G4 fret 3, A4 fret 5, B4 fret 7, C5 fret 8, C#5 fret 9 and D5 fret 10.",
+            "Clap or speak each bar's rhythm, including the dotted-quarter/eighth figure in bars 2 and 6, before playing it.",
             "Learn bars 1–2, 3–4, 5–6 and 7–8 as separate fragments, then join adjacent fragments without restarting the pulse."
           ],
           "successCriterion": "The learner reproduces the melody contour and rhythm for each fragment and can identify the matching bass root sequence.",
@@ -8230,7 +8230,7 @@
           "durationMinutes": 8,
           "instructions": [
             "Perform the bass roots for all eight bars with a steady count-in.",
-            "Perform the melody alone while retaining the eight-bar form.",
+            "Perform the complete eight-bar melody using the stated high E-string note map and preserve the dotted-quarter/eighth figures in bars 2 and 6.",
             "Combine melody and bass or use simple chord shells where the full arrangement is not yet secure.",
             "After a two-minute pause, attempt the melody and bass from memory before replaying the reference."
           ],
@@ -8255,7 +8255,7 @@
         "prompt": "Learn the original eight-bar study in C. Perform the bass roots and melody separately, join them as a melody-with-bass arrangement, and finish with a recall attempt after a short break. The final listen is for checking and correcting, not for following along.",
         "instructions": [
           "Perform the bass roots for all eight bars with a steady count-in.",
-          "Perform the melody alone while retaining the eight-bar form.",
+          "Perform the complete eight-bar melody using the stated high E-string note map and preserve the dotted-quarter/eighth figures in bars 2 and 6.",
           "Combine melody and bass or use simple chord shells where the full arrangement is not yet secure.",
           "After a two-minute pause, attempt the melody and bass from memory before replaying the reference."
         ],
@@ -8353,7 +8353,7 @@
         {
           "kind": "melody-fragment",
           "label": "Original melody fragment",
-          "content": "Bars 1–2: G4 A4 C5 (quarter, quarter, half) | B4 A4 G4 (dotted quarter, eighth, half). Locate G4/A4/C5 on high E frets 3/5/8. Use the rhythm labels as written; do not infer a fixed fingering for every phrase."
+          "content": "Eight-bar melody, all on high E: 1) G4 A4 C5 (quarter, quarter, half); 2) B4 A4 G4 (dotted quarter, eighth, half); 3) F4 A4 C5 (quarter, quarter, half); 4) B4 A4 G4 (quarter, quarter, half); 5) E4 G4 B4 (quarter, quarter, half); 6) C#5 B4 A4 (dotted quarter, eighth, half); 7) D5 C5 A4 (quarter, quarter, half); 8) G4 E4 C5 (quarter, quarter, half). High E fret map: E4 open, F4 1, G4 3, A4 5, B4 7, C5 8, C#5 9, D5 10."
         }
       ]
     },
@@ -9552,7 +9552,7 @@
       "checkpoint": "Sight-read two original two-bar TAB cells with correct string/fret order, four quarter-note beats per bar, one-beat look-ahead and continuity after a missed note.",
       "skillIds": [
         "notation.tab",
-        "rhythm.subdivision",
+        "rhythm.pulse",
         "performance.recovery"
       ],
       "workedExamples": [
@@ -10279,8 +10279,7 @@
       "skillIds": [
         "ear.rhythm",
         "notation.tab",
-        "harmony.triads",
-        "performance.recording"
+        "harmony.triads"
       ],
       "workedExamples": [
         {
