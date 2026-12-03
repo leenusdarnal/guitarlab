@@ -1,7 +1,7 @@
 -- GUITARLAB_CURRICULUM_RELEASE: curriculum-v1.0.8|1.0.8
--- GUITARLAB_CURRICULUM_SEED: 6ad88fb32a8276e47a0b45ca0b5b9a3ce82f2ec21a244d78fcb646d759498d52
+-- GUITARLAB_CURRICULUM_SEED: ddd34a69c64b30ec74c186d2f5c3b2fa3fd34f6cbe90c952be5d1c304a69af73
 -- Immutable content release: existing release rows and learner evidence are preserved.
-INSERT INTO curriculum_releases (id, version, schema_version, content_hash, published_at, status) VALUES ('curriculum-v1.0.8', '1.0.8', 1, '6ad88fb32a8276e47a0b45ca0b5b9a3ce82f2ec21a244d78fcb646d759498d52', 1796322600000, 'published') ON CONFLICT(id) DO NOTHING;
+INSERT INTO curriculum_releases (id, version, schema_version, content_hash, published_at, status) VALUES ('curriculum-v1.0.8', '1.0.8', 1, 'ddd34a69c64b30ec74c186d2f5c3b2fa3fd34f6cbe90c952be5d1c304a69af73', 1796322600000, 'published') ON CONFLICT(id) DO NOTHING;
 INSERT INTO skills (id, category, display_name) VALUES ('arrangement.song-form', 'arrangement', 'Song Form') ON CONFLICT(id) DO NOTHING;
 INSERT INTO curriculum_release_skills (release_id, skill_id) VALUES ('curriculum-v1.0.8', 'arrangement.song-form') ON CONFLICT(release_id, skill_id) DO NOTHING;
 INSERT INTO skills (id, category, display_name) VALUES ('ear.intervals', 'ear', 'Intervals') ON CONFLICT(id) DO NOTHING;
