@@ -389,7 +389,7 @@ Never record account credentials, session tokens, personal learner data, private
 
 ## 9. GitHub issue reconciliation
 
-**Live issue state refreshed:** 3 December 2026. Issue states and PR checks were read from GitHub on this date; physical/manual acceptance remains open until evidence is recorded. This table covers the currently open engineering-quality issues in this repository; manual/device-dependent gates remain open until the evidence is recorded.
+**Issue-state spot-check:** 3 December 2026. Issues #9, #10, #18, #89 and #176 were rechecked on GitHub; other issue rows retain their prior verification dates. Physical/manual acceptance remains open until evidence is recorded. This table covers the currently open engineering-quality issues in this repository; manual/device-dependent gates remain open until the evidence is recorded.
 
 | Issue | Live state | Current reconciliation / next action |
 |---|---|---|
