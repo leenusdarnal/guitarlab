@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import year3LessonContent from '../../../../content/curriculum/year-3-specialisation-lessons.json';
 import {
   findCurriculumLesson,
   findCurriculumRoute,
@@ -91,7 +92,7 @@ describe('versioned authored curriculum catalogue', () => {
     const result = findCurriculumLesson('y3-jazz-harmony-w01-lesson');
     expect(result?.route.id).toBe('jazz-harmony');
     expect(result?.week.id).toBe('y3-jazz-harmony-w01');
-    expect(result?.route.contentVersion).toBe('1.0.7');
+    expect(result?.route.contentVersion).toBe(year3LessonContent.version);
     expect(result?.lesson.route).toBe('jazz-harmony');
   });
 
