@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import curriculumRelease from '../../../content/curriculum/release.json';
 import {
   ACTIVE_CURRICULUM_RELEASE_ID,
   SKILL_CATALOG_VERSION,
@@ -12,7 +13,7 @@ import {
 describe('versioned curriculum skill catalogue', () => {
   it('exposes the current local release and a stable set of canonical skill IDs', () => {
     const skills = listCurriculumSkills();
-    expect(ACTIVE_CURRICULUM_RELEASE_ID).toBe('curriculum-v1.0.8');
+    expect(ACTIVE_CURRICULUM_RELEASE_ID).toBe(curriculumRelease.id);
     expect(SKILL_CATALOG_VERSION).toBe('1.0.1');
     expect(skills).toHaveLength(35);
     expect(skills.map((skill) => skill.id)).toContain('instrument.fretting');
