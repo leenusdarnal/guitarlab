@@ -92,11 +92,11 @@ All-Round Week 3 now teaches guitar TAB and rhythmic values explicitly. It does 
 ## 5. Release and migration
 
 - Year 3 specialist lesson dataset version increments from 1.0.6 to 1.0.7; its source outline version remains 1.1.0.
-- Release manifest advances from `curriculum-v1.0.7` to candidate `curriculum-v1.0.8`, parented to v1.0.7.
+- Release manifest advances from `curriculum-v1.0.7` to candidate `curriculum-v1.0.8`, parented to v1.0.7; its timestamp is set to the candidate publication time `2026-12-03T18:07:00.000Z`.
 - Skill catalogue version remains 1.0.1; assessment profile version remains 0.2.0 and all profiles remain draft. Their release references now identify v1.0.8.
 - Practice taxonomy scope version remains 0.4.0 because its 24 curated scope records did not change; its active release reference is aligned to v1.0.8. Release-version test assertions are updated accordingly.
 - Immutable migration `0008_curriculum_release_1_0_8.sql`, snapshot and journal entry are added.
-- The seed fingerprint is `9598231d4ea336864ac2c88b50cd2b46383b1a859955f2ce32cf718ae02650aa`.
+- The seed fingerprint is `3c470e00c32a166d60ef1ac7b2ac0502f278d0bc3e6dcd63a99873281ad09918`.
 - Migration seeds lookup metadata for 152 lessons and 35 skills. It does not alter or migrate learner evidence.
 - No remote D1 migration or production change was run.
 
