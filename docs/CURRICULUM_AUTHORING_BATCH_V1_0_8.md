@@ -64,16 +64,16 @@ No new skill IDs were introduced. The 35-ID catalogue and all 35 draft assessmen
 | All-Round W2 | `ear.intervals`, `ear.pitch`: interval recognition from a stated reference, without an absolute-pitch claim |
 | All-Round W3 | `notation.tab`, `rhythm.pulse`, `performance.recovery`: TAB reading, steady count and continuity after an error |
 | All-Round W4 | `harmony.triads`, `harmony.voice-leading`: triad spelling, shared tones and note movement |
-| All-Round W5 | `fretboard.string-map`, `fretboard.natural-notes`, `harmony.triads`: note/root location and chord-quality preservation during transposition |
+| All-Round W5 | `fretboard.string-map`, `harmony.triads`: note/root location and chord-quality preservation during transposition |
 | All-Round W6 | `ear.rhythm`, `notation.tab`, `harmony.triads`: four review strands remain separately assessed |
 | All-Round W7 | `arrangement.song-form`, `fingerstyle.patterns`, `rhythm.strumming`: section structure and the two taught accompaniment textures |
 | All-Round W8 | `performance.recording`: repeatable recording and focused review |
 | All-Round W9 | `arrangement.song-form`, `lead.phrasing`: motif, variation, contrast and return |
 | All-Round W10 | `rhythm.pulse`, `performance.recovery`, `repertoire.song-learning`: ensemble pulse, re-entry and form |
-| All-Round W11 | `harmony.triads`, `harmony.voice-leading`: C-major triad voicings, inversion and teaching demonstration |
+| All-Round W11 | `harmony.triads`: C-major triad voicings, inversion and teaching demonstration |
 | All-Round W12 | `arrangement.song-form`, `repertoire.song-learning`, `performance.recording`, `performance.recovery`: capstone form, performance, review and recovery |
 
-The former generic `harmony.open-chords` mappings were removed from Jazz W9 and W11 because the new lessons teach seventh-chord harmony and voice leading, not open-chord formation. The mapping register now includes all 152 lessons and 395 unique links. Forty-one lesson-level mapping dispositions are documented; 111 lessons still require explicit mapping review. The new 16 dispositions are provisional until human review.
+The former generic `harmony.open-chords` mappings were removed from Jazz W9 and W11 because the new lessons teach seventh-chord harmony and voice leading, not open-chord formation. The mapping register now includes all 152 lessons and 393 unique links. Forty-one lesson-level mapping dispositions are documented; 111 lessons still require explicit mapping review. The new 16 dispositions are provisional until human review.
 
 ### Notation scope decision
 
@@ -95,7 +95,7 @@ All-Round Week 3 now teaches guitar TAB and rhythmic values explicitly. It does 
 - Release manifest advances from `curriculum-v1.0.7` to candidate `curriculum-v1.0.8`, parented to v1.0.7.
 - Skill catalogue version remains 1.0.1; assessment profile version remains 0.2.0 and all profiles remain draft. Their release references now identify v1.0.8.
 - Immutable migration `0008_curriculum_release_1_0_8.sql`, snapshot and journal entry are added.
-- The seed fingerprint is `6ad88fb32a8276e47a0b45ca0b5b9a3ce82f2ec21a244d78fcb646d759498d52`.
+- The seed fingerprint is `ddd34a69c64b30ec74c186d2f5c3b2fa3fd34f6cbe90c952be5d1c304a69af73`.
 - Migration seeds lookup metadata for 152 lessons and 35 skills. It does not alter or migrate learner evidence.
 - No remote D1 migration or production change was run.
 
@@ -103,7 +103,7 @@ All-Round Week 3 now teaches guitar TAB and rhythmic values explicitly. It does 
 
 Source-level checks on the candidate confirm:
 - 152 lessons and 608 exercises remain.
-- 395 lesson-to-skill links are unique and resolve against all 35 catalogue IDs.
+- 393 lesson-to-skill links are unique and resolve against all 35 catalogue IDs.
 - No duplicate lesson IDs, exercise IDs or unknown skill references.
 - All 16 changed lessons have three objectives, five lesson blocks, four exercises and five success criteria.
 - No generic objective, plain-language or checkpoint template remains in the 16 changed lessons.
