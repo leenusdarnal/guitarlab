@@ -96,7 +96,7 @@ All-Round Week 3 now teaches guitar TAB and rhythmic values explicitly. It does 
 - Skill catalogue version remains 1.0.1; assessment profile version remains 0.2.0 and all profiles remain draft. Their release references now identify v1.0.8.
 - Practice taxonomy scope version remains 0.4.0 because its 24 curated scope records did not change; its active release reference is aligned to v1.0.8. Release-version test assertions are updated accordingly.
 - Immutable migration `0008_curriculum_release_1_0_8.sql`, snapshot and journal entry are added.
-- The seed fingerprint is `3c470e00c32a166d60ef1ac7b2ac0502f278d0bc3e6dcd63a99873281ad09918`.
+- The seed fingerprint is `186844b8a77f4fd7d20d69e494f6aace7588c8cb374e6a0da16a6707e6d80afd`.
 - Migration seeds lookup metadata for 152 lessons and 35 skills. It does not alter or migrate learner evidence.
 - No remote D1 migration or production change was run.
 
