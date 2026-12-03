@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { ACTIVE_CURRICULUM_RELEASE_ID } from './skill-catalog';
 import {
   getAuthoredPracticeScope,
   listAuthoredPracticeDimensions,
@@ -10,7 +11,7 @@ import {
 
 describe('versioned authored exercise practice taxonomy', () => {
   it('is scoped to the active curriculum release and exposes the expanded author-reviewed scope', () => {
-    expect(PRACTICE_TAXONOMY_RELEASE_ID).toBe('curriculum-v1.0.8');
+    expect(PRACTICE_TAXONOMY_RELEASE_ID).toBe(ACTIVE_CURRICULUM_RELEASE_ID);
     expect(PRACTICE_TAXONOMY_VERSION).toBe('0.4.0');
     expect(listAuthoredPracticeScopes()).toHaveLength(24);
     expect(
