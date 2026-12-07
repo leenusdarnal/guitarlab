@@ -235,7 +235,7 @@ try {
     );
     await lessonContent.waitFor();
     const orderedSections = await lessonContent
-      .locator(':scope > .content-section')
+      .locator('.content-section')
       .evaluateAll((sections) =>
         sections.map((section) => ({
           id: section.id,
@@ -259,7 +259,7 @@ try {
     await page.reload({ waitUntil: 'domcontentloaded' });
     await lessonContent.waitFor();
     const reloadedSections = await lessonContent
-      .locator(':scope > .content-section')
+      .locator('.content-section')
       .evaluateAll((sections) => sections.map((section) => section.id));
     assert.equal(reloadedSections.length, 11);
     assert.equal(
