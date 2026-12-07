@@ -6,6 +6,7 @@ import { setTimeout as delay } from 'node:timers/promises';
 import { chromium } from 'playwright';
 
 const port = Number(process.env.GUITARLAB_PREVIEW_PORT ?? 8787);
+const inspectorPort = Number(process.env.GUITARLAB_PREVIEW_INSPECTOR_PORT ?? port + 1000);
 const origin = `http://127.0.0.1:${port}`;
 const skillCatalog = JSON.parse(
   await readFile(
@@ -35,7 +36,7 @@ let server;
 function startPreviewServer() {
   server = spawn(
     'npm',
-    ['run', 'preview', '--', '--ip', '127.0.0.1', '--port', String(port)],
+    ['run', 'preview', '--', '--ip', '127.0.0.1', '--port', String(port), '--inspector-port', String(inspectorPort)],
     {
       stdio: ['ignore', 'pipe', 'pipe'],
       detached: process.platform !== 'win32'
