@@ -15,6 +15,7 @@ import {
 } from './route-transfer-report.mjs';
 
 const port = Number(process.env.GUITARLAB_PERF_PORT ?? 8788);
+const inspectorPort = Number(process.env.GUITARLAB_PREVIEW_INSPECTOR_PORT ?? port + 1000);
 assert.ok(Number.isInteger(port) && port > 0 && port < 65536, 'GUITARLAB_PERF_PORT must be a valid TCP port.');
 
 const configuredBaseUrl = process.env.GUITARLAB_PERF_BASE_URL;
@@ -45,7 +46,7 @@ let previewOutput = '';
 function startPreviewServer() {
   previewProcess = spawn(
     'npm',
-    ['run', 'preview', '--', '--ip', '127.0.0.1', '--port', String(port)],
+    ['run', 'preview', '--', '--ip', '127.0.0.1', '--port', String(port), '--inspector-port', String(inspectorPort)],
     {
       stdio: ['ignore', 'pipe', 'pipe'],
       detached: process.platform !== 'win32'
