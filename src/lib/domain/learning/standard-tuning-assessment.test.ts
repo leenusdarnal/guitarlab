@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { ACTIVE_CURRICULUM_RELEASE_ID } from '../../application/skill-catalog';
 import {
   scoreStandardTuningAssessment,
   standardTuningAssessment
@@ -14,6 +15,11 @@ const correctAnswers = {
 } as const;
 
 describe('standard tuning assessment', () => {
+  it('stays aligned with the active curriculum release', () => {
+    expect(standardTuningAssessment.curriculumReleaseId).toBe(
+      ACTIVE_CURRICULUM_RELEASE_ID
+    );
+  });
   it('uses stable item IDs and the expected six standard open pitches', () => {
     expect(standardTuningAssessment.items.map((item) => item.id)).toEqual([
       'standard-tuning.string-6-open-pitch',
