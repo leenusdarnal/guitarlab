@@ -1,6 +1,6 @@
 # GuitarLab Curriculum Control Panel Architecture
 
-**Status:** Architecture accepted; protected shell, draft/revision editor, canonical validation and six-role authorization are merged; controlled review/release publishing remains incomplete  
+**Status:** Architecture accepted; protected shell, immutable draft/revision editor, qualified review workflow and validated immutable release-candidate preparation are implemented; Git-backed publication remains incomplete  
 **Scope:** In-application curriculum administration and editorial lifecycle  
 **Runtime:** Existing GuitarLab SvelteKit application and existing Cloudflare Worker
 
@@ -213,3 +213,20 @@ Every Control Panel page load and sensitive form action verifies the authenticat
 The current implementation adds server-only role replay, a capability matrix, verified actor/target identity lookup, atomic idempotent role grants/revocations, and the Users & Roles page. It reuses the existing GuitarLab Worker, Better Auth identity database and dedicated CMS D1 binding; it creates no new Worker or authentication system. The operational role matrix, environment inputs, verification commands and production provisioning gate are documented in [Control Panel Access and Roles](./CONTROL_PANEL_ACCESS_AND_ROLES.md).
 
 The current UI and enforcement cover curriculum draft visibility/editing, assigned reviewer visibility, and role administration. Capability identifiers for reviewer assignment decisions, release publication and admin audit define the authorization contract, but their full management screens/workflows remain follow-on work. Do not treat a capability constant as evidence that an unfinished workflow is operational.
+
+
+## 16. Validated release-candidate preparation
+
+The protected `/control/releases` workspace implements the first controlled release-preparation stage inside the existing application and Worker.
+
+- Candidate preparation reads only drafts whose current immutable revision is in `approved` state and whose latest workflow event for that exact revision is `approved`.
+- Every source revision's stored SHA-256 is recomputed and checked before use. Each lesson is validated against the canonical lesson schema and must replace exactly one existing stable lesson ID across the three canonical lesson datasets. Duplicate or unknown lesson IDs fail closed.
+- Candidate assembly overlays the approved lesson snapshots onto copies of the canonical datasets, updates the proposed patch release metadata and matching release IDs in the skill catalogue, assessment profiles and practice taxonomy, and regenerates the Year 1 dashboard index.
+- The complete curriculum validator and practice-taxonomy validator run against the assembled candidate. Blocking failures prevent candidate creation. Non-blocking curriculum quality advisories are retained in the paired audit metadata.
+- The resulting bundle contains the complete changed canonical JSON files, the exact source revision IDs, base/candidate release identifiers and summary. Its canonical SHA-256 is stored with the bundle.
+- The candidate row and `release.candidate_prepared` audit event are inserted in one D1 batch. Candidate records have database-enforced no-update/no-delete triggers. Complete candidate bundles are gzip-compressed before D1 storage to remain within row-size limits and are decompressed with SHA-256 verification on download.
+- Authorized release validators can download the exact immutable JSON bundle. Responses are private and non-cacheable.
+
+**Explicit boundary:** preparation is not publication. It does not modify `content/curriculum/`, create a Git branch or pull request, change the learner runtime, apply a remote migration or deploy production. The candidate manifest omits `publishedAt`; the final publication timestamp and canonical Git change belong to the later Git-backed publication stage. The current Worker has no approved GitHub App credential or publication adapter, so no token, secret or external write path is introduced here.
+
+The migration is `0003_curriculum_cms_release_candidates.sql` and applies only to the existing local/CI `CURRICULUM_CMS_DB`. Production remains unbound and untouched.
