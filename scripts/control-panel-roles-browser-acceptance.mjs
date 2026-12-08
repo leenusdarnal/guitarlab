@@ -205,7 +205,7 @@ try {
   const page = await context.newPage();
   await page.goto(`${origin}/control/users`, { waitUntil: 'domcontentloaded' });
   assert.equal(new URL(page.url()).pathname, '/login');
-  assert.ok((await page.locator('body').innerText()).includes('Continue with Google'));
+  assert.ok((await page.locator('body').innerText()).includes('Welcome to GuitarLab'));
   assert.ok(!(await page.locator('body').innerText()).includes('Users & Roles'));
   await context.close();
 
