@@ -69,7 +69,12 @@ describe('curriculum CMS domain', () => {
   });
 
   it('validates nested lesson fields and JSON Schema constraints', () => {
-    const invalid = structuredClone(validLesson) as typeof validLesson;
+    const invalid = structuredClone(validLesson) as unknown as {
+      exercises: Array<{ durationMinutes: number }>;
+      demonstrationOrReference: { steps: string[] };
+      lessonBlocks: Array<{ content: unknown }>;
+      commonMistakesAndCorrections: Array<Record<string, unknown>>;
+    };
     invalid.exercises[0].durationMinutes = 0;
     invalid.demonstrationOrReference.steps = [''];
     invalid.lessonBlocks[0].content = { unsupported: true } as unknown as string;
