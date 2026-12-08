@@ -100,7 +100,8 @@
   </div>
 
   {#if data.nextCursor}
-    <a class="next" href={'?q=' + encodeURIComponent(data.query) + '&cursor=' + encodeURIComponent(data.nextCursor)}>Next page →</a>
+    <!-- svelte-ignore svelte/no-navigation-without-resolve -->
+    <a class="next" href={resolve('/control/users') + '?q=' + encodeURIComponent(data.query) + '&cursor=' + encodeURIComponent(data.nextCursor)}>Next page →</a>
   {/if}
 </section>
 
