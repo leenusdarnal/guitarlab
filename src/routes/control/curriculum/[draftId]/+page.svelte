@@ -3,6 +3,8 @@
   import type { PageData, ActionData } from './$types';
   let { data, form }: { data: PageData; form: ActionData } = $props();
   let content = $derived(JSON.stringify(data.draft.currentRevision?.content ?? {}, null, 2));
+  let compareFrom = $derived(data.comparison?.from.id ?? data.revisions[data.revisions.length - 1]?.id ?? data.draft.currentRevisionId);
+  let compareTo = $derived(data.comparison?.to.id ?? data.draft.currentRevisionId);
 </script>
 <svelte:head><title>{data.draft.title} — Curriculum Editor — GuitarLab</title></svelte:head>
 <section>
@@ -20,6 +22,46 @@
       <button type="submit">Save new revision</button>
     </form>
   </div>
+  <section class="comparison" aria-labelledby="comparison-heading">
+    <h2 id="comparison-heading">Compare revisions</h2>
+    <p>Choose two exact immutable snapshots. Object fields are compared by path; arrays are compared as complete values.</p>
+    <form method="GET" class="comparison-controls">
+      <label>From revision
+        <select name="compareFrom">
+          {#each data.revisions as revision (revision.id)}
+            <option value={revision.id} selected={revision.id === compareFrom}>Revision {revision.revisionNumber}</option>
+          {/each}
+        </select>
+      </label>
+      <label>To revision
+        <select name="compareTo">
+          {#each data.revisions as revision (revision.id)}
+            <option value={revision.id} selected={revision.id === compareTo}>Revision {revision.revisionNumber}</option>
+          {/each}
+        </select>
+      </label>
+      <button type="submit">Compare selected revisions</button>
+    </form>
+    {#if data.comparison}
+      <p class="comparison-meta">Revision {data.comparison.from.revisionNumber} → revision {data.comparison.to.revisionNumber}</p>
+      {#if data.comparison.changes.length === 0}
+        <p class="empty-diff">These revisions contain identical lesson content.</p>
+      {:else}
+        <p class="diff-count">{data.comparison.changes.length} changed path(s){data.comparison.truncated ? ' — showing the first 200 changes' : ''}</p>
+        {#each data.comparison.changes as change (change.path + ':' + change.kind)}
+          <article class="diff-row">
+            <div class="diff-path"><code>{change.path}</code><span class:added={change.kind === 'added'} class:removed={change.kind === 'removed'}>{change.kind}</span></div>
+            <div class="diff-values">
+              <div><small>Before</small><pre>{change.before}</pre></div>
+              <div><small>After</small><pre>{change.after}</pre></div>
+            </div>
+          </article>
+        {/each}
+      {/if}
+    {:else}
+      <p class="empty-diff">Create at least two revisions to compare their contents.</p>
+    {/if}
+  </section>
   <section class="history" aria-labelledby="history-heading">
     <h2 id="history-heading">Revision history</h2>
     <p>Snapshots are immutable. Restore creates a new revision based on the selected historical content.</p>
@@ -34,5 +76,5 @@
   </section>
 </section>
 <style>
-  .back{color:var(--muted);font-size:13px;font-weight:700}.eyebrow{margin:18px 0 8px;color:var(--primary);font-size:11px;font-weight:850;letter-spacing:.14em}h1{margin:0;font-size:clamp(28px,4vw,38px);letter-spacing:-.04em}.intro,.history>p{max-width:760px;color:var(--muted);font-size:13px;line-height:1.7}.notice{padding:12px 14px;border-left:3px solid var(--primary);background:var(--surface);font-size:13px}.notice.success{border-color:var(--success)}.error{color:var(--danger);font-size:12px}.editor-panel{margin-top:22px;padding:20px;border:1px solid var(--border);border-radius:var(--radius-panel);background:var(--surface)}.editor-heading{display:flex;justify-content:space-between;gap:12px;align-items:center}.editor-heading h2,.history h2{margin:0;font-size:21px}.editor-heading small{display:block;margin-top:5px;color:var(--muted);font-size:11px}.status,.current{color:var(--muted);font-size:11px;font-weight:750}.editor-panel form{display:grid;gap:14px;margin-top:18px}.editor-panel label{display:grid;gap:7px;font-size:13px;font-weight:750}.editor-panel input,.editor-panel textarea{width:100%;padding:11px 12px;border:1px solid var(--border);border-radius:9px;background:var(--bg);color:var(--text);font:inherit;font-size:13px}.editor-panel textarea{font-family:ui-monospace,SFMono-Regular,monospace;font-size:12px;line-height:1.55;resize:vertical}.editor-panel button,.secondary{justify-self:start;padding:10px 16px;border:0;border-radius:9px;background:var(--primary);color:var(--primary-ink);font-weight:800;cursor:pointer}.history{margin-top:32px}.revision{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:10px;padding:15px;border:1px solid var(--border);border-radius:12px;background:var(--surface)}.revision strong,.revision small{display:block}.revision small{margin-top:5px;color:var(--muted);font-size:11px}.revision p{margin:8px 0;color:var(--text);font-size:12px}.revision code{color:var(--muted);font-size:10px;overflow-wrap:anywhere}.secondary{white-space:nowrap;background:var(--surface-raised);color:var(--text);border:1px solid var(--border)}@media(max-width:640px){.revision{align-items:flex-start;flex-direction:column}.secondary{white-space:normal}}
+  .back{color:var(--muted);font-size:13px;font-weight:700}.eyebrow{margin:18px 0 8px;color:var(--primary);font-size:11px;font-weight:850;letter-spacing:.14em}h1{margin:0;font-size:clamp(28px,4vw,38px);letter-spacing:-.04em}.intro,.history>p,.comparison>p{max-width:760px;color:var(--muted);font-size:13px;line-height:1.7}.notice{padding:12px 14px;border-left:3px solid var(--primary);background:var(--surface);font-size:13px}.notice.success{border-color:var(--success)}.error{color:var(--danger);font-size:12px}.editor-panel{margin-top:22px;padding:20px;border:1px solid var(--border);border-radius:var(--radius-panel);background:var(--surface)}.editor-heading{display:flex;justify-content:space-between;gap:12px;align-items:center}.editor-heading h2,.history h2,.comparison h2{margin:0;font-size:21px}.editor-heading small{display:block;margin-top:5px;color:var(--muted);font-size:11px}.status,.current{color:var(--muted);font-size:11px;font-weight:750}.editor-panel form{display:grid;gap:14px;margin-top:18px}.editor-panel label,.comparison-controls label{display:grid;gap:7px;font-size:13px;font-weight:750}.editor-panel input,.editor-panel textarea,.comparison-controls select{width:100%;padding:11px 12px;border:1px solid var(--border);border-radius:9px;background:var(--bg);color:var(--text);font:inherit;font-size:13px}.editor-panel textarea{font-family:ui-monospace,SFMono-Regular,monospace;font-size:12px;line-height:1.55;resize:vertical}.editor-panel button,.comparison-controls button,.secondary{justify-self:start;padding:10px 16px;border:0;border-radius:9px;background:var(--primary);color:var(--primary-ink);font-weight:800;cursor:pointer}.comparison{margin-top:32px}.comparison-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:end;margin-top:16px;padding:16px;border:1px solid var(--border);border-radius:12px;background:var(--surface)}.comparison-controls button{grid-column:1/-1}.comparison-meta,.diff-count{margin:16px 0 8px;color:var(--muted);font-size:12px;font-weight:750}.empty-diff{padding:14px;border:1px solid var(--border);border-radius:10px;color:var(--muted);font-size:13px}.diff-row{margin-top:10px;padding:13px;border:1px solid var(--border);border-radius:11px;background:var(--surface)}.diff-path{display:flex;justify-content:space-between;align-items:center;gap:12px}.diff-path code{font-size:12px;overflow-wrap:anywhere}.diff-path span{color:var(--muted);font-size:10px;font-weight:800;text-transform:uppercase}.diff-path span.added{color:var(--success)}.diff-path span.removed{color:var(--danger)}.diff-values{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}.diff-values small{color:var(--muted);font-size:10px;font-weight:800;text-transform:uppercase}.diff-values pre{max-height:180px;overflow:auto;margin:5px 0 0;padding:9px;border-radius:8px;background:var(--bg);font-size:11px;white-space:pre-wrap;overflow-wrap:anywhere}.history{margin-top:32px}.revision{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:10px;padding:15px;border:1px solid var(--border);border-radius:12px;background:var(--surface)}.revision strong,.revision small{display:block}.revision small{margin-top:5px;color:var(--muted);font-size:11px}.revision p{margin:8px 0;color:var(--text);font-size:12px}.revision code{color:var(--muted);font-size:10px;overflow-wrap:anywhere}.secondary{white-space:nowrap;background:var(--surface-raised);color:var(--text);border:1px solid var(--border)}@media(max-width:640px){.revision{align-items:flex-start;flex-direction:column}.secondary{white-space:normal}.comparison-controls,.diff-values{grid-template-columns:1fr}}
 </style>
