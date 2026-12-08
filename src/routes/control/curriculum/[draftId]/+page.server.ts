@@ -70,7 +70,8 @@ export const load: PageServerLoad = async (event) => {
     if (!assignedRevision || assignedRevision.draftId !== draft.id) {
       error(404, 'Curriculum revision not found.');
     }
-    const { content: _content, ...summary } = assignedRevision;
+    const { content, ...summary } = assignedRevision;
+    void content;
     return {
       draft: {
         ...draft,
