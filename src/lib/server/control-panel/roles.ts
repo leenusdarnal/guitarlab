@@ -23,6 +23,10 @@ export interface RoleEvent {
   action: string;
   createdAt: number;
   sequence: number;
+  actorUserId?: string;
+  actorEmail?: string;
+  reason?: string;
+  requestId?: string | null;
 }
 
 export class RoleResolutionError extends Error {
