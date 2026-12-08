@@ -53,3 +53,33 @@ export const instructorReviewEvents = sqliteTable(
     )
   ]
 );
+
+/**
+ * Minimal privacy-erasure receipt. It intentionally contains no review text,
+ * lesson IDs, decisions, rubric findings, or content fingerprints.
+ */
+export const instructorReviewDeletionRequests = sqliteTable(
+  'instructor_review_deletion_requests',
+  {
+    id: text('id').primaryKey(),
+    reviewerUserId: text('reviewer_user_id').notNull(),
+    requestedAt: integer('requested_at').notNull(),
+    completedAt: integer('completed_at'),
+    deletedEventCount: integer('deleted_event_count').notNull().default(0),
+    status: text('status', { enum: ['processing', 'completed'] }).notNull()
+  },
+  (table) => [
+    index('instructor_review_deletion_requests_reviewer_idx').on(
+      table.reviewerUserId,
+      table.requestedAt
+    ),
+    check(
+      'instructor_review_deletion_requests_identity_length',
+      sql.raw('length(reviewer_user_id) between 1 and 128')
+    ),
+    check(
+      'instructor_review_deletion_requests_status',
+      sql.raw("(status = 'processing' and completed_at is null) or (status = 'completed' and completed_at is not null and deleted_event_count >= 0)")
+    )
+  ]
+);

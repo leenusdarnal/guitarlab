@@ -108,3 +108,52 @@ export async function listInstructorReviewHistory(
     createdAt: Number(row.createdAt)
   }));
 }
+
+export interface InstructorReviewDeletionReceipt {
+  requestId: string;
+  requestedAt: number;
+  completedAt: number;
+  deletedEventCount: number;
+}
+
+/**
+ * Erase only the authenticated reviewer's events. The caller must pass identity
+ * from verified server locals; no reviewer ID is accepted from request data.
+ * D1 batch makes request, deletion, and completion atomic.
+ */
+export async function deleteOwnInstructorReviewHistory(
+  database: D1Database,
+  identity: InstructorIdentity & { id: string },
+  allowlist: string | undefined
+): Promise<InstructorReviewDeletionReceipt> {
+  assertAuthorizedReviewSubmission(identity, allowlist);
+  if (!identity.id.trim() || identity.id.length > 128) {
+    throw new TypeError('Authenticated reviewer ID is invalid.');
+  }
+
+  const requestId = crypto.randomUUID();
+  const requestedAt = Date.now();
+  const completedAt = requestedAt;
+  const count = await database.prepare(
+    'SELECT COUNT(*) AS total FROM instructor_review_events WHERE reviewer_user_id = ?'
+  ).bind(identity.id).first<{ total: number }>();
+  const deletedEventCount = Number(count?.total ?? 0);
+
+  await database.batch([
+    database.prepare(
+      `INSERT INTO instructor_review_deletion_requests
+        (id, reviewer_user_id, requested_at, completed_at, deleted_event_count, status)
+       VALUES (?, ?, ?, NULL, 0, 'processing')`
+    ).bind(requestId, identity.id, requestedAt),
+    database.prepare(
+      'DELETE FROM instructor_review_events WHERE reviewer_user_id = ?'
+    ).bind(identity.id),
+    database.prepare(
+      `UPDATE instructor_review_deletion_requests
+       SET status = 'completed', completed_at = ?, deleted_event_count = ?
+       WHERE id = ? AND reviewer_user_id = ? AND status = 'processing'`
+    ).bind(completedAt, deletedEventCount, requestId, identity.id)
+  ]);
+
+  return { requestId, requestedAt, completedAt, deletedEventCount };
+}
