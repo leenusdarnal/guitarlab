@@ -28,7 +28,7 @@
       <span class="nav-disabled">Instructor reviews <small>Planned</small></span>
       <span class="nav-disabled">Publishing <small>Planned</small></span>
       <span class="nav-group-label">ADMINISTRATION</span>
-      <span class="nav-disabled">Users &amp; roles <small>Planned</small></span>
+      {#if data.capabilities.includes('roles.manage')}<a href={resolve('/control/users')}>Users &amp; roles</a>{/if}
       <span class="nav-disabled">Audit log <small>Planned</small></span>
     </nav>
 
