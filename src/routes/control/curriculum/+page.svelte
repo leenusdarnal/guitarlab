@@ -30,7 +30,7 @@
     <form method="POST" action="?/create">
       <label>Draft title<input name="title" maxlength="200" required placeholder="e.g. Open-string rhythm foundations" /></label>
       <label>Change summary<input name="changeSummary" maxlength="2000" required value="Initial lesson draft" /></label>
-      <label>Lesson JSON<textarea name="content" rows="18" spellcheck="false" required placeholder='{"id":"lesson-id","title":"Lesson title", ...}'></textarea></label>
+      <label>Lesson JSON<textarea name="content" rows="18" spellcheck="false" required placeholder="Paste a complete lesson JSON object"></textarea></label>
       <button type="submit">Create draft</button>
     </form>
   </div>

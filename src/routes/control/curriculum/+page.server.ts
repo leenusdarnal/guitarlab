@@ -1,9 +1,9 @@
 import { error, fail, redirect } from '@sveltejs/kit';
 import { env } from 'cloudflare:workers';
 import type { Actions, PageServerLoad } from './$types';
-import { isAuthorizedControlPanelAdmin } from '$lib/server/control-panel-access';
-import { appendCurriculumCmsAuditEvent, createCurriculumCmsDraft, listCurriculumCmsDrafts } from '$lib/server/curriculum-cms/repository';
-import { validateLessonDraft } from '$lib/server/curriculum-cms/domain';
+import { isAuthorizedControlPanelAdmin } from '#lib/server/control-panel-access';
+import { appendCurriculumCmsAuditEvent, createCurriculumCmsDraft, listCurriculumCmsDrafts } from '#lib/server/curriculum-cms/repository';
+import { validateLessonDraft } from '#lib/server/curriculum-cms/domain';
 
 interface CmsEnvironment { CONTROL_PANEL_ADMIN_EMAIL_ALLOWLIST?: string; CURRICULUM_CMS_DB?: D1Database }
 type CmsEvent = { locals: App.Locals };
@@ -32,11 +32,8 @@ export const actions: Actions = {
     const issues = validateLessonDraft(content);
     if (issues.length) return fail(400, { message: 'Lesson JSON does not meet the required lesson structure.', issues });
     let revision;
-    try {
-      revision = await createCurriculumCmsDraft({ database, actor, title, content, schemaVersion: 1, changeSummary: summary });
-    } catch (cause) {
-      return fail(400, { message: cause instanceof Error ? cause.message : 'Could not create the curriculum draft.' });
-    }
+    try { revision = await createCurriculumCmsDraft({ database, actor, title, content, schemaVersion: 1, changeSummary: summary }); }
+    catch (cause) { return fail(400, { message: cause instanceof Error ? cause.message : 'Could not create the curriculum draft.' }); }
     await appendCurriculumCmsAuditEvent({ database, actor, action: 'draft.created', targetType: 'curriculum_draft', targetId: revision.draftId, reason: summary, metadata: { revisionId: revision.id, contentSha256: revision.contentSha256 } });
     redirect(303, `/control/curriculum/${revision.draftId}`);
   }
