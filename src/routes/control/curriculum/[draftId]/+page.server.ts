@@ -87,6 +87,7 @@ export const load: PageServerLoad = async (event) => {
       revisions: [summary],
       comparison: null,
       canEdit: false,
+      canAssign: false,
       isReviewer: true,
       assignedRevisionId: assignedRevision.id
     };
@@ -118,6 +119,11 @@ export const load: PageServerLoad = async (event) => {
     canEdit: hasControlPanelCapability(
       access.roles,
       CONTROL_PANEL_CAPABILITIES.curriculumEdit,
+      access.isSuperAdmin
+    ),
+    canAssign: hasControlPanelCapability(
+      access.roles,
+      CONTROL_PANEL_CAPABILITIES.reviewAssign,
       access.isSuperAdmin
     ),
     isReviewer: false,
