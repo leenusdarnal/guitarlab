@@ -1,6 +1,6 @@
 import { env } from 'cloudflare:workers';
 import type { LayoutServerLoad } from './$types';
-import { isAuthorizedInstructor } from '#lib/server/instructor-access';
+import { isAuthorizedInstructor } from '../lib/server/instructor-access';
 
 interface InstructorEnvironment {
   INSTRUCTOR_EMAIL_ALLOWLIST?: string;

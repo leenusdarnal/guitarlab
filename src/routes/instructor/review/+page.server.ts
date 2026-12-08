@@ -1,7 +1,7 @@
 import { error, redirect } from '@sveltejs/kit';
 import { env } from 'cloudflare:workers';
-import { listCurriculumRoutes, getCurriculumStats } from '#lib/server/curriculum/catalog';
-import { isAuthorizedInstructor } from '#lib/server/instructor-access';
+import { listCurriculumRoutes, getCurriculumStats } from '../../../lib/server/curriculum/catalog';
+import { isAuthorizedInstructor } from '../../../lib/server/instructor-access';
 import type { PageServerLoad } from './$types';
 
 interface InstructorEnvironment {
