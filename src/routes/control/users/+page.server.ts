@@ -63,6 +63,9 @@ export const actions: Actions = {
     const action = String(form.get('action') ?? '');
     const reason = String(form.get('reason') ?? '');
     const requestId = String(form.get('requestId') ?? '');
+    if (String(form.get('confirm') ?? '') !== 'yes') {
+      return fail(400, { message: 'Confirm the requested role change before submitting.' });
+    }
     const actorAccess: RoleManagementAuthority = {
       isSuperAdmin: access.isSuperAdmin,
       roles: access.roles,
