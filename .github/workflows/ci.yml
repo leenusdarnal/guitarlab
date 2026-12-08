@@ -129,6 +129,11 @@ jobs:
         if: ${{ !cancelled() && steps.apply-local-migrations.outcome == 'success' }}
         run: npm run db:auth:migrate:local && npm run db:auth:test:local
 
+      - name: Apply and verify isolated instructor review D1 migration
+        id: apply-instructor-review-migrations
+        if: ${{ !cancelled() && steps.apply-auth-migrations.outcome == 'success' }}
+        run: npm run db:instructor-review:setup:local
+
       - name: Test local D1 integrity constraints
         if: ${{ !cancelled() && steps.apply-local-migrations.outcome == 'success' }}
         run: npm run db:test:local
