@@ -20,6 +20,11 @@ import {
   type CurriculumCmsRevision
 } from '../../../../lib/server/curriculum-cms/repository';
 import { isReviewerAssignedToRevision } from '../../../../lib/server/curriculum-cms/reviewer-assignment';
+import { assignCurriculumCmsReviewer, decideCurriculumCmsReview } from '../../../../lib/server/curriculum-cms/review-workflow';
+import { findVerifiedAuthUser } from '../../../../lib/server/control-panel/identity';
+import { listRoleEvents } from '../../../../lib/server/control-panel/role-repository';
+import { resolveEffectiveRoles } from '../../../../lib/server/control-panel/roles';
+import { isAuthorizedInstructor } from '../../../../lib/server/instructor-access';
 import {
   diffCurriculumSnapshots,
   type CurriculumRevisionDiff
@@ -121,6 +126,89 @@ export const load: PageServerLoad = async (event) => {
 };
 
 export const actions: Actions = {
+  assignReviewer: async (event) => {
+    event.setHeaders({ 'Cache-Control': 'private, no-store' });
+    const { database, access } = await resolveCmsRouteContext(
+      event.locals,
+      env as unknown as ControlPanelRuntimeEnvironment
+    );
+    try {
+      requireCapability(access, CONTROL_PANEL_CAPABILITIES.reviewAssign);
+    } catch {
+      error(404, 'Not found');
+    }
+    const runtime = env as unknown as ControlPanelRuntimeEnvironment;
+    if (!runtime.AUTH_DB) error(503, 'Verified account storage is unavailable.');
+    const draft = await getCurriculumCmsDraft(database, event.params.draftId);
+    if (!draft) error(404, 'Curriculum draft not found.');
+    const form = await event.request.formData();
+    const reviewerUserId = String(form.get('reviewerUserId') ?? '').trim();
+    const revisionId = String(form.get('expectedRevisionId') ?? '').trim();
+    const reason = String(form.get('reason') ?? '').trim();
+    const reviewer = await findVerifiedAuthUser(runtime.AUTH_DB, reviewerUserId);
+    if (!reviewer) return fail(400, { message: 'Choose an existing account with a verified email address.' });
+    const reviewerRoles = resolveEffectiveRoles(
+      await listRoleEvents(database, [reviewer.userId]),
+      reviewer.userId
+    );
+    if (!reviewerRoles.has('instructor_reviewer') ||
+      !isAuthorizedInstructor(reviewer, runtime.INSTRUCTOR_EMAIL_ALLOWLIST)) {
+      return fail(403, { message: 'The selected account must have the Instructor Reviewer role and be on the verified instructor allowlist.' });
+    }
+    try {
+      await assignCurriculumCmsReviewer({
+        database,
+        actor: { userId: access.actor.userId, email: access.actor.email },
+        reviewer: { userId: reviewer.userId, email: reviewer.email },
+        draftId: draft.id,
+        revisionId,
+        reason
+      });
+    } catch (cause) {
+      return fail(409, { message: cause instanceof Error ? cause.message : 'Could not assign this reviewer.' });
+    }
+    return { saved: true, message: `Assigned ${reviewer.email} to revision review.` };
+  },
+
+  decideReview: async (event) => {
+    event.setHeaders({ 'Cache-Control': 'private, no-store' });
+    const { database, access } = await resolveCmsRouteContext(
+      event.locals,
+      env as unknown as ControlPanelRuntimeEnvironment
+    );
+    try {
+      requireCapability(access, CONTROL_PANEL_CAPABILITIES.reviewDecide);
+    } catch {
+      error(404, 'Not found');
+    }
+    const form = await event.request.formData();
+    const revisionId = String(form.get('revisionId') ?? '').trim();
+    const decision = String(form.get('decision') ?? '');
+    const reason = String(form.get('reason') ?? '').trim();
+    try {
+      await requireAssignedReviewer(access, revisionId, (id, userId) =>
+        isReviewerAssignedToRevision(database, id, userId)
+      );
+    } catch {
+      error(404, 'Not found');
+    }
+    const revision = await getCurriculumCmsRevision(database, revisionId);
+    if (!revision || revision.draftId !== event.params.draftId) error(404, 'Not found');
+    try {
+      const result = await decideCurriculumCmsReview({
+        database,
+        actor: { userId: access.actor.userId, email: access.actor.email },
+        draftId: revision.draftId,
+        revisionId,
+        decision: decision as 'approved' | 'rejected' | 'changes_requested',
+        reason
+      });
+      return { saved: true, message: `Review decision recorded. Draft status: ${result.status.replaceAll('_', ' ')}.` };
+    } catch (cause) {
+      return fail(409, { message: cause instanceof Error ? cause.message : 'Could not record this review decision.' });
+    }
+  },
+
   save: async (event) => {
     event.setHeaders({ 'Cache-Control': 'private, no-store' });
     const { database, access } = await resolveCmsRouteContext(
