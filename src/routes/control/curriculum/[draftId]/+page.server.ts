@@ -154,6 +154,13 @@ export const actions: Actions = {
     const reason = String(form.get('reason') ?? '').trim();
     const reviewer = await findVerifiedAuthUser(runtime.AUTH_DB, reviewerUserId);
     if (!reviewer) return fail(400, { message: 'Choose an existing account with a verified email address.' });
+    const assignedRevision = await getCurriculumCmsRevision(database, revisionId);
+    if (!assignedRevision || assignedRevision.draftId !== draft.id || assignedRevision.id !== draft.currentRevisionId) {
+      return fail(409, { message: 'The selected revision is no longer the current draft revision.' });
+    }
+    if (assignedRevision.authorUserId === reviewer.userId) {
+      return fail(400, { message: 'The revision author cannot review their own work.' });
+    }
     const reviewerRoles = resolveEffectiveRoles(
       await listRoleEvents(database, [reviewer.userId]),
       reviewer.userId
