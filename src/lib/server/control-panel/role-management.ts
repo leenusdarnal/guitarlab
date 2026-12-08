@@ -1,6 +1,6 @@
 import { findVerifiedAuthUser, type ControlPanelActor } from './identity';
 import { canManageControlPanelRole } from './permissions';
-import { CONTROL_PANEL_ROLES, type RoleManagementAuthority, type PersistedControlPanelRole } from './roles';
+import { CONTROL_PANEL_ROLES, type ControlPanelRole, type RoleManagementAuthority, type PersistedControlPanelRole } from './roles';
 
 export type RoleChangeAction = 'grant' | 'revoke';
 export type RoleChangeStatus = 'applied' | 'replayed';
@@ -10,7 +10,7 @@ export interface RoleChangeInput {
   authDatabase: D1Database;
   actor: ControlPanelActor;
   targetUserId: string;
-  role: PersistedControlPanelRole;
+  role: ControlPanelRole;
   action: RoleChangeAction;
   reason: string;
   requestId: string;
