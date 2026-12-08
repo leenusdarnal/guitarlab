@@ -9,6 +9,8 @@
 
 > Working source of truth for closing the curriculum audit. Check tasks only when the change is merged and its acceptance evidence is recorded. A structurally valid lesson is not automatically a pedagogically complete lesson.
 
+**Supplementary references:** [CURRICULUM_SUPPLEMENTARY_RESOURCE_REGISTER.md](CURRICULUM_SUPPLEMENTARY_RESOURCE_REGISTER.md) records the nine external resources, their access and reuse classifications, corrections to the supplied directory, and topic-level optional alignment. It does not replace this tracker or approve lesson/skill mappings.
+
 ---
 
 ## 1. Current executive status
