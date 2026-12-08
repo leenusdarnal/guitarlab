@@ -11,9 +11,9 @@ import skillAssessmentProfiles from '../../../content/curriculum/skill-assessmen
 import releaseManifest from '../../../content/curriculum/release.json';
 import practiceTaxonomy from '../../../content/curriculum/practice-taxonomy.json';
 import {
-  validateCurriculum,
-  validatePracticeTaxonomy
-} from './curriculum-validation';
+  validateCurriculum
+} from './curriculum-validation.mjs';
+import { validatePracticeTaxonomy } from './curriculum-validation-practice.mjs';
 
 const curriculumInput = () => ({
   year1Outline: structuredClone(year1Outline),
