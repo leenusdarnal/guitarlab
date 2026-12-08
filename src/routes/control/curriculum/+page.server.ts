@@ -1,9 +1,9 @@
 import { error, fail, redirect } from '@sveltejs/kit';
 import { env } from 'cloudflare:workers';
 import type { Actions, PageServerLoad } from './$types';
-import { isAuthorizedControlPanelAdmin } from '#lib/server/control-panel-access';
-import { appendCurriculumCmsAuditEvent, createCurriculumCmsDraft, listCurriculumCmsDrafts } from '#lib/server/curriculum-cms/repository';
-import { validateLessonDraft } from '#lib/server/curriculum-cms/domain';
+import { isAuthorizedControlPanelAdmin } from '../../../lib/server/control-panel-access';
+import { appendCurriculumCmsAuditEvent, createCurriculumCmsDraft, listCurriculumCmsDrafts } from '../../../lib/server/curriculum-cms/repository';
+import { validateLessonDraft } from '../../../lib/server/curriculum-cms/domain';
 
 interface CmsEnvironment { CONTROL_PANEL_ADMIN_EMAIL_ALLOWLIST?: string; CURRICULUM_CMS_DB?: D1Database }
 type CmsEvent = { locals: App.Locals };
