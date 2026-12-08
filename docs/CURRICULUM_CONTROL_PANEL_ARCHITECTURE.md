@@ -1,6 +1,6 @@
 # GuitarLab Curriculum Control Panel Architecture
 
-**Status:** Architecture accepted; protected Control Panel shell in implementation  
+**Status:** Architecture accepted; protected shell merged; isolated CMS storage foundation in implementation  
 **Scope:** In-application curriculum administration and editorial lifecycle  
 **Runtime:** Existing GuitarLab SvelteKit application and existing Cloudflare Worker
 
@@ -178,3 +178,20 @@ Resolve these during read-only discovery before coding:
 - Whether the current publication workflow can accept a bot-authored PR or requires a human-maintained branch and review.
 
 No implementation or production infrastructure change is implied by this specification.
+
+
+## 11. CMS persistence foundation
+
+The first isolated CMS migration creates a dedicated editorial schema:
+
+- `curriculum_cms_drafts`: draft metadata and the current immutable revision pointer.
+- `curriculum_cms_revisions`: complete canonical JSON snapshots, SHA-256 fingerprints, parent links, monotonically increasing per-draft revision numbers, schema version, author snapshot and change summary. Database triggers reject update/delete.
+- `curriculum_cms_role_events`: append-only grant/revoke events for the proposed least-privilege roles; no mutable role row is treated as the source of truth.
+- `curriculum_cms_workflow_events`: append-only submission, assignment and review-state events pinned to a specific revision.
+- `curriculum_cms_audit_events`: append-only privileged-action audit records with bounded JSON metadata.
+
+The server repository canonicalizes JSON object keys, preserves array order, rejects non-JSON-safe values, computes SHA-256 fingerprints, and uses optimistic parent-revision checks when appending a revision. A stale editor must reload rather than overwrite a newer head.
+
+The local/CI Wrangler configuration has a zero-ID `CURRICULUM_CMS_DB` binding and a separate migration directory. The production Wrangler configuration remains unchanged and has no CMS binding. This code does not create a production D1 database, bind a production resource, apply a production migration, or deploy anything.
+
+This foundation does not yet implement a complete editor, role-management UI, reviewer assignment interface, Git publishing adapter, or release promotion. Those remain later phases. Published learner curriculum continues to come from Git under `content/curriculum/`.

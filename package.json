@@ -43,7 +43,10 @@
     "validate:local": "npm run format:check && npm run lint && npm run check && npm run test:run && npm run build",
     "db:instructor-review:migrate:local": "wrangler d1 migrations apply INSTRUCTOR_REVIEW_DB --local",
     "db:instructor-review:test:local": "node scripts/test-instructor-review-db.mjs",
-    "db:instructor-review:setup:local": "npm run db:instructor-review:migrate:local && npm run db:instructor-review:test:local"
+    "db:instructor-review:setup:local": "npm run db:instructor-review:migrate:local && npm run db:instructor-review:test:local",
+    "db:curriculum-cms:migrate:local": "wrangler d1 migrations apply CURRICULUM_CMS_DB --local",
+    "db:curriculum-cms:test:local": "node scripts/test-curriculum-cms-db.mjs",
+    "db:curriculum-cms:setup:local": "npm run db:curriculum-cms:migrate:local && npm run db:curriculum-cms:test:local"
   },
   "devDependencies": {
     "@sveltejs/adapter-cloudflare": "^9.0.1",

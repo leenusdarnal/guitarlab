@@ -30,6 +30,12 @@
       "database_name": "guitarlab-instructor-review-local",
       "database_id": "00000000-0000-0000-0000-000000000000",
       "migrations_dir": "drizzle/instructor-review-migrations"
+    },
+    {
+      "binding": "CURRICULUM_CMS_DB",
+      "database_name": "guitarlab-curriculum-cms-local",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "drizzle/curriculum-cms-migrations"
     }
   ]
 }

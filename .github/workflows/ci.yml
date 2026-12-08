@@ -134,6 +134,11 @@ jobs:
         if: ${{ !cancelled() && steps.apply-auth-migrations.outcome == 'success' }}
         run: npm run db:instructor-review:setup:local
 
+      - name: Apply and verify isolated curriculum CMS D1 migration
+        id: apply-curriculum-cms-migrations
+        if: ${{ !cancelled() && steps.apply-instructor-review-migrations.outcome == 'success' }}
+        run: npm run db:curriculum-cms:setup:local
+
       - name: Test local D1 integrity constraints
         if: ${{ !cancelled() && steps.apply-local-migrations.outcome == 'success' }}
         run: npm run db:test:local
