@@ -77,6 +77,7 @@ function assertSupportedSchema(schema: JsonSchema, path = '$schema'): void {
   }
   for (const [key, child] of Object.entries(schema.properties ?? {})) assertSupportedSchema(child, `${path}.properties.${key}`);
   if (schema.items) assertSupportedSchema(schema.items, `${path}.items`);
+  if (schema.additionalProperties && typeof schema.additionalProperties === 'object') assertSupportedSchema(schema.additionalProperties, `${path}.additionalProperties`);
   for (const [index, child] of (schema.oneOf ?? []).entries()) assertSupportedSchema(child, `${path}.oneOf[${index}]`);
 }
 assertSupportedSchema(LESSON_SCHEMA);
@@ -175,7 +176,7 @@ export interface CurriculumRevisionDiff {
 const MAX_REVISION_DIFF_ENTRIES = 200;
 function displayDiffValue(value: unknown): string {
   if (value === undefined) return '(not present)';
-  const serialized = JSON.stringify(value, null, 2);
+  const serialized = JSON.stringify(value, null, 2) ?? String(value);
   return serialized.length > 500 ? `${serialized.slice(0, 497)}…` : serialized;
 }
 export function diffCurriculumSnapshots(before: unknown, after: unknown): CurriculumRevisionDiff {
