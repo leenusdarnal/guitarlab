@@ -71,6 +71,7 @@ describe('Control Panel capability matrix', () => {
     const capabilities = getControlPanelCapabilities(['editor', 'read_only_auditor']);
     expect(capabilities.has(CONTROL_PANEL_CAPABILITIES.curriculumEdit)).toBe(true);
     expect(capabilities.has(CONTROL_PANEL_CAPABILITIES.auditView)).toBe(true);
-    expect(getControlPanelCapabilities(['super_admin']).size).toBeGreaterThan(0);
+    expect(getControlPanelCapabilities([], true).size).toBeGreaterThan(0);
+    expect(getControlPanelCapabilities(['super_admin']).size).toBe(0);
   });
 });
