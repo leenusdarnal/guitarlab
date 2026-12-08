@@ -4,6 +4,7 @@ import { setTimeout as delay } from 'node:timers/promises';
 import { chromium } from 'playwright';
 
 const port = Number(process.env.GUITARLAB_PREVIEW_PORT ?? 8787);
+const inspectorPort = Number(process.env.GUITARLAB_PREVIEW_INSPECTOR_PORT ?? port + 1000);
 const origin = `http://127.0.0.1:${port}`;
 let output = '';
 let server;
@@ -11,7 +12,7 @@ let server;
 function startPreviewServer() {
   server = spawn(
     'npm',
-    ['run', 'preview', '--', '--ip', '127.0.0.1', '--port', String(port)],
+    ['run', 'preview', '--', '--ip', '127.0.0.1', '--port', String(port), '--inspector-port', String(inspectorPort)],
     {
       stdio: ['ignore', 'pipe', 'pipe'],
       detached: process.platform !== 'win32'
@@ -235,7 +236,7 @@ try {
     );
     await lessonContent.waitFor();
     const orderedSections = await lessonContent
-      .locator(':scope > .content-section')
+      .locator('.content-section')
       .evaluateAll((sections) =>
         sections.map((section) => ({
           id: section.id,
@@ -259,7 +260,7 @@ try {
     await page.reload({ waitUntil: 'domcontentloaded' });
     await lessonContent.waitFor();
     const reloadedSections = await lessonContent
-      .locator(':scope > .content-section')
+      .locator('.content-section')
       .evaluateAll((sections) => sections.map((section) => section.id));
     assert.equal(reloadedSections.length, 11);
     assert.equal(
