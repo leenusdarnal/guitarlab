@@ -96,7 +96,8 @@ Final exact migration and route paths must follow the repository's existing conv
 **Interfaces:**
 - Consumes: Task 1 mapping evidence and Task 2 shared validators.
 - Produces: `resolveCanonicalLessonTarget(lessonId: string, canonicalFiles: CanonicalCurriculumFiles): LessonTarget`; `buildReleaseCandidate(input: CandidateInput): CandidateBuildResult`; `serializeCanonicalJson(value: unknown): string`.
-- `CandidateBuildResult` contains only changed canonical files, proposed release metadata, manifest data and validation report; it does not persist or publish.
+- `CandidateInput` contains the canonical base file map, parsed release manifest, selected immutable revision snapshots, exact eligible-review evidence and a single creation timestamp. `LessonTarget` contains one allowlisted relative path and the unique lesson array index/record identity. `CandidateBuildResult` contains only changed canonical files, proposed release metadata, manifest data and validation report; it does not persist or publish.
+- `CanonicalCurriculumFiles` is a readonly map of allowlisted relative paths to parsed JSON values. `CandidateBuildResult.files` is a readonly map of relative paths to UTF-8 text; manifest file entries are sorted by path and include SHA-256 hashes. Define these types in the module and export only the types consumed by later tasks.
 
 - [ ] Write tests proving each supported stable lesson ID resolves to exactly one canonical dataset record and unknown/ambiguous IDs fail closed.
 - [ ] Write tests proving a revision replaces only its matching lesson record and preserves unrelated records, stable IDs, outline links and dataset schema metadata.
@@ -114,7 +115,7 @@ Final exact migration and route paths must follow the repository's existing conv
 
 **Interfaces:**
 - Consumes: existing `resolveControlPanelAccess`, current CMS workflow repository and instructor qualification source.
-- Produces: `assertReleaseCandidateEligibility(input: EligibilityInput): Promise<EligibleRevision[]>`; each result pins draft ID, revision ID/number, content hash, author ID, current approval event ID and minimized reviewer identity snapshot.
+- Produces: `assertReleaseCandidateEligibility(input: EligibilityInput): Promise<EligibleRevision[]>`; `EligibilityInput` contains the authenticated actor, selected `{ draftId, revisionId }[]`, D1 database handles required by the verified workflow source, and the request timestamp. Each `EligibleRevision` pins draft ID, revision ID/number, content hash, author ID, current approval event ID and minimized reviewer identity snapshot. The function throws a typed eligibility error with a stable code and safe, bounded message.
 
 - [ ] Write tests for Release Manager and Super Admin eligibility, and denial for Curriculum Admin without Release Manager, Editor, Reviewer and Auditor.
 - [ ] Write tests for exact-revision assignment, qualified reviewer status, current approval, and invalidation after reassignment, requested changes, rejection, withdrawal or a later revision.
@@ -132,7 +133,8 @@ Final exact migration and route paths must follow the repository's existing conv
 
 **Interfaces:**
 - Consumes: Task 4 eligible revision snapshots and Task 3 candidate manifest.
-- Produces: `createReleaseCandidate(input): Promise<ReleaseCandidate>`, `appendReleaseCandidateEvent(input): Promise<void>`, `getReleaseCandidate(id): Promise<ReleaseCandidate | null>`, `listReleaseCandidates(limit): Promise<ReleaseCandidateSummary[]>`, `getLatestCandidateState(id): Promise<ReleaseCandidateState>`.
+- Produces: `createReleaseCandidate(input: CreateReleaseCandidateInput): Promise<ReleaseCandidate>`, `appendReleaseCandidateEvent(input: AppendReleaseCandidateEventInput): Promise<void>`, `getReleaseCandidate(id: string): Promise<ReleaseCandidate | null>`, `listReleaseCandidates(limit: number): Promise<ReleaseCandidateSummary[]>`, `getLatestCandidateState(id: string): Promise<ReleaseCandidateState>`.
+- `CreateReleaseCandidateInput` contains idempotency key, actor snapshot, base release ID/hash map, proposed release ID, exact eligible revision references/fingerprints, manifest JSON and bundle hash. `ReleaseCandidate` contains candidate ID, creation timestamp, immutable input references, manifest and current derived state. `AppendReleaseCandidateEventInput` contains candidate ID, one allowed event type, actor snapshot, timestamp and bounded metadata; never accepts arbitrary client metadata.
 - Candidate creation and its initial `prepared` event must be atomic; events are immutable and ordered by database sequence, not timestamp alone.
 
 - [ ] Write migration/repository tests for candidate creation, append-only events, state replay, idempotency-key uniqueness and atomic failure behavior.
