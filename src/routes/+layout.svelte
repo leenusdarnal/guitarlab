@@ -25,6 +25,7 @@
   let themePreference = $state<ThemePreference>('system');
   let currentPath = $derived(page.url.pathname);
   let activeSection = $derived(
+    currentPath.startsWith('/instructor') ? 'instructor' :
     currentPath.startsWith('/learn') ? 'learn' :
     currentPath.startsWith('/practice') ? 'practice' :
     currentPath.startsWith('/tools') ? 'tools' :
@@ -149,6 +150,9 @@
         <a class:active={activeSection === 'songs'} aria-current={activeSection === 'songs' ? 'page' : undefined} href={resolve('/repertoire')}>Songs</a>
         <a class:active={activeSection === 'progress'} aria-current={activeSection === 'progress' ? 'page' : undefined} href={resolve('/skills')}>Progress</a>
         <a class:active={activeSection === 'preferences'} aria-current={activeSection === 'preferences' ? 'page' : undefined} href={resolve('/onboarding')}>Learner profile</a>
+        {#if data.instructor}
+          <a class:active={activeSection === 'instructor'} aria-current={activeSection === 'instructor' ? 'page' : undefined} href={resolve('/instructor/review')}>Instructor review</a>
+        {/if}
       </nav>
 
       <div class="global-nav-actions">
@@ -193,6 +197,9 @@
         aria-current={currentPath.startsWith('/onboarding') ? 'page' : undefined}
         onclick={closeMobileMenu}
       ><span class="nav-icon" aria-hidden="true"><Icon name="settings" size={18} /></span>Learner profile</a>
+      {#if data.instructor}
+        <a href={resolve('/instructor/review')} aria-current={activeSection === 'instructor' ? 'page' : undefined} onclick={closeMobileMenu}><span class="nav-icon" aria-hidden="true"><Icon name="book-open" size={18} /></span>Instructor review</a>
+      {/if}
       <a
         href={resolve('/settings/data')}
         aria-current={currentPath.startsWith('/settings/data') ? 'page' : undefined}

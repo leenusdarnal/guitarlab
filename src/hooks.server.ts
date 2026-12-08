@@ -39,7 +39,7 @@ export const handle: Handle = async ({ event, resolve }) => {
     headers.append('Set-Cookie', cookie);
   }
   const privatePath =
-    /^\/(?:api|account|login|register|signup|verify|password-reset)(?:\/|$)/.test(
+    /^\/(?:api|account|instructor|login|register|signup|verify|password-reset)(?:\/|$)/.test(
       event.url.pathname
     );
 
