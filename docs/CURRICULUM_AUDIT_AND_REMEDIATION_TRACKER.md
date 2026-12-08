@@ -1,9 +1,9 @@
 # GuitarLab Curriculum Audit & Remediation Tracker
 
 **Status:** In progress — curriculum-v1.0.7 is the active merged release; remaining P1/P2 audit work stays open  
-**Audit date:** 2026-11-20  
+**Audit date:** 2026-12-08  
 **Baseline branch:** `main`  
-**Audit baseline commit:** `0cefe5722cca1f27391ff968f150f67824b05326`  
+**Audit baseline commit:** `43399c1d85f0fe351fab36692b6858ebb971c4d1`  
 **Active curriculum release:** `curriculum-v1.0.7`  
 **Scope:** 152 authored lessons across Year 1, Year 2 and four optional Year 3 specialisations
 
@@ -606,3 +606,156 @@ The curriculum audit can be closed only when:
 - [ ] Learner history, release compatibility and privacy guarantees are preserved.
 
 **Closure rule:** Do not mark the curriculum “complete” solely because all JSON files validate, all lesson cards render, or every week has a title and checkpoint. Completion requires instructional specificity, musical accuracy, coherent progression and evidence that the learner can apply and retain the skills.
+
+
+---
+
+## 14. Fresh repository and evidence audit — 8 December 2026
+
+**Audit type:** Read-only source-data review and independent evidence review  
+**Source baseline:** `main` at `43399c1d85f0fe351fab36692b6858ebb971c4d1`  
+**Active release:** `curriculum-v1.0.7` (published 18 November 2026)  
+**Content changes made during this audit:** None. This update records findings only.
+
+### 14.1 Executive judgement
+
+The curriculum has a sound structural foundation and broad musical coverage. It is **not ready to close**. The largest remaining issue is instructional specificity: 104 of 152 lessons still use the same generic second and third objectives and a shared plain-language explanation frame. The specialist All-Round Musician route is the clearest content gap, with 0 of 12 lessons task-specific.
+
+The read-only checks confirm that the lesson records are structurally connected and skill IDs resolve. They do not establish that every exercise is musically accurate, that progression is fully specified, or that learners retain and transfer the skills. Human review by a qualified guitar instructor remains a release requirement.
+
+### 14.2 Source integrity and structural findings
+
+The active source files were inspected directly:
+
+- `content/curriculum/year-1.json` and `year-1-lessons.json`
+- `content/curriculum/year-2.json` and `year-2-lessons.json`
+- `content/curriculum/year-3-specialisations.json` and `year-3-specialisation-lessons.json`
+- `learning-framework.json`, `lesson.schema.json`, `skill-catalog.json`, `skill-assessment-profiles.json`, `practice-taxonomy.json` and `release.json`
+
+| Check | Observed result | Assessment |
+|---|---:|---|
+| Lesson records | 152 (52 Year 1, 52 Year 2, 48 specialist) | Complete source coverage |
+| Outline-to-lesson links | 152/152 | Every lesson points to an existing outline record |
+| Title and route alignment | 152/152 | No title or route mismatches found |
+| Duplicate lesson IDs | 0 | No duplicate IDs found |
+| Missing/orphan outline links | 0 | No broken links found |
+| Required lesson content fields | 152/152 | Structural completeness only |
+| Skill catalogue | 35 stable IDs | All 35 are used at least once |
+| Lesson-to-skill associations | 390 | All referenced IDs resolve; dispositions remain open |
+| Assessment profiles | 35/35 | All draft; none approved for automated grading |
+| Practice taxonomy exercise scopes | 24 | Sparse coverage relative to 152 lessons |
+
+Every lesson contains objectives, explanation, demonstration guidance, ordered lesson blocks, four exercise types (recall, focused practice, musical application and reflection), musical application, success criteria, common mistakes/corrections, an accessible alternative, retrieval and review prompts, practice options, instructor notes, a checkpoint, skill IDs and worked examples.
+
+This is a strong content contract. It must not be confused with pedagogical completeness or human musical validation.
+
+### 14.3 Authoring specificity — current source count
+
+The source scan reproduces the tracker’s 48/152 task-specific authoring count:
+
+| Route | Task-specific | Remaining generic |
+|---|---:|---:|
+| Year 1 | 11/52 | 41 |
+| Year 2 | 5/52 | 47 |
+| Rock & Blues | 12/12 | 0 |
+| Fingerstyle & Acoustic | 12/12 | 0 |
+| Jazz & Harmony | 8/12 | 4 |
+| All-Round Musician | 0/12 | 12 |
+| **Total** | **48/152** | **104** |
+
+The 104 remaining lessons use the exact same second objective — “Perform the target task accurately at a comfortable, controlled tempo” — and third objective — “Apply the skill in a short musical context and identify one next improvement.” Their plain-language explanations also use the same generic instructional frame with the lesson focus inserted.
+
+Further current-source measures:
+
+- `explanation.keyIdea` contains 61 distinct texts across 152 lessons.
+- The 760 success-criteria entries contain 353 distinct texts.
+- The three most repeated criteria appear in 108, 104 and 104 lessons respectively. The general comfort/safety criterion is useful, but repeated generic criteria cannot independently verify a specific skill.
+- Task-specific authoring has improved the curriculum, but the remaining generic objectives and criteria still weaken learner clarity, skill evidence and adaptive recommendations.
+
+**Priority:** Complete the 88 remaining Year 1/Year 2 lessons and the 16 remaining specialist lessons in small reviewed batches. Keep the existing lesson and week IDs stable.
+
+### 14.4 Progression, pathways and strand coverage
+
+**Prerequisites**
+
+- All 152 `prerequisites` arrays are empty in the active release.
+- 44 lessons have `priorTopicsToRefresh`; the remaining 108 do not.
+- All 48 specialist lessons have empty prerequisites. Forty-four have refresh guidance, but refresh text is not a substitute for explicit essential or recommended dependencies.
+- The weekly sequence is coherent at outline level, but the data does not yet distinguish “no prerequisite”, “recommended prior skill” and “essential mastery prerequisite”.
+
+Do not add blanket gates. Record a deliberate dependency decision for every lesson and explain route-entry expectations so experienced learners can enter by evidence rather than calendar time.
+
+**Ear and musicianship**
+
+The learning framework says ear, singing and audiation recur every week from Year 1 Week 1. The active lesson catalogue has explicit `ear.*` skill mappings in only 12 lessons. Many lessons contain listening or humming prompts, but the current mapping does not demonstrate a consistently assessable ear-learning progression across the full course. Audit the weekly tasks against the framework and map only outcomes that are actually taught and demonstrated.
+
+**Reading and notation**
+
+Year 1 includes optional staff-reading content and a later reading checkpoint. However, the skill catalogue currently has `notation.tab`, not a distinct staff-reading skill. Year 1 Week 45 is titled “Sight-read across strings”, while its worked example and exercise instructions teach string/fret translation using TAB. Clarify whether the intended outcome is TAB sight-reading or standard-notation sight-reading; align the title, task and skill mapping. This is a candidate for the existing `notation.staff` taxonomy decision, not approval to create a new ID.
+
+**Repertoire**
+
+All 152 lessons have a musical-application field, which is positive. A text scan found explicit song/piece/tune/repertoire language in 56 lessons. Review whether the remaining applications are sufficiently musical and connected to learner-chosen repertoire, rather than treating the presence of an application field as proof of repertoire-led learning.
+
+**Specialist pathways**
+
+The four routes have 12 lessons each and all route IDs align with the outline. Rock & Blues and Fingerstyle & Acoustic have complete task-specific authoring. Jazz & Harmony Weeks 9–12 and the full All-Round Musician route remain generic. Route-specific instrument assumptions, entry skills and expected outcomes should be explicit without making specialist routes mandatory for every learner.
+
+### 14.5 Skill mapping, assessment and practice taxonomy
+
+**Skill mapping**
+
+All 390 active lesson-to-skill associations reference valid IDs, and every catalogue skill is used. This is a referential-integrity pass, not a mapping-quality pass. The full 390-association disposition remains open. The historical focused review of 54 high-risk associations identified 26 likely unsupported mappings, but that review predates the current v1.0.7 corrections and must be rebaselined before its counts are treated as current. The v1.0.7 corrections to Year 1 Weeks 2 and 20 and Year 2 Weeks 1 and 2 remain awaiting curriculum-owner / guitar-instructor review.
+
+**Assessment profiles**
+
+All 35 skill profiles contain three distinct criteria, evidence types, a retention probe and a transfer probe. They remain draft and none is approved for automated decisions. This is the correct safety boundary. Next work is expert review, level/style-sensitive descriptors and a pilot with more than one reviewer to examine interpretation and disagreement. Do not introduce universal cut scores or automatic mastery decisions from these drafts.
+
+**Practice taxonomy**
+
+The active taxonomy contains 24 exercise-scope records for 152 lessons. All 24 reference an existing lesson and exercise, and each has source evidence. Coverage is still sparse. Two records need better evidence traceability:
+- Year 1 Week 17 tags both C-major construction and A-minor-pentatonic note-set work, while its recorded source-evidence sentence mentions only the C-major fragment. The lesson exercise does include both tasks; update the evidence text or split the scope so both tags are auditable.
+- Rock & Blues Week 4 tags alternate picking, string crossing and legato. The lesson exercise contains all three, but the recorded source-evidence sentence describes only the D/G-string picking section and omits the B-string legato cell.
+
+These are evidence-record completeness issues, not confirmed incorrect lesson tags. Expand taxonomy coverage only from explicit task instructions and success criteria.
+
+### 14.6 Independent research review
+
+The external review used the Oak National Academy curriculum principles as a quality-assurance lens (knowledge/vocabulary, sequencing/coherence, evidence-informed design, flexibility, diversity and accessibility), alongside course-quality and feedback-pedagogy review frameworks. These are review frameworks, not proof of guitar-specific learning effects.
+
+Research and benchmark review covered:
+
+- **Guitar-specific auditory feedback:** A 2022 *Scientific Reports* study included 115 music students (56 guitarists and 59 pianists, ages 11–32). Auditory feedback was particularly important for less experienced players; listening during practice supported performance outcomes. This supports audible models and listening while playing, but it is not an adult-only trial. [Study](https://www.nature.com/articles/s41598-022-24262-x).
+- **Performance assessment:** A 2024 PRISMA systematic review examined 20 publications and 26 assessment systems. It found technical, expressive and musical-feature criteria, but no differentiation of criteria by learner stage. This supports clearer beginner/intermediate/advanced descriptors and instrument/style-sensitive assessment. [Review](https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2024.1467434/full).
+- **Technology feedback:** A 2026 systematic review retained 29 instrumental-feedback records. Later-session retention and testing on different pieces were uncommon, and the studies were too heterogeneous for a defensible pooled ranking of technologies. Immediate feedback must not be treated as proof of durable learning. [Review](https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1956107/full).
+- **Practice and spacing:** Music-practice meta-analyses find associations between task-relevant practice and achievement, but do not establish a universal number of practice hours. Spaced melodic-learning evidence supports distributing learning across sessions; evidence for interleaving is more mixed and task-dependent. [Platz et al.](https://doi.org/10.3389/fpsyg.2014.00646), [Macnamara et al.](https://doi.org/10.1177/0956797614535810), [Katz and Wiseheart](https://journals.sagepub.com/doi/10.1177/03057356251401906), [Carter and Grahn](https://doi.org/10.3389/fpsyg.2016.01251), [spacing/interleaving review](https://doi.org/10.1007/s10648-021-09613-w).
+- **Self-regulated practice:** A systematic review found heterogeneous, generally modest relationships between self-regulation and music learning. A plan–attempt–listen–diagnose–adjust–reflect cycle is a defensible design, not a guarantee of achievement. [Review](https://doi.org/10.1177/0305735614554639).
+- **Guitar curriculum benchmarks:** RCM classical, ABRSM classical, Trinity acoustic and Berklee course catalogues combine repertoire with technical work and musicianship in different ways. They are useful coverage and destination references, not causal evidence that one syllabus is more effective. [RCM syllabus](https://files.rcmusic.com/sites/default/files/S47_GuitarSyllabus_ONLINE_2018_F.pdf), [ABRSM syllabus](https://www.abrsm.org/sites/default/files/2025-05/Guitar%20Practical%20Grade%20Syllabus_0.pdf), [Trinity acoustic syllabus](https://www.trinitycollege.com/resource?id=8898), [Berklee guitar courses](https://college.berklee.edu/guitar/guitar-courses).
+- **Physical comfort and accessibility:** Guitar posture studies are observational and musician-health intervention reviews report heterogeneous evidence. Keep comfort, accessible alternatives and stop-if-pain guidance, but do not claim that one posture, wrist angle or exercise routine is proven to prevent injury. [Guitar posture study](https://doi.org/10.1371/journal.pone.0262207), [musician health systematic review](https://doi.org/10.1080/19338244.2020.1860879).
+
+**Evidence limitation:** Direct comparative trials of complete adult beginner-to-intermediate guitar curricula remain scarce. Several findings come from mixed guitar/piano samples, advanced musicians, other instruments or institutional syllabi. These sources support design principles and questions to test, not a claim that GuitarLab’s proposed sequence is experimentally proven to be optimal.
+
+### 14.7 Research tools and execution limits
+
+- **OMG Skills:** Retrieved and applied curriculum-review, course-quality and feedback-pedagogy frameworks. No skills were installed into the repository.
+- **Keenable:** Searched and fetched peer-reviewed guitar research and official guitar syllabi.
+- **Exa:** Completed a multi-theme deep research run covering sequencing, spacing/interleaving, practice, feedback, ear/rhythm, repertoire, assessment, accessibility/health and specialist pathways.
+- **Firecrawl:** Searched research sources and directly inspected the auditory-feedback and music-assessment papers.
+- **TinyFish:** A deep-research run was attempted, but the service rejected it because the connected wallet had no available credits. No TinyFish report is included or claimed.
+
+### 14.8 Prioritised audit actions
+
+| Priority | Action | Evidence required |
+|---|---|---|
+| P1 | Finish task-specific authoring for the remaining 104 lessons | Objectives, explanations, examples, criteria and checkpoints directly test each lesson’s actual musical target |
+| P1 | Define explicit prerequisite / no-prerequisite decisions and route-entry expectations | All 152 lessons deliberately reviewed; dependencies valid and acyclic; recommended vs essential dependencies distinguished |
+| P1 | Rebaseline and disposition all 390 skill mappings | Every association has a Keep / Remove / Add / Clarify / Escalate decision with lesson-task evidence |
+| P1 | Complete instructor review of the four v1.0.7 corrections | Guitar instructor signs off accuracy, scope and mapping for y1-w02, y1-w20, y2-w01 and y2-w02 |
+| P1 | Clarify Year 1 Week 45 reading target and the ear-strand progression | TAB vs staff-reading intent is explicit; weekly ear outcomes are visible and mapped only when assessable |
+| P2 | Review all 35 draft assessment profiles with instructors and pilot reviewers | Criteria are interpretable, level/style appropriate, and tested for reviewer agreement; no automated grading until separately approved |
+| P2 | Expand and correct practice-taxonomy evidence | Source evidence captures every tagged task dimension; coverage grows only from explicit lesson evidence |
+| P2 | Resolve candidate skill gaps | Owner decisions for staff notation, arpeggios, slides/dynamics and other candidates are recorded before adding IDs |
+| P2 | Test delayed retention and changed-context transfer | Learners demonstrate the skill later without immediate prompts and in a new musical context |
+| P2 | Complete accessibility, physical-comfort and repertoire review | Human review covers adaptation, instrument/style assumptions, repertoire choice and safe practice boundaries |
+
+**Audit closure remains blocked** until task-specific authoring, progression decisions, mapping dispositions, human musical review and the existing validation checklist are complete. No lesson content or application code was changed by this audit.
