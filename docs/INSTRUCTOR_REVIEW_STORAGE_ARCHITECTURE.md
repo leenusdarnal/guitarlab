@@ -39,5 +39,5 @@
 - [x] Local D1 tests for unauthorised deletion, owner-only deletion, preservation of other reviewers' records, and immutable receipts.
 - [ ] CI and security integration tests pass on the final PR head.
 - [ ] Production D1 provisioning/binding and migration; requires separate explicit authorization.
-- [ ] Dashboard deletion control with a clear confirmation step; keep disabled until API and CI gates pass.
+- [x] Dashboard deletion control with an irreversible-action confirmation and outcome message; API availability remains subject to the dedicated DB binding and CI/release gates.
 - [ ] Qualified instructor review; automated checks and dashboard status never imply musical approval.
