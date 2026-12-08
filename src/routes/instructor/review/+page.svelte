@@ -5,6 +5,8 @@
   let { data }: { data: PageData } = $props();
   let search = $state('');
   let selectedRoute = $state('all');
+  let deletingHistory = $state(false);
+  let deletionMessage = $state('');
 
   const filteredLessons = $derived.by(() => {
     const query = search.trim().toLocaleLowerCase();
@@ -21,6 +23,31 @@
     reviewed: 0,
     remaining: route.totalLessons
   })));
+
+  async function deleteOwnHistory() {
+    const confirmed = window.confirm(
+      'Permanently delete all instructor review history submitted by your account? This cannot be undone. Other reviewers’ history will not be affected.'
+    );
+    if (!confirmed) return;
+
+    deletingHistory = true;
+    deletionMessage = '';
+    try {
+      const response = await fetch(resolve('/api/instructor/reviews/history'), {
+        method: 'DELETE'
+      });
+      const payload = await response.json() as {
+        deletion?: { deletedEventCount: number };
+        error?: string;
+      };
+      if (!response.ok) throw new Error(payload.error ?? 'Deletion could not be completed.');
+      deletionMessage = `Deleted ${payload.deletion?.deletedEventCount ?? 0} review record(s) from your account. A minimal deletion receipt was retained.`;
+    } catch (error) {
+      deletionMessage = error instanceof Error ? error.message : 'Deletion could not be completed.';
+    } finally {
+      deletingHistory = false;
+    }
+  }
 </script>
 
 <svelte:head>
@@ -122,5 +149,23 @@
         <p class="p-6 text-sm text-[var(--muted)]">No lessons match these filters.</p>
       {/each}
     </div>
+  </section>
+
+  <section class="mt-10 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5" aria-labelledby="delete-history-heading">
+    <h2 id="delete-history-heading" class="text-lg font-bold">Delete your review history</h2>
+    <p class="mt-2 max-w-3xl text-sm leading-6 text-[var(--muted)]">
+      Permanently erase instructor review records submitted by your account. This does not affect other reviewers. A minimal deletion receipt is retained for audit purposes; deleted review content cannot be recovered.
+    </p>
+    <button
+      class="mt-4 inline-flex min-h-11 items-center rounded-lg border border-[var(--danger)] px-4 py-2 text-sm font-semibold text-[var(--danger)] disabled:cursor-not-allowed disabled:opacity-60"
+      type="button"
+      disabled={deletingHistory}
+      onclick={deleteOwnHistory}
+    >
+      {deletingHistory ? 'Deleting history…' : 'Delete my review history'}
+    </button>
+    {#if deletionMessage}
+      <p class="mt-3 text-sm" role="status" aria-live="polite">{deletionMessage}</p>
+    {/if}
   </section>
 </main>
