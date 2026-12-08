@@ -44,7 +44,7 @@ The current CMS migration already has append-only role/audit tables and the role
 - Create: `drizzle/curriculum-cms-migrations/0002_curriculum_cms_role_request_ids.sql`
 - Modify: `drizzle/curriculum-cms-migrations/README.md`
 - Modify: `scripts/test-curriculum-cms-db.mjs`
-- Test: `src/lib/server/curriculum-cms/roles-repository.test.ts` (migration-facing repository tests are added in Task 4)
+- Test: `src/lib/server/control-panel/role-repository.test.ts` (repository tests are added in Task 4)
 
 **Interfaces:**
 - Preserve existing role and audit table names and append-only triggers.
@@ -67,10 +67,11 @@ The current CMS migration already has append-only role/audit tables and the role
 - Reuse: `src/lib/server/control-panel-access.ts`
 
 **Interfaces:**
-- Export `CONTROL_PANEL_ROLES`, `ControlPanelRole`, `RoleEvent`, `resolveEffectiveRoles(events: RoleEvent[]): Set<ControlPanelRole>`, and `resolveBootstrapSuperAdmin(identity, allowlist): boolean`.
+- Export `CONTROL_PANEL_ROLES`, `ControlPanelRole`, `RoleEvent`, `resolveEffectiveRoles(events: RoleEvent[], targetUserId: string): Set<ControlPanelRole>`, and `resolveBootstrapSuperAdmin(identity, allowlist): boolean`.
 - `RoleEvent` contains `targetUserId`, `role`, `action`, `createdAt`, and a stable `sequence` supplied by the repository from SQLite `rowid`.
 - Export `CONTROL_PANEL_CAPABILITIES`, `ControlPanelCapability`, and `ROLE_CAPABILITIES`; capability checks accept capabilities, not ad-hoc role-name comparisons.
 - Exclude `super_admin` from persisted effective-role grants. Bootstrap Super Admin is represented separately in the resolved access context.
+- Export `RoleManagementAuthority { isSuperAdmin: boolean; roles: Set<ControlPanelRole>; capabilities: Set<ControlPanelCapability> }` here so the role-management use case does not depend on the later route authorization module.
 
 - [ ] **Step 1: Write role replay tests** — cover grant, revoke, revoke-then-regrant, duplicate events, legacy `super_admin` event ignored, unknown role/action denied, and same-timestamp events ordered by sequence.
 - [ ] **Step 2: Run role tests** — `npx vitest run src/lib/server/control-panel/roles.test.ts`; expect failures because the module does not exist.
@@ -113,7 +114,7 @@ The current CMS migration already has append-only role/audit tables and the role
 **Interfaces:**
 - `listRoleEvents(database: D1Database, targetUserIds?: string[]): Promise<RoleEvent[]>` selects role events ordered by `created_at ASC, rowid ASC`, aliases `rowid AS sequence`, and validates every returned row.
 - `listRoleEventHistory(database: D1Database, targetUserId: string, limit: number): Promise<RoleEvent[]>` enforces a maximum of 100 rows and returns newest first.
-- `changeUserRole(input: { cmsDatabase: D1Database; authDatabase: D1Database; actor: ControlPanelActor; targetUserId: string; role: Exclude<ControlPanelRole, 'super_admin'>; action: 'grant' | 'revoke'; reason: string; requestId: string; actorAccess: ResolvedControlPanelAccess }): Promise<RoleChangeReceipt>`.
+- `changeUserRole(input: { cmsDatabase: D1Database; authDatabase: D1Database; actor: ControlPanelActor; targetUserId: string; role: Exclude<ControlPanelRole, 'super_admin'>; action: 'grant' | 'revoke'; reason: string; requestId: string; actorAccess: RoleManagementAuthority }): Promise<RoleChangeReceipt>`.
 - `RoleChangeReceipt` reports the request ID, role, action, target user ID, and whether the operation was newly applied or an idempotent replay.
 
 - [ ] **Step 1: Write repository tests** — event replay order includes rowid ties; malformed rows fail closed; query limits are bounded; history is scoped to one target.
@@ -160,12 +161,12 @@ The current CMS migration already has append-only role/audit tables and the role
 
 **Interfaces:**
 - All server loads and form actions resolve access from `locals`, `AUTH_DB`, `CURRICULUM_CMS_DB`, and the environment allowlist.
-- Draft list/view requires `curriculum.view`; create/edit/restore requires `curriculum.edit`.
+- Draft list/view requires `curriculum.view`; create/edit/restore requires `curriculum.edit`. Instructor Reviewers must see only drafts/revisions whose latest assignment event assigns that exact revision to their user ID; Auditors receive read-only access to the permitted editorial/audit history.
 - Actor metadata for CMS writes always comes from `ResolvedControlPanelAccess.actor`.
 
-- [ ] **Step 1: Add route/action tests** — Editor can create/edit/restore; Reviewer and Auditor can view only; Reviewer cannot edit; Release Manager cannot edit; ordinary signed-in users and unknown roles cannot access; direct form actions cannot bypass layout restrictions.
+- [ ] **Step 1: Add route/action tests** — Editor can create/edit/restore; Reviewer sees only revisions assigned to their user ID and cannot edit; Auditor can view permitted history but cannot mutate; Release Manager cannot edit; ordinary signed-in users and unknown roles cannot access; direct form actions cannot bypass layout restrictions.
 - [ ] **Step 2: Run focused tests** — run the new route tests and existing CMS domain/repository tests; confirm the new policy assertions fail before route changes.
-- [ ] **Step 3: Replace duplicated bootstrap-only context** — use shared access resolver and capability guards in every load/action; keep safe error responses and existing lesson validation/concurrency behavior.
+- [ ] **Step 3: Replace duplicated bootstrap-only context** — use shared access resolver and capability guards in every load/action; scope reviewer lists and revision detail to the latest matching `review_assigned` event for that revision; keep safe error responses and existing lesson validation/concurrency behavior.
 - [ ] **Step 4: Verify** — focused tests, `npm run check`, and `npm run lint`; expect pass.
 - [ ] **Step 5: Commit** — `git add src/routes/control/curriculum && git commit -m "feat(control): apply role capabilities to curriculum routes"`.
 
