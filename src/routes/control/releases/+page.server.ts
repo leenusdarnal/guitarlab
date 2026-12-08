@@ -11,6 +11,11 @@ import {
   createCurriculumCmsReleaseCandidate,
   listCurriculumCmsReleaseCandidates
 } from '../../../lib/server/curriculum-cms/release';
+import {
+  createCurriculumCmsGitHubProposal,
+  listCurriculumCmsPublications,
+  type GitHubAppPublicationConfig
+} from '../../../lib/server/curriculum-cms/publication';
 
 function requireReleaseValidation(access: Parameters<typeof requireCapability>[0]): void {
   try {
@@ -20,23 +25,31 @@ function requireReleaseValidation(access: Parameters<typeof requireCapability>[0
   }
 }
 
+interface ReleaseRouteEnvironment extends ControlPanelRuntimeEnvironment, GitHubAppPublicationConfig {}
+
 export const load: PageServerLoad = async (event) => {
   event.setHeaders({ 'Cache-Control': 'private, no-store' });
-  const { database, access } = await resolveControlPanelCmsContext(
-    event.locals,
-    env as unknown as ControlPanelRuntimeEnvironment
-  );
+  const runtime = env as unknown as ReleaseRouteEnvironment;
+  const { database, access } = await resolveControlPanelCmsContext(event.locals, runtime);
   requireReleaseValidation(access);
-  return { candidates: await listCurriculumCmsReleaseCandidates(database) };
+  const candidates = await listCurriculumCmsReleaseCandidates(database);
+  const publications = await listCurriculumCmsPublications(database, candidates.map((candidate) => candidate.id));
+  const candidatesWithPublication = candidates.map((candidate) => ({
+    ...candidate,
+    publication: publications.get(candidate.id) ?? null
+  }));
+  return {
+    candidates: candidatesWithPublication,
+    canPublish: access.capabilities.has(CONTROL_PANEL_CAPABILITIES.releasePublish),
+    githubPublishingConfigured: Boolean(runtime.GITHUB_APP_ID && runtime.GITHUB_APP_INSTALLATION_ID && runtime.GITHUB_APP_PRIVATE_KEY)
+  };
 };
 
 export const actions: Actions = {
   prepare: async (event) => {
     event.setHeaders({ 'Cache-Control': 'private, no-store' });
-    const { database, access } = await resolveControlPanelCmsContext(
-      event.locals,
-      env as unknown as ControlPanelRuntimeEnvironment
-    );
+    const runtime = env as unknown as ReleaseRouteEnvironment;
+    const { database, access } = await resolveControlPanelCmsContext(event.locals, runtime);
     requireReleaseValidation(access);
     const form = await event.request.formData();
     const summary = String(form.get('summary') ?? '').trim();
@@ -53,6 +66,41 @@ export const actions: Actions = {
     } catch (cause) {
       return fail(400, {
         message: cause instanceof Error ? cause.message : 'Could not prepare the curriculum release candidate.'
+      });
+    }
+  },
+  publish: async (event) => {
+    event.setHeaders({ 'Cache-Control': 'private, no-store' });
+    const runtime = env as unknown as ReleaseRouteEnvironment;
+    const { database, access } = await resolveControlPanelCmsContext(event.locals, runtime);
+    try {
+      requireCapability(access, CONTROL_PANEL_CAPABILITIES.releasePublish);
+    } catch {
+      error(404, 'Not found');
+    }
+    const form = await event.request.formData();
+    const candidateId = String(form.get('candidateId') ?? '').trim();
+    try {
+      const publication = await createCurriculumCmsGitHubProposal({
+        database,
+        actor: { userId: access.actor.userId, email: access.actor.email },
+        candidateId,
+        githubApp: {
+          appId: runtime.GITHUB_APP_ID,
+          installationId: runtime.GITHUB_APP_INSTALLATION_ID,
+          privateKey: runtime.GITHUB_APP_PRIVATE_KEY
+        }
+      });
+      return {
+        proposalCreated: true,
+        message: publication.status === 'pr_open'
+          ? 'Draft GitHub PR #' + publication.pullRequestNumber + ' is ready for repository review. It has not been merged or deployed.'
+          : 'GitHub PR #' + publication.pullRequestNumber + ' is closed; no new PR was created.',
+        publication
+      };
+    } catch (cause) {
+      return fail(400, {
+        message: cause instanceof Error ? cause.message : 'Could not create the GitHub release proposal.'
       });
     }
   }

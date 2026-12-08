@@ -1,4 +1,5 @@
 import year1OutlineSource from '../../../../content/curriculum/year-1.json';
+import year1DashboardIndexSource from '../../../../content/curriculum/year-1-dashboard-index.json';
 import year2OutlineSource from '../../../../content/curriculum/year-2.json';
 import year3OutlineSource from '../../../../content/curriculum/year-3-specialisations.json';
 import year1LessonsSource from '../../../../content/curriculum/year-1-lessons.json';
@@ -27,8 +28,9 @@ export interface ApprovedCurriculumRevision {
 }
 
 export interface CurriculumReleaseBundle {
-  schemaVersion: 1;
+  schemaVersion: 2;
   kind: 'guitarlab-curriculum-release-candidate';
+  baseContentSha256: string;
   baseReleaseId: string;
   candidateReleaseId: string;
   candidateVersion: string;
@@ -42,6 +44,7 @@ export interface BuiltCurriculumReleaseCandidate {
   candidateReleaseId: string;
   candidateVersion: string;
   contentSha256: string;
+  baseContentSha256: string;
   sourceRevisionIds: string[];
   validationAdvisories: string[];
   bundleJson: string;
@@ -151,6 +154,17 @@ export async function buildCurriculumCmsReleaseCandidate(
   ];
   const revisionIds = revisions.map((revision) => revision.revisionId);
   if (new Set(revisionIds).size !== revisionIds.length) throw new Error('The approved revision set contains duplicate revision IDs.');
+  const baseFiles: Record<string, unknown> = {
+    'content/curriculum/year-1-lessons.json': year1LessonsSource,
+    'content/curriculum/year-1-dashboard-index.json': year1DashboardIndexSource,
+    'content/curriculum/year-2-lessons.json': year2LessonsSource,
+    'content/curriculum/year-3-specialisation-lessons.json': year3LessonsSource,
+    'content/curriculum/release.json': releaseManifestSource,
+    'content/curriculum/skill-catalog.json': skillCatalogSource,
+    'content/curriculum/skill-assessment-profiles.json': skillAssessmentProfilesSource,
+    'content/curriculum/practice-taxonomy.json': practiceTaxonomySource
+  };
+  const baseSnapshot = await createCanonicalSnapshot(baseFiles);
 
   for (const revision of revisions) {
     if (revision.schemaVersion !== 1) throw new Error(`Revision ${revision.revisionId} uses an unsupported lesson schema version.`);
@@ -235,8 +249,9 @@ export async function buildCurriculumCmsReleaseCandidate(
     'content/curriculum/practice-taxonomy.json': JSON.stringify(practiceTaxonomy, null, 2) + newline
   };
   const bundle: CurriculumReleaseBundle = {
-    schemaVersion: 1,
+    schemaVersion: 2,
     kind: 'guitarlab-curriculum-release-candidate',
+    baseContentSha256: baseSnapshot.sha256,
     baseReleaseId,
     candidateReleaseId,
     candidateVersion,
@@ -250,6 +265,7 @@ export async function buildCurriculumCmsReleaseCandidate(
     candidateReleaseId,
     candidateVersion,
     contentSha256: canonical.sha256,
+    baseContentSha256: baseSnapshot.sha256,
     sourceRevisionIds: revisionIds,
     validationAdvisories: validation.qualityAdvisories,
     bundleJson: canonical.json

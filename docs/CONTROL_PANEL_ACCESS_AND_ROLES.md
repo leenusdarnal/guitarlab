@@ -21,7 +21,7 @@ The local/CI Wrangler configuration has the `CURRICULUM_CMS_DB` binding. The pro
 | Curriculum Admin | View/edit curriculum, manage permitted roles, assign qualified reviewers, validate and prepare immutable release candidates, inspect audit capability | Can manage Editor, Instructor Reviewer and Read-only Auditor only; cannot publish a Git release or deploy |
 | Editor | View, create, edit and restore curriculum drafts | Cannot manage roles, make review decisions or publish |
 | Instructor Reviewer | View assigned revisions and record approve/reject/changes-requested decisions | Must also pass instructor qualification and have an active assignment to that exact revision; cannot edit, self-assign or publish |
-| Release Manager | View curriculum and validate/prepare immutable release candidates; publication capability is reserved for the Git-backed follow-up | Cannot author or approve the content being released; no direct learner-facing publication is available yet |
+| Release Manager | View curriculum, validate/prepare immutable candidates and create draft GitHub PR proposals | Cannot author or approve included content; cannot merge the PR or deploy production |
 | Read-only Auditor | Read-only curriculum/revision visibility; admin-audit capability is defined | Dedicated audit history/search UI remains follow-on work; cannot edit, restore, manage roles or publish |
 
 Capabilities are evaluated on the server. Navigation visibility and disabled buttons are presentation only.
@@ -56,7 +56,7 @@ A CMS reviewer role is necessary but not sufficient:
 
 A later reassignment or review-state event closes the previous assignment. Reviewers cannot substitute a draft ID or current-head revision for the exact assigned revision. The reviewer queue and detail route are scoped to these active revision assignments.
 
-The CMS currently has the append-only workflow event contract and read-side assignment enforcement. A dedicated reviewer assignment UI and review-decision workflow are still follow-on work; do not assume that role assignment alone creates a review assignment.
+The CMS has a revision-scoped reviewer assignment UI and approve/reject/changes-requested workflow. A CMS reviewer role is still not sufficient by itself: the actor must be qualified and actively assigned to the exact immutable revision.
 
 ## Current implementation boundaries
 
@@ -70,12 +70,11 @@ Implemented in the current change:
 - Reviewer assignment/qualification enforcement for assigned revision visibility.
 - Private, non-cacheable Control Panel responses.
 
-Not yet implemented as complete workflows:
+Remaining follow-on work:
 
-- Reviewer assignment administration UI and review-decision UI.
-- Release validation/publication UI and Git-backed publication adapter.
 - Dedicated audit-log search/export UI.
 - Quality/coverage dashboard and settings UI.
+- Final publication metadata and post-merge release reconciliation; draft PR creation is implemented but merge and deployment remain separate human-controlled actions.
 
 The capability names for release, reviewer assignment and audit define the authorization boundary for those future routes; they do not imply those workflows are already available.
 
