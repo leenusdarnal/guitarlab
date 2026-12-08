@@ -11,6 +11,7 @@ const axeSource = await readFile(
   'utf8'
 );
 const port = Number(process.env.GUITARLAB_ACCESSIBILITY_PREVIEW_PORT ?? 8789);
+const inspectorPort = Number(process.env.GUITARLAB_PREVIEW_INSPECTOR_PORT ?? port + 1000);
 const origin = 'http://127.0.0.1:' + port;
 const themes = ['dark', 'light'];
 const browserEngine =
@@ -58,7 +59,7 @@ const wcagTags = [
 const blockingImpacts = new Set(['critical', 'serious']);
 const server = spawn(
   'npm',
-  ['run', 'preview', '--', '--ip', '127.0.0.1', '--port', String(port)],
+  ['run', 'preview', '--', '--ip', '127.0.0.1', '--port', String(port), '--inspector-port', String(inspectorPort)],
   { stdio: ['ignore', 'pipe', 'pipe'], detached: process.platform !== 'win32' }
 );
 
