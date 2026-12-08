@@ -37,7 +37,7 @@ Use a controlled Git-backed editorial workflow rather than creating a competing 
 - A published release is immutable and records the exact revision IDs/fingerprints included. Rollback is a new release referencing a prior approved content state, not destructive history rewriting.
 - The learner app continues to read the canonical released curriculum contract. The CMS must not silently serve draft content to learners.
 
-The implementation must define one explicit publication commit boundary and failure recovery. Partial writes must never expose a mixed curriculum release.
+The CMS-controlled Git boundary is creation of one draft pull request, not merge or deployment. The GitHub App adapter writes all candidate blobs into one Git tree, creates one commit against the verified current base, and creates a draft PR; it never updates `main` or merges. A guarded D1 publication state machine serializes retries, verifies any pre-existing candidate branch and records the attempt in the append-only audit log. The candidate pins a SHA-256 fingerprint of the complete canonical base file set, and publication fails closed if `main` has changed. GitHub CI and human review remain required before merge. The repository's guarded production deployment workflow remains a separate explicit action; production CMS provisioning and final publication metadata remain separately gated. Partial writes must never expose a mixed curriculum release.
 
 ## 4. Control Panel information architecture
 
@@ -54,6 +54,16 @@ The implementation must define one explicit publication commit boundary and fail
 | Settings | Versioned editorial policies, workflow configuration and safe operational settings |
 
 The navigation and visual system should make it unmistakably an administrative workspace while retaining GuitarLab's existing brand, Tailwind tokens, accessibility standards and responsive behavior. Do not build a parallel design system.
+
+### Git-backed release proposal boundary
+
+- The release candidate stores schema-version 2 metadata, including the canonical base-file fingerprint, immutable source revision IDs and the complete validated JSON file set.
+- GitHub App authentication uses a short-lived RS256 App JWT and a short-lived installation token. The App is installed only on `leenusdarnal/guitarlab` and receives Contents read/write plus Pull requests read/write permissions; no PAT or Better Auth account token is used.
+- The server rechecks that every source revision remains the current approved draft head, that its latest review event is an approval by its latest assigned reviewer, and that the publishing Release Manager is neither author nor approver.
+- The live `main` release ID and canonical base-file fingerprint must exactly match the candidate. Only the eight allowlisted curriculum JSON files can be written.
+- The adapter creates a deterministic candidate branch and one draft PR. It does not merge, set `publishedAt`, change production configuration or deploy. Existing branches are reused only after commit markers and every candidate file are verified.
+- A database lease prevents concurrent attempts; terminal publication state and the corresponding audit event are committed atomically. Failed attempts can be retried after the lease is released.
+- Required optional Worker secrets are `GITHUB_APP_ID`, `GITHUB_APP_INSTALLATION_ID` and `GITHUB_APP_PRIVATE_KEY` (PKCS#8 PEM). Their setup is documented in [GitHub App Release Publishing Setup](./GITHUB_APP_RELEASE_PUBLISHING_SETUP.md). No secret is committed or provisioned by this implementation.
 
 ## 5. Curriculum content model and editing rules
 

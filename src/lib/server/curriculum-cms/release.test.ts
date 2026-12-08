@@ -29,7 +29,9 @@ describe('curriculum CMS release candidate assembly', () => {
   it('builds a complete, validated candidate bundle from an approved canonical lesson revision', async () => {
     const built = await buildCurriculumCmsReleaseCandidate([await revision()], 'Prepare approved lesson updates');
     const bundle = JSON.parse(built.bundleJson) as {
+      schemaVersion: number;
       kind: string;
+      baseContentSha256: string;
       baseReleaseId: string;
       candidateReleaseId: string;
       candidateVersion: string;
@@ -39,7 +41,10 @@ describe('curriculum CMS release candidate assembly', () => {
     expect(built.baseReleaseId).toBe('curriculum-v1.0.7');
     expect(built.candidateVersion).toBe('1.0.8');
     expect(built.candidateReleaseId).toBe('curriculum-v1.0.8');
+    expect(bundle.schemaVersion).toBe(2);
     expect(bundle.kind).toBe('guitarlab-curriculum-release-candidate');
+    expect(bundle.baseContentSha256).toMatch(/^[a-f0-9]{64}$/);
+    expect(built.baseContentSha256).toBe(bundle.baseContentSha256);
     expect(bundle.sourceRevisionIds).toEqual(['revision-1']);
     const manifest = JSON.parse(bundle.files['content/curriculum/release.json']) as { publishedAt?: string };
     expect(manifest.publishedAt).toBeUndefined();

@@ -12,7 +12,7 @@ function expectFailure(sql,message) {
   if(r.status===0) throw new Error(message);
 }
 const objects=query("SELECT name FROM sqlite_master WHERE type IN ('table','trigger','index') AND name LIKE 'curriculum_cms_%'");
-for(const name of ['curriculum_cms_drafts','curriculum_cms_revisions','curriculum_cms_revisions_no_update','curriculum_cms_revisions_no_delete','curriculum_cms_role_events','curriculum_cms_role_events_no_update','curriculum_cms_role_events_no_delete','curriculum_cms_workflow_events','curriculum_cms_workflow_events_no_update','curriculum_cms_workflow_events_no_delete','curriculum_cms_audit_events','curriculum_cms_audit_events_no_update','curriculum_cms_audit_events_no_delete','curriculum_cms_release_candidates','curriculum_cms_release_candidates_no_update','curriculum_cms_release_candidates_no_delete']) {
+for(const name of ['curriculum_cms_drafts','curriculum_cms_revisions','curriculum_cms_revisions_no_update','curriculum_cms_revisions_no_delete','curriculum_cms_role_events','curriculum_cms_role_events_no_update','curriculum_cms_role_events_no_delete','curriculum_cms_workflow_events','curriculum_cms_workflow_events_no_update','curriculum_cms_workflow_events_no_delete','curriculum_cms_audit_events','curriculum_cms_audit_events_no_update','curriculum_cms_audit_events_no_delete','curriculum_cms_release_candidates','curriculum_cms_release_candidates_no_update','curriculum_cms_release_candidates_no_delete','curriculum_cms_publications','curriculum_cms_publications_transition_guard','curriculum_cms_publications_no_delete']) {
   if(!objects.includes(name)) throw new Error('Missing CMS database object: '+name);
 }
 query("INSERT INTO curriculum_cms_drafts (id,title,status,created_by_user_id,created_by_email_snapshot,created_at,updated_at) VALUES ('"+draft+"','Fixture','draft','admin','admin@example.com',10,10)");
@@ -37,4 +37,13 @@ query("INSERT INTO curriculum_cms_release_candidates (id,base_release_id,candida
 expectFailure("UPDATE curriculum_cms_release_candidates SET candidate_version='tampered' WHERE id='candidate-"+suffix+"'",'CMS release candidates are not immutable.');
 expectFailure("DELETE FROM curriculum_cms_release_candidates WHERE id='candidate-"+suffix+"'",'CMS release candidates can be deleted.');
 expectFailure("INSERT INTO curriculum_cms_role_events (id,target_user_id,target_email_snapshot,role,action,actor_user_id,actor_email_snapshot,reason,created_at) VALUES ('bad-role','u','u@example.com','owner','grant','admin','admin@example.com','invalid',1)",'CMS accepted an unknown role.');
-console.log('Curriculum CMS D1 migration checks passed: immutable revisions, append-only role/workflow/audit events, immutable release candidates, and unique role request IDs verified.');
+const publication='publication-'+suffix;
+query("INSERT INTO curriculum_cms_release_candidates (id,base_release_id,candidate_release_id,candidate_version,content_sha256,source_revision_ids_json,bundle_gzip,actor_user_id,actor_email_snapshot,created_at) VALUES ('"+publication+"','curriculum-v1.0.7','curriculum-v1.0.8','1.0.8','"+"c".repeat(64)+"','[]',X'1F8B','admin','admin@example.com',30)");
+query("INSERT INTO curriculum_cms_publications (candidate_id,status,branch_name,lease_token,lease_expires_at,actor_user_id,actor_email_snapshot,created_at,updated_at) VALUES ('"+publication+"','preparing','curriculum/cms-"+publication+"','lease-1',9999999999999,'admin','admin@example.com',31,31)");
+query("UPDATE curriculum_cms_publications SET status='pr_open',lease_token=NULL,lease_expires_at=NULL,base_commit_sha='abc',commit_sha='def',pull_request_number=1,pull_request_url='https://github.com/leenusdarnal/guitarlab/pull/1',updated_at=32 WHERE candidate_id='"+publication+"'");
+const publicationState=query("SELECT status FROM curriculum_cms_publications WHERE candidate_id='"+publication+"'");
+if(!publicationState.includes('pr_open')) throw new Error('CMS publication state did not record the valid leased transition.');
+expectFailure("UPDATE curriculum_cms_publications SET status='failed',error_message='tampered',updated_at=10000000000001 WHERE candidate_id='"+publication+"'","CMS publication state accepted an invalid terminal transition.");
+expectFailure("DELETE FROM curriculum_cms_publications WHERE candidate_id='"+publication+"'","CMS publication history can be deleted.");
+
+console.log('Curriculum CMS D1 migration checks passed: immutable revisions, append-only role/workflow/audit events, immutable release candidates, unique role request IDs, and guarded publication state verified.');
