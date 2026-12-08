@@ -224,27 +224,67 @@ jobs:
           set -o pipefail
           npm run test:auth-browser 2>&1 | tee "$RUNNER_TEMP/auth-browser-acceptance.log"
 
-      - name: Browser acceptance tests
+      - name: Parallel browser acceptance tests
         if: ${{ !cancelled() && steps.production-build.outcome == 'success' && steps.install-dependencies.outcome == 'success' }}
-        run: npm run test:browser
+        shell: bash
+        run: |
+          set -euo pipefail
+          overall_status=0
+          browser_started=$SECONDS
 
-      - name: Music tools browser acceptance tests
-        if: ${{ !cancelled() && steps.production-build.outcome == 'success' && steps.install-dependencies.outcome == 'success' }}
-        run: npm run test:music-tools-browser
+          run_parallel_pair() {
+            local first_name="$1"
+            local first_env="$2"
+            local first_script="$3"
+            local second_name="$4"
+            local second_env="$5"
+            local second_script="$6"
+            local first_log="$RUNNER_TEMP/${first_name}.log"
+            local second_log="$RUNNER_TEMP/${second_name}.log"
+            local started=$SECONDS
+            local first_status=0
+            local second_status=0
 
-      - name: Accessibility browser acceptance tests
-        if: ${{ !cancelled() && steps.production-build.outcome == 'success' && steps.install-dependencies.outcome == 'success' }}
-        run: npm run test:accessibility
+            echo "Running ${first_name} and ${second_name} in parallel."
+            env "$first_env" npm run "$first_script" > "$first_log" 2>&1 &
+            local first_pid=$!
+            env "$second_env" npm run "$second_script" > "$second_log" 2>&1 &
+            local second_pid=$!
 
-      - name: Curriculum browser acceptance tests
-        if: ${{ !cancelled() && steps.production-build.outcome == 'success' && steps.install-dependencies.outcome == 'success' }}
-        run: npm run test:curriculum-browser
+            wait "$first_pid" || first_status=$?
+            wait "$second_pid" || second_status=$?
 
-      - name: WebKit accessibility and responsive acceptance
-        if: ${{ !cancelled() && steps.production-build.outcome == 'success' && steps.install-dependencies.outcome == 'success' }}
-        env:
-          GUITARLAB_BROWSER_ENGINE: webkit
-        run: npm run test:accessibility
+            echo "::group::${first_name} output"
+            cat "$first_log"
+            echo "::endgroup::"
+            echo "::group::${second_name} output"
+            cat "$second_log"
+            echo "::endgroup::"
+            echo "${first_name}: exit=${first_status}; ${second_name}: exit=${second_status}; elapsed=$((SECONDS - started))s"
+
+            if [ "$first_status" -ne 0 ] || [ "$second_status" -ne 0 ]; then
+              overall_status=1
+            fi
+          }
+
+          run_parallel_pair browser GUITARLAB_PREVIEW_PORT=8787 test:browser curriculum GUITARLAB_PREVIEW_PORT=8786 test:curriculum-browser
+          run_parallel_pair music-tools GUITARLAB_MUSIC_TOOLS_PREVIEW_PORT=8788 test:music-tools-browser accessibility-chromium GUITARLAB_ACCESSIBILITY_PREVIEW_PORT=8789 test:accessibility
+
+          webkit_log="$RUNNER_TEMP/accessibility-webkit.log"
+          webkit_started=$SECONDS
+          webkit_status=0
+          echo "Running WebKit accessibility and responsive acceptance."
+          env GUITARLAB_ACCESSIBILITY_PREVIEW_PORT=8790 GUITARLAB_BROWSER_ENGINE=webkit npm run test:accessibility > "$webkit_log" 2>&1 || webkit_status=$?
+          echo "::group::WebKit accessibility and responsive acceptance output"
+          cat "$webkit_log"
+          echo "::endgroup::"
+          echo "accessibility-webkit: exit=${webkit_status}; elapsed=$((SECONDS - webkit_started))s"
+          if [ "$webkit_status" -ne 0 ]; then
+            overall_status=1
+          fi
+
+          echo "Browser acceptance suites elapsed: $((SECONDS - browser_started))s"
+          exit "$overall_status"
 
       # Authentication acceptance emits redacted diagnostics (the test script
       # scrubs generated emails, credentials, cookies and one-time tokens).
