@@ -225,7 +225,8 @@ export async function changeUserRole(input: RoleChangeInput): Promise<RoleChange
     input.cmsDatabase.prepare(
       'INSERT OR IGNORE INTO curriculum_cms_role_events ' +
       '(id, target_user_id, target_email_snapshot, role, action, actor_user_id, actor_email_snapshot, reason, created_at, request_id) ' +
-      'VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
+      'SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?, ? ' +
+      "WHERE NOT EXISTS (SELECT 1 FROM curriculum_cms_audit_events WHERE json_extract(metadata_json, '$.requestId') = ?)"
     ).bind(
       roleEventId,
       request.targetUserId,
@@ -236,6 +237,7 @@ export async function changeUserRole(input: RoleChangeInput): Promise<RoleChange
       request.actor.email,
       request.reason,
       createdAt,
+      request.requestId,
       request.requestId
     ),
     input.cmsDatabase.prepare(
