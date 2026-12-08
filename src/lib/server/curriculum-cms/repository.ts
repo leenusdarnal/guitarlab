@@ -156,7 +156,7 @@ export async function transitionCurriculumCmsDraftWorkflow(
       SELECT ?,d.id,?,?,NULL,?,?,?,? FROM curriculum_cms_drafts d
       WHERE d.id=? AND d.status=? AND d.current_revision_id=?
         AND EXISTS (SELECT 1 FROM curriculum_cms_revisions r WHERE r.id=? AND r.draft_id=d.id)`)
-      .bind(eventId, draftId, revisionId, input.transition, actor.userId, actor.email, reason, now,
+      .bind(eventId, revisionId, input.transition, actor.userId, actor.email, reason, now,
         draftId, previousStatus, revisionId, revisionId),
     input.database.prepare(`UPDATE curriculum_cms_drafts SET status=?,updated_at=?
       WHERE id=? AND status=? AND current_revision_id=?
