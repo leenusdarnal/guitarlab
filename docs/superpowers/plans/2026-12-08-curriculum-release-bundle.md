@@ -26,6 +26,19 @@
 - Do not provision/bind/migrate the production CMS database, change secrets, or deploy. Local/CI migrations and tests only.
 - Do not change published curriculum or perform the separate curriculum audit under this plan.
 
+## Task 1 Read-only discovery record (main baseline `3edcfa4e085e6bcdd5fd85fd69e8a5f77658788e`)
+
+- Canonical lesson datasets are exactly `content/curriculum/year-1-lessons.json` (52 lessons), `year-2-lessons.json` (52) and `year-3-specialisation-lessons.json` (48). A read-only scan found 152 lesson IDs and 152 unique IDs across all three datasets. Each lesson contains stable `id`, `curriculumId`, `curriculumWeekId`, `week` and `route` fields. Target resolution can therefore scan the three allowlisted datasets and must require exactly one ID match; no client path is needed.
+- Current canonical curriculum JSON files relevant to validation total approximately 2,156,063 bytes (about 2.06 MiB): the three lesson datasets are approximately 1.996 MB, with outlines, Year 1 dashboard index, skill catalogue, skill-assessment profiles, taxonomy and release manifest making up the remainder.
+- `scripts/validate-curriculum.mjs` and `scripts/validate-practice-taxonomy.mjs` are Node CLI scripts with top-level filesystem reads and local validation closures; neither currently exports a pure validator API. The first checks all 152 lessons, outlines, skill references, release linkage, assessment profiles and the generated Year 1 dashboard index. The second checks current/historical exercise taxonomy references and exact source-evidence excerpts. Shared extraction is possible but must preserve the full existing rule set and CLI behavior.
+- The existing lesson JSON Schema is imported by `src/lib/server/curriculum-cms/domain.ts`; `validateLessonDraft` is already Worker-compatible and can validate an individual CMS lesson snapshot.
+- The CMS migration location is `drizzle/curriculum-cms-migrations/`; the instructor review database is separately migrated under `drizzle/instructor-review-migrations/`. Local CMS tests run through `npm run db:curriculum-cms:setup:local` / `npm run db:curriculum-cms:test:local`. Production `wrangler.production.jsonc` still binds only `AUTH_DB`, not `CURRICULUM_CMS_DB`.
+- Critical discovery: `curriculum_cms_workflow_events` already defines append-only event types (`submitted`, `review_assigned`, `changes_requested`, `approved`, `rejected`, `withdrawn`), but the current CMS server directory contains only draft/revision/audit repositories and a reviewer-assignment reader. The Control Panel pages have no submit, assignment-write or decision actions/forms. The existing separate `INSTRUCTOR_REVIEW_DB` events are keyed to a published `curriculum_release_id`, canonical `lesson_id` and lesson content hash; they cannot approve an unpublished CMS revision. Therefore Task 4 has been added to implement the missing workflow on the existing CMS event table before release eligibility. Do not treat an instructor-review event for published content as approval of a CMS draft.
+- Release metadata has dependency edges: `skill-catalog.json`, `skill-assessment-profiles.json` and `practice-taxonomy.json` reference the active release; the Year 1 dashboard index must be regenerated when Year 1 lesson content changes. The practice-taxonomy validator requires current `sourceEvidence` to remain an exact excerpt from the authored exercise. Candidate composition may update mechanical release references and the derived dashboard index, but must fail with an actionable issue when a lesson edit requires a taxonomy evidence change that is not represented in an explicitly authored, reviewed source.
+- In-memory memory headroom looks plausible for a bounded bundle (current curriculum JSON is about 2.06 MiB), but CPU time and peak allocation have not been measured in a Worker runtime. Task 7 must benchmark the maximum supported candidate under the actual configured Worker limits; do not ship an unbounded full-validation/archive path based only on file sizes.
+- The current CMS reviewer helper treats an assignment as active only while the latest workflow event is `review_assigned`; after a decision, the event log must be replayed to prove the preceding assignment that authorized that decision. Tests must cover same-timestamp ordering via `rowid`.
+- Repository state check: main push CI run #2252 completed successfully; docs-only PR #262 CI run #2253 completed successfully and PR #262 remains open at this discovery point.
+
 ## Review Focus
 
 - Malformed or tampered CMS snapshots and SHA-256 mismatch — test that preparation fails closed and writes no prepared candidate.
@@ -44,7 +57,9 @@ Final exact migration and route paths must follow the repository's existing conv
 - `src/lib/server/curriculum-release-bundle/candidate.ts`: pure candidate composition, manifest construction and deterministic serialization.
 - `src/lib/server/curriculum-release-bundle/zip.ts`: bounded deterministic ZIP writer/reader integrity helpers; no filesystem access.
 - `src/lib/server/curriculum-release-bundle/repository.ts`: D1 candidate/event persistence, idempotency, bounded reads and lifecycle replay.
+- `src/lib/server/curriculum-release-bundle/workflow-repository.ts`: append-only submission, assignment and review-decision transitions over the existing `curriculum_cms_workflow_events` table, with audit/idempotency support.
 - `src/lib/server/curriculum-release-bundle/authorization.ts`: release-specific eligibility checks composed from existing Control Panel authorization and CMS workflow evidence.
+- `src/routes/control/curriculum/[draftId]/+page.server.ts` and `+page.svelte`: add explicit submit, assign-reviewer and assigned-review decision actions/forms using existing CMS workflow storage.
 - `src/routes/control/curriculum/releases/+page.server.ts` and `+page.svelte`: Release Manager candidate preparation/list/download UI, only if consistent with route conventions found in Task 1.
 - Existing curriculum validator modules/scripts: extract shared pure checks so Node CI and Worker preflight execute the same substantive rules.
 - Existing CMS migration directory: candidate event/idempotency schema, additive only.
@@ -106,7 +121,33 @@ Final exact migration and route paths must follow the repository's existing conv
 - [ ] Implement the explicit allowlisted mapping and pure candidate composition; reject attempts to write arbitrary paths or fields outside the supported lesson/release contract.
 - [ ] Run focused tests and shared curriculum validation against composed candidate fixtures; commit.
 
-## Task 4: Qualified review evidence and separation-of-duties gate
+## Task 4: Complete the existing CMS review workflow
+
+**Files:**
+- Create: `src/lib/server/curriculum-cms/workflow-repository.ts` and focused tests.
+- Modify: `src/routes/control/curriculum/+page.server.ts`, `src/routes/control/curriculum/+page.svelte`, `src/routes/control/curriculum/[draftId]/+page.server.ts`, `src/routes/control/curriculum/[draftId]/+page.svelte`.
+- Add an additive migration under `drizzle/curriculum-cms-migrations/` only if the tests prove a workflow idempotency field/index is required.
+
+**Interfaces:**
+- Consumes: existing role/capability resolution, CMS draft/revision repository, `curriculum_cms_workflow_events` schema and reviewer qualification.
+- Produces: tested server-only transitions for `submitted`, `review_assigned`, `approved`, `changes_requested`, `rejected` and `withdrawn`; all events bind an exact immutable revision ID.
+- Add repository functions with explicit input/output types for submit, assign, decide, latest revision state and review-history reads. Use database sequence/rowid as the deterministic tie-breaker when timestamps match.
+- Submission and decision actors are always resolved from verified session/role state. Reviewer qualification requires both the existing `instructor_reviewer` role and the verified instructor allowlist; reviewer decisions additionally require the latest applicable assignment for that exact revision.
+- A reviewer must not approve their own authored revision. Candidate eligibility later rechecks the exact revision, latest decision, reviewer qualification and current role so revoked authority cannot be used for release.
+
+- [ ] Write tests for legal and illegal workflow transitions, stale/non-head revisions, duplicate submissions, duplicate assignments, reassignment, decision after reassignment, and decisions after withdrawal/rejection.
+- [ ] Write tests proving only Curriculum Admin/Super Admin with `review.assign` can assign a qualified existing reviewer; never accept reviewer identity or email from form data.
+- [ ] Write tests proving only a qualified Instructor Reviewer with exact active assignment can approve/request changes/reject; editors, release managers, auditors and unassigned reviewers are denied on direct requests.
+- [ ] Write tests preventing self-review and proving a decision is bound to the exact immutable revision fingerprint and author.
+- [ ] Run the focused tests and confirm each new behavior fails for the expected reason before implementation.
+- [ ] Implement append-only event writes and required audit writes atomically where supported; add request-id uniqueness only if needed to make retries safe. Never mutate or delete historical workflow events.
+- [ ] Add minimal submit/assign/review forms to the existing draft and reviewer views. Keep reviewer visibility scoped to the assigned revision and preserve private/no-store headers.
+- [ ] Verify a decision ends the active assignment queue while retaining enough prior event history to prove which assigned reviewer made the decision.
+- [ ] Run focused tests, local CMS migration tests and the full existing suite; commit.
+
+**Expected:** a real CMS workflow can submit a revision, assign a qualified reviewer, and record an exact-revision approval or rejection. No release candidate can be prepared until this workflow has produced valid evidence.
+
+## Task 5: Qualified review evidence and separation-of-duties gate
 
 **Files:**
 - Create: `src/lib/server/curriculum-release-bundle/authorization.ts`
@@ -124,7 +165,7 @@ Final exact migration and route paths must follow the repository's existing conv
 - [ ] Re-read all source revisions and workflow evidence server-side at preparation and download; ignore client-supplied role, status, actor, author, timestamp and content.
 - [ ] Run focused tests; commit.
 
-## Task 5: Candidate persistence, append-only lifecycle and idempotency
+## Task 6: Candidate persistence, append-only lifecycle and idempotency
 
 **Files:**
 - Create: additive migration in the confirmed existing CMS migration directory.
@@ -132,7 +173,7 @@ Final exact migration and route paths must follow the repository's existing conv
 - Test: repository tests using the existing local D1 test harness.
 
 **Interfaces:**
-- Consumes: Task 4 eligible revision snapshots and Task 3 candidate manifest.
+- Consumes: Task 5 eligible revision snapshots and Task 3 candidate manifest.
 - Produces: `createReleaseCandidate(input: CreateReleaseCandidateInput): Promise<ReleaseCandidate>`, `appendReleaseCandidateEvent(input: AppendReleaseCandidateEventInput): Promise<void>`, `getReleaseCandidate(id: string): Promise<ReleaseCandidate | null>`, `listReleaseCandidates(limit: number): Promise<ReleaseCandidateSummary[]>`, `getLatestCandidateState(id: string): Promise<ReleaseCandidateState>`.
 - `CreateReleaseCandidateInput` contains idempotency key, actor snapshot, base release ID/hash map, proposed release ID, exact eligible revision references/fingerprints, manifest JSON and bundle hash. `ReleaseCandidate` contains candidate ID, creation timestamp, immutable input references, manifest and current derived state. `AppendReleaseCandidateEventInput` contains candidate ID, one allowed event type, actor snapshot, timestamp and bounded metadata; never accepts arbitrary client metadata.
 - Candidate creation and its initial `prepared` event must be atomic; events are immutable and ordered by database sequence, not timestamp alone.
@@ -144,7 +185,7 @@ Final exact migration and route paths must follow the repository's existing conv
 - [ ] Test prepared, downloaded, stale, rejected and withdrawn states; permit `merged` only for a separately verified reconciliation input, not a user-entered claim or download.
 - [ ] Run the established local CMS migration and database tests; commit. Do not apply any remote/production migration.
 
-## Task 6: Safe deterministic ZIP generation
+## Task 7: Safe deterministic ZIP generation
 
 **Files:**
 - Create: `src/lib/server/curriculum-release-bundle/zip.ts`
@@ -161,7 +202,7 @@ Final exact migration and route paths must follow the repository's existing conv
 - [ ] Implement a small dependency-free ZIP writer only if Task 1 confirms it is safe within Worker limits; otherwise stop for owner-approved design revision.
 - [ ] Verify output with an independent ZIP parser in tests and confirm no partial artifact is returned on error; commit.
 
-## Task 7: Release candidate server routes and Control Panel UI
+## Task 8: Release candidate server routes and Control Panel UI
 
 **Files:**
 - Create: confirmed release-candidate route `+page.server.ts` and `+page.svelte`.
@@ -179,7 +220,7 @@ Final exact migration and route paths must follow the repository's existing conv
 - [ ] Implement ZIP download with safe content disposition, private/no-store headers and no service-worker caching; record download event without changing draft/review/published state.
 - [ ] Extend browser acceptance to cover the authorized happy path and direct-request denials; commit.
 
-## Task 8: End-to-end acceptance, documentation and CI
+## Task 9: End-to-end acceptance, documentation and CI
 
 **Files:**
 - Modify: relevant curriculum CMS browser acceptance and CI scripts only where needed.
@@ -198,7 +239,7 @@ Final exact migration and route paths must follow the repository's existing conv
 - [ ] Inspect the generated PR diff and confirm there are no GitHub credentials, repository mutation calls, new services, production bindings, production migrations, deployment changes or published curriculum modifications.
 - [ ] Commit documentation and tests; open a normal implementation PR for review. Do not merge unless the owner authorizes it under the project's merge instruction and all required CI passes.
 
-## Task 9: Release candidate reconciliation — explicitly out of scope
+## Task 10: Release candidate reconciliation — explicitly out of scope
 
 A candidate may not be marked `merged` based only on a pasted PR URL, user assertion, branch name or download event. The approved design requires verified reconciliation with the merged Git release, but no GitHub credentials or repository mutation may be added. The implementation must leave candidates unpublished unless a separately approved, trustworthy reconciliation mechanism is designed. Do not implement reconciliation as an undocumented shortcut in this plan.
 
