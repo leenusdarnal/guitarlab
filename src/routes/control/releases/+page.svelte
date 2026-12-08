@@ -17,7 +17,7 @@
   <p class="boundary"><strong>Controlled Git hand-off.</strong> Candidate preparation validates and freezes the content. A Release Manager can create a draft GitHub PR after the server rechecks approvals and the current main-branch base. The PR is never merged or deployed automatically. After a human merge, a Release Manager can verify the merge commit against the exact candidate; this records verification only and does not deploy.</p>
 
   {#if form?.message}
-    <p class:success={form && (('saved' in form && form.saved) || ('proposalCreated' in form && form.proposalCreated) || ('reconciled' in form && form.reconciled))} class="notice" role={form && (('saved' in form && form.saved) || ('proposalCreated' in form && form.proposalCreated)) ? 'status' : 'alert'}>{form.message}</p>
+    <p class:success={form && (('saved' in form && form.saved) || ('proposalCreated' in form && form.proposalCreated) || ('reconciled' in form && form.reconciled))} class="notice" role={form && (('saved' in form && form.saved) || ('proposalCreated' in form && form.proposalCreated) || ('reconciled' in form && form.reconciled)) ? 'status' : 'alert'}>{form.message}</p>
   {/if}
 
   <div class="prepare-panel">
@@ -46,7 +46,7 @@
             <small>Base {candidate.baseReleaseId} · {candidate.sourceRevisionIds.length} approved revision(s) · {new Date(candidate.createdAt).toLocaleString()}</small>
             <small>Prepared by {candidate.createdByEmail} · SHA-256 {candidate.contentSha256}</small>
             {#if candidate.publication}
-              <small>GitHub hand-off: {candidate.publication.status}{#if candidate.publication.pullRequestNumber} · PR #{candidate.publication.pullRequestNumber}{/if}</small>
+              <small>GitHub hand-off: {candidate.publication.verification ? 'merged_verified' : candidate.publication.status}{#if candidate.publication.pullRequestNumber} · PR #{candidate.publication.pullRequestNumber}{/if}</small>
               {#if candidate.publication.verification}
                 <small class="verified">Merged and verified · {candidate.publication.verification.mergeCommitSha} · {new Date(candidate.publication.verification.verifiedAt).toLocaleString()}</small>
               {/if}
