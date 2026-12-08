@@ -13,6 +13,7 @@ export interface CurriculumCmsRevision {
   content: unknown; contentSha256: string; schemaVersion: number; changeSummary: string;
   authorUserId: string; authorEmailSnapshot: string; createdAt: number;
 }
+export type CurriculumCmsRevisionSummary = Omit<CurriculumCmsRevision, 'content'>;
 export interface CurriculumCmsDraft {
   id: string; title: string; status: string; currentRevisionId: string;
   updatedAt: number; currentRevision: CurriculumCmsRevision | null;
@@ -106,11 +107,25 @@ export async function getCurriculumCmsRevision(database: D1Database, revisionId:
   const row = await database.prepare(`${revisionSelect} WHERE id=? LIMIT 1`).bind(revisionId).first<Record<string,unknown>>();
   return row ? mapRevision(row) : null;
 }
-export async function listCurriculumCmsDraftRevisions(database: D1Database,draftId: string,limit=50): Promise<CurriculumCmsRevision[]> {
+const revisionSummarySelect = `SELECT id, draft_id AS draftId, parent_revision_id AS parentRevisionId,
+  revision_number AS revisionNumber, content_sha256 AS contentSha256,
+  schema_version AS schemaVersion, change_summary AS changeSummary, author_user_id AS authorUserId,
+  author_email_snapshot AS authorEmailSnapshot, created_at AS createdAt FROM curriculum_cms_revisions`;
+function mapRevisionSummary(row: Record<string, unknown>): CurriculumCmsRevisionSummary {
+  return {
+    id: String(row.id), draftId: String(row.draftId),
+    parentRevisionId: row.parentRevisionId === null ? null : String(row.parentRevisionId),
+    revisionNumber: Number(row.revisionNumber), contentSha256: String(row.contentSha256),
+    schemaVersion: Number(row.schemaVersion), changeSummary: String(row.changeSummary),
+    authorUserId: String(row.authorUserId), authorEmailSnapshot: String(row.authorEmailSnapshot),
+    createdAt: Number(row.createdAt)
+  };
+}
+export async function listCurriculumCmsDraftRevisions(database: D1Database,draftId: string,limit=50): Promise<CurriculumCmsRevisionSummary[]> {
   if (!Number.isSafeInteger(limit) || limit<1 || limit>100) throw new TypeError('Revision history limit must be between 1 and 100.');
-  const result = await database.prepare(`${revisionSelect} WHERE draft_id=? ORDER BY revision_number DESC LIMIT ?`)
+  const result = await database.prepare(`${revisionSummarySelect} WHERE draft_id=? ORDER BY revision_number DESC LIMIT ?`)
     .bind(draftId,limit).all<Record<string,unknown>>();
-  return (result.results ?? []).map(mapRevision);
+  return (result.results ?? []).map(mapRevisionSummary);
 }
 export async function getCurriculumCmsDraft(database: D1Database,draftId: string): Promise<CurriculumCmsDraft | null> {
   const row=await database.prepare(`SELECT id,title,status,current_revision_id AS currentRevisionId,updated_at AS updatedAt
