@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  assertMergedPullRequestIdentity,
   createGitHubAppJwt,
   validateGitHubAppPublicationConfig
 } from './publication';
@@ -80,5 +81,32 @@ describe('GitHub App release proposal authentication', () => {
       new TextEncoder().encode(parts[0] + '.' + parts[1])
     );
     expect(valid).toBe(true);
+  });
+});
+
+describe('GitHub release merge reconciliation', () => {
+  const expected = {
+    pullRequestNumber: 42, branchName: 'curriculum/cms-candidate-1',
+    commitSha: 'a'.repeat(40), candidateId: 'candidate-1', contentSha256: 'b'.repeat(64)
+  };
+  const mergedPull = {
+    number: 42, html_url: 'https://github.com/leenusdarnal/guitarlab/pull/42',
+    state: 'closed' as const, merged: true, merged_at: '2026-12-08T18:35:40Z',
+    merge_commit_sha: 'c'.repeat(40), draft: false,
+    body: 'Candidate: `candidate-1`\nCandidate SHA-256: `' + 'b'.repeat(64) + '`',
+    head: { ref: 'curriculum/cms-candidate-1', sha: 'a'.repeat(40) }, base: { ref: 'main' }
+  };
+  it('accepts only the exact merged candidate PR identity', () => {
+    expect(assertMergedPullRequestIdentity(mergedPull, expected)).toEqual({
+      mergeCommitSha: 'c'.repeat(40), mergedAt: '2026-12-08T18:35:40Z'
+    });
+  });
+  it('rejects closed but unmerged proposals', () => {
+    expect(() => assertMergedPullRequestIdentity({ ...mergedPull, merged: false, merged_at: null, merge_commit_sha: null }, expected)).toThrow(/has not been merged/i);
+  });
+  it('rejects a different candidate commit, base or fingerprint', () => {
+    expect(() => assertMergedPullRequestIdentity({ ...mergedPull, head: { ...mergedPull.head, sha: 'd'.repeat(40) } }, expected)).toThrow(/exact candidate commit/i);
+    expect(() => assertMergedPullRequestIdentity({ ...mergedPull, base: { ref: 'release' } }, expected)).toThrow(/base, candidate branch/i);
+    expect(() => assertMergedPullRequestIdentity({ ...mergedPull, body: 'Candidate: `candidate-1`' }, expected)).toThrow(/immutable candidate identity/i);
   });
 });
