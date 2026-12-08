@@ -38,7 +38,8 @@ export const handle: Handle = async ({ event, resolve }) => {
   for (const cookie of refreshedSessionCookies) {
     headers.append('Set-Cookie', cookie);
   }
-  // The administrative workspace is private even before authentication.\n  const privatePath =
+  // The administrative workspace is private even before authentication.
+  const privatePath =
     /^\/(?:api|account|control|instructor|login|register|signup|verify|password-reset)(?:\/|$)/.test(
       event.url.pathname
     );

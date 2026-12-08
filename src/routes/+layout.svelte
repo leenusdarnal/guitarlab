@@ -34,7 +34,8 @@
     currentPath.startsWith('/onboarding') || currentPath.startsWith('/settings') ? 'preferences' :
     'today'
   );
-  let isControlPanel = $derived(currentPath.startsWith('/control'));\n  let showPrimaryNavigation = $derived(currentPath !== '/onboarding' && !isControlPanel);
+  let isControlPanel = $derived(currentPath.startsWith('/control'));
+  let showPrimaryNavigation = $derived(currentPath !== '/onboarding' && !isControlPanel);
 
 
   function accountInitials(name: string): string {
@@ -223,7 +224,7 @@
 
 <slot />
 
-{#if currentPath !== '/onboarding'}
+{#if currentPath !== '/onboarding' && !isControlPanel}
   <MobileTabBar />
 {/if}
 

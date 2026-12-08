@@ -65,7 +65,7 @@
   </div>
 
   <div class="foundation-grid">
-    {#each foundations as item}
+    {#each foundations as item (item.title)}
       <article class="foundation-card">
         <div class="card-heading">
           <h3>{item.title}</h3>
