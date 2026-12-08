@@ -57,7 +57,7 @@ When configured, the Worker:
 6. Writes the allowlisted files into one Git tree and one commit on a deterministic candidate branch.
 7. Creates a draft pull request and records the result in the CMS publication state and append-only audit log.
 
-The adapter never merges a pull request, writes to `main`, sets a publication timestamp, changes the production Worker, or deploys learner-facing content. GitHub CI and human review are required before merge. Production deployment remains the existing guarded manual workflow.
+The adapter never merges a pull request, writes to `main`, sets a publication timestamp, changes the production Worker, or deploys learner-facing content. GitHub CI and human review are required before merge. After a human merge, an authorized Release Manager can reconcile the proposal: the adapter checks the PR merge identity, exact candidate branch/head commit, reachability from current `main`, and all eight canonical curriculum JSON files at the merge commit. It records an append-only verification and audit event only when every check passes. This does not stamp `publishedAt` or deploy. Production deployment remains the existing guarded manual workflow.
 
 ## 5. Recovery
 
