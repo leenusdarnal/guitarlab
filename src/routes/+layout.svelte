@@ -34,7 +34,7 @@
     currentPath.startsWith('/onboarding') || currentPath.startsWith('/settings') ? 'preferences' :
     'today'
   );
-  let showPrimaryNavigation = $derived(currentPath !== '/onboarding');
+  let isControlPanel = $derived(currentPath.startsWith('/control'));\n  let showPrimaryNavigation = $derived(currentPath !== '/onboarding' && !isControlPanel);
 
 
   function accountInitials(name: string): string {

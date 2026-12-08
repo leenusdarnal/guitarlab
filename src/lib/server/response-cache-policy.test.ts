@@ -40,6 +40,21 @@ describe('private response cache policy', () => {
     expect(headers.get('Cache-Control')).toBe('private, no-store');
   });
 
+  it('marks unauthenticated Control Panel routes private and non-cacheable', () => {
+    const headers = new Headers({
+      'Cache-Control': 'public, max-age=3600',
+      'X-GuitarLab-Cache': 'public'
+    });
+
+    applyPrivateResponseCachePolicy(headers, {
+      authenticated: false,
+      privatePath: true
+    });
+
+    expect(headers.get('Cache-Control')).toBe('private, no-store');
+    expect(headers.has('X-GuitarLab-Cache')).toBe(false);
+  });
+
   it('leaves an ordinary public response cache policy unchanged', () => {
     const headers = new Headers({ 'Cache-Control': 'public, max-age=3600' });
 

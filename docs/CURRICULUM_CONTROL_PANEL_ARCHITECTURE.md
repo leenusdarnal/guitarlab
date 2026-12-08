@@ -1,6 +1,6 @@
 # GuitarLab Curriculum Control Panel Architecture
 
-**Status:** Architecture direction accepted; implementation not started  
+**Status:** Architecture accepted; protected Control Panel shell in implementation  
 **Scope:** In-application curriculum administration and editorial lifecycle  
 **Runtime:** Existing GuitarLab SvelteKit application and existing Cloudflare Worker
 
