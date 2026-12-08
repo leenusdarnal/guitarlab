@@ -20,13 +20,13 @@ describe('Control Panel capability matrix', () => {
     ];
 
     for (const role of roles) {
-      expect(hasControlPanelCapability([role], CONTROL_PANEL_CAPABILITIES.curriculumView)).toBe(true);
+      expect(hasControlPanelCapability([role], CONTROL_PANEL_CAPABILITIES.curriculumView, role === 'super_admin')).toBe(true);
     }
     expect(ROLE_CAPABILITIES.instructor_reviewer).toContain(CONTROL_PANEL_CAPABILITIES.reviewAssigned);
   });
 
   it('limits curriculum editing to Super Admin, Curriculum Admin and Editor', () => {
-    expect(hasControlPanelCapability(['super_admin'], CONTROL_PANEL_CAPABILITIES.curriculumEdit)).toBe(true);
+    expect(hasControlPanelCapability([], CONTROL_PANEL_CAPABILITIES.curriculumEdit, true)).toBe(true);
     expect(hasControlPanelCapability(['curriculum_admin'], CONTROL_PANEL_CAPABILITIES.curriculumEdit)).toBe(true);
     expect(hasControlPanelCapability(['editor'], CONTROL_PANEL_CAPABILITIES.curriculumEdit)).toBe(true);
     expect(hasControlPanelCapability(['instructor_reviewer'], CONTROL_PANEL_CAPABILITIES.curriculumEdit)).toBe(false);
@@ -51,10 +51,11 @@ describe('Control Panel capability matrix', () => {
   });
 
   it('allows Super Admin to manage ordinary privileged roles but never grant Super Admin', () => {
-    expect(canManageControlPanelRole(['super_admin'], 'curriculum_admin')).toBe(true);
-    expect(canManageControlPanelRole(['super_admin'], 'release_manager')).toBe(true);
-    expect(canManageControlPanelRole(['super_admin'], 'editor')).toBe(true);
-    expect(canManageControlPanelRole(['super_admin'], 'super_admin')).toBe(false);
+    expect(canManageControlPanelRole([], 'curriculum_admin', true)).toBe(true);
+    expect(canManageControlPanelRole([], 'release_manager', true)).toBe(true);
+    expect(canManageControlPanelRole([], 'editor', true)).toBe(true);
+    expect(canManageControlPanelRole([], 'super_admin', true)).toBe(false);
+    expect(canManageControlPanelRole(['super_admin'], 'editor')).toBe(false);
   });
 
   it('limits Curriculum Admin role management to Editor, Reviewer and Auditor', () => {
