@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   assertMergedPullRequestIdentity,
   createGitHubAppJwt,
+  normalizeReleaseActorIdentity,
   validateGitHubAppPublicationConfig
 } from './publication';
 
@@ -108,5 +109,33 @@ describe('GitHub release merge reconciliation', () => {
     expect(() => assertMergedPullRequestIdentity({ ...mergedPull, head: { ...mergedPull.head, sha: 'd'.repeat(40) } }, expected)).toThrow(/exact candidate commit/i);
     expect(() => assertMergedPullRequestIdentity({ ...mergedPull, base: { ref: 'release' } }, expected)).toThrow(/base, candidate branch/i);
     expect(() => assertMergedPullRequestIdentity({ ...mergedPull, body: 'Candidate: `candidate-1`' }, expected)).toThrow(/immutable candidate identity/i);
+  });
+});
+
+describe('CMS release manager identity', () => {
+  it('normalizes a valid email address and trims the authenticated user ID', () => {
+    expect(normalizeReleaseActorIdentity({
+      userId: ' release-manager-1 ',
+      email: ' Release.Manager+cms@Example.co.uk '
+    })).toEqual({
+      userId: 'release-manager-1',
+      email: 'release.manager+cms@example.co.uk'
+    });
+  });
+
+  it.each([
+    '',
+    'missing-at-sign.example.com',
+    'missing-domain@example',
+    'space in local@example.com',
+    'manager@exam ple.com',
+    'manager@example..com'
+  ])('rejects malformed release manager email: %s', (email) => {
+    expect(() => normalizeReleaseActorIdentity({ userId: 'manager-1', email })).toThrow(/verified release manager/i);
+  });
+
+  it('rejects an empty or oversized authenticated user ID', () => {
+    expect(() => normalizeReleaseActorIdentity({ userId: '  ', email: 'manager@example.com' })).toThrow(/verified release manager/i);
+    expect(() => normalizeReleaseActorIdentity({ userId: 'x'.repeat(129), email: 'manager@example.com' })).toThrow(/verified release manager/i);
   });
 });

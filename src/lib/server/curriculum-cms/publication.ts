@@ -647,6 +647,15 @@ async function failPublication(
   }
 }
 
+export function normalizeReleaseActorIdentity(actor: { userId: string; email: string }): { userId: string; email: string } {
+  const userId = actor.userId.trim();
+  const email = actor.email.trim().toLowerCase();
+  if (!userId || userId.length > 128 || !/^(?!.*\.\.)[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 320) {
+    throw new TypeError('A verified release manager identity is required.');
+  }
+  return { userId, email };
+}
+
 export function assertMergedPullRequestIdentity(
   pull: GitHubPullRequest,
   expected: { pullRequestNumber: number; branchName: string; commitSha: string; candidateId: string; contentSha256: string }
@@ -674,8 +683,7 @@ export async function reconcileCurriculumCmsGitHubPublication(input: {
 }): Promise<CurriculumCmsPublicationSummary> {
   const candidateId = input.candidateId.trim();
   if (!candidateId || candidateId.length > 80) throw new TypeError('A valid release candidate ID is required.');
-  const actor = { userId: input.actor.userId.trim(), email: input.actor.email.trim().toLowerCase() };
-  if (!actor.userId || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(actor.email)) throw new TypeError('A verified release manager identity is required.');
+  const actor = normalizeReleaseActorIdentity(input.actor);
   const publication = await getCurriculumCmsPublication(input.database, candidateId);
   if (!publication || !publication.pullRequestNumber || !publication.commitSha || !publication.baseCommitSha || !['pr_open','pr_closed'].includes(publication.status)) {
     throw new Error('This candidate has no completed GitHub proposal to reconcile.');
@@ -737,8 +745,7 @@ export async function createCurriculumCmsGitHubProposal(input: {
 }): Promise<CurriculumCmsPublicationSummary> {
   const candidateId = input.candidateId.trim();
   if (!candidateId || candidateId.length > 80) throw new TypeError('A valid release candidate ID is required.');
-  const actor = { userId: input.actor.userId.trim(), email: input.actor.email.trim().toLowerCase() };
-  if (!actor.userId || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(actor.email)) throw new TypeError('A verified release manager identity is required.');
+  const actor = normalizeReleaseActorIdentity(input.actor);
   const config = validateGitHubAppPublicationConfig(input.githubApp);
   const fetcher = input.fetcher ?? fetch;
   const { bundle, contentSha256 } = await validateCandidateAndApproval(input.database, actor, candidateId);
