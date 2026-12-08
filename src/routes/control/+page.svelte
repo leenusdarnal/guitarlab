@@ -16,8 +16,8 @@
     },
     {
       title: 'Editorial revisions',
-      description: 'Immutable drafts, revision history and restore workflows are the next implementation phase.',
-      state: 'Planned'
+      description: 'Local/CI editorial storage, lesson drafts, immutable revisions and restore workflows are now available.',
+      state: 'Active'
     },
     {
       title: 'Qualified review',
@@ -77,7 +77,7 @@
   </div>
 
   <p class="security-note">
-    This workspace is private and excluded from browser and service-worker caching. No CMS database has been provisioned or connected. The learner application continues to use the published curriculum source.
+    This workspace is private and excluded from browser and service-worker caching. CMS storage is available only in local/CI environments; production storage is not provisioned or connected. The learner application continues to use the published curriculum source.
   </p>
 </section>
 
