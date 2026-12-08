@@ -226,7 +226,6 @@ describe('audited Control Panel role changes', () => {
 
   it('treats an identical request ID replay as idempotent', async () => {
     const { input } = validInput();
-    const { cms } = validInput();
     const existingEvent = {
       id: 'existing-role-event',
       targetUserId: 'target-1',
@@ -241,11 +240,18 @@ describe('audited Control Panel role changes', () => {
     };
     const existingAudit = {
       id: 'existing-audit-event',
+      actorUserId: 'admin-1',
+      actorEmail: 'admin@example.com',
+      action: 'control_panel.role.granted',
+      targetType: 'user_role',
+      targetId: 'target-1',
+      reason: 'Assign curriculum editing responsibilities',
       metadataJson: JSON.stringify({
         requestId: 'request-123',
         targetUserId: 'target-1',
         role: 'editor',
-        action: 'grant'
+        action: 'grant',
+        actorUserId: 'admin-1'
       })
     };
     const replayCms = createCmsDatabase({ existingEvent, existingAudit });
@@ -254,7 +260,6 @@ describe('audited Control Panel role changes', () => {
       cmsDatabase: replayCms.database
     })).resolves.toMatchObject({ status: 'replayed' });
     expect(replayCms.batchCalls).toBe(1);
-    void cms;
   });
 
   it('rejects reuse of a request ID for a different operation', async () => {
@@ -273,11 +278,18 @@ describe('audited Control Panel role changes', () => {
     };
     const existingAudit = {
       id: 'existing-audit-event',
+      actorUserId: 'admin-1',
+      actorEmail: 'admin@example.com',
+      action: 'control_panel.role.granted',
+      targetType: 'user_role',
+      targetId: 'target-1',
+      reason: 'Different operation',
       metadataJson: JSON.stringify({
         requestId: 'request-123',
         targetUserId: 'target-1',
         role: 'instructor_reviewer',
-        action: 'grant'
+        action: 'grant',
+        actorUserId: 'admin-1'
       })
     };
     const replayCms = createCmsDatabase({ existingEvent, existingAudit });
