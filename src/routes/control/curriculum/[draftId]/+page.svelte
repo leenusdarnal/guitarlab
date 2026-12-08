@@ -2,8 +2,8 @@
   import { resolve } from '$app/paths';
   import type { PageData, ActionData } from './$types';
   let { data, form }: { data: PageData; form: ActionData } = $props();
-  let content = $state(JSON.stringify(data.draft.currentRevision?.content ?? {}, null, 2));
-  $effect(() => { if (data.draft.currentRevision) content = JSON.stringify(data.draft.currentRevision.content, null, 2); });
+  let content = $state('');
+  $effect(() => { content = JSON.stringify(data.draft.currentRevision?.content ?? {}, null, 2); });
 </script>
 <svelte:head><title>{data.draft.title} — Curriculum Editor — GuitarLab</title></svelte:head>
 <section>
@@ -12,7 +12,6 @@
   <h1>{data.draft.title}</h1>
   <p class="intro">Editing creates a new immutable snapshot. Earlier revisions remain unchanged and can be restored as a new revision.</p>
   {#if form?.message}<p class:success={form && 'saved' in form && form.saved} class="notice" role="status">{form.message}</p>{/if}
-  {#if form && 'issues' in form && form.issues}<ul class="error" role="alert">{#each form.issues as issue (issue)}<li>{issue}</li>{/each}</ul>{/if}
   <div class="editor-panel">
     <div class="editor-heading"><div><h2>Lesson JSON</h2><small>Current revision #{data.draft.currentRevision?.revisionNumber ?? '—'} · SHA-256 {data.draft.currentRevision?.contentSha256.slice(0, 12) ?? '—'}…</small></div><span class="status">Draft only</span></div>
     <form method="POST" action="?/save">

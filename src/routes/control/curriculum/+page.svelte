@@ -26,7 +26,6 @@
     <h2>Create lesson draft</h2>
     <p>Paste a complete lesson JSON object. Required lesson fields and structural minimums are checked before the first revision is stored.</p>
     {#if form?.message}<p class="error" role="alert">{form.message}</p>{/if}
-    {#if form && 'issues' in form && form.issues}<ul class="error">{#each form.issues as issue (issue)}<li>{issue}</li>{/each}</ul>{/if}
     <form method="POST" action="?/create">
       <label>Draft title<input name="title" maxlength="200" required placeholder="e.g. Open-string rhythm foundations" /></label>
       <label>Change summary<input name="changeSummary" maxlength="2000" required value="Initial lesson draft" /></label>

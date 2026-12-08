@@ -30,7 +30,7 @@ export const actions: Actions = {
     let content: unknown;
     try { content = JSON.parse(raw) as unknown; } catch { return fail(400, { message: 'Lesson content must be valid JSON.' }); }
     const issues = validateLessonDraft(content);
-    if (issues.length) return fail(400, { message: 'Lesson JSON does not meet the required lesson structure.', issues });
+    if (issues.length) return fail(400, { message: 'Lesson JSON does not meet the required lesson structure: ' + issues.join(' ') });
     let revision;
     try { revision = await createCurriculumCmsDraft({ database, actor, title, content, schemaVersion: 1, changeSummary: summary }); }
     catch (cause) { return fail(400, { message: cause instanceof Error ? cause.message : 'Could not create the curriculum draft.' }); }
