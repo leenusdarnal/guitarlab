@@ -83,6 +83,7 @@ Priority: **P0** = privacy/security boundary requiring immediate correction; **P
 | 15 | CSS-04 — Implement approved, incremental CSS improvements | P2 | DONE — approved implementation tranche delivered in PRs #196–#198; no further route migration is justified without a new evidence-backed duplication or maintenance case |
 | 16 | CSS-05 — Verify visual, accessibility and build regressions | P2 | IN PROGRESS — current merged CSS baseline and full automated CI/browser checks recorded; screenshot comparison and explicit manual visual acceptance remain open |
 | 17 | OFF-04 — Physical-device offline acceptance (future follow-up) | P2 | DEFERRED — outside the current implementation sequence |
+| 18 | CMS-01 — Curriculum Control Panel architecture and repository reconciliation | P1 | PARTIAL — architecture documented; same-app/same-Worker boundary accepted. Implementation remains unstarted pending explicit approval; storage, bootstrap and publication details require read-only reconciliation before code.
 
 ---
 
