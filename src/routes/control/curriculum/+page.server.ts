@@ -3,9 +3,9 @@ import { env } from 'cloudflare:workers';
 import type { Actions, PageServerLoad } from './$types';
 import {
   CONTROL_PANEL_CAPABILITIES,
-  hasControlPanelCapability,
-  requireCapability
+  hasControlPanelCapability
 } from '../../../lib/server/control-panel/permissions';
+import { requireCapability } from '../../../lib/server/control-panel/authorization';
 import {
   resolveControlPanelCmsContext,
   type ControlPanelRuntimeEnvironment
