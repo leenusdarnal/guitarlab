@@ -41,6 +41,7 @@ describe('curriculum CMS reviewer assignment and decisions', () => {
       'editor@example.com', 'Independent curriculum review', expect.any(Number),
       'draft-1', 'revision-2', 'revision-2'
     ]);
+    expect(statements[1].sql).toContain('WHERE EXISTS');
     expect(statements[1].values[3]).toBe('draft.reviewer_assigned');
   });
 
@@ -73,6 +74,8 @@ describe('curriculum CMS reviewer assignment and decisions', () => {
       'draft-1', 'revision-2', 'revision-2', 'reviewer-1'
     ]);
     expect(statements[1].values[0]).toBe('approved');
+    expect(statements[2].sql).toContain('event_type=?');
+    expect(statements[2].sql).toContain('status=? AND current_revision_id=?');
     expect(statements[2].values[3]).toBe('draft.review_approved');
   });
 
