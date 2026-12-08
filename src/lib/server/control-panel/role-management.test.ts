@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { CONTROL_PANEL_CAPABILITIES } from './permissions';
+import { CONTROL_PANEL_CAPABILITIES, type ControlPanelCapability } from './permissions';
 import type { ControlPanelActor, VerifiedAuthUser } from './identity';
+import type { ControlPanelRole, RoleManagementAuthority } from './roles';
 import {
   ControlPanelRoleManagementError,
   changeUserRole,
@@ -21,15 +22,15 @@ const verifiedTarget: VerifiedAuthUser = {
   emailVerified: true
 };
 
-const superAdmin = {
+const superAdmin: RoleManagementAuthority = {
   isSuperAdmin: true,
-  roles: new Set(),
-  capabilities: new Set(Object.values(CONTROL_PANEL_CAPABILITIES))
+  roles: new Set<ControlPanelRole>(),
+  capabilities: new Set<ControlPanelCapability>(Object.values(CONTROL_PANEL_CAPABILITIES))
 };
 
-const curriculumAdmin = {
+const curriculumAdmin: RoleManagementAuthority = {
   isSuperAdmin: false,
-  roles: new Set(['curriculum_admin'] as const),
+  roles: new Set<ControlPanelRole>(['curriculum_admin']),
   capabilities: new Set(Object.values(CONTROL_PANEL_CAPABILITIES).filter((capability) =>
     capability !== CONTROL_PANEL_CAPABILITIES.releasePublish
   ))
