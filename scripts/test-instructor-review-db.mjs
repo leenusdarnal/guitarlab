@@ -51,7 +51,8 @@ expectFailure(
 
 const fixture = (id, reviewer) =>
   `INSERT INTO instructor_review_events (id, lesson_id, curriculum_release_id, lesson_content_sha256, rubric_version, reviewer_user_id, reviewer_email_snapshot, decision, findings_json, created_at) VALUES ('${id}', 'lesson', 'release', 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', 1, '${reviewer}', '${reviewer}@example.com', 'approve', '[]', 10)`;
-query(fixture(reviewA, 'reviewer-a') + '; ' + fixture(reviewB, 'reviewer-b'));
+query(fixture(reviewA, 'reviewer-a'));
+query(fixture(reviewB, 'reviewer-b'));
 
 expectFailure(
   `DELETE FROM instructor_review_events WHERE id = '${reviewA}'`,
@@ -59,9 +60,11 @@ expectFailure(
 );
 
 query(
-  `INSERT INTO instructor_review_deletion_requests (id, reviewer_user_id, requested_at, completed_at, deleted_event_count, status) VALUES ('${requestA}', 'reviewer-a', 20, NULL, 0, 'processing'); ` +
-  "DELETE FROM instructor_review_events WHERE reviewer_user_id = 'reviewer-a'; " +
-  `UPDATE instructor_review_deletion_requests SET status = 'completed', completed_at = 21, deleted_event_count = 1 WHERE id = '${requestA}' AND status = 'processing';`
+  `INSERT INTO instructor_review_deletion_requests (id, reviewer_user_id, requested_at, completed_at, deleted_event_count, status) VALUES ('${requestA}', 'reviewer-a', 20, NULL, 0, 'processing')`
+);
+query("DELETE FROM instructor_review_events WHERE reviewer_user_id = 'reviewer-a'");
+query(
+  `UPDATE instructor_review_deletion_requests SET status = 'completed', completed_at = 21, deleted_event_count = 1 WHERE id = '${requestA}' AND status = 'processing'`
 );
 
 const remaining = query(
