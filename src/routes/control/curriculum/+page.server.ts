@@ -61,6 +61,7 @@ export const load: PageServerLoad = async (event) => {
 
 export const actions: Actions = {
   create: async (event) => {
+    event.setHeaders({ 'Cache-Control': 'private, no-store' });
     const { database, access } = await resolveControlPanelCmsContext(
       event.locals,
       env as unknown as ControlPanelRuntimeEnvironment
