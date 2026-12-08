@@ -34,7 +34,7 @@
     <section class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5">
       <h2 class="text-lg font-bold">Learning objectives</h2>
       <ul class="mt-3 list-disc space-y-2 pl-5 text-sm leading-6">
-        {#each lesson.learningObjectives as objective}
+        {#each lesson.learningObjectives as objective, i (i)}
           <li>{objective}</li>
         {/each}
       </ul>
@@ -53,10 +53,10 @@
     <section class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5">
       <h2 class="text-lg font-bold">Lesson content</h2>
       <div class="mt-3 space-y-4">
-        {#each lesson.lessonBlocks as block}
+        {#each lesson.lessonBlocks as block, i (i)}
           <article>
             <h3 class="font-semibold">{block.title}</h3>
-            {#each lines(block.content) as paragraph}
+            {#each lines(block.content) as paragraph, i (i)}
               <p class="mt-1 whitespace-pre-line text-sm leading-6">{paragraph}</p>
             {/each}
           </article>
@@ -67,12 +67,12 @@
     <section class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5">
       <h2 class="text-lg font-bold">Exercises</h2>
       <div class="mt-3 space-y-4">
-        {#each lesson.exercises as exercise}
+        {#each lesson.exercises as exercise, i (i)}
           <article class="border-b border-[var(--border)] pb-4 last:border-0 last:pb-0">
             <h3 class="font-semibold">{exercise.title}</h3>
             <p class="mt-1 text-xs text-[var(--muted)]">{exercise.type} · {exercise.durationMinutes} min · Evidence: {exercise.evidenceType}</p>
             <ol class="mt-2 list-decimal space-y-1 pl-5 text-sm leading-6">
-              {#each exercise.instructions as instruction}
+              {#each exercise.instructions as instruction, i (i)}
                 <li>{instruction}</li>
               {/each}
             </ol>
@@ -86,11 +86,11 @@
       <h2 class="text-lg font-bold">Musical application and assessment</h2>
       <p class="mt-3 text-sm leading-6">{lesson.musicalApplication.prompt}</p>
       <ul class="mt-2 list-disc space-y-1 pl-5 text-sm leading-6">
-        {#each lesson.musicalApplication.instructions as instruction}<li>{instruction}</li>{/each}
+        {#each lesson.musicalApplication.instructions as instruction, i (i)}<li>{instruction}</li>{/each}
       </ul>
       <h3 class="mt-4 font-semibold">Success criteria</h3>
       <ul class="mt-2 list-disc space-y-2 pl-5 text-sm leading-6">
-        {#each lesson.successCriteria as criterion}
+        {#each lesson.successCriteria as criterion, i (i)}
           <li><strong>{criterion.dimension}:</strong> {criterion.criterion}</li>
         {/each}
       </ul>
@@ -99,7 +99,7 @@
     <section class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5">
       <h2 class="text-lg font-bold">Common mistakes and corrections</h2>
       <ul class="mt-3 space-y-3">
-        {#each lesson.commonMistakesAndCorrections as item}
+        {#each lesson.commonMistakesAndCorrections as item, i (i)}
           <li class="text-sm leading-6"><strong>Mistake:</strong> {item.mistake}<br /><strong>Correction:</strong> {item.correction}</li>
         {/each}
       </ul>
@@ -110,7 +110,7 @@
       <p class="mt-2 text-sm leading-6"><strong>Format:</strong> {lesson.demonstrationOrReference.kind}</p>
       <p class="mt-2 text-sm leading-6">{lesson.demonstrationOrReference.referenceSuggestion}</p>
       <ol class="mt-3 list-decimal space-y-2 pl-5 text-sm leading-6">
-        {#each lesson.demonstrationOrReference.steps as step}<li>{step}</li>{/each}
+        {#each lesson.demonstrationOrReference.steps as step, i (i)}<li>{step}</li>{/each}
       </ol>
       <p class="mt-3 text-sm leading-6"><strong>Source policy:</strong> {lesson.musicalApplication.sourcePolicy}</p>
     </section>
@@ -124,7 +124,7 @@
       <p class="mt-1 text-sm leading-6">{lesson.accessibleAlternative}</p>
       <h3 class="mt-4 font-semibold">Retrieval prompts</h3>
       <ul class="mt-2 list-disc space-y-1 pl-5 text-sm leading-6">
-        {#each lesson.retrievalPrompt as prompt}<li>{prompt}</li>{/each}
+        {#each lesson.retrievalPrompt as prompt, i (i)}<li>{prompt}</li>{/each}
       </ul>
     </section>
 
@@ -140,7 +140,7 @@
       <h2 class="text-lg font-bold">Instructor rubric</h2>
       <p class="mt-2 text-sm leading-6 text-[var(--muted)]">Use these dimensions during the qualified review. Decisions are intentionally disabled until revision-bound review persistence and reviewer audit history are implemented.</p>
       <ul class="mt-3 grid gap-2 text-sm sm:grid-cols-2">
-        {#each ['Musical accuracy','Pedagogical quality','Exercise quality','Skill alignment','Assessment validity','Accessibility and inclusion','References and rights','Cross-curriculum coherence'] as dimension}
+        {#each ['Musical accuracy','Pedagogical quality','Exercise quality','Skill alignment','Assessment validity','Accessibility and inclusion','References and rights','Cross-curriculum coherence'] as dimension (dimension)}
           <li class="rounded-lg border border-[var(--border)] px-3 py-2">{dimension}</li>
         {/each}
       </ul>
