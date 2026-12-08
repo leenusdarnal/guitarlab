@@ -12,6 +12,7 @@ This index defines which document owns each kind of decision or status. Its purp
 | Curriculum remediation | [Curriculum Audit & Remediation Tracker](CURRICULUM_AUDIT_AND_REMEDIATION_TRACKER.md) | Current curriculum authoring, mapping, assessment, taxonomy and progression work |
 | Machine-readable curriculum release | `content/curriculum/release.json` and versioned lesson/catalogue files | Active curriculum release, lesson records, stable identifiers and skill definitions |
 | System architecture | [Architecture decision](ARCHITECTURE.md) | Runtime, trust boundaries, data ownership, persistence, sync and technology decisions |
+| Curriculum Control Panel | [Control Panel architecture](CURRICULUM_CONTROL_PANEL_ARCHITECTURE.md) | In-app CMS module, editorial workflow, revisioning, roles, review and publishing boundaries |
 | Application service boundaries | [Application services](APPLICATION_SERVICES.md) | Use-case, repository and domain-service contracts |
 | Learner-data persistence model | [Data model](DATA_MODEL.md) | Learner-owned records, local persistence and future sync constraints |
 | Product implementation behaviour | [Implementation guidelines](IMPLEMENTATION_GUIDELINES.md) | Personalisation, lesson delivery, practice, mastery and privacy implementation rules |

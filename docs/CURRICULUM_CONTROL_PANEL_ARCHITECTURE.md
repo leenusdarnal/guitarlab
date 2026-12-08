@@ -1,0 +1,180 @@
+# GuitarLab Curriculum Control Panel Architecture
+
+**Status:** Architecture direction accepted; implementation not started  
+**Scope:** In-application curriculum administration and editorial lifecycle  
+**Runtime:** Existing GuitarLab SvelteKit application and existing Cloudflare Worker
+
+## 1. Decision and non-negotiable boundary
+
+The Curriculum Control Panel is a first-party administrative module **inside the existing GuitarLab application**. It is not a second application, microfrontend deployment, separate Worker, separate API server, or separately deployed product.
+
+It shares the existing SvelteKit application and Svelte 5/TypeScript stack; Cloudflare Worker runtime and deployment pipeline; Better Auth identity/session system and existing auth database, for identity only; application build, CI gates, security headers, and observability conventions.
+
+It has a distinct administrative experience: dedicated navigation, layout, route group, components, server-side use cases, and authorization policy. A visually separate workspace does not create an infrastructure boundary.
+
+No new Worker, hostname, deployment environment, public registration flow, or production database binding is authorized by this decision.
+
+## 2. Existing repository facts and constraints
+
+1. The version-controlled JSON under content/curriculum/ contains outlines, lesson records, schemas, taxonomy and release metadata. These files are the current canonical curriculum source.
+2. The app is SvelteKit on Cloudflare Workers; routes are organized under src/routes/, with server modules under src/lib/server/.
+3. Better Auth uses AUTH_DB for identity, linked accounts, sessions and related auth records. Do not put CMS content, role assignments, revision history, instructor reviews or admin audit events in AUTH_DB.
+4. The learner-domain D1 foundation is local/CI only and is not an enabled production cloud-sync store. Do not repurpose it as a CMS database.
+5. Instructor review events have a separate INSTRUCTOR_REVIEW_DB architecture and append-only event contract. Keep instructor review records and qualified review decisions distinct from CMS administrative audit records.
+6. The current curriculum schema and lesson identifiers are consumed by the learner application. CMS changes must preserve those contracts or introduce an explicit, tested schema/release migration.
+
+## 3. Source-of-truth and publishing model
+
+Use a controlled Git-backed editorial workflow rather than creating a competing live curriculum source.
+
+- Published curriculum remains canonical in Git under content/curriculum/, including release.json, lesson/schema files and taxonomy.
+- Drafts and working revisions are managed by Control Panel server-side CMS services. Their storage adapter must be selected only after existing runtime bindings, migration strategy, and deployment constraints are reviewed.
+- Every saved revision is immutable and has a stable revision ID, parent revision ID, author identity snapshot, server timestamp, change summary, schema version, content fingerprint and complete content snapshot.
+- A content edit always creates a new revision. Never overwrite a revision or mutate a published release in place.
+- Diffs compare two exact revision IDs. Restore creates a new child revision from the selected historical snapshot; it does not rewind or delete history.
+- Reviews pin to an exact revision ID and fingerprint. Any content change produces a different revision and invalidates approval for the changed revision.
+- Publishing validates the complete candidate release, its references, stable IDs, schema compatibility and curriculum-specific quality gates. It then produces a reviewable Git change to the canonical curriculum files and release metadata.
+- A published release is immutable and records the exact revision IDs/fingerprints included. Rollback is a new release referencing a prior approved content state, not destructive history rewriting.
+- The learner app continues to read the canonical released curriculum contract. The CMS must not silently serve draft content to learners.
+
+The implementation must define one explicit publication commit boundary and failure recovery. Partial writes must never expose a mixed curriculum release.
+
+## 4. Control Panel information architecture
+
+| Workspace | Responsibility |
+|---|---|
+| Overview | Draft counts, pending reviews, validation state, latest releases and actionable alerts |
+| Curriculum | Browse and edit routes, years, stages, specialisations, weeks, lessons, objectives, prerequisites, exercises, skills and references |
+| Revisions | Immutable history, parent chain, content snapshots, author/change metadata, side-by-side diffs and restore-as-new-revision |
+| Reviews | Assign qualified reviewers, collect findings, record decisions against exact revisions and show stale reviews |
+| Publishing | Validate, preview, prepare a Git change/release, publish only approved candidates and inspect release history |
+| Users and roles | Assign/revoke administrative roles with explicit actor/reason audit records |
+| Quality and coverage | Schema validity, orphaned IDs, prerequisite integrity, skill coverage, duplicated content and review coverage |
+| Audit log | Searchable, append-only record of privileged administrative actions |
+| Settings | Versioned editorial policies, workflow configuration and safe operational settings |
+
+The navigation and visual system should make it unmistakably an administrative workspace while retaining GuitarLab's existing brand, Tailwind tokens, accessibility standards and responsive behavior. Do not build a parallel design system.
+
+## 5. Curriculum content model and editing rules
+
+The CMS must edit the existing curriculum model, not invent a second hierarchy. It must understand current stable IDs and relationships between learning routes, stages/specialisations, weekly outline records, authored lessons, skill IDs, prerequisites, objectives, lesson blocks, exercises, success criteria and references.
+
+Editing safeguards:
+- Preserve stable identifiers when changing titles or wording; creating a different learning outcome requires an explicit new ID and migration decision.
+- Validate outline-to-lesson links and all references before saving and publishing.
+- Display schema and curriculum validation errors at the relevant field and in a release-wide summary.
+- Distinguish pedagogical content from presentation metadata and learner-specific progress.
+- Keep learner progress, practice history, account identity and private recordings out of CMS content.
+- Treat copyright/provenance metadata as first-class editorial fields where applicable; never upload or reproduce third-party protected material without rights.
+- Make bulk edits previewable, bounded, attributable and reversible through new revisions.
+
+## 6. Identity, roles and authorization
+
+Authentication is supplied by the existing Better Auth session. The Control Panel adds application-level authorization; being signed in is not sufficient to enter it.
+
+Proposed least-privilege roles:
+
+| Role | Allowed responsibility |
+|---|---|
+| Super Admin | Manage administrative roles/settings and all CMS operations |
+| Curriculum Admin | Manage curriculum, workflow, reviewers and releases |
+| Editor | Create and edit draft revisions; cannot approve or publish |
+| Instructor Reviewer | Review assigned exact revisions and submit pedagogical findings/decisions |
+| Release Manager | Run release validation and publish only candidates meeting approval gates |
+| Read-only Auditor | Inspect revisions, reviews, releases and audit events without mutation |
+
+Enforce authorization server-side on every page load, form action and API/use-case boundary. UI hiding is not authorization. Default deny when role/configuration is absent, malformed or unavailable. Resolve the actor from the validated server session; never accept actor ID, role, reviewer identity, approval state or timestamp from client input.
+
+Role assignment, revocation, overrides, review assignment and publishing require attributable audit events. A privileged override must require a reason and must not falsify an instructor decision. Initial Super Admin provisioning must use a controlled owner-operated process; there is no public self-registration or automatic promotion.
+
+Qualified musical/pedagogical review remains a human responsibility. Administrative control over workflow does not imply that a lesson is musically approved. A release must meet the curriculum's required qualified-review policy, including specialist review requirements.
+
+## 7. Data and trust boundaries
+
+Keep these domains separate:
+
+- AUTH_DB: Better Auth identity/session records only.
+- Instructor review storage: existing dedicated append-only review-event store; review history remains separate and pinned to exact lesson revisions/releases.
+- CMS editorial storage: drafts, immutable content revisions, workflow assignments and release preparation. Choose its backing store only after reviewing available bindings and persistence requirements; do not assume learner DB or AUTH_DB is suitable.
+- Administrative audit storage: append-only privileged-action records, separate from instructor review history and minimal privacy-deletion receipts.
+- Git curriculum: canonical released curriculum source.
+- Learner IndexedDB: private learner progress and practice state, never administered or modified by the CMS.
+
+Do not provision a new production database, add bindings, run production migrations or change deployment configuration without separate explicit owner authorization. A documentation decision is not infrastructure approval.
+
+## 8. Security, privacy and operational requirements
+
+- Require a verified authenticated session and explicit role for all Control Panel routes and actions.
+- Protect state-changing requests with same-origin/CSRF controls consistent with existing app security.
+- Validate and bound all payloads server-side with existing Zod conventions.
+- Use optimistic concurrency/version checks to prevent silent overwrites by concurrent editors.
+- Use private, non-cacheable responses for admin data; ensure the service worker never caches Control Panel pages, API responses or private content.
+- Record actor, action, target, revision/release identifiers, timestamp, outcome and reason where relevant; exclude secrets, session tokens and unnecessary personal data.
+- Protect audit integrity; ordinary users and CMS editors must not update/delete audit history.
+- Rate-limit sensitive role, publishing and destructive operations.
+- Provide accessible confirmation and preview for restore, role changes and publishing.
+- Define backup, recovery, retention and deletion behavior before selecting persistent CMS storage.
+- Never expose draft or unpublished curriculum through public learner routes or static assets.
+
+## 9. Suggested in-repository module boundaries
+
+Illustrative route organization, to be reconciled with current SvelteKit conventions during implementation:
+
+~~~text
+src/routes/
+  control/
+    +layout.server.ts       # session + Control Panel authorization
+    +layout.svelte          # administrative shell/navigation
+    +page.svelte            # overview
+    curriculum/
+    revisions/
+    reviews/
+    publishing/
+    users/
+    quality/
+    audit/
+    settings/
+
+src/lib/
+  components/control-panel/
+  server/
+    control-panel/          # route guards and admin use cases
+    curriculum-cms/         # editorial domain and repository ports
+    permissions/            # server-side role policy
+    admin-audit/            # privileged-action audit writer
+~~~
+
+This is an in-application route/module boundary. It must not create a second Worker, app entry point or deployment pipeline. Route names and file locations are provisional until implementation inspection.
+
+## 10. Delivery sequence and acceptance gates
+
+1. Architecture and repository reconciliation: confirm current auth/session helpers, route conventions, Worker bindings, content validation commands and curriculum release workflow. No code or infrastructure changes.
+2. Control Panel shell and access gate: dedicated responsive layout, server-side default-deny authorization and tests for guest, learner, editor and administrator access.
+3. Editorial draft/revision model: schema-validated editing, immutable full snapshots, parent chain, concurrency checks, diff and restore-as-new-revision.
+4. Review workflow: exact-revision assignments, qualified review decisions, stale-review detection and clear separation from administrative audit events.
+5. Validation and publishing: full curriculum validation, preview, approval gates and a controlled Git publication change with atomic release semantics.
+6. Roles, audit and quality views: least-privilege role management, immutable audit records and useful coverage/quality reporting.
+7. Hardening: access-control tests for every route/action, CSRF/cache tests, migration/backup recovery tests, accessibility, mobile layout, CI and production acceptance.
+
+Do not start the next implementation stage until its prior acceptance gates pass. Production provisioning, migration, binding and deployment remain separately gated by explicit owner authorization.
+
+## 11. Explicit non-goals
+
+- A separate Cloudflare Worker, Worker deployment, app, microfrontend or API server.
+- A second authentication system or separate admin identity database.
+- Reusing AUTH_DB or learner-domain storage for CMS data without a reviewed decision.
+- Editing published releases in place or exposing drafts to learners.
+- Treating automated validation or admin override as qualified musical review.
+- Enabling cloud learner sync or changing learner data ownership as part of CMS work.
+- Production infrastructure changes without explicit authorization.
+
+## 12. Open implementation decisions
+
+Resolve these during read-only discovery before coding:
+- Whether CMS drafts/revisions are persisted through Git branches/commits, an existing approved data store, or a hybrid staging adapter. Preserve Git as canonical published source regardless.
+- Exact role assignment bootstrap and owner recovery procedure.
+- Whether reviewer assignment uses existing reviewer allowlist semantics or a future role-backed assignment model; do not weaken current instructor-review access checks.
+- Required retention, export and privacy-erasure rules for draft/revision and admin audit data.
+- Whether the current publication workflow can accept a bot-authored PR or requires a human-maintained branch and review.
+
+No implementation or production infrastructure change is implied by this specification.

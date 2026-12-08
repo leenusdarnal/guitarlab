@@ -239,3 +239,10 @@ No microservices, Kubernetes, separate API server, Redis, mandatory account, pub
 IndexedDB-first means cloud sync is not immediate; this is intentional for offline reliability and privacy. D1 is the chosen cloud relational store, but local repositories isolate the app from D1 availability. A service worker adds cache-versioning complexity, so it is limited to app shell and selected public learning content. Full-stack Workers is chosen over static Pages because the product requires server routes, D1 and future authenticated sync.
 
 **Architecture is considered final for M1.** Revisit a decision only when an implementation constraint, security review or measured product need provides evidence for changing it.
+
+
+## 12. Curriculum Control Panel (in-application module)
+
+The Curriculum Control Panel is part of the existing SvelteKit application and the existing Cloudflare Worker. It has its own protected routes, administrative layout, UI components, server-side use cases and role policy, but it does not have a separate Worker, API server, hostname or deployment. The detailed architecture, editorial workflow, security requirements and acceptance gates are defined in [Curriculum Control Panel Architecture](CURRICULUM_CONTROL_PANEL_ARCHITECTURE.md).
+
+The canonical published curriculum remains version-controlled JSON in content/curriculum/. Draft revisions, qualified instructor review, administrative audit events and learner data remain distinct domains. AUTH_DB remains identity/session-only; the existing instructor review store remains separate. No production CMS database, binding, migration or deployment is authorized by this architecture decision.
