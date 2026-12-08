@@ -22,6 +22,7 @@ export class RoleRepositoryError extends Error {
 
 const MAX_TARGET_IDS = 500;
 const MAX_HISTORY_LIMIT = 100;
+const MAX_ROLE_EVENTS_PER_QUERY = 10_000;
 
 function validateTargetUserId(value: string): string {
   const userId = value.trim();
@@ -100,9 +101,14 @@ export async function listRoleEvents(
     values = uniqueIds;
   }
 
-  statement += ' ORDER BY created_at ASC, rowid ASC';
+  statement += ' ORDER BY created_at ASC, rowid ASC LIMIT ?';
+  values.push(MAX_ROLE_EVENTS_PER_QUERY + 1);
   const result = await database.prepare(statement).bind(...values).all<RoleEventRow>();
-  return (result.results ?? []).map(parseRoleEvent);
+  const rows = result.results ?? [];
+  if (rows.length > MAX_ROLE_EVENTS_PER_QUERY) {
+    throw new RoleRepositoryError('Curriculum CMS role history exceeds the supported replay bound.');
+  }
+  return rows.map(parseRoleEvent);
 }
 
 /** Read one user's bounded role history, newest event first. */
