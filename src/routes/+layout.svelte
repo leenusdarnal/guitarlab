@@ -198,7 +198,7 @@
         onclick={closeMobileMenu}
       ><span class="nav-icon" aria-hidden="true"><Icon name="settings" size={18} /></span>Learner profile</a>
       {#if data.instructor}
-        <a href={resolve('/instructor/review')} aria-current={activeSection === 'instructor' ? 'page' : undefined} onclick={closeMobileMenu}><span class="nav-icon" aria-hidden="true"><Icon name="clipboard-check" size={18} /></span>Instructor review</a>
+        <a href={resolve('/instructor/review')} aria-current={activeSection === 'instructor' ? 'page' : undefined} onclick={closeMobileMenu}><span class="nav-icon" aria-hidden="true"><Icon name="book-open" size={18} /></span>Instructor review</a>
       {/if}
       <a
         href={resolve('/settings/data')}
