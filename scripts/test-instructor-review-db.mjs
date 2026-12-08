@@ -70,7 +70,7 @@ query(
 const remaining = query(
   `SELECT id FROM instructor_review_events WHERE id IN ('${reviewA}', '${reviewB}') ORDER BY id`
 );
-if (remaining.includes(reviewA)) throw new Error('Self-deletion did not erase the requester's event.');
+if (remaining.includes(reviewA)) throw new Error("Self-deletion did not erase the requester's event.");
 if (!remaining.includes(reviewB)) throw new Error('Self-deletion erased another reviewer\'s event.');
 
 expectFailure(
