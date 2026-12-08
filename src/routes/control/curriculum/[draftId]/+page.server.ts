@@ -121,6 +121,7 @@ export const load: PageServerLoad = async (event) => {
 
 export const actions: Actions = {
   save: async (event) => {
+    event.setHeaders({ 'Cache-Control': 'private, no-store' });
     const { database, access } = await resolveCmsRouteContext(
       event.locals,
       env as unknown as ControlPanelRuntimeEnvironment
@@ -173,6 +174,7 @@ export const actions: Actions = {
   },
 
   restore: async (event) => {
+    event.setHeaders({ 'Cache-Control': 'private, no-store' });
     const { database, access } = await resolveCmsRouteContext(
       event.locals,
       env as unknown as ControlPanelRuntimeEnvironment
