@@ -182,7 +182,7 @@ export async function requireAssignedReviewer(
     );
   }
 
-  let assigned = false;
+  let assigned: boolean;
   try {
     assigned = await assignmentLookup(id, access.actor.userId);
   } catch {
