@@ -73,12 +73,12 @@ Final exact migration and route paths must follow the repository's existing conv
 - Consumes: approved design spec and current `main` repository.
 - Produces: confirmed file paths, exact workflow event/API names and schemas, canonical lesson mapping, validator extraction boundary, D1 migration convention, Worker runtime limits and a go/no-go decision for in-memory ZIP generation.
 
-- [ ] Inspect all CMS workflow event writers/readers, review routes, reviewer qualification checks and migrations. Record exact event types, fields, ordering/tie-break rules and how assignment/decision freshness is established.
-- [ ] Inspect all three authored lesson datasets and their outline relationships. Prove how each stable lesson ID resolves to exactly one file and one record; identify whether draft content contains enough canonical linkage fields.
-- [ ] Inspect `scripts/validate-curriculum.mjs`, `scripts/validate-practice-taxonomy.mjs`, their fixtures and CI invocation. Identify pure functions that can be imported by both Node and Worker without filesystem/process dependencies.
-- [ ] Inspect `wrangler.jsonc`, `wrangler.production.jsonc`, current D1 migration layout, CMS repository patterns, route guards and browser acceptance scripts. Confirm production binding absence remains unchanged.
-- [ ] Measure current canonical curriculum bytes, worst-case selected lesson bytes, Worker response limits and practical memory/CPU headroom. Decide whether a dependency-free ZIP store writer is safe within explicit limits.
-- [ ] Update this plan with the exact migration path, route path, event names, stable lesson mapping and function signatures. If any requirement needs a new service, production resource, credential, GitHub write capability or unsafe archive strategy, stop and request owner approval rather than expanding scope.
+- [x] Inspect all CMS workflow event writers/readers, review routes, reviewer qualification checks and migrations. Confirmed event names/fields and append-only triggers; no CMS workflow write actions or review decision UI currently exist, so Task 4 adds them before release eligibility.
+- [x] Inspect all three authored lesson datasets and their outline relationships. Verified 152 lesson records have 152 globally unique stable IDs across the three allowlisted files; each record carries canonical linkage fields.
+- [x] Inspect `scripts/validate-curriculum.mjs`, `scripts/validate-practice-taxonomy.mjs`, their fixtures and CI invocation. Confirmed both are Node CLI scripts with top-level filesystem reads and no reusable pure validator exports.
+- [x] Inspect `wrangler.jsonc`, `wrangler.production.jsonc`, current D1 migration layout, CMS repository patterns, route guards and browser acceptance scripts. Confirmed local CMS D1 migrations and browser acceptance paths; production config remains without a CMS binding.
+- [x] Measure current canonical curriculum bytes and worst-case dataset sizes. The relevant JSON set is 2,156,063 bytes; Worker response/CPU limits are not explicitly configured in the repo, and actual Worker CPU/peak-memory measurements are not available from static inspection. The bounded ZIP decision is gated on Task 7 benchmark/acceptance; do not ship if that benchmark exceeds the actual account/runtime limits.
+- [x] Update this plan with the exact migration path, route path, event names, stable lesson mapping and function signatures. The workflow implementation was added as Task 4; runtime limits remain an explicit Task 7 gate.
 
 **Verification:** Read-only repository inspection only; no code, migration or infrastructure change. The task is complete only when every open implementation question in spec section 14 has a documented evidence-based answer or a clearly stated blocker.
 
@@ -118,6 +118,7 @@ Final exact migration and route paths must follow the repository's existing conv
 - [ ] Write tests proving a revision replaces only its matching lesson record and preserves unrelated records, stable IDs, outline links and dataset schema metadata.
 - [ ] Write tests for release ID/version progression, parent release ID, compatibility metadata and preservation of learner-history policy; reject unsupported or ambiguous compatibility changes.
 - [ ] Write tests proving identical canonical base plus identical revision set yields byte-identical JSON, manifest ordering and SHA-256 values.
+- [ ] Include the validator dependency closure: update release references in skill catalogue, assessment profiles and practice taxonomy; regenerate the Year 1 dashboard index with behavior byte-compatible with `scripts/generate-curriculum-index.mjs` when Year 1 lessons change. Preserve taxonomy `sourceEvidence`; fail candidate validation if a lesson edit makes evidence stale rather than silently rewriting taxonomy.
 - [ ] Implement the explicit allowlisted mapping and pure candidate composition; reject attempts to write arbitrary paths or fields outside the supported lesson/release contract.
 - [ ] Run focused tests and shared curriculum validation against composed candidate fixtures; commit.
 
@@ -197,6 +198,7 @@ Final exact migration and route paths must follow the repository's existing conv
 - Produces: `createDeterministicReleaseZip(input: ZipInput): Uint8Array`; fixed archive ordering, fixed metadata fields, UTF-8 names and no compression unless Task 1 demonstrates a safe supported alternative.
 
 - [ ] Write tests for archive extraction compatibility, exact file list, SHA-256 checksum verification and byte-for-byte determinism.
+- [ ] Benchmark maximum supported candidate preparation, full shared validation (if extracted), ZIP generation CPU time and peak memory under the actual Worker compatibility/runtime limits. Include representative Year 1, Year 2 and Year 3 updates plus a multi-dataset candidate; fail closed or reduce the supported candidate cap if the budget is exceeded.
 - [ ] Write tests rejecting absolute paths, `..` traversal, duplicate paths, directory/file collisions, unsupported entry types, malformed names and unapproved file roots.
 - [ ] Write tests for revision-count, per-file, total uncompressed, file-count and final ZIP byte limits; test boundary and one-byte-over cases.
 - [ ] Implement a small dependency-free ZIP writer only if Task 1 confirms it is safe within Worker limits; otherwise stop for owner-approved design revision.
