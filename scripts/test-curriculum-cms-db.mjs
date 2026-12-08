@@ -20,7 +20,13 @@ query("INSERT INTO curriculum_cms_revisions (id,draft_id,parent_revision_id,revi
 query("UPDATE curriculum_cms_drafts SET current_revision_id='"+revision+"' WHERE id='"+draft+"'");
 expectFailure("UPDATE curriculum_cms_revisions SET change_summary='tampered' WHERE id='"+revision+"'",'CMS revision update was not blocked.');
 expectFailure("DELETE FROM curriculum_cms_revisions WHERE id='"+revision+"'",'CMS revision deletion was not blocked.');
+const roleColumns=query("PRAGMA table_info(curriculum_cms_role_events)");
+if(!roleColumns.includes('request_id')) throw new Error('CMS role events are missing request_id.');
+const requestIndex=query("SELECT name FROM sqlite_master WHERE type='index' AND name='curriculum_cms_role_events_request_id_unique_idx'");
+if(!requestIndex.includes('curriculum_cms_role_events_request_id_unique_idx')) throw new Error('CMS role request ID unique index is missing.');
 query("INSERT INTO curriculum_cms_role_events (id,target_user_id,target_email_snapshot,role,action,actor_user_id,actor_email_snapshot,reason,created_at) VALUES ('role-"+suffix+"','editor-1','editor@example.com','editor','grant','admin','admin@example.com','Fixture grant',11)");
+query("INSERT INTO curriculum_cms_role_events (id,target_user_id,target_email_snapshot,role,action,actor_user_id,actor_email_snapshot,reason,created_at,request_id) VALUES ('role-request-a-"+suffix+"','editor-2','editor2@example.com','editor','grant','admin','admin@example.com','Fixture request',14,'request-"+suffix+"')");
+expectFailure("INSERT INTO curriculum_cms_role_events (id,target_user_id,target_email_snapshot,role,action,actor_user_id,actor_email_snapshot,reason,created_at,request_id) VALUES ('role-request-b-"+suffix+"','editor-3','editor3@example.com','editor','grant','admin','admin@example.com','Duplicate request',15,'request-"+suffix+"')",'CMS accepted a duplicate role request ID.');
 expectFailure("UPDATE curriculum_cms_role_events SET action='revoke' WHERE id='role-"+suffix+"'",'CMS role events are not append-only.');
 query("INSERT INTO curriculum_cms_workflow_events (id,draft_id,revision_id,event_type,actor_user_id,actor_email_snapshot,created_at) VALUES ('workflow-"+suffix+"','"+draft+"','"+revision+"','submitted','admin','admin@example.com',12)");
 expectFailure("DELETE FROM curriculum_cms_workflow_events WHERE id='workflow-"+suffix+"'",'CMS workflow events are not append-only.');
