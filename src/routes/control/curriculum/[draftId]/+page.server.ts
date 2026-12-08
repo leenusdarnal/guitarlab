@@ -58,8 +58,9 @@ export const load: PageServerLoad = async (event) => {
   const draft = await getCurriculumCmsDraft(database, event.params.draftId);
   if (!draft) error(404, 'Curriculum draft not found.');
 
-  const reviewerOnly = access.roles.has('instructor_reviewer') && !hasFullLibraryAccess(access);
-  if (reviewerOnly) {
+  const reviewerView = access.roles.has('instructor_reviewer') &&
+    (!hasFullLibraryAccess(access) || event.url.searchParams.has('revisionId'));
+  if (reviewerView) {
     const revisionId = event.url.searchParams.get('revisionId') ?? '';
     try {
       await requireAssignedReviewer(
