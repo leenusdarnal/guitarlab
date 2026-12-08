@@ -52,10 +52,10 @@
           </div>
           <div class="candidate-actions">
             <a href={resolve('/control/releases/[candidateId]', { candidateId: candidate.id })}>Download review bundle</a>
-            {#if data.canPublish && data.githubPublishingConfigured && (!candidate.publication || candidate.publication.status === 'failed')}
+            {#if data.canPublish && data.githubPublishingConfigured && (!candidate.publication || candidate.publication.status === 'failed' || candidate.publication.status === 'preparing')}
               <form method="POST" action="?/publish">
                 <input type="hidden" name="candidateId" value={candidate.id} />
-                <button type="submit">{candidate.publication?.status === 'failed' ? 'Retry GitHub proposal' : 'Create draft GitHub PR'}</button>
+                <button type="submit">{candidate.publication?.status === 'preparing' ? 'Resume GitHub proposal' : candidate.publication?.status === 'failed' ? 'Retry GitHub proposal' : 'Create draft GitHub PR'}</button>
               </form>
             {/if}
             {#if candidate.publication?.pullRequestUrl}
