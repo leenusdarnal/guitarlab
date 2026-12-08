@@ -1,9 +1,7 @@
 import { beforeAll, describe, expect, it } from 'vitest';
-import {
-  compressCurriculumReleaseBundle,
-  reconcileCurriculumCmsGitHubPublication
-} from './publication';
+import { reconcileCurriculumCmsGitHubPublication } from './publication';
 import { createCanonicalSnapshot } from './domain';
+import { compressCurriculumReleaseBundle } from './release';
 
 const candidateId = 'candidate-reconciliation-test';
 const branchName = 'curriculum/cms-candidate-reconciliation-test';
@@ -97,7 +95,7 @@ class ReconciliationDatabase {
       return [{ meta: { changes: 0 } }, { meta: { changes: 0 } }];
     }
     this.verification = {
-      mergeCommitSha,
+      mergeCommitSha: mergeCommit,
       mergedAt: '2026-12-08T18:35:40Z',
       verifiedAt: 1_800_000_000_000,
       contentSha256: String(this.candidateRow.contentSha256)
