@@ -18,10 +18,10 @@ The local/CI Wrangler configuration has the `CURRICULUM_CMS_DB` binding. The pro
 | Role | Capabilities | Restrictions |
 |---|---|---|
 | Super Admin | All Control Panel capabilities | Derived from the verified-email allowlist only; never granted through the CMS role API |
-| Curriculum Admin | View/edit curriculum, manage permitted roles; reviewer-assignment, release-validation and audit capabilities are defined | Can manage Editor, Instructor Reviewer and Read-only Auditor only; reviewer assignment, release and audit screens remain follow-on work |
+| Curriculum Admin | View/edit curriculum, manage permitted roles, assign qualified reviewers, validate and prepare immutable release candidates, inspect audit capability | Can manage Editor, Instructor Reviewer and Read-only Auditor only; cannot publish a Git release or deploy |
 | Editor | View, create, edit and restore curriculum drafts | Cannot manage roles, make review decisions or publish |
-| Instructor Reviewer | View assigned revisions; review-decision capability is defined | Must also pass instructor qualification and have an active assignment to that exact revision; the review-decision UI remains follow-on work; cannot edit, self-assign or publish |
-| Release Manager | View curriculum and use release validation/publication capabilities | Cannot author or approve the content being released; publication must obey review gates |
+| Instructor Reviewer | View assigned revisions and record approve/reject/changes-requested decisions | Must also pass instructor qualification and have an active assignment to that exact revision; cannot edit, self-assign or publish |
+| Release Manager | View curriculum and validate/prepare immutable release candidates; publication capability is reserved for the Git-backed follow-up | Cannot author or approve the content being released; no direct learner-facing publication is available yet |
 | Read-only Auditor | Read-only curriculum/revision visibility; admin-audit capability is defined | Dedicated audit history/search UI remains follow-on work; cannot edit, restore, manage roles or publish |
 
 Capabilities are evaluated on the server. Navigation visibility and disabled buttons are presentation only.
@@ -112,3 +112,10 @@ Production CMS access is intentionally unavailable until the owner separately au
 Do not put roles in `AUTH_DB`, create another Worker, or expose a public bootstrap endpoint. If the Super Admin allowlist is incorrect, recovery is through controlled configuration management—not an unauthenticated or self-service role grant. A CMS storage/history failure denies ordinary role access; there is no fallback to client-provided roles.
 
 No production operation is implied by this runbook.
+
+
+## Validated release candidates
+
+The `/control/releases` page is available to roles with `release.validate`. It prepares an immutable candidate from the current approved revisions, runs the full curriculum and practice-taxonomy validators, stores the complete canonical JSON review bundle and records an audit event atomically. The bundle can be downloaded by an authorized release validator.
+
+Candidate preparation does not publish or update Git. No GitHub token, production CMS binding, production migration or deployment is configured by this workflow. The separate Git-backed PR and final publication stages remain unimplemented and gated.

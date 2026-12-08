@@ -25,8 +25,8 @@
       <span class="nav-group-label">CURRICULUM</span>
       <a href={resolve("/control/curriculum")}>Curriculum editor</a>
       <a href={resolve("/control/curriculum")}>Revisions</a>
-      <span class="nav-disabled">Instructor reviews <small>Planned</small></span>
-      <span class="nav-disabled">Publishing <small>Planned</small></span>
+      <a href={resolve('/control/curriculum')}>Instructor reviews</a>
+      {#if data.capabilities.includes('release.validate')}<a href={resolve('/control/releases')}>Publishing</a>{/if}
       <span class="nav-group-label">ADMINISTRATION</span>
       {#if data.capabilities.includes('roles.manage')}<a href={resolve('/control/users')}>Users &amp; roles</a>{/if}
       <span class="nav-disabled">Audit log <small>Planned</small></span>
