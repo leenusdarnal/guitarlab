@@ -34,4 +34,4 @@ query("INSERT INTO curriculum_cms_audit_events (id,actor_user_id,actor_email_sna
 expectFailure("UPDATE curriculum_cms_audit_events SET action='tampered' WHERE id='"+audit+"'",'CMS audit events are not append-only.');
 expectFailure("DELETE FROM curriculum_cms_audit_events WHERE id='"+audit+"'",'CMS audit events can be deleted.');
 expectFailure("INSERT INTO curriculum_cms_role_events (id,target_user_id,target_email_snapshot,role,action,actor_user_id,actor_email_snapshot,reason,created_at) VALUES ('bad-role','u','u@example.com','owner','grant','admin','admin@example.com','invalid',1)",'CMS accepted an unknown role.');
-console.log('Curriculum CMS D1 migration checks passed: immutable revisions and append-only role, workflow, and audit events verified.');
+console.log('Curriculum CMS D1 migration checks passed: immutable revisions, append-only role/workflow/audit events, and unique role request IDs verified.');
