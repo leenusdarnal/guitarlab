@@ -264,6 +264,31 @@ describe('audited Control Panel role changes', () => {
     expect(replayCms.batchCalls).toBe(1);
   });
 
+  it('does not create a role event when an orphan audit row already uses the request ID', async () => {
+    const { input } = validInput();
+    const orphanAudit = {
+      id: 'orphan-audit-event',
+      actorUserId: 'admin-1',
+      actorEmail: 'admin@example.com',
+      action: 'control_panel.role.granted',
+      targetType: 'user_role',
+      targetId: 'target-1',
+      reason: 'Assign curriculum editing responsibilities',
+      metadataJson: JSON.stringify({
+        requestId: 'request-123',
+        targetUserId: 'target-1',
+        role: 'editor',
+        action: 'grant',
+        actorUserId: 'admin-1'
+      })
+    };
+    const cms = createCmsDatabase({ existingAudit: orphanAudit });
+    await expect(changeUserRole({
+      ...input,
+      cmsDatabase: cms.database
+    })).rejects.toMatchObject({ code: 'AUDIT_MISSING' });
+  });
+
   it('rejects reuse of a request ID for a different operation', async () => {
     const { input, auth } = validInput({ role: 'editor' });
     const existingEvent = {
