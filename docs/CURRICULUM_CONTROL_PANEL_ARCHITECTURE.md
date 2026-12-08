@@ -1,6 +1,6 @@
 # GuitarLab Curriculum Control Panel Architecture
 
-**Status:** Architecture accepted; protected shell, immutable draft/revision editor, qualified review workflow and validated immutable release-candidate preparation are implemented; Git-backed publication remains incomplete  
+**Status:** Architecture accepted; protected shell, immutable draft/revision editor, qualified review workflow, validated release candidates, guarded GitHub draft-PR proposals and exact-merge reconciliation are implemented; production activation remains separately gated  
 **Scope:** In-application curriculum administration and editorial lifecycle  
 **Runtime:** Existing GuitarLab SvelteKit application and existing Cloudflare Worker
 
@@ -38,6 +38,8 @@ Use a controlled Git-backed editorial workflow rather than creating a competing 
 - The learner app continues to read the canonical released curriculum contract. The CMS must not silently serve draft content to learners.
 
 The CMS-controlled Git boundary is creation of one draft pull request, not merge or deployment. The GitHub App adapter writes all candidate blobs into one Git tree, creates one commit against the verified current base, and creates a draft PR; it never updates `main` or merges. A guarded D1 publication state machine serializes retries, verifies any pre-existing candidate branch and records the attempt in the append-only audit log. The candidate pins a SHA-256 fingerprint of the complete canonical base file set, and publication fails closed if `main` has changed. GitHub CI and human review remain required before merge. The repository's guarded production deployment workflow remains a separate explicit action; production CMS provisioning and final publication metadata remain separately gated. Partial writes must never expose a mixed curriculum release.
+
+After a human merges the proposal, an authorized Release Manager can run post-merge reconciliation. The server checks that the PR is merged into `main`, that its head branch and exact commit match the CMS proposal, that the merge commit is reachable from current `main`, and that all eight canonical curriculum JSON files at that merge commit exactly match the immutable candidate. Only then does it append an immutable verification record and paired CMS audit event. This reconciliation does not change Git, add `publishedAt`, provision production storage or deploy. The repository's guarded production deployment workflow remains a separate explicit action; production CMS provisioning and learner-facing deployment remain separately gated. Partial writes must never expose a mixed curriculum release.
 
 ## 4. Control Panel information architecture
 

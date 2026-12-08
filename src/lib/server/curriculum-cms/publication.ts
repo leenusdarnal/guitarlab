@@ -35,6 +35,7 @@ export interface CurriculumCmsPublicationSummary {
   pullRequestUrl: string | null;
   error: string | null;
   updatedAt: number;
+  verification: { mergeCommitSha: string; mergedAt: string; verifiedAt: number; contentSha256: string } | null;
 }
 
 interface GitHubError extends Error { status: number; }
@@ -42,7 +43,7 @@ type Fetcher = typeof fetch;
 type JsonObject = Record<string, unknown>;
 type GitHubRef = { object: { sha: string } };
 type GitHubCommit = { message: string; tree: { sha: string }; parents?: Array<{ sha: string }> };
-type GitHubPullRequest = { number: number; html_url: string; state: 'open' | 'closed'; merged_at: string | null; draft: boolean };
+type GitHubPullRequest = { number: number; html_url: string; state: 'open' | 'closed'; merged_at: string | null; merged?: boolean; merge_commit_sha?: string | null; draft: boolean; body?: string | null; head?: { ref: string; sha: string }; base?: { ref: string } };
 
 export function validateGitHubAppPublicationConfig(config: GitHubAppPublicationConfig): { appId: string; privateKey: string; installationId: string } {
   const appId = config.appId?.trim() ?? '';
@@ -324,23 +325,23 @@ async function getBranch(
   }
 }
 
-async function verifyBranchFiles(
+async function verifyRefFiles(
   fetcher: Fetcher,
   token: string,
-  branchName: string,
+  ref: string,
   bundle: JsonObject
 ): Promise<void> {
   const files = bundle.files as Record<string, string>;
   const entries = await Promise.all(CANDIDATE_FILES.map(async (path) => [
     path,
-    await readRepositoryJson(fetcher, token, path, branchName)
+    await readRepositoryJson(fetcher, token, path, ref)
   ] as const));
   const actual = await createCanonicalSnapshot(Object.fromEntries(entries));
   const expected = await createCanonicalSnapshot(Object.fromEntries(
     CANDIDATE_FILES.map((path) => [path, JSON.parse(files[path]) as unknown])
   ));
   if (actual.sha256 !== expected.sha256) {
-    throw new Error('The existing GitHub branch does not contain the exact immutable candidate files; refusing to reuse it.');
+    throw new Error('The Git ref does not contain the exact immutable candidate files; refusing to verify publication.');
   }
 }
 
@@ -361,7 +362,7 @@ async function createOrVerifyBranch(
       throw new Error('A GitHub branch with the candidate branch name already exists but has a different commit identity.');
     }
     if (!existing.parentSha) throw new Error('The existing candidate branch has no verifiable base commit.');
-    await verifyBranchFiles(fetcher, token, branchName, bundle);
+    await verifyRefFiles(fetcher, token, branchName, bundle);
     return { commitSha: existing.sha, baseCommitSha: existing.parentSha };
   }
 
@@ -398,7 +399,7 @@ async function createOrVerifyBranch(
     if ((cause as Partial<GitHubError>).status !== 422) throw cause;
     const raced = await getBranch(fetcher, token, branchName);
     if (!raced || !raced.parentSha || !raced.message.includes(marker) || !raced.message.includes(fingerprintMarker)) throw cause;
-    await verifyBranchFiles(fetcher, token, branchName, bundle);
+    await verifyRefFiles(fetcher, token, branchName, bundle);
     return { commitSha: raced.sha, baseCommitSha: raced.parentSha };
   }
 }
@@ -476,14 +477,23 @@ function mapPublication(row: Record<string, unknown>): CurriculumCmsPublicationS
     pullRequestNumber: row.pullRequestNumber == null ? null : Number(row.pullRequestNumber),
     pullRequestUrl: row.pullRequestUrl == null ? null : String(row.pullRequestUrl),
     error: row.errorMessage == null ? null : String(row.errorMessage),
-    updatedAt: Number(row.updatedAt)
+    updatedAt: Number(row.updatedAt),
+    verification: row.verifiedMergeCommitSha == null ? null : {
+      mergeCommitSha: String(row.verifiedMergeCommitSha),
+      mergedAt: String(row.verifiedMergedAt),
+      verifiedAt: Number(row.verifiedAt),
+      contentSha256: String(row.verifiedContentSha256)
+    }
   };
 }
 
-const publicationSelect = `SELECT candidate_id AS candidateId,status,branch_name AS branchName,
-  base_commit_sha AS baseCommitSha,commit_sha AS commitSha,pull_request_number AS pullRequestNumber,
-  pull_request_url AS pullRequestUrl,error_message AS errorMessage,updated_at AS updatedAt
-  FROM curriculum_cms_publications`;
+const publicationSelect = `SELECT p.candidate_id AS candidateId,p.status,p.branch_name AS branchName,
+  p.base_commit_sha AS baseCommitSha,p.commit_sha AS commitSha,p.pull_request_number AS pullRequestNumber,
+  p.pull_request_url AS pullRequestUrl,p.error_message AS errorMessage,p.updated_at AS updatedAt,
+  v.merge_commit_sha AS verifiedMergeCommitSha,v.merged_at AS verifiedMergedAt,
+  v.verified_at AS verifiedAt,v.content_sha256 AS verifiedContentSha256
+  FROM curriculum_cms_publications p
+  LEFT JOIN curriculum_cms_publication_verifications v ON v.candidate_id=p.candidate_id`;
 
 export async function getCurriculumCmsPublication(
   database: D1Database,
@@ -635,6 +645,87 @@ async function failPublication(
   if (results.length !== 2 || results.some((entry) => entry.meta?.changes !== 1)) {
     throw new Error('The failed GitHub proposal state and its CMS audit event could not be committed atomically.');
   }
+}
+
+export function assertMergedPullRequestIdentity(
+  pull: GitHubPullRequest,
+  expected: { pullRequestNumber: number; branchName: string; commitSha: string; candidateId: string; contentSha256: string }
+): { mergeCommitSha: string; mergedAt: string } {
+  if (pull.number !== expected.pullRequestNumber || pull.state !== 'closed' || pull.merged !== true || !pull.merged_at) {
+    throw new Error('The GitHub pull request has not been merged; no publication verification was recorded.');
+  }
+  if (pull.base?.ref !== BASE_BRANCH || pull.head?.ref !== expected.branchName || pull.head?.sha !== expected.commitSha) {
+    throw new Error('The merged pull request base, candidate branch or exact candidate commit does not match the CMS publication record.');
+  }
+  if (!pull.body?.includes('Candidate: `'+expected.candidateId+'`') || !pull.body.includes('Candidate SHA-256: `'+expected.contentSha256+'`')) {
+    throw new Error('The merged pull request does not contain the expected immutable candidate identity.');
+  }
+  const mergeCommitSha = pull.merge_commit_sha ?? '';
+  if (!/^[a-f0-9]{40}$/i.test(mergeCommitSha)) throw new Error('GitHub did not provide a valid merge commit for the publication.');
+  return { mergeCommitSha, mergedAt: pull.merged_at };
+}
+
+export async function reconcileCurriculumCmsGitHubPublication(input: {
+  database: D1Database;
+  actor: { userId: string; email: string };
+  candidateId: string;
+  githubApp: GitHubAppPublicationConfig;
+  fetcher?: Fetcher;
+}): Promise<CurriculumCmsPublicationSummary> {
+  const candidateId = input.candidateId.trim();
+  if (!candidateId || candidateId.length > 80) throw new TypeError('A valid release candidate ID is required.');
+  const actor = { userId: input.actor.userId.trim(), email: input.actor.email.trim().toLowerCase() };
+  if (!actor.userId || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(actor.email)) throw new TypeError('A verified release manager identity is required.');
+  const publication = await getCurriculumCmsPublication(input.database, candidateId);
+  if (!publication || !publication.pullRequestNumber || !publication.commitSha || !publication.baseCommitSha || !['pr_open','pr_closed'].includes(publication.status)) {
+    throw new Error('This candidate has no completed GitHub proposal to reconcile.');
+  }
+  if (publication.verification) return publication;
+  const candidate = await getCurriculumCmsReleaseCandidate(input.database, candidateId);
+  if (!candidate) throw new Error('The immutable CMS release candidate no longer exists.');
+  let bundleValue: unknown;
+  try { bundleValue = JSON.parse(candidate.bundleJson) as unknown; } catch { throw new Error('The stored release candidate bundle is malformed.'); }
+  if (!isRecord(bundleValue) || bundleValue.schemaVersion !== 2 || bundleValue.candidateReleaseId !== candidate.summary.candidateReleaseId || !isRecord(bundleValue.files)) {
+    throw new Error('The release candidate bundle is not eligible for merge verification.');
+  }
+  const files = bundleValue.files as Record<string, unknown>;
+  if (CANDIDATE_FILES.some((path) => typeof files[path] !== 'string') || Object.keys(files).length !== CANDIDATE_FILES.length) {
+    throw new Error('The release candidate does not contain the exact canonical curriculum file set.');
+  }
+  const config = validateGitHubAppPublicationConfig(input.githubApp);
+  const fetcher = input.fetcher ?? fetch;
+  const token = await createInstallationToken(config, fetcher);
+  const pull = await requestJson<GitHubPullRequest>(fetcher, token, `/repos/${REPOSITORY}/pulls/${publication.pullRequestNumber}`);
+  const identity = assertMergedPullRequestIdentity(pull, {
+    pullRequestNumber: publication.pullRequestNumber, branchName: publication.branchName, commitSha: publication.commitSha,
+    candidateId, contentSha256: candidate.summary.contentSha256
+  });
+  const comparison = await requestJson<{ status: string }>(fetcher, token, `/repos/${REPOSITORY}/compare/${identity.mergeCommitSha}...${BASE_BRANCH}`);
+  if (!['ahead','identical'].includes(comparison.status)) throw new Error('The verified merge commit is not an ancestor of the current main branch.');
+  await verifyRefFiles(fetcher, token, identity.mergeCommitSha, bundleValue);
+  const now = Date.now();
+  const verificationId = crypto.randomUUID();
+  const metadata = { pullRequestNumber: publication.pullRequestNumber, mergeCommitSha: identity.mergeCommitSha, mergedAt: identity.mergedAt, verifiedAt: now, contentSha256: candidate.summary.contentSha256 };
+  const metadataJson = (await createCanonicalSnapshot(metadata)).json;
+  const results = await input.database.batch([
+    input.database.prepare(`INSERT OR IGNORE INTO curriculum_cms_publication_verifications
+      (id,candidate_id,pull_request_number,merge_commit_sha,merged_at,verified_at,content_sha256,actor_user_id,actor_email_snapshot,created_at)
+      VALUES (?,?,?,?,?,?,?,?,?,?)`).bind(verificationId,candidateId,publication.pullRequestNumber,identity.mergeCommitSha,identity.mergedAt,now,candidate.summary.contentSha256,actor.userId,actor.email,now),
+    input.database.prepare(`INSERT INTO curriculum_cms_audit_events
+      (id,actor_user_id,actor_email_snapshot,action,target_type,target_id,reason,metadata_json,created_at)
+      SELECT ?,?,?,?,?,?,?,?,? WHERE EXISTS (SELECT 1 FROM curriculum_cms_publication_verifications WHERE id=?)`)
+      .bind(crypto.randomUUID(),actor.userId,actor.email,'release.github_merge_verified','curriculum_release_candidate',candidateId,
+        'Verified the merged GitHub commit contains the exact immutable curriculum candidate.',metadataJson,now,verificationId)
+  ]);
+  if (results[0]?.meta?.changes !== 1) {
+    const refreshed = await getCurriculumCmsPublication(input.database,candidateId);
+    if (refreshed?.verification) return refreshed;
+    throw new Error('The immutable publication verification record could not be created.');
+  }
+  if (results[1]?.meta?.changes !== 1) throw new Error('The publication verification and its audit event could not be committed atomically.');
+  const verified = await getCurriculumCmsPublication(input.database,candidateId);
+  if (!verified?.verification) throw new Error('The verified publication could not be read back.');
+  return verified;
 }
 
 export async function createCurriculumCmsGitHubProposal(input: {

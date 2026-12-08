@@ -14,7 +14,7 @@ import {
 import {
   createCurriculumCmsGitHubProposal,
   listCurriculumCmsPublications,
-  
+  reconcileCurriculumCmsGitHubPublication
 } from '../../../lib/server/curriculum-cms/publication';
 
 function requireReleaseValidation(access: Parameters<typeof requireCapability>[0]): void {
@@ -108,4 +108,30 @@ export const actions: Actions = {
       });
     }
   }
+  ,
+  reconcile: async (event) => {
+    event.setHeaders({ 'Cache-Control': 'private, no-store' });
+    const runtime = env as unknown as ReleaseRouteEnvironment;
+    const { database, access } = await resolveControlPanelCmsContext(event.locals, runtime);
+    try { requireCapability(access, CONTROL_PANEL_CAPABILITIES.releasePublish); }
+    catch { error(404, 'Not found'); }
+    const form = await event.request.formData();
+    const candidateId = String(form.get('candidateId') ?? '').trim();
+    try {
+      const publication = await reconcileCurriculumCmsGitHubPublication({
+        database, actor: { userId: access.actor.userId, email: access.actor.email }, candidateId,
+        githubApp: { appId: runtime.GITHUB_APP_ID, installationId: runtime.GITHUB_APP_INSTALLATION_ID, privateKey: runtime.GITHUB_APP_PRIVATE_KEY }
+      });
+      return {
+        reconciled: true,
+        message: publication.verification
+          ? 'Merged release verified against the exact immutable candidate at commit ' + publication.verification.mergeCommitSha + '. No deployment or manifest timestamp change was performed.'
+          : 'No verified merge was recorded.',
+        publication
+      };
+    } catch (cause) {
+      return fail(400, { message: cause instanceof Error ? cause.message : 'Could not verify the merged GitHub release.' });
+    }
+  }
+
 };
