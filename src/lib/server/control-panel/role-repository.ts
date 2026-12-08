@@ -7,6 +7,10 @@ type RoleEventRow = {
   action?: unknown;
   createdAt?: unknown;
   sequence?: unknown;
+  actorUserId?: unknown;
+  actorEmail?: unknown;
+  reason?: unknown;
+  requestId?: unknown;
 };
 
 export class RoleRepositoryError extends Error {
@@ -47,17 +51,35 @@ function parseRoleEvent(value: unknown): RoleEvent {
     throw new RoleRepositoryError('Curriculum CMS role history contains an invalid event.');
   }
 
+  if (row.actorUserId !== undefined && (typeof row.actorUserId !== 'string' || !row.actorUserId)) {
+    throw new RoleRepositoryError('Curriculum CMS role event actor is invalid.');
+  }
+  if (row.actorEmail !== undefined && (typeof row.actorEmail !== 'string' || !row.actorEmail)) {
+    throw new RoleRepositoryError('Curriculum CMS role event actor email is invalid.');
+  }
+  if (row.reason !== undefined && typeof row.reason !== 'string') {
+    throw new RoleRepositoryError('Curriculum CMS role event reason is invalid.');
+  }
+  if (row.requestId !== undefined && row.requestId !== null && typeof row.requestId !== 'string') {
+    throw new RoleRepositoryError('Curriculum CMS role event request ID is invalid.');
+  }
+
   return {
     targetUserId: row.targetUserId,
     role: row.role,
     action: row.action,
     createdAt: row.createdAt,
-    sequence: row.sequence
+    sequence: row.sequence,
+    ...(typeof row.actorUserId === 'string' ? { actorUserId: row.actorUserId } : {}),
+    ...(typeof row.actorEmail === 'string' ? { actorEmail: row.actorEmail } : {}),
+    ...(typeof row.reason === 'string' ? { reason: row.reason } : {}),
+    ...(typeof row.requestId === 'string' || row.requestId === null ? { requestId: row.requestId } : {})
   };
 }
 
 const ROLE_EVENT_SELECT =
-  'SELECT target_user_id AS targetUserId, role, action, created_at AS createdAt, rowid AS sequence ' +
+  'SELECT target_user_id AS targetUserId, role, action, created_at AS createdAt, rowid AS sequence, ' +
+  'actor_user_id AS actorUserId, actor_email_snapshot AS actorEmail, reason, request_id AS requestId ' +
   'FROM curriculum_cms_role_events';
 
 /** Read role events in deterministic replay order. */
