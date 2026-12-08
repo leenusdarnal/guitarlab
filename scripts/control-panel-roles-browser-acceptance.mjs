@@ -89,6 +89,7 @@ async function verifySecurityContracts() {
   assert.match(curriculumList, /listAssignedReviewerRevisions/);
   assert.match(curriculumList, /event\\.setHeaders\\(\\{ 'Cache-Control': 'private, no-store' \\}\\)/);
   assert.match(curriculumDetail, /requireCurriculumEdit\(access\)/);
+  assert.ok((curriculumDetail.match(/event\.setHeaders\(\{ 'Cache-Control': 'private, no-store' \}\)/g) ?? []).length >= 2);
   assert.match(curriculumDetail, /requireAssignedReviewer/);
   assert.match(curriculumDetail, /isReviewerAssignedToRevision/);
   assert.match(reviewerAssignments, /ORDER BY created_at DESC, rowid DESC LIMIT 1/);
@@ -99,6 +100,7 @@ async function verifySecurityContracts() {
     'Both Users & Roles load and action must enforce role-management capability.'
   );
   assert.match(usersServer, /changeUserRole\(/);
+  assert.ok((usersServer.match(/event\.setHeaders\(\{ 'Cache-Control': 'private, no-store' \}\)/g) ?? []).length >= 2);
   assert.match(usersServer, /form\.get\('confirm'\)/);
   assert.doesNotMatch(usersServer, /form\.get\('actor(UserId|Email)'\)/);
   assert.match(usersPage, /I confirm this role change/);
