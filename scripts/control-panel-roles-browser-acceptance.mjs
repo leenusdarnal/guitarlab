@@ -87,6 +87,7 @@ async function verifySecurityContracts() {
   assert.match(routeContext, /!runtime\.AUTH_DB \|\| !runtime\.CURRICULUM_CMS_DB/);
   assert.match(curriculumList, /requireCurriculumEdit\(access\)/);
   assert.match(curriculumList, /listAssignedReviewerRevisions/);
+  assert.match(curriculumList, /event\\.setHeaders\\(\\{ 'Cache-Control': 'private, no-store' \\}\\)/);
   assert.match(curriculumDetail, /requireCurriculumEdit\(access\)/);
   assert.match(curriculumDetail, /requireAssignedReviewer/);
   assert.match(curriculumDetail, /isReviewerAssignedToRevision/);
