@@ -49,6 +49,8 @@ describe('curriculum CMS review submission transitions', () => {
       'revision-3', result.eventId, 'draft-1', 'revision-3'
     ]);
     expect(statements[2].sql).toContain('INSERT INTO curriculum_cms_audit_events');
+    expect(statements[2].sql).toContain('WHERE EXISTS');
+    expect(statements[2].sql).toContain('status=? AND current_revision_id=?');
     expect(statements[2].values[3]).toBe('draft.submitted_for_review');
   });
 
