@@ -89,7 +89,7 @@ export async function listRoleEvents(
   targetUserIds?: string[]
 ): Promise<RoleEvent[]> {
   let statement = ROLE_EVENT_SELECT;
-  let values: string[] = [];
+  let values: Array<string | number> = [];
 
   if (targetUserIds !== undefined) {
     const uniqueIds = [...new Set(targetUserIds.map(validateTargetUserId))];
