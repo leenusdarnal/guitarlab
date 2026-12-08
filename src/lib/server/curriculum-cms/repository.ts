@@ -103,6 +103,78 @@ export async function appendCurriculumCmsRevision(input: AppendCurriculumCmsRevi
   return revision;
 }
 
+
+export type CurriculumCmsWorkflowTransition = 'submitted' | 'withdrawn';
+
+export interface TransitionCurriculumCmsDraftWorkflowInput {
+  database: D1Database;
+  actor: CmsActor;
+  draftId: string;
+  expectedRevisionId: string;
+  transition: CurriculumCmsWorkflowTransition;
+  reason?: string;
+}
+
+/**
+ * Move the current immutable draft revision into or out of review.
+ * The workflow event, draft status change and audit record are committed in
+ * one D1 batch. The current-revision and status predicates make retries and
+ * stale forms fail closed.
+ */
+export async function transitionCurriculumCmsDraftWorkflow(
+  input: TransitionCurriculumCmsDraftWorkflowInput
+): Promise<{ eventId: string; status: 'in_review' | 'draft' }> {
+  const actor = validateCmsActor(input.actor);
+  const draftId = input.draftId.trim();
+  const revisionId = input.expectedRevisionId.trim();
+  if (!draftId || draftId.length > 80 || !revisionId || revisionId.length > 80) {
+    throw new TypeError('Draft and expected revision IDs are required.');
+  }
+  if (input.transition !== 'submitted' && input.transition !== 'withdrawn') {
+    throw new TypeError('Unsupported curriculum workflow transition.');
+  }
+  const reason = input.reason?.trim() || null;
+  if (reason && reason.length > 2000) throw new TypeError('Workflow reason is too long.');
+
+  const previousStatus = input.transition === 'submitted' ? 'draft' : 'in_review';
+  const nextStatus = input.transition === 'submitted' ? 'in_review' : 'draft';
+  const action = input.transition === 'submitted'
+    ? 'draft.submitted_for_review'
+    : 'draft.withdrawn_from_review';
+  const eventId = crypto.randomUUID();
+  const auditId = crypto.randomUUID();
+  const now = Date.now();
+  const metadataJson = (await createCanonicalSnapshot({
+    eventId,
+    revisionId,
+    transition: input.transition
+  })).json;
+
+  const results = await input.database.batch([
+    input.database.prepare(`INSERT INTO curriculum_cms_workflow_events
+      (id,draft_id,revision_id,event_type,assigned_reviewer_user_id,actor_user_id,actor_email_snapshot,reason,created_at)
+      SELECT ?,d.id,?,?,NULL,?,?,?,? FROM curriculum_cms_drafts d
+      WHERE d.id=? AND d.status=? AND d.current_revision_id=?
+        AND EXISTS (SELECT 1 FROM curriculum_cms_revisions r WHERE r.id=? AND r.draft_id=d.id)`)
+      .bind(eventId, draftId, revisionId, input.transition, actor.userId, actor.email, reason, now,
+        draftId, previousStatus, revisionId, revisionId),
+    input.database.prepare(`UPDATE curriculum_cms_drafts SET status=?,updated_at=?
+      WHERE id=? AND status=? AND current_revision_id=?
+        AND EXISTS (SELECT 1 FROM curriculum_cms_workflow_events e WHERE e.id=? AND e.draft_id=? AND e.revision_id=?)`)
+      .bind(nextStatus, now, draftId, previousStatus, revisionId, eventId, draftId, revisionId),
+    input.database.prepare(`INSERT INTO curriculum_cms_audit_events
+      (id,actor_user_id,actor_email_snapshot,action,target_type,target_id,reason,metadata_json,created_at)
+      VALUES (?,?,?,?,?,?,?,?,?)`)
+      .bind(auditId, actor.userId, actor.email, action, 'curriculum_draft', draftId,
+        reason, metadataJson, now)
+  ]);
+
+  if (results.length !== 3 || results.some((result) => result.meta?.changes !== 1)) {
+    throw new Error('The draft changed or its workflow state no longer permits this action. Reload before trying again.');
+  }
+  return { eventId, status: nextStatus };
+}
+
 export async function getCurriculumCmsRevision(database: D1Database, revisionId: string): Promise<CurriculumCmsRevision | null> {
   const row = await database.prepare(`${revisionSelect} WHERE id=? LIMIT 1`).bind(revisionId).first<Record<string,unknown>>();
   return row ? mapRevision(row) : null;
