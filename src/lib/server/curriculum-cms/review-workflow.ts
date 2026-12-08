@@ -44,9 +44,10 @@ export async function assignCurriculumCmsReviewer(
         draftId, revisionId, revisionId),
     input.database.prepare(`INSERT INTO curriculum_cms_audit_events
       (id,actor_user_id,actor_email_snapshot,action,target_type,target_id,reason,metadata_json,created_at)
-      VALUES (?,?,?,?,?,?,?,?,?)`)
+      SELECT ?,?,?,?,?,?,?,?,? WHERE EXISTS (
+        SELECT 1 FROM curriculum_cms_workflow_events WHERE id=? AND event_type='review_assigned')`)
       .bind(auditId, actor.userId, actor.email, 'draft.reviewer_assigned',
-        'curriculum_revision', revisionId, reason, metadataJson, now)
+        'curriculum_revision', revisionId, reason, metadataJson, now, eventId)
   ]);
   if (results.length !== 2 || results.some((result) => result.meta?.changes !== 1)) {
     throw new Error('The revision is no longer awaiting review or changed during reviewer assignment.');
@@ -128,9 +129,12 @@ export async function decideCurriculumCmsReview(
       .bind(nextStatus, now, draftId, revisionId, eventId, draftId, revisionId, actor.userId),
     input.database.prepare(`INSERT INTO curriculum_cms_audit_events
       (id,actor_user_id,actor_email_snapshot,action,target_type,target_id,reason,metadata_json,created_at)
-      VALUES (?,?,?,?,?,?,?,?,?)`)
+      SELECT ?,?,?,?,?,?,?,?,? WHERE EXISTS (
+        SELECT 1 FROM curriculum_cms_workflow_events WHERE id=? AND event_type=?)
+        AND EXISTS (SELECT 1 FROM curriculum_cms_drafts WHERE id=? AND status=? AND current_revision_id=?)`)
       .bind(auditId, actor.userId, actor.email, action,
-        'curriculum_revision', revisionId, reason || null, metadataJson, now)
+        'curriculum_revision', revisionId, reason || null, metadataJson, now,
+        eventId, input.decision, draftId, nextStatus, revisionId)
   ]);
   if (results.length !== 3 || results.some((result) => result.meta?.changes !== 1)) {
     throw new Error('The revision is no longer assigned to you or its review state changed. Reload before deciding.');
