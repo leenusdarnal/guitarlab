@@ -650,7 +650,7 @@ async function failPublication(
 export function normalizeReleaseActorIdentity(actor: { userId: string; email: string }): { userId: string; email: string } {
   const userId = actor.userId.trim();
   const email = actor.email.trim().toLowerCase();
-  if (!userId || userId.length > 128 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 320) {
+  if (!userId || userId.length > 128 || !/^(?!.*\.\.)[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 320) {
     throw new TypeError('A verified release manager identity is required.');
   }
   return { userId, email };
