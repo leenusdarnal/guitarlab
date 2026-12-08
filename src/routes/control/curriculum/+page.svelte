@@ -16,6 +16,7 @@
       <p>Review access is limited to the exact immutable revision assigned to your verified instructor account.</p>
       {#each data.reviewAssignments as assignment (assignment.revisionId)}
         <!-- svelte-ignore svelte/no-navigation-without-resolve -->
+        <!-- svelte-ignore svelte/no-navigation-without-resolve -->
         <a class="draft" href={resolve('/control/curriculum/[draftId]', { draftId: assignment.draftId }) + '?revisionId=' + encodeURIComponent(assignment.revisionId)}>
           <span><strong>{assignment.draftTitle}</strong><small>Revision {assignment.revisionNumber} · {assignment.changeSummary} · Assigned {new Date(assignment.assignedAt).toLocaleString()}</small></span>
           <span class="status">Assigned review</span>
