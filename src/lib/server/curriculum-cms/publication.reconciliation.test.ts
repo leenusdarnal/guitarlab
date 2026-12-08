@@ -69,7 +69,7 @@ class ReconciliationDatabase {
 
   prepare(sql: string) {
     const statement = {
-      bind: (..._values: unknown[]) => statement,
+      bind: () => statement,
       first: async <T>() => {
         if (sql.includes('FROM curriculum_cms_release_candidates')) {
           return this.candidateRow as T;
@@ -89,7 +89,7 @@ class ReconciliationDatabase {
     return statement;
   }
 
-  async batch(_statements: unknown[]) {
+  async batch() {
     this.batchCalls += 1;
     if (this.failAtomicBatch) {
       return [{ meta: { changes: 0 } }, { meta: { changes: 0 } }];
