@@ -265,6 +265,7 @@ jobs:
           # observe partially rendered lessons on constrained CI runners.
           run_browser_suite browser GUITARLAB_PREVIEW_PORT=8787 test:browser
           run_browser_suite curriculum GUITARLAB_PREVIEW_PORT=8786 test:curriculum-browser
+          run_browser_suite control-panel-roles GUITARLAB_CONTROL_PANEL_PREVIEW_PORT=8791 test:control-panel-roles
           run_browser_suite music-tools GUITARLAB_MUSIC_TOOLS_PREVIEW_PORT=8788 test:music-tools-browser
           run_browser_suite accessibility-chromium GUITARLAB_ACCESSIBILITY_PREVIEW_PORT=8789 test:accessibility
 

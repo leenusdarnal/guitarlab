@@ -39,6 +39,7 @@
     "perf:routes": "node scripts/measure-route-transfers.mjs",
     "css:report": "node scripts/report-built-assets.mjs",
     "test:auth-browser": "node scripts/auth-browser-acceptance.mjs",
+    "test:control-panel-roles": "node scripts/control-panel-roles-browser-acceptance.mjs",
     "format:check:files": "node scripts/prettier-files.mjs",
     "validate:local": "npm run format:check && npm run lint && npm run check && npm run test:run && npm run build",
     "db:instructor-review:migrate:local": "wrangler d1 migrations apply INSTRUCTOR_REVIEW_DB --local",

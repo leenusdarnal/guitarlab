@@ -1,6 +1,6 @@
 # GuitarLab Curriculum Control Panel Architecture
 
-**Status:** Architecture accepted; protected shell merged; isolated CMS storage foundation in implementation  
+**Status:** Architecture accepted; protected shell and curriculum editor implemented; six-role authorization and Users & Roles administration in review  
 **Scope:** In-application curriculum administration and editorial lifecycle  
 **Runtime:** Existing GuitarLab SvelteKit application and existing Cloudflare Worker
 
@@ -28,7 +28,7 @@ No new Worker, hostname, deployment environment, public registration flow, or pr
 Use a controlled Git-backed editorial workflow rather than creating a competing live curriculum source.
 
 - Published curriculum remains canonical in Git under content/curriculum/, including release.json, lesson/schema files and taxonomy.
-- Drafts and working revisions are managed by Control Panel server-side CMS services. Their storage adapter must be selected only after existing runtime bindings, migration strategy, and deployment constraints are reviewed.
+- Drafts and working revisions are managed by Control Panel server-side CMS services in the dedicated `CURRICULUM_CMS_DB`. The binding and migrations are local/CI only; production provisioning remains separately gated.
 - Every saved revision is immutable and has a stable revision ID, parent revision ID, author identity snapshot, server timestamp, change summary, schema version, content fingerprint and complete content snapshot.
 - A content edit always creates a new revision. Never overwrite a revision or mutate a published release in place.
 - Diffs compare two exact revision IDs. Restore creates a new child revision from the selected historical snapshot; it does not rewind or delete history.
@@ -70,24 +70,24 @@ Editing safeguards:
 
 ## 6. Identity, roles and authorization
 
-Authentication is supplied by the existing Better Auth session. The Control Panel adds application-level authorization; being signed in is not sufficient to enter it.
+Authentication is supplied by the existing Better Auth session. The Control Panel adds application-level authorization; being signed in is not sufficient to enter it. The current six-role policy and operational instructions are maintained in [Control Panel Access and Roles](./CONTROL_PANEL_ACCESS_AND_ROLES.md).
 
-Proposed least-privilege roles:
+| Role | Allowed responsibility | Enforced boundary |
+|---|---|---|
+| Super Admin | All Control Panel capabilities | Derived only from the verified-email `CONTROL_PANEL_ADMIN_EMAIL_ALLOWLIST`; never granted by a CMS role event |
+| Curriculum Admin | Edit curriculum, assign reviewers, validate releases, manage permitted roles and inspect admin audit | May manage Editor, Instructor Reviewer and Read-only Auditor only; cannot grant Curriculum Admin, Release Manager or Super Admin; cannot publish |
+| Editor | Create/edit draft revisions and restore history as a new revision | Cannot manage roles, decide reviews or publish |
+| Instructor Reviewer | View assigned revisions and participate in pedagogical review | Requires reviewer role, instructor qualification via `INSTRUCTOR_EMAIL_ALLOWLIST`, and an active assignment to the exact immutable revision |
+| Release Manager | Validate and publish approved candidates | Cannot author or approve the content being released; publication must satisfy review gates |
+| Read-only Auditor | Read-only access to permitted editorial/revision and audit information | Cannot edit, restore, manage roles or publish |
 
-| Role | Allowed responsibility |
-|---|---|
-| Super Admin | Manage administrative roles/settings and all CMS operations |
-| Curriculum Admin | Manage curriculum, workflow, reviewers and releases |
-| Editor | Create and edit draft revisions; cannot approve or publish |
-| Instructor Reviewer | Review assigned exact revisions and submit pedagogical findings/decisions |
-| Release Manager | Run release validation and publish only candidates meeting approval gates |
-| Read-only Auditor | Inspect revisions, reviews, releases and audit events without mutation |
+The effective ordinary role set is replayed from append-only `curriculum_cms_role_events`, ordered by `created_at` and SQLite `rowid`. `AUTH_DB` remains identity/session storage only. Super Admin is a separate allowlist-derived authority; legacy or malicious persisted `super_admin` events are ignored.
 
-Enforce authorization server-side on every page load, form action and API/use-case boundary. UI hiding is not authorization. Default deny when role/configuration is absent, malformed or unavailable. Resolve the actor from the validated server session; never accept actor ID, role, reviewer identity, approval state or timestamp from client input.
+Enforce authorization server-side on every page load, form action and API/use-case boundary. UI hiding is not authorization. Default deny when identity, role history, storage or configuration is absent, malformed or unavailable. Resolve the actor from the validated server session and re-check the verified identity against `AUTH_DB`; never accept actor ID, role, reviewer identity, approval state or timestamp from client input.
 
-Role assignment, revocation, overrides, review assignment and publishing require attributable audit events. A privileged override must require a reason and must not falsify an instructor decision. Initial Super Admin provisioning must use a controlled owner-operated process; there is no public self-registration or automatic promotion.
+Role grants/revocations require a verified target, explicit reason, explicit confirmation and a request ID. The role event and paired audit event are appended in one D1 batch; retries are idempotent and history is never updated or deleted. Super Admin provisioning and recovery remain owner-operated through configuration management; there is no public self-registration or automatic promotion.
 
-Qualified musical/pedagogical review remains a human responsibility. Administrative control over workflow does not imply that a lesson is musically approved. A release must meet the curriculum's required qualified-review policy, including specialist review requirements.
+Qualified musical/pedagogical review remains a human responsibility. Administrative control over workflow does not imply that a lesson is musically approved. A release must meet the curriculum's required qualified-review policy, including specialist review requirements. The reviewer read path enforces the role, instructor qualification and active assignment independently.
 
 ## 7. Data and trust boundaries
 
@@ -95,7 +95,7 @@ Keep these domains separate:
 
 - AUTH_DB: Better Auth identity/session records only.
 - Instructor review storage: existing dedicated append-only review-event store; review history remains separate and pinned to exact lesson revisions/releases.
-- CMS editorial storage: drafts, immutable content revisions, workflow assignments and release preparation. Choose its backing store only after reviewing available bindings and persistence requirements; do not assume learner DB or AUTH_DB is suitable.
+- CMS editorial storage: drafts, immutable content revisions, workflow assignments and release preparation in the dedicated `CURRICULUM_CMS_DB`; this is separate from learner data and `AUTH_DB`.
 - Administrative audit storage: append-only privileged-action records, separate from instructor review history and minimal privacy-deletion receipts.
 - Git curriculum: canonical released curriculum source.
 - Learner IndexedDB: private learner progress and practice state, never administered or modified by the CMS.
@@ -140,7 +140,7 @@ src/lib/
   server/
     control-panel/          # route guards and admin use cases
     curriculum-cms/         # editorial domain and repository ports
-    permissions/            # server-side role policy
+    control-panel/           # identity, role replay, capability policy and route authorization
     admin-audit/            # privileged-action audit writer
 ~~~
 
@@ -180,13 +180,13 @@ Resolve these during read-only discovery before coding:
 No implementation or production infrastructure change is implied by this specification.
 
 
-## 11. CMS persistence foundation
+## 13. CMS persistence foundation
 
 The first isolated CMS migration creates a dedicated editorial schema:
 
 - `curriculum_cms_drafts`: draft metadata and the current immutable revision pointer.
 - `curriculum_cms_revisions`: complete canonical JSON snapshots, SHA-256 fingerprints, parent links, monotonically increasing per-draft revision numbers, schema version, author snapshot and change summary. Database triggers reject update/delete.
-- `curriculum_cms_role_events`: append-only grant/revoke events for the proposed least-privilege roles; no mutable role row is treated as the source of truth.
+- `curriculum_cms_role_events`: append-only grant/revoke events for the six-role policy; Super Admin remains allowlist-derived; no mutable role row is treated as the source of truth.
 - `curriculum_cms_workflow_events`: append-only submission, assignment and review-state events pinned to a specific revision.
 - `curriculum_cms_audit_events`: append-only privileged-action audit records with bounded JSON metadata.
 
@@ -194,10 +194,10 @@ The server repository canonicalizes JSON object keys, preserves array order, rej
 
 The local/CI Wrangler configuration has a zero-ID `CURRICULUM_CMS_DB` binding and a separate migration directory. The production Wrangler configuration remains unchanged and has no CMS binding. This code does not create a production D1 database, bind a production resource, apply a production migration, or deploy anything.
 
-This foundation does not yet implement a complete editor, role-management UI, reviewer assignment interface, Git publishing adapter, or release promotion. Those remain later phases. Published learner curriculum continues to come from Git under `content/curriculum/`.
+This implementation includes the lesson draft editor, immutable revision history, server-side six-role authorization and Users & Roles administration. Reviewer assignment administration and review decisions, release validation/publication, dedicated audit search, and quality/coverage views remain later phases. Published learner curriculum continues to come from Git under `content/curriculum/`.
 
 
-## 12. Initial curriculum editor implementation
+## 14. Initial curriculum editor implementation
 
 The protected `/control/curriculum` workspace now provides draft listing and creation. A draft stores a complete lesson JSON snapshot. The `/control/curriculum/[draftId]` editor supports revision creation, history inspection, and restore-as-new-revision. Saves require the expected current revision ID, so stale editors cannot silently overwrite a newer draft head.
 
@@ -205,4 +205,11 @@ The first editor intentionally uses a JSON source editor rather than a partial v
 
 The revision workspace can compare any two exact revisions in the latest 50 revisions shown for the same draft. The history list loads revision metadata only; full snapshots are fetched only for the two selected revisions. Object changes are reported by nested property path; arrays are treated as complete values so reordered or edited sequences are visible without misleading index-level noise. Comparison output is bounded to 200 changed paths and 500 characters per displayed value; the immutable snapshots remain the authoritative full records.
 
-Every page load and form action independently verifies the authenticated session and bootstrap admin allowlist. Requests fail closed when the dedicated `CURRICULUM_CMS_DB` binding is absent. The binding exists only in local/CI Wrangler configuration; production remains unbound and untouched.
+Every Control Panel page load and sensitive form action verifies the authenticated Better Auth session, re-checks the verified identity against `AUTH_DB`, and resolves either allowlist-derived Super Admin authority or ordinary CMS roles. Curriculum create/save/restore actions independently enforce edit capability. Reviewer detail access additionally requires instructor qualification and an active assignment to the exact revision. Responses are private and non-cacheable. CMS routes fail closed when the dedicated `CURRICULUM_CMS_DB` binding is absent. The binding exists only in local/CI Wrangler configuration; production remains unbound and untouched.
+
+
+## 15. Six-role authorization implementation
+
+The current implementation adds server-only role replay, a capability matrix, verified actor/target identity lookup, atomic idempotent role grants/revocations, and the Users & Roles page. It reuses the existing GuitarLab Worker, Better Auth identity database and dedicated CMS D1 binding; it creates no new Worker or authentication system. The operational role matrix, environment inputs, verification commands and production provisioning gate are documented in [Control Panel Access and Roles](./CONTROL_PANEL_ACCESS_AND_ROLES.md).
+
+The current UI and enforcement cover curriculum draft visibility/editing, assigned reviewer visibility, and role administration. Capability identifiers for reviewer assignment decisions, release publication and admin audit define the authorization contract, but their full management screens/workflows remain follow-on work. Do not treat a capability constant as evidence that an unfinished workflow is operational.
