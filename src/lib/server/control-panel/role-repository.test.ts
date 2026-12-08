@@ -34,14 +34,14 @@ describe('Control Panel role event repository', () => {
     await expect(listRoleEvents(database)).resolves.toEqual([validRow]);
     expect(calls[0].sql).toContain('rowid AS sequence');
     expect(calls[0].sql).toContain('ORDER BY created_at ASC, rowid ASC');
-    expect(calls[0].values).toEqual([]);
+    expect(calls[0].values).toEqual([10001]);
   });
 
   it('scopes a role history query to supplied target user IDs', async () => {
     const { database, calls } = createDatabase([validRow]);
     await expect(listRoleEvents(database, ['user-1', 'user-2'])).resolves.toEqual([validRow]);
     expect(calls[0].sql).toContain('target_user_id IN (?, ?)');
-    expect(calls[0].values).toEqual(['user-1', 'user-2']);
+    expect(calls[0].values).toEqual(['user-1', 'user-2', 10001]);
   });
 
   it('returns an empty list without querying for an empty target set', async () => {
