@@ -116,7 +116,8 @@ describe('verified Better Auth user lookup', () => {
     const { database, calls } = createDatabase(null, [
       { id: 'user-a', name: 'Ada', email: 'ada@example.com', emailVerified: 1, token: 'secret' },
       { id: 'user-b', name: 'Grace', email: 'grace@example.com', emailVerified: 1 },
-      { id: 'user-c', name: 'Unverified', email: 'unverified@example.com', emailVerified: 0 }
+      { id: 'user-c', name: 'Linus', email: 'linus@example.com', emailVerified: 1 },
+      { id: 'user-d', name: 'Unverified', email: 'unverified@example.com', emailVerified: 0 }
     ]);
 
     const page = await searchVerifiedAuthUsers(database, '  guitar  ', 'user-0', 2);
@@ -129,7 +130,7 @@ describe('verified Better Auth user lookup', () => {
     });
     expect(calls[0].sql).toContain('"emailVerified" = 1');
     expect(calls[0].sql).toContain('LIMIT ?');
-    expect(calls[0].values).toEqual(['guitar', 'guitar', 'user-0', 'user-0', 3]);
+    expect(calls[0].values).toEqual(['guitar', 'user-0', 3]);
     expect(JSON.stringify(page)).not.toContain('secret');
   });
 
