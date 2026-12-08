@@ -6,10 +6,7 @@ import {
   hasControlPanelCapability,
   requireCapability
 } from '../../../../lib/server/control-panel/permissions';
-import {
-  requireAssignedReviewer,
-  resolveControlPanelCmsContext
-} from '../../../../lib/server/control-panel/authorization';
+import { requireAssignedReviewer } from '../../../../lib/server/control-panel/authorization';
 import {
   resolveControlPanelCmsContext as resolveCmsRouteContext,
   type ControlPanelRuntimeEnvironment
