@@ -90,7 +90,7 @@ describe('Control Panel access resolution', () => {
     expect(access.isSuperAdmin).toBe(false);
     expect([...access.roles]).toEqual(['editor']);
     expect(access.capabilities.has(CONTROL_PANEL_CAPABILITIES.curriculumEdit)).toBe(true);
-    expect(cms.calls[0].values).toEqual(['user-1']);
+    expect(cms.calls[0].values).toEqual(['user-1', 10_001]);
   });
 
   it('fails closed for ordinary users when CMS storage or role history is unavailable', async () => {
