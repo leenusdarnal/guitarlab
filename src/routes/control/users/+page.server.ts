@@ -52,6 +52,7 @@ export const load: PageServerLoad = async (event) => {
 
 export const actions: Actions = {
   change: async (event) => {
+    event.setHeaders({ 'Cache-Control': 'private, no-store' });
     const runtime = env as unknown as ControlPanelRuntimeEnvironment;
     const { database, access } = await resolveControlPanelCmsContext(event.locals, runtime);
     requireCapability(access, CONTROL_PANEL_CAPABILITIES.rolesManage);
