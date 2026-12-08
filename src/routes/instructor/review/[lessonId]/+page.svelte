@@ -106,6 +106,37 @@
     </section>
 
     <section class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5">
+      <h2 class="text-lg font-bold">Demonstration and references</h2>
+      <p class="mt-2 text-sm leading-6"><strong>Format:</strong> {lesson.demonstrationOrReference.kind}</p>
+      <p class="mt-2 text-sm leading-6">{lesson.demonstrationOrReference.referenceSuggestion}</p>
+      <ol class="mt-3 list-decimal space-y-2 pl-5 text-sm leading-6">
+        {#each lesson.demonstrationOrReference.steps as step}<li>{step}</li>{/each}
+      </ol>
+      <p class="mt-3 text-sm leading-6"><strong>Source policy:</strong> {lesson.musicalApplication.sourcePolicy}</p>
+    </section>
+
+    <section class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5">
+      <h2 class="text-lg font-bold">Prerequisites, skills and accessibility</h2>
+      <p class="mt-3 text-sm"><strong>Prerequisite lesson IDs:</strong> {lesson.prerequisites.length ? lesson.prerequisites.join(', ') : 'None declared'}</p>
+      <p class="mt-2 text-sm"><strong>Prior topics to refresh:</strong> {lesson.priorTopicsToRefresh?.length ? lesson.priorTopicsToRefresh.join(', ') : 'None declared'}</p>
+      <p class="mt-2 text-sm"><strong>Skill IDs:</strong> {lesson.skillIds.join(', ')}</p>
+      <h3 class="mt-4 font-semibold">Accessible alternative</h3>
+      <p class="mt-1 text-sm leading-6">{lesson.accessibleAlternative}</p>
+      <h3 class="mt-4 font-semibold">Retrieval prompts</h3>
+      <ul class="mt-2 list-disc space-y-1 pl-5 text-sm leading-6">
+        {#each lesson.retrievalPrompt as prompt}<li>{prompt}</li>{/each}
+      </ul>
+    </section>
+
+    <section class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5">
+      <h2 class="text-lg font-bold">Instructor guidance</h2>
+      <p class="mt-3 text-sm leading-6"><strong>Pacing:</strong> {lesson.instructorNotes.pacing}</p>
+      <p class="mt-2 text-sm leading-6"><strong>Tempo guidance:</strong> {lesson.instructorNotes.tempoGuidance}</p>
+      <p class="mt-2 text-sm leading-6"><strong>Mastery boundary:</strong> {lesson.instructorNotes.masteryBoundary}</p>
+      <p class="mt-2 text-sm leading-6"><strong>Checkpoint:</strong> {lesson.checkpoint}</p>
+    </section>
+
+    <section class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5">
       <h2 class="text-lg font-bold">Instructor rubric</h2>
       <p class="mt-2 text-sm leading-6 text-[var(--muted)]">Use these dimensions during the qualified review. Decisions are intentionally disabled until revision-bound review persistence and reviewer audit history are implemented.</p>
       <ul class="mt-3 grid gap-2 text-sm sm:grid-cols-2">
