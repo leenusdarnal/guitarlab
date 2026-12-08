@@ -59,7 +59,7 @@
         {/each}
       {/if}
     {:else}
-      <p class="empty-diff">Create at least two revisions to compare their contents.</p>
+      <p class="empty-diff">{data.revisions.length < 2 ? 'Create at least two revisions to compare their contents.' : 'Select two different revisions to see their differences.'}</p>
     {/if}
   </section>
   <section class="history" aria-labelledby="history-heading">
