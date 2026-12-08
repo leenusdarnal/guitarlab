@@ -162,7 +162,7 @@ async function makeFixture(options: {
     merged_at: options.invalidPull === 'not-merged' ? null : '2026-12-08T18:35:40Z',
     merge_commit_sha: mergeCommit,
     draft: false,
-    body: 'Candidate: \`' + candidateId + '\`\nCandidate SHA-256: \`' + contentSha256 + '\`',
+    body: 'Candidate: `' + candidateId + '`\nCandidate SHA-256: `' + contentSha256 + '`',
     head: {
       ref: branchName,
       sha: options.invalidPull === 'wrong-commit' ? 'e'.repeat(40) : candidateCommit
