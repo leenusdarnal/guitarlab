@@ -1,6 +1,6 @@
 # GuitarLab Curriculum Control Panel Architecture
 
-**Status:** Architecture accepted; protected shell and curriculum editor implemented; six-role authorization and Users & Roles administration in review  
+**Status:** Architecture accepted; protected shell, draft/revision editor, canonical validation and six-role authorization are merged; controlled review/release publishing remains incomplete  
 **Scope:** In-application curriculum administration and editorial lifecycle  
 **Runtime:** Existing GuitarLab SvelteKit application and existing Cloudflare Worker
 
