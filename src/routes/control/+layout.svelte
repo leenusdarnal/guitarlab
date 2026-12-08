@@ -23,8 +23,8 @@
     <nav>
       <a class="active" href={resolve('/control')} aria-current="page">Overview</a>
       <span class="nav-group-label">CURRICULUM</span>
-      <span class="nav-disabled">Curriculum editor <small>Planned</small></span>
-      <span class="nav-disabled">Revisions <small>Planned</small></span>
+      <a href={resolve("/control/curriculum")}>Curriculum editor</a>
+      <a href={resolve("/control/curriculum")}>Revisions</a>
       <span class="nav-disabled">Instructor reviews <small>Planned</small></span>
       <span class="nav-disabled">Publishing <small>Planned</small></span>
       <span class="nav-group-label">ADMINISTRATION</span>

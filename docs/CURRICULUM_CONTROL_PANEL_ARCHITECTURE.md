@@ -195,3 +195,12 @@ The server repository canonicalizes JSON object keys, preserves array order, rej
 The local/CI Wrangler configuration has a zero-ID `CURRICULUM_CMS_DB` binding and a separate migration directory. The production Wrangler configuration remains unchanged and has no CMS binding. This code does not create a production D1 database, bind a production resource, apply a production migration, or deploy anything.
 
 This foundation does not yet implement a complete editor, role-management UI, reviewer assignment interface, Git publishing adapter, or release promotion. Those remain later phases. Published learner curriculum continues to come from Git under `content/curriculum/`.
+
+
+## 12. Initial curriculum editor implementation
+
+The protected `/control/curriculum` workspace now provides draft listing and creation. A draft stores a complete lesson JSON snapshot. The `/control/curriculum/[draftId]` editor supports revision creation, history inspection, and restore-as-new-revision. Saves require the expected current revision ID, so stale editors cannot silently overwrite a newer draft head.
+
+The first editor intentionally uses a JSON source editor rather than a partial visual lesson form. Server validation checks the canonical lesson required-field set and key structural minimums; the repository stores canonical JSON and SHA-256 fingerprints. This is structural validation, not musical-quality approval or a substitute for the full curriculum validation pipeline. Qualified instructor review and Git-backed publishing remain separate workflow stages.
+
+Every page load and form action independently verifies the authenticated session and bootstrap admin allowlist. Requests fail closed when the dedicated `CURRICULUM_CMS_DB` binding is absent. The binding exists only in local/CI Wrangler configuration; production remains unbound and untouched.

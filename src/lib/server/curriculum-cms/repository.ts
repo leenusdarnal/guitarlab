@@ -13,6 +13,10 @@ export interface CurriculumCmsRevision {
   content: unknown; contentSha256: string; schemaVersion: number; changeSummary: string;
   authorUserId: string; authorEmailSnapshot: string; createdAt: number;
 }
+export interface CurriculumCmsDraft {
+  id: string; title: string; status: string; currentRevisionId: string;
+  updatedAt: number; currentRevision: CurriculumCmsRevision | null;
+}
 function validateTitle(title: string): string {
   const value = title.trim();
   if (!value || value.length > 200) throw new TypeError('Draft title must contain 1–200 characters.');
@@ -82,16 +86,16 @@ export async function appendCurriculumCmsRevision(input: AppendCurriculumCmsRevi
        change_summary,author_user_id,author_email_snapshot,created_at)
       SELECT ?,d.id,?,COALESCE((SELECT MAX(revision_number)+1 FROM curriculum_cms_revisions WHERE draft_id=d.id),1),
        ?,?,?,?,?,?,?,? FROM curriculum_cms_drafts d
-      WHERE d.id=? AND d.current_revision_id=? AND EXISTS
+      WHERE d.id=? AND d.status='draft' AND d.current_revision_id=? AND EXISTS
        (SELECT 1 FROM curriculum_cms_revisions p WHERE p.id=? AND p.draft_id=d.id)`)
       .bind(revisionId,parentId,snapshot.json,snapshot.sha256,schemaVersion,changeSummary,actor.userId,actor.email,now,draftId,parentId,parentId),
     input.database.prepare(`UPDATE curriculum_cms_drafts SET current_revision_id=?,updated_at=?
-      WHERE id=? AND current_revision_id=? AND EXISTS
+      WHERE id=? AND status='draft' AND current_revision_id=? AND EXISTS
        (SELECT 1 FROM curriculum_cms_revisions WHERE id=? AND draft_id=?)`)
       .bind(revisionId,now,draftId,parentId,revisionId,draftId)
   ]);
   if (results.length !== 2 || results.some((result) => result.meta?.changes !== 1)) {
-    throw new Error('Draft changed or no longer exists; reload its latest revision before editing.');
+    throw new Error('Draft changed or is no longer editable; reload its latest revision before editing.');
   }
   const revision = await getCurriculumCmsRevision(input.database,revisionId);
   if (!revision) throw new Error('New curriculum revision could not be read back.');
@@ -107,6 +111,26 @@ export async function listCurriculumCmsDraftRevisions(database: D1Database,draft
   const result = await database.prepare(`${revisionSelect} WHERE draft_id=? ORDER BY revision_number DESC LIMIT ?`)
     .bind(draftId,limit).all<Record<string,unknown>>();
   return (result.results ?? []).map(mapRevision);
+}
+export async function getCurriculumCmsDraft(database: D1Database,draftId: string): Promise<CurriculumCmsDraft | null> {
+  const row=await database.prepare(`SELECT id,title,status,current_revision_id AS currentRevisionId,updated_at AS updatedAt
+    FROM curriculum_cms_drafts WHERE id=? LIMIT 1`).bind(draftId).first<Record<string,unknown>>();
+  if(!row) return null;
+  const currentRevisionId=String(row.currentRevisionId ?? '');
+  const currentRevision=currentRevisionId ? await getCurriculumCmsRevision(database,currentRevisionId) : null;
+  return {id:String(row.id),title:String(row.title),status:String(row.status),currentRevisionId,
+    updatedAt:Number(row.updatedAt),currentRevision};
+}
+export async function listCurriculumCmsDrafts(database: D1Database,limit=100): Promise<CurriculumCmsDraft[]> {
+  if(!Number.isSafeInteger(limit)||limit<1||limit>200) throw new TypeError('Draft list limit must be between 1 and 200.');
+  const rows=await database.prepare(`SELECT id,title,status,current_revision_id AS currentRevisionId,updated_at AS updatedAt
+    FROM curriculum_cms_drafts ORDER BY updated_at DESC LIMIT ?`).bind(limit).all<Record<string,unknown>>();
+  return Promise.all((rows.results??[]).map(async(row)=>{
+    const currentRevisionId=String(row.currentRevisionId??'');
+    const currentRevision=currentRevisionId?await getCurriculumCmsRevision(database,currentRevisionId):null;
+    return {id:String(row.id),title:String(row.title),status:String(row.status),currentRevisionId,
+      updatedAt:Number(row.updatedAt),currentRevision};
+  }));
 }
 export interface AppendCurriculumCmsAuditEventInput {
   database: D1Database; actor: CmsActor; action: string; targetType: string;
