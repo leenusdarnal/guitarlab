@@ -18,15 +18,22 @@ export const load: PageServerLoad = async (event) => {
   const { database } = context(event);
   const draft = await getCurriculumCmsDraft(database, event.params.draftId);
   if (!draft) error(404, 'Curriculum draft not found.');
-  const revisions = await listCurriculumCmsDraftRevisions(database, draft.id, 100);
+  const revisions = await listCurriculumCmsDraftRevisions(database, draft.id);
   const defaultFromId = revisions.length > 1 ? revisions[revisions.length - 1].id : '';
   const fromId = event.url.searchParams.get('compareFrom') ?? defaultFromId;
   const toId = event.url.searchParams.get('compareTo') ?? draft.currentRevisionId;
   let comparison: { from: CurriculumCmsRevision; to: CurriculumCmsRevision } & CurriculumRevisionDiff | null = null;
   if (fromId && toId && fromId !== toId) {
-    const from = revisions.find((revision) => revision.id === fromId);
-    const to = revisions.find((revision) => revision.id === toId);
-    if (!from || !to) error(404, 'One or both comparison revisions do not belong to this draft.');
+    const fromSummary = revisions.find((revision) => revision.id === fromId);
+    const toSummary = revisions.find((revision) => revision.id === toId);
+    if (!fromSummary || !toSummary) error(404, 'One or both comparison revisions are not in this draft history window.');
+    const [from, to] = await Promise.all([
+      getCurriculumCmsRevision(database, fromSummary.id),
+      getCurriculumCmsRevision(database, toSummary.id)
+    ]);
+    if (!from || !to || from.draftId !== draft.id || to.draftId !== draft.id) {
+      error(404, 'One or both comparison revisions do not belong to this draft.');
+    }
     comparison = { from, to, ...diffCurriculumSnapshots(from.content, to.content) };
   }
   return { draft, revisions, comparison };
