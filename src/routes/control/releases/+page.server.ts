@@ -14,7 +14,7 @@ import {
 import {
   createCurriculumCmsGitHubProposal,
   listCurriculumCmsPublications,
-  type GitHubAppPublicationConfig
+  
 } from '../../../lib/server/curriculum-cms/publication';
 
 function requireReleaseValidation(access: Parameters<typeof requireCapability>[0]): void {
@@ -25,7 +25,11 @@ function requireReleaseValidation(access: Parameters<typeof requireCapability>[0
   }
 }
 
-interface ReleaseRouteEnvironment extends ControlPanelRuntimeEnvironment, GitHubAppPublicationConfig {}
+interface ReleaseRouteEnvironment extends ControlPanelRuntimeEnvironment {
+  GITHUB_APP_ID?: string;
+  GITHUB_APP_INSTALLATION_ID?: string;
+  GITHUB_APP_PRIVATE_KEY?: string;
+}
 
 export const load: PageServerLoad = async (event) => {
   event.setHeaders({ 'Cache-Control': 'private, no-store' });

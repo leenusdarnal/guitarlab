@@ -73,7 +73,7 @@ function pemBytes(pem: string): Uint8Array {
 export async function createGitHubAppJwt(config: { appId: string; privateKey: string }): Promise<string> {
   const key = await crypto.subtle.importKey(
     'pkcs8',
-    pemBytes(config.privateKey),
+    pemBytes(config.privateKey).buffer as ArrayBuffer,
     { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' },
     false,
     ['sign']
@@ -207,7 +207,15 @@ async function validateCandidateAndApproval(
     !isRecord(bundleValue.files)) {
     throw new Error('This candidate uses an older or unsupported bundle format. Prepare a fresh candidate before creating a GitHub proposal.');
   }
-  const bundle = bundleValue;
+  const bundle = bundleValue as JsonObject & {
+    baseReleaseId: string;
+    candidateReleaseId: string;
+    candidateVersion: string;
+    summary: string;
+    baseContentSha256: string;
+    sourceRevisionIds: string[];
+    files: Record<string, unknown>;
+  };
   const fileNames = Object.keys(bundle.files).sort();
   if (fileNames.length !== CANDIDATE_FILES.length ||
     CANDIDATE_FILES.some((path) => !Object.prototype.hasOwnProperty.call(bundle.files, path))) {
