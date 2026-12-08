@@ -18,11 +18,11 @@ The local/CI Wrangler configuration has the `CURRICULUM_CMS_DB` binding. The pro
 | Role | Capabilities | Restrictions |
 |---|---|---|
 | Super Admin | All Control Panel capabilities | Derived from the verified-email allowlist only; never granted through the CMS role API |
-| Curriculum Admin | View/edit curriculum, assign reviewers, validate releases, manage permitted roles, view admin audit | Can manage Editor, Instructor Reviewer and Read-only Auditor only; cannot grant Curriculum Admin, Release Manager or Super Admin; cannot publish |
+| Curriculum Admin | View/edit curriculum, manage permitted roles; reviewer-assignment, release-validation and audit capabilities are defined | Can manage Editor, Instructor Reviewer and Read-only Auditor only; reviewer assignment, release and audit screens remain follow-on work |
 | Editor | View, create, edit and restore curriculum drafts | Cannot manage roles, make review decisions or publish |
-| Instructor Reviewer | View assigned revisions and submit review decisions | Must also pass instructor qualification and have an active assignment to that exact revision; cannot edit, self-assign or publish |
+| Instructor Reviewer | View assigned revisions; review-decision capability is defined | Must also pass instructor qualification and have an active assignment to that exact revision; the review-decision UI remains follow-on work; cannot edit, self-assign or publish |
 | Release Manager | View curriculum and use release validation/publication capabilities | Cannot author or approve the content being released; publication must obey review gates |
-| Read-only Auditor | Read-only curriculum/revision visibility and audit-oriented capability | Cannot edit, restore, manage roles or publish |
+| Read-only Auditor | Read-only curriculum/revision visibility; admin-audit capability is defined | Dedicated audit history/search UI remains follow-on work; cannot edit, restore, manage roles or publish |
 
 Capabilities are evaluated on the server. Navigation visibility and disabled buttons are presentation only.
 
