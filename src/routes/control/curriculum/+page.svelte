@@ -23,7 +23,7 @@
     </section>
   {/if}
   <div class="draft-list">
-    {#if data.drafts.length === 0}
+    {#if data.drafts.length === 0 && !(data.viewMode === 'reviewer' && data.reviewAssignments.length > 0)}
       <p class="empty">{data.viewMode === 'reviewer' ? 'No revisions are currently assigned to you.' : 'No drafts are available in this workspace.'}</p>
     {:else}
       {#each data.drafts as draft (draft.id)}
