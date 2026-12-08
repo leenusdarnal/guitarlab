@@ -499,7 +499,7 @@ export async function getCurriculumCmsPublication(
   database: D1Database,
   candidateId: string
 ): Promise<CurriculumCmsPublicationSummary | null> {
-  const row = await database.prepare(`${publicationSelect} WHERE candidate_id=? LIMIT 1`)
+  const row = await database.prepare(`${publicationSelect} WHERE p.candidate_id=? LIMIT 1`)
     .bind(candidateId).first<Record<string, unknown>>();
   return row ? mapPublication(row) : null;
 }
@@ -513,7 +513,7 @@ export async function listCurriculumCmsPublications(
     throw new RangeError('Publication lookup must contain at most 100 valid candidate IDs.');
   }
   const placeholders = candidateIds.map(() => '?').join(',');
-  const result = await database.prepare(`${publicationSelect} WHERE candidate_id IN (${placeholders})`)
+  const result = await database.prepare(`${publicationSelect} WHERE p.candidate_id IN (${placeholders})`)
     .bind(...candidateIds).all<Record<string, unknown>>();
   return new Map((result.results ?? []).map((row) => {
     const publication = mapPublication(row);
@@ -557,7 +557,7 @@ async function acquirePublicationLease(
       WHERE candidate_id=? AND (status='failed' OR (status='preparing' AND lease_expires_at < ?))`)
       .bind(leaseToken, leaseUntil, actor.userId, actor.email, now, candidateId, now).run();
   }
-  const row = await database.prepare(`${publicationSelect} WHERE candidate_id=? LIMIT 1`)
+  const row = await database.prepare(`${publicationSelect} WHERE p.candidate_id=? LIMIT 1`)
     .bind(candidateId).first<Record<string, unknown>>();
   if (!row) throw new Error('The publication attempt could not be reserved.');
   const publication = mapPublication(row);
