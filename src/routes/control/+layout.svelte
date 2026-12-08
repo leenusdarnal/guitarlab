@@ -34,7 +34,7 @@
 
     <div class="sidebar-footer">
       <span class="admin-indicator" aria-hidden="true"></span>
-      <span><strong>{data.administrator.name}</strong><small>Super Admin bootstrap</small></span>
+      <span><strong>{data.administrator.name}</strong><small>{data.isSuperAdmin ? 'Super Admin' : data.roles.join(', ')}</small></span>
     </div>
   </aside>
 
