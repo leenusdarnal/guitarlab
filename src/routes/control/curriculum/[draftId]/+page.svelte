@@ -2,8 +2,7 @@
   import { resolve } from '$app/paths';
   import type { PageData, ActionData } from './$types';
   let { data, form }: { data: PageData; form: ActionData } = $props();
-  let content = $state('');
-  $effect(() => { content = JSON.stringify(data.draft.currentRevision?.content ?? {}, null, 2); });
+  let content = $derived.by(() => $state(JSON.stringify(data.draft.currentRevision?.content ?? {}, null, 2)));
 </script>
 <svelte:head><title>{data.draft.title} — Curriculum Editor — GuitarLab</title></svelte:head>
 <section>
