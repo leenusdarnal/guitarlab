@@ -59,7 +59,8 @@
               </form>
             {/if}
             {#if candidate.publication?.pullRequestUrl}
-              <a href={candidate.publication.pullRequestUrl} target="_blank" rel="noreferrer">Open GitHub PR</a>
+              <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
+              <a href={candidate.publication.pullRequestUrl} target="_blank" rel="noopener noreferrer">Open GitHub PR</a>
             {/if}
           </div>
         </article>
