@@ -3,7 +3,7 @@ import { env } from 'cloudflare:workers';
 import type { Actions, PageServerLoad } from './$types';
 import { isAuthorizedControlPanelAdmin } from '../../../../lib/server/control-panel-access';
 import { appendCurriculumCmsAuditEvent, appendCurriculumCmsRevision, getCurriculumCmsDraft, getCurriculumCmsRevision, listCurriculumCmsDraftRevisions } from '../../../../lib/server/curriculum-cms/repository';
-import { validateLessonDraft } from '../../../../lib/server/curriculum-cms/domain';
+import { diffCurriculumSnapshots, validateLessonDraft } from '../../../../lib/server/curriculum-cms/domain';
 interface CmsEnvironment { CONTROL_PANEL_ADMIN_EMAIL_ALLOWLIST?: string; CURRICULUM_CMS_DB?: D1Database }
 type CmsEvent = { locals: App.Locals };
 function context(event: CmsEvent) {
@@ -17,7 +17,18 @@ export const load: PageServerLoad = async (event) => {
   const { database } = context(event);
   const draft = await getCurriculumCmsDraft(database, event.params.draftId);
   if (!draft) error(404, 'Curriculum draft not found.');
-  return { draft, revisions: await listCurriculumCmsDraftRevisions(database, draft.id) };
+  const revisions = await listCurriculumCmsDraftRevisions(database, draft.id);
+  const defaultFromId = revisions.length > 1 ? revisions[revisions.length - 1].id : '';
+  const fromId = event.url.searchParams.get('compareFrom') ?? defaultFromId;
+  const toId = event.url.searchParams.get('compareTo') ?? draft.currentRevisionId;
+  let comparison = null;
+  if (fromId && toId && fromId !== toId) {
+    const from = revisions.find((revision) => revision.id === fromId);
+    const to = revisions.find((revision) => revision.id === toId);
+    if (!from || !to) error(404, 'One or both comparison revisions do not belong to this draft.');
+    comparison = { from, to, ...diffCurriculumSnapshots(from.content, to.content) };
+  }
+  return { draft, revisions, comparison };
 };
 export const actions: Actions = {
   save: async (event) => {
