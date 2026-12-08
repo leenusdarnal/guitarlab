@@ -71,14 +71,14 @@ Final exact migration and route paths must follow the repository's existing conv
 
 **Interfaces:**
 - Consumes: approved design spec and current `main` repository.
-- Produces: confirmed file paths, exact workflow event/API names and schemas, canonical lesson mapping, validator extraction boundary, D1 migration convention, Worker runtime limits and a go/no-go decision for in-memory ZIP generation.
+- Produces: confirmed file paths, exact workflow event/API names and schemas, canonical lesson mapping, validator extraction boundary, D1 migration convention, static Worker runtime configuration review and an explicit benchmark gate for in-memory ZIP generation.
 
 - [x] Inspect all CMS workflow event writers/readers, review routes, reviewer qualification checks and migrations. Confirmed event names/fields and append-only triggers; no CMS workflow write actions or review decision UI currently exist, so Task 4 adds them before release eligibility.
 - [x] Inspect all three authored lesson datasets and their outline relationships. Verified 152 lesson records have 152 globally unique stable IDs across the three allowlisted files; each record carries canonical linkage fields.
 - [x] Inspect `scripts/validate-curriculum.mjs`, `scripts/validate-practice-taxonomy.mjs`, their fixtures and CI invocation. Confirmed both are Node CLI scripts with top-level filesystem reads and no reusable pure validator exports.
 - [x] Inspect `wrangler.jsonc`, `wrangler.production.jsonc`, current D1 migration layout, CMS repository patterns, route guards and browser acceptance scripts. Confirmed local CMS D1 migrations and browser acceptance paths; production config remains without a CMS binding.
 - [x] Measure current canonical curriculum bytes and worst-case dataset sizes. The relevant JSON set is 2,156,063 bytes; Worker response/CPU limits are not explicitly configured in the repo, and actual Worker CPU/peak-memory measurements are not available from static inspection. The bounded ZIP decision is gated on Task 7 benchmark/acceptance; do not ship if that benchmark exceeds the actual account/runtime limits.
-- [x] Update this plan with the exact migration path, route path, event names, stable lesson mapping and function signatures. The workflow implementation was added as Task 4; runtime limits remain an explicit Task 7 gate.
+- [x] Update this plan with the exact migration path, route path, event names, stable lesson mapping and function signatures. The missing workflow implementation scope is now Task 4; runtime limits remain an explicit Task 7 benchmark gate.
 
 **Verification:** Read-only repository inspection only; no code, migration or infrastructure change. The task is complete only when every open implementation question in spec section 14 has a documented evidence-based answer or a clearly stated blocker.
 
