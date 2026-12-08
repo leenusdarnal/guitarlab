@@ -186,7 +186,7 @@ The first isolated CMS migration creates a dedicated editorial schema:
 
 - `curriculum_cms_drafts`: draft metadata and the current immutable revision pointer.
 - `curriculum_cms_revisions`: complete canonical JSON snapshots, SHA-256 fingerprints, parent links, monotonically increasing per-draft revision numbers, schema version, author snapshot and change summary. Database triggers reject update/delete.
-- `curriculum_cms_role_events`: append-only grant/revoke events for the proposed least-privilege roles; no mutable role row is treated as the source of truth.
+- `curriculum_cms_role_events`: append-only grant/revoke events for the six-role policy; Super Admin remains allowlist-derived; no mutable role row is treated as the source of truth.
 - `curriculum_cms_workflow_events`: append-only submission, assignment and review-state events pinned to a specific revision.
 - `curriculum_cms_audit_events`: append-only privileged-action audit records with bounded JSON metadata.
 
