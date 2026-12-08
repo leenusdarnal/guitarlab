@@ -5,7 +5,7 @@
  */
 import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
-import { validatePracticeTaxonomy } from "../src/lib/server/curriculum-validation.mjs";
+import { validatePracticeTaxonomy } from "../src/lib/server/curriculum-validation-practice.mjs";
 const root = process.cwd();
 const readJson = async (path) => JSON.parse(await readFile(resolve(root, path), "utf8"));
 const [releaseManifest, taxonomy, year1Lessons, year2Lessons, year3Lessons] = await Promise.all([
