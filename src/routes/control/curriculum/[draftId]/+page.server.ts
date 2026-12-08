@@ -16,6 +16,7 @@ import {
   getCurriculumCmsDraft,
   getCurriculumCmsRevision,
   listCurriculumCmsDraftRevisions,
+  transitionCurriculumCmsDraftWorkflow,
   type CurriculumCmsRevision
 } from '../../../../lib/server/curriculum-cms/repository';
 import { isReviewerAssignedToRevision } from '../../../../lib/server/curriculum-cms/reviewer-assignment';
@@ -218,5 +219,61 @@ export const actions: Actions = {
       saved: true,
       message: `Restored revision ${source.revisionNumber} as new revision ${revision.revisionNumber}.`
     };
+  },
+
+  submitForReview: async (event) => {
+    event.setHeaders({ 'Cache-Control': 'private, no-store' });
+    const { database, access } = await resolveCmsRouteContext(
+      event.locals,
+      env as unknown as ControlPanelRuntimeEnvironment
+    );
+    requireCurriculumEdit(access);
+    const draft = await getCurriculumCmsDraft(database, event.params.draftId);
+    if (!draft) error(404, 'Curriculum draft not found.');
+    const form = await event.request.formData();
+    const expectedRevisionId = String(form.get('expectedRevisionId') ?? '');
+    try {
+      await transitionCurriculumCmsDraftWorkflow({
+        database,
+        actor: { userId: access.actor.userId, email: access.actor.email },
+        draftId: draft.id,
+        expectedRevisionId,
+        transition: 'submitted'
+      });
+    } catch (cause) {
+      return fail(409, {
+        message: cause instanceof Error ? cause.message : 'Could not submit this revision for review.'
+      });
+    }
+    return { saved: true, message: 'Revision submitted for review. Editing is locked until it is withdrawn or review requests changes.' };
+  },
+
+  withdrawFromReview: async (event) => {
+    event.setHeaders({ 'Cache-Control': 'private, no-store' });
+    const { database, access } = await resolveCmsRouteContext(
+      event.locals,
+      env as unknown as ControlPanelRuntimeEnvironment
+    );
+    requireCurriculumEdit(access);
+    const draft = await getCurriculumCmsDraft(database, event.params.draftId);
+    if (!draft) error(404, 'Curriculum draft not found.');
+    const form = await event.request.formData();
+    const expectedRevisionId = String(form.get('expectedRevisionId') ?? '');
+    const reason = String(form.get('reason') ?? '').trim();
+    try {
+      await transitionCurriculumCmsDraftWorkflow({
+        database,
+        actor: { userId: access.actor.userId, email: access.actor.email },
+        draftId: draft.id,
+        expectedRevisionId,
+        transition: 'withdrawn',
+        reason
+      });
+    } catch (cause) {
+      return fail(409, {
+        message: cause instanceof Error ? cause.message : 'Could not withdraw this revision from review.'
+      });
+    }
+    return { saved: true, message: 'Revision withdrawn from review and returned to draft status.' };
   }
 };
