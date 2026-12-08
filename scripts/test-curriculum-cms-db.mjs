@@ -1,0 +1,31 @@
+import { spawnSync } from 'node:child_process';
+const database='guitarlab-curriculum-cms-local';
+const suffix=Date.now().toString();
+const draft='cms-draft-'+suffix, revision='cms-revision-'+suffix, audit='cms-audit-'+suffix;
+function query(sql) {
+  const r=spawnSync('npx',['wrangler','d1','execute',database,'--local','--command',sql],{encoding:'utf8'});
+  if(r.status!==0){process.stderr.write(r.stderr||r.stdout);process.exit(r.status??1);}
+  return r.stdout;
+}
+function expectFailure(sql,message) {
+  const r=spawnSync('npx',['wrangler','d1','execute',database,'--local','--command',sql],{encoding:'utf8'});
+  if(r.status===0) throw new Error(message);
+}
+const objects=query("SELECT name FROM sqlite_master WHERE type IN ('table','trigger','index') AND name LIKE 'curriculum_cms_%'");
+for(const name of ['curriculum_cms_drafts','curriculum_cms_revisions','curriculum_cms_revisions_no_update','curriculum_cms_revisions_no_delete','curriculum_cms_role_events','curriculum_cms_role_events_no_update','curriculum_cms_role_events_no_delete','curriculum_cms_workflow_events','curriculum_cms_workflow_events_no_update','curriculum_cms_workflow_events_no_delete','curriculum_cms_audit_events','curriculum_cms_audit_events_no_update','curriculum_cms_audit_events_no_delete']) {
+  if(!objects.includes(name)) throw new Error('Missing CMS database object: '+name);
+}
+query("INSERT INTO curriculum_cms_drafts (id,title,status,created_by_user_id,created_by_email_snapshot,created_at,updated_at) VALUES ('"+draft+"','Fixture','draft','admin','admin@example.com',10,10)");
+query("INSERT INTO curriculum_cms_revisions (id,draft_id,parent_revision_id,revision_number,content_json,content_sha256,schema_version,change_summary,author_user_id,author_email_snapshot,created_at) VALUES ('"+revision+"','"+draft+"',NULL,1,'{\"title\":\"fixture\"}','"+'a'.repeat(64)+"',1,'Initial fixture','admin','admin@example.com',10)");
+query("UPDATE curriculum_cms_drafts SET current_revision_id='"+revision+"' WHERE id='"+draft+"'");
+expectFailure("UPDATE curriculum_cms_revisions SET change_summary='tampered' WHERE id='"+revision+"'",'CMS revision update was not blocked.');
+expectFailure("DELETE FROM curriculum_cms_revisions WHERE id='"+revision+"'",'CMS revision deletion was not blocked.');
+query("INSERT INTO curriculum_cms_role_events (id,target_user_id,target_email_snapshot,role,action,actor_user_id,actor_email_snapshot,reason,created_at) VALUES ('role-"+suffix+"','editor-1','editor@example.com','editor','grant','admin','admin@example.com','Fixture grant',11)");
+expectFailure("UPDATE curriculum_cms_role_events SET action='revoke' WHERE id='role-"+suffix+"'",'CMS role events are not append-only.');
+query("INSERT INTO curriculum_cms_workflow_events (id,draft_id,revision_id,event_type,actor_user_id,actor_email_snapshot,created_at) VALUES ('workflow-"+suffix+"','"+draft+"','"+revision+"','submitted','admin','admin@example.com',12)");
+expectFailure("DELETE FROM curriculum_cms_workflow_events WHERE id='workflow-"+suffix+"'",'CMS workflow events are not append-only.');
+query("INSERT INTO curriculum_cms_audit_events (id,actor_user_id,actor_email_snapshot,action,target_type,target_id,metadata_json,created_at) VALUES ('"+audit+"','admin','admin@example.com','fixture','draft','"+draft+"','{}',13)");
+expectFailure("UPDATE curriculum_cms_audit_events SET action='tampered' WHERE id='"+audit+"'",'CMS audit events are not append-only.');
+expectFailure("DELETE FROM curriculum_cms_audit_events WHERE id='"+audit+"'",'CMS audit events can be deleted.');
+expectFailure("INSERT INTO curriculum_cms_role_events (id,target_user_id,target_email_snapshot,role,action,actor_user_id,actor_email_snapshot,reason,created_at) VALUES ('bad-role','u','u@example.com','owner','grant','admin','admin@example.com','invalid',1)",'CMS accepted an unknown role.');
+console.log('Curriculum CMS D1 migration checks passed: immutable revisions and append-only role, workflow, and audit events verified.');
