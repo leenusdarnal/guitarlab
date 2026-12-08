@@ -232,6 +232,10 @@ async function validateCandidateAndApproval(
   }
 
   const revisionIds = bundle.sourceRevisionIds as string[];
+  if (revisionIds.length !== candidate.summary.sourceRevisionIds.length ||
+    revisionIds.some((id, index) => id !== candidate.summary.sourceRevisionIds[index])) {
+    throw new Error('The candidate bundle and stored source-revision index do not match.');
+  }
   if (revisionIds.length === 0 || revisionIds.length > 300 || new Set(revisionIds).size !== revisionIds.length) {
     throw new Error('The release candidate revision set is empty, too large or contains duplicates.');
   }
