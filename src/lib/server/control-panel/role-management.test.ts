@@ -74,7 +74,8 @@ function createCmsDatabase(options: {
 
       const roleValues = statements[0].values;
       const auditValues = statements[1].values;
-      const roleEvent = options.existingEvent ?? {
+      const applied = !options.existingEvent && !options.existingAudit;
+      const roleEvent = options.existingEvent ?? (applied ? {
         id: roleValues[0],
         targetUserId: roleValues[1],
         targetEmail: roleValues[2],
@@ -85,8 +86,8 @@ function createCmsDatabase(options: {
         reason: roleValues[7],
         createdAt: roleValues[8],
         requestId: roleValues[9]
-      };
-      const auditEvent = options.existingAudit ?? {
+      } : undefined);
+      const auditEvent = options.existingAudit ?? (applied ? {
         id: auditValues[0],
         actorUserId: auditValues[1],
         actorEmail: auditValues[2],
@@ -96,13 +97,12 @@ function createCmsDatabase(options: {
         reason: auditValues[6],
         metadataJson: auditValues[7],
         createdAt: auditValues[8]
-      };
-      const applied = !options.existingEvent;
+      } : undefined);
       return [
         { meta: { changes: applied ? 1 : 0 } },
         { meta: { changes: applied ? 1 : 0 } },
-        { results: [roleEvent] },
-        { results: [auditEvent] }
+        { results: roleEvent ? [roleEvent] : [] },
+        { results: auditEvent ? [auditEvent] : [] }
       ];
     }
   } as unknown as D1Database;
@@ -204,6 +204,7 @@ describe('audited Control Panel role changes', () => {
     expect(cms.batchCalls).toBe(1);
     expect(cms.batchStatements).toHaveLength(4);
     expect(cms.batchStatements[0].sql).toContain('INSERT OR IGNORE INTO curriculum_cms_role_events');
+    expect(cms.batchStatements[0].sql).toContain('NOT EXISTS');
     expect(cms.batchStatements[1].sql).toContain('INSERT INTO curriculum_cms_audit_events');
     expect(cms.batchStatements[1].sql).toContain('NOT EXISTS');
   });
