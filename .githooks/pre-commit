@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Formatting is a gate, not an implicit formatter that mutates staged files.
+node scripts/check-staged-format.mjs
