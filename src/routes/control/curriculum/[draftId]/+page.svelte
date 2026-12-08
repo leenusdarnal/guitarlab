@@ -35,6 +35,15 @@
     <section class="workflow-panel" aria-labelledby="workflow-heading">
       <h2 id="workflow-heading">Revision under review</h2>
       <p>This revision is locked while review is in progress. Withdrawing returns the draft to editable status and records an immutable workflow event.</p>
+      {#if data.canAssign}
+        <form method="POST" action="?/assignReviewer">
+          <input type="hidden" name="expectedRevisionId" value={data.draft.currentRevisionId} />
+          <label>Verified reviewer user ID<input name="reviewerUserId" required maxlength="128" placeholder="Copy the user ID from Users & Roles" /></label>
+          <label>Assignment reason<input name="reason" required maxlength="2000" placeholder="Why this reviewer is appropriate" /></label>
+          <p>Only verified accounts with the Instructor Reviewer role and instructor allowlist access can be assigned. Find account IDs in <a href={resolve('/control/users')}>Users & Roles</a>.</p>
+          <button type="submit">Assign reviewer to this revision</button>
+        </form>
+      {/if}
       <form method="POST" action="?/withdrawFromReview">
         <input type="hidden" name="expectedRevisionId" value={data.draft.currentRevisionId} />
         <label>Withdrawal reason (optional)<input name="reason" maxlength="2000" placeholder="Why is this revision being withdrawn?" /></label>
@@ -46,6 +55,26 @@
       <pre>{content}</pre>
     </section>
   {:else}
+    {#if data.isReviewer}
+      <section class="workflow-panel" aria-labelledby="decision-heading">
+        <h2 id="decision-heading">Review decision</h2>
+        <p>Your decision applies only to the immutable revision assigned to your account. Approval closes review; requesting changes returns the draft to editing; rejection archives the draft.</p>
+        <form method="POST" action="?/decideReview">
+          <input type="hidden" name="revisionId" value={data.assignedRevisionId} />
+          <button type="submit" name="decision" value="approved">Approve revision</button>
+        </form>
+        <form method="POST" action="?/decideReview">
+          <input type="hidden" name="revisionId" value={data.assignedRevisionId} />
+          <label>Reason for requesting changes<input name="reason" required maxlength="2000" placeholder="Explain the changes needed" /></label>
+          <button class="secondary" type="submit" name="decision" value="changes_requested">Request changes</button>
+        </form>
+        <form method="POST" action="?/decideReview">
+          <input type="hidden" name="revisionId" value={data.assignedRevisionId} />
+          <label>Rejection reason<input name="reason" required maxlength="2000" placeholder="Explain why this revision is rejected" /></label>
+          <button class="secondary" type="submit" name="decision" value="rejected">Reject revision</button>
+        </form>
+      </section>
+    {/if}
     <section class="read-only-content" aria-labelledby="read-only-heading">
       <h2 id="read-only-heading">{data.isReviewer ? 'Assigned revision content' : 'Read-only lesson content'}</h2>
       <pre>{content}</pre>
