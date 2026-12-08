@@ -58,6 +58,24 @@ export interface CurriculumCmsReleaseCandidateSummary {
   createdAt: number;
 }
 
+export async function compressCurriculumReleaseBundle(bundleJson: string): Promise<ArrayBuffer> {
+  const stream = new Blob([bundleJson]).stream().pipeThrough(new CompressionStream('gzip'));
+  return new Response(stream).arrayBuffer();
+}
+
+export async function decompressCurriculumReleaseBundle(bundleGzip: ArrayBuffer): Promise<string> {
+  const stream = new Blob([bundleGzip]).stream().pipeThrough(new DecompressionStream('gzip'));
+  return new Response(stream).text();
+}
+
+function readBundleBuffer(value: unknown): ArrayBuffer {
+  if (value instanceof ArrayBuffer) return value;
+  if (value instanceof Uint8Array) {
+    return value.buffer.slice(value.byteOffset, value.byteOffset + value.byteLength) as ArrayBuffer;
+  }
+  throw new Error('Curriculum CMS returned an invalid compressed release bundle.');
+}
+
 function cloneJson<T>(value: T): T {
   return JSON.parse(JSON.stringify(value)) as T;
 }
@@ -296,16 +314,20 @@ export async function createCurriculumCmsReleaseCandidate(input: {
     schemaVersion: Number(row.schemaVersion)
   }));
   const built = await buildCurriculumCmsReleaseCandidate(revisions, input.summary);
+  const bundleGzip = await compressCurriculumReleaseBundle(built.bundleJson);
+  if (bundleGzip.byteLength > 1_500_000) {
+    throw new Error('The compressed release bundle exceeds the safe CMS storage limit. Split the candidate into smaller approved batches.');
+  }
   const id = crypto.randomUUID();
   const now = Date.now();
   const auditId = crypto.randomUUID();
   const results = await input.database.batch([
     input.database.prepare(`INSERT INTO curriculum_cms_release_candidates
       (id,base_release_id,candidate_release_id,candidate_version,content_sha256,
-       source_revision_ids_json,bundle_json,actor_user_id,actor_email_snapshot,created_at)
+       source_revision_ids_json,bundle_gzip,actor_user_id,actor_email_snapshot,created_at)
       VALUES (?,?,?,?,?,?,?,?,?,?)`)
       .bind(id, built.baseReleaseId, built.candidateReleaseId, built.candidateVersion,
-        built.contentSha256, JSON.stringify(built.sourceRevisionIds), built.bundleJson,
+        built.contentSha256, JSON.stringify(built.sourceRevisionIds), bundleGzip,
         actor.userId, actor.email, now),
     input.database.prepare(`INSERT INTO curriculum_cms_audit_events
       (id,actor_user_id,actor_email_snapshot,action,target_type,target_id,reason,metadata_json,created_at)
@@ -357,11 +379,11 @@ export async function getCurriculumCmsReleaseCandidate(
     `SELECT id,base_release_id AS baseReleaseId,candidate_release_id AS candidateReleaseId,
        candidate_version AS candidateVersion,content_sha256 AS contentSha256,
        source_revision_ids_json AS sourceRevisionIdsJson,actor_email_snapshot AS createdByEmail,
-       created_at AS createdAt,bundle_json AS bundleJson
+       created_at AS createdAt,bundle_gzip AS bundleGzip
      FROM curriculum_cms_release_candidates WHERE id=? LIMIT 1`
   ).bind(candidateId).first<Record<string, unknown>>();
   if (!row) return null;
-  const bundleJson = String(row.bundleJson);
+  const bundleJson = await decompressCurriculumReleaseBundle(readBundleBuffer(row.bundleGzip));
   const snapshot = await createCanonicalSnapshot(JSON.parse(bundleJson) as unknown);
   if (snapshot.sha256 !== String(row.contentSha256)) throw new Error('Stored release candidate fingerprint verification failed.');
   return { summary: mapCandidate(row), bundleJson };

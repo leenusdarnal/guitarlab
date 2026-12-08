@@ -8,4 +8,4 @@ Published curriculum remains canonical in `content/curriculum/`. This database s
 
 Apply locally with `npm run db:curriculum-cms:migrate:local` and verify constraints with `npm run db:curriculum-cms:test:local`.
 
-Migration `0002_curriculum_cms_role_request_ids.sql` adds a nullable idempotency key to role events and a unique partial index. Migration `0003_curriculum_cms_release_candidates.sql` stores complete validated candidate bundles and source revision IDs behind append-only database triggers. Existing historical rows remain unchanged.
+Migration `0002_curriculum_cms_role_request_ids.sql` adds a nullable idempotency key to role events and a unique partial index. Migration `0003_curriculum_cms_release_candidates.sql` stores gzip-compressed complete validated candidate bundles and source revision IDs behind append-only database triggers. The bundle is decompressed and its canonical SHA-256 is verified on download. Existing historical rows remain unchanged.

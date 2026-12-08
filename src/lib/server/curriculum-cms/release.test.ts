@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import year1Lessons from '../../../../content/curriculum/year-1-lessons.json';
 import { createCanonicalSnapshot } from './domain';
-import { buildCurriculumCmsReleaseCandidate } from './release';
+import { buildCurriculumCmsReleaseCandidate, compressCurriculumReleaseBundle, decompressCurriculumReleaseBundle } from './release';
 
 const firstLesson = (year1Lessons as { lessons: Array<Record<string, unknown> & { id: string }> }).lessons[0]!;
 
@@ -56,6 +56,13 @@ describe('curriculum CMS release candidate assembly', () => {
       'content/curriculum/practice-taxonomy.json'
     ]));
     expect(built.contentSha256).toMatch(/^[a-f0-9]{64}$/);
+  });
+
+  it('round-trips immutable candidate bundles through gzip storage', async () => {
+    const built = await buildCurriculumCmsReleaseCandidate([await revision()], 'Compression check');
+    const compressed = await compressCurriculumReleaseBundle(built.bundleJson);
+    expect(compressed.byteLength).toBeLessThan(new TextEncoder().encode(built.bundleJson).byteLength);
+    expect(await decompressCurriculumReleaseBundle(compressed)).toBe(built.bundleJson);
   });
 
   it('rejects empty candidate sets and malformed summaries', async () => {
