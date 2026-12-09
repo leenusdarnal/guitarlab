@@ -246,7 +246,7 @@
                 </ul>
                 <h5>{route.entryReadiness.diagnostic.title}</h5>
                 <ol>
-                  {#each route.entryReadiness.diagnostic.tasks as task}
+                  {#each route.entryReadiness.diagnostic.tasks as task (task)}
                     <li>{task}</li>
                   {/each}
                 </ol>
