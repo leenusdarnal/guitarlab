@@ -319,7 +319,8 @@ try {
       throw new Error(
         `Lesson presentation reload failed for ${presentation.value}. ` +
           `Observed DOM: ${JSON.stringify(reloadState)}. ` +
-          `Original wait failure: ${error instanceof Error ? error.message : String(error)}`
+          `Original wait failure: ${error instanceof Error ? error.message : String(error)}`,
+        { cause: error }
       );
     }
     assert.equal(reloadedSections.length, 11);
