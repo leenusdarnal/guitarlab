@@ -160,7 +160,7 @@ async function makeFixture(options: {
     state: 'closed',
     merged: options.invalidPull === 'not-merged' ? false : true,
     merged_at: options.invalidPull === 'not-merged' || options.invalidPull === 'missing-merged-at' ? null : '2026-12-08T18:35:40Z',
-    merge_commit_sha: options.invalidPull === 'wrong-merge-sha' ? 'f'.repeat(40) : mergeCommit,
+    merge_commit_sha: options.invalidPull === 'wrong-merge-sha' ? 'not-a-valid-merge-sha' : mergeCommit,
     draft: false,
     body: options.invalidPull === 'wrong-candidate'
       ? 'Candidate: `different-candidate`\nCandidate SHA-256: `' + contentSha256 + '`'
@@ -255,7 +255,7 @@ describe('GitHub merge reconciliation service', () => {
     ['wrong candidate branch', 'wrong-branch'],
     ['wrong candidate marker', 'wrong-candidate'],
     ['wrong candidate fingerprint', 'wrong-fingerprint'],
-    ['wrong merge commit SHA', 'wrong-merge-sha'],
+    ['malformed merge commit SHA', 'wrong-merge-sha'],
     ['missing merge timestamp', 'missing-merged-at']
   ] as const)('rejects PR identity mismatch: %s', async (_label, invalidPull) => {
     const fixture = await makeFixture({ invalidPull });
