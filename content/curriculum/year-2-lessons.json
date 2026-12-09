@@ -7887,66 +7887,70 @@
       "estimatedMinutes": 30,
       "startingTempoBpm": 66,
       "learningObjectives": [
-        "Explain or demonstrate the main idea: identify intervals by sound and fretboard distance.",
-        "Perform the target task accurately at a comfortable, controlled tempo.",
-        "Apply the skill in a short musical context and identify one next improvement."
+        "Define an interval as the distance between two pitches, measured in semitones.",
+        "Sing and play a unison, major third, perfect fifth and octave from C.",
+        "Locate each target on the A string and explain its fret distance from the starting C."
       ],
       "prerequisites": [],
       "priorTopicsToRefresh": [],
       "explanation": {
-        "keyIdea": "A chord is a group of notes heard together. Its name describes the root and quality; a guitar shape is one way to arrange those notes. Check the intended strings individually before adding rhythm, and listen for how the chord functions in the progression.",
-        "plainLanguage": "This lesson focuses on identify intervals by sound and fretboard distance. First understand the sound or movement, then practise a small part, then return to the musical whole. Treat the written checkpoint as an observable target, not a deadline.",
-        "workedExample": "Interval call-and-response in C"
+        "keyIdea": "An interval describes the distance between two pitches, not a chord shape. On one string, each fret raises the pitch by one semitone. Starting at C on the A string, fret 3, E at fret 7 is a major third (4 semitones), G at fret 10 is a perfect fifth (7 semitones), and C at fret 15 is an octave (12 semitones).",
+        "plainLanguage": "An interval tells you how far one note is from another. You will hear, sing and play four clear examples from the same starting C. First listen to the distance, then find the notes on the guitar.",
+        "workedExample": "Starting note C: C to C = unison (0 semitones); C to E = major third (4); C to G = perfect fifth (7); C to the next C = octave (12)."
       },
       "demonstrationOrReference": {
         "kind": "guided-demonstration",
-        "referenceSuggestion": "Use a clear, slow demonstration of identify intervals by sound and fretboard distance from a reputable guitar-learning source or your own view of the fretboard. Compare the demonstration with the step-by-step guide here; no paid-course video or protected tab is reproduced.",
+        "referenceSuggestion": "Use the original GuitarLab interval map below. Demonstrate each pair as separate notes, first by listening and singing, then by locating the notes on the guitar.",
         "steps": [
-          "Name the chord and identify its root; use the stated chord map or a diagram as a starting point.",
-          "Place fingers close to the fret wires and keep excluded strings muted or untouched.",
-          "Pick each intended string separately, correct any buzzing or muted note, then strum a slow pulse."
+          "Tune the guitar to standard tuning and find the A string.",
+          "Play A-string fret 3 (C) as the starting note. Listen, then sing or hum it.",
+          "Play A-string fret 7 (E). Compare it with C and sing the major third. The notes are four semitones apart.",
+          "Return to C at fret 3. Play fret 10 (G) and sing the perfect fifth. The notes are seven semitones apart.",
+          "Return to C at fret 3. Play fret 15 (C) and sing the octave. The notes are twelve semitones apart.",
+          "Play each pair as a short call-and-response. Sing or hum the target before finding it on the guitar.",
+          "Repeat the sequence in reverse, then use G on the low E string at fret 3 as a new starting note."
         ]
       },
       "lessonBlocks": [
         {
           "id": "y2-w35-lesson-notice",
           "type": "listen-and-notice",
-          "title": "Hear the target",
-          "content": "Before playing, listen to the target sound, sing or count it where possible, and identify what you want to notice."
+          "title": "Hear the distance",
+          "content": "Listen to two notes played one after the other. Sing or hum the first note, then notice whether the second note stays the same, rises by a small distance, rises farther, or reaches the next octave."
         },
         {
           "id": "y2-w35-lesson-concept",
           "type": "explanation",
-          "title": "Understand the idea",
-          "content": "A chord is a group of notes heard together. Its name describes the root and quality; a guitar shape is one way to arrange those notes. Check the intended strings individually before adding rhythm, and listen for how the chord functions in the progression."
+          "title": "Understand intervals",
+          "content": "An interval is the distance between two pitches. Each fret on one guitar string is one semitone. From C at A-string fret 3, E at fret 7 is four semitones higher, G at fret 10 is seven semitones higher, and C at fret 15 is twelve semitones higher."
         },
         {
           "id": "y2-w35-lesson-demo",
           "type": "guided-demonstration",
-          "title": "See and try it slowly",
+          "title": "Sing, locate and compare",
           "content": [
-            "Set up the instrument comfortably and check that the exercise is pain-free.",
-            "Name the chord and identify its root; use the stated chord map or a diagram as a starting point.",
-            "Place fingers close to the fret wires and keep excluded strings muted or untouched.",
-            "Pick each intended string separately, correct any buzzing or muted note, then strum a slow pulse.",
-            "Work on this week's target: Interval call-and-response in C. Begin below the suggested reference tempo if accuracy is not yet secure.",
-            "Apply the skill in a musical phrase or progression; keep the pulse going through a small error.",
-            "Finish by recalling the key idea without looking and recording one observation."
+            "Find C at A-string fret 3 and play it clearly.",
+            "Play C then E at fret 7. Sing or hum both notes and identify the major third.",
+            "Play C then G at fret 10. Sing or hum both notes and identify the perfect fifth.",
+            "Play C then C at fret 15. Hear the octave relationship.",
+            "Repeat each pair in reverse order and keep the two notes distinct.",
+            "Try the same fret distances from G at low-E-string fret 3."
           ]
         },
         {
           "id": "y2-w35-lesson-apply",
           "type": "musical-application",
-          "title": "Make music with it",
-          "content": "Apply the skill to Interval call-and-response in C. Preserve the pulse and give the phrase a clear beginning and ending."
+          "title": "Make music with intervals",
+          "content": "Play the starting C, pause, then sing or hum the requested target before finding it on the guitar. Use unison, major third, perfect fifth and octave calls. Repeat from G to check that you understand the distances rather than memorising one fretboard location."
         },
         {
           "id": "y2-w35-lesson-reflect",
           "type": "retrieval",
           "title": "Recall without looking",
           "content": [
-            "What is the root of the chord you practised?",
-            "What changed in the sound when the chord quality or voicing changed?"
+            "What does an interval describe?",
+            "How many semitones separate C and E, C and G, and one C from the next C?",
+            "How can you find the same interval from a different starting note?"
           ]
         }
       ],
