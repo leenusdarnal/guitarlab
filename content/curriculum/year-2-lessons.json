@@ -501,28 +501,32 @@
       "week": 3,
       "route": "core",
       "title": "CAGED and advanced fretboard map",
-      "focus": "Connect open shapes, movable regions and octave landmarks",
+      "focus": "Map the five CAGED C-major forms, identify each root and connect octave landmarks across two fretboard positions.",
       "estimatedMinutes": 30,
       "startingTempoBpm": 58,
       "learningObjectives": [
-        "Explain or demonstrate the main idea: connect open shapes, movable regions and octave landmarks.",
-        "Perform the target task accurately at a comfortable, controlled tempo.",
-        "Apply the skill in a short musical context and identify one next improvement."
+        "Explain how the C, A, G, E and D open-chord families provide five overlapping ways to locate the same C-major chord across the neck.",
+        "Trace the root C in each form and name nearby natural-note landmarks through fret 12.",
+        "Move between two CAGED regions using a shared root or octave landmark, then play a short C-major phrase without losing the pulse."
       ],
       "prerequisites": [],
       "priorTopicsToRefresh": [],
       "explanation": {
-        "keyIdea": "The fretboard is a repeating pitch map. Each adjacent fret is one semitone. The natural-note sequence repeats A–G; B–C and E–F are adjacent semitones. Octave shapes connect the same note name in different positions.",
-        "plainLanguage": "This lesson focuses on connect open shapes, movable regions and octave landmarks. First understand the sound or movement, then practise a small part, then return to the musical whole. Treat the written checkpoint as an observable target, not a deadline.",
-        "workedExample": "CAGED map with root notes and octave links across two positions"
+        "keyIdea": "CAGED maps five connected major-chord shape families named for the open C, A, G, E and D forms. The shapes overlap rather than forming five unrelated boxes. Useful C roots are A string fret 3, low E fret 8, D string fret 10, G string fret 5, B string fret 1 and high e fret 8. Natural-note landmarks across all six strings: Standard tuning, open to fret 12: low E = E(0), F(1), G(3), A(5), B(7), C(8), D(10), E(12); A = A(0), B(2), C(3), D(5), E(7), F(8), G(10), A(12); D = D(0), E(2), F(3), G(5), A(7), B(9), C(10), D(12); G = G(0), A(2), B(4), C(5), D(7), E(9), F(10), G(12); B = B(0), C(1), D(3), E(5), F(6), G(8), A(10), B(12); high e repeats the low E pattern.",
+        "plainLanguage": "Identify the root C before changing shape. A shape name describes the open-chord family; the root identifies where the chord sits. Do not slide a shape without checking its root and sounding strings.",
+        "workedExample": "C major references: C form x32010; A-family x35553; G-family 875558; E form 8-10-10-9-8-8; D-family xx10-12-13-12. Full grips are optional; identify the C root in each."
       },
       "demonstrationOrReference": {
         "kind": "guided-demonstration",
-        "referenceSuggestion": "Use a clear, slow demonstration of connect open shapes, movable regions and octave landmarks from a reputable guitar-learning source or your own view of the fretboard. Compare the demonstration with the step-by-step guide here; no paid-course video or protected tab is reproduced.",
+        "referenceSuggestion": "Use the fully specified original GuitarLab fretboard examples below; an optional diagram may support but does not replace the task.",
         "steps": [
-          "Start from a known open-string note and move one fret at a time, naming each semitone.",
-          "Use the natural-note sequence A, B, C, D, E, F, G, remembering B–C and E–F have no intervening natural note.",
-          "Find the same note on another string using an octave relationship, then verify the pitch."
+          "Play C form x32010 and identify C on A-string fret 3.",
+          "Find C at low E fret 8 and form E-family C major 8-10-10-9-8-8; pick strings separately.",
+          "Compare A-family x35553 and E-family forms; name the C root in both.",
+          "Locate C at D fret 10, G fret 5, B fret 1 and high e fret 8; use a matching octave or shared-root landmark to connect regions.",
+          "Map the natural notes on all six strings through fret 12 using the standard-tuning reference: Standard tuning, open to fret 12: low E = E(0), F(1), G(3), A(5), B(7), C(8), D(10), E(12); A = A(0), B(2), C(3), D(5), E(7), F(8), G(10), A(12); D = D(0), E(2), F(3), G(5), A(7), B(9), C(10), D(12); G = G(0), A(2), B(4), C(5), D(7), E(9), F(10), G(12); B = B(0), C(1), D(3), E(5), F(6), G(8), A(10), B(12); high e repeats the low E pattern. Say each note while moving up each string; use the repeated low-E/high-e pattern as a check.",
+          "Trace C, A, G, E and D families in order, saying the root's string and fret at each change.",
+          "Repeat from another C root at a relaxed pulse; use partial voicings if a full grip is uncomfortable."
         ]
       },
       "lessonBlocks": [
@@ -530,123 +534,126 @@
           "id": "y2-w03-lesson-notice",
           "type": "listen-and-notice",
           "title": "Hear the target",
-          "content": "Before playing, listen to the target sound, sing or count it where possible, and identify what you want to notice."
+          "content": "Play a C-major chord, then pick its C root alone. Find C in another string or position and listen for the same pitch in a different register."
         },
         {
           "id": "y2-w03-lesson-concept",
           "type": "explanation",
           "title": "Understand the idea",
-          "content": "The fretboard is a repeating pitch map. Each adjacent fret is one semitone. The natural-note sequence repeats A–G; B–C and E–F are adjacent semitones. Octave shapes connect the same note name in different positions."
+          "content": "CAGED describes five connected chord-shape families. Root-note locations tell you where each form sits on the neck."
         },
         {
           "id": "y2-w03-lesson-demo",
           "type": "guided-demonstration",
           "title": "See and try it slowly",
           "content": [
-            "Set up the instrument comfortably and check that the exercise is pain-free.",
-            "Start from a known open-string note and move one fret at a time, naming each semitone.",
-            "Use the natural-note sequence A, B, C, D, E, F, G, remembering B–C and E–F have no intervening natural note.",
-            "Find the same note on another string using an octave relationship, then verify the pitch.",
-            "Work on this week's target: CAGED map with root notes and octave links across two positions. Begin below the suggested reference tempo if accuracy is not yet secure.",
-            "Apply the skill in a musical phrase or progression; keep the pulse going through a small error.",
-            "Finish by recalling the key idea without looking and recording one observation."
+            "Play C form x32010 and identify C on A-string fret 3.",
+            "Find C at low E fret 8 and form E-family C major 8-10-10-9-8-8; pick strings separately.",
+            "Compare A-family x35553 and E-family forms; name the C root in both.",
+            "Locate C at D fret 10, G fret 5, B fret 1 and high e fret 8; use a matching octave or shared-root landmark to connect regions.",
+            "Map the natural notes on the two anchor strings: low E = E(0), F(1), G(3), A(5), B(7), C(8), D(10), E(12); A = A(0), B(2), C(3), D(5), E(7), F(8), G(10), A(12). Say each note while moving up the string.",
+            "Trace C, A, G, E and D families in order, saying the root's string and fret at each change.",
+            "Repeat from another C root at a relaxed pulse; use partial voicings if a full grip is uncomfortable."
           ]
         },
         {
           "id": "y2-w03-lesson-apply",
           "type": "musical-application",
           "title": "Make music with it",
-          "content": "Apply the skill to CAGED map with root notes and octave links across two positions. Preserve the pulse and give the phrase a clear beginning and ending."
+          "content": "Play a slow C-major route through two neighbouring CAGED regions. State the root at each change and finish with an original two-bar phrase that resolves to C."
         },
         {
           "id": "y2-w03-lesson-reflect",
           "type": "retrieval",
           "title": "Recall without looking",
           "content": [
-            "How many semitones separate adjacent frets?",
-            "How can an octave shape help you find the same note elsewhere?"
+            "Name C, A, G, E and D in order.",
+            "Where is C on the low E and A strings?",
+            "Which shared root or octave landmark helped you change position?"
           ]
         }
       ],
       "exercises": [
         {
           "id": "y2-w03-lesson-orient",
-          "title": "Listen, name and prepare",
+          "title": "Hear and locate C",
           "type": "recall",
           "durationMinutes": 4,
           "instructions": [
-            "Say what you are trying to make sound or demonstrate.",
-            "Listen to a reference or hum the target before playing.",
-            "Choose a comfortable starting tempo and one observable quality target."
+            "Play a C-major chord, then pick its C root alone.",
+            "Name the string and fret before looking at a diagram.",
+            "Hum the root and find it in another position."
           ],
-          "successCriterion": "You can state the target and identify what a successful attempt should sound or feel like.",
+          "successCriterion": "Identify a C root by string and fret and verify it by sound.",
           "evidenceType": "observed_or_self_checked"
         },
         {
           "id": "y2-w03-lesson-focus",
-          "title": "Focused skill drill",
+          "title": "Trace two connected CAGED forms",
           "type": "focused-practice",
           "durationMinutes": 10,
           "instructions": [
-            "Choose two note names from the target area. Find each on the assigned strings, say the note name before playing and verify the result.",
-            "Work in short sets; pause to identify and correct one specific issue before repeating.",
-            "Only increase tempo after clean, relaxed repetitions; reduce it if accuracy or comfort declines."
+            "Use C form x32010 and A-family x35553; identify the C root in each.",
+            "Move to E-family C form 8-10-10-9-8-8; pick strings separately and use a partial voicing if needed.",
+            "Locate C at low E fret 8, A fret 3, D fret 10, G fret 5, B fret 1 and high e fret 8.",
+            "Connect two neighbouring forms using a shared C root or octave; repeat without a chart.",
+            "Recite the natural-note sequence on all six strings through fret 12 using the explicit standard-tuning map in the worked example."
           ],
-          "successCriterion": "The learner locates the target notes in the stated fretboard area and explains the semitone, octave or shape relationship used.",
+          "successCriterion": "Trace two connected forms, name each root and use a correct C location or octave landmark to move between them.",
           "evidenceType": "observed_or_self_checked"
         },
         {
           "id": "y2-w03-lesson-music",
-          "title": "Musical application",
+          "title": "Make a CAGED root-to-phrase route",
           "type": "musical-application",
           "durationMinutes": 8,
           "instructions": [
-            "Apply the week's exercise: CAGED map with root notes and octave links across two positions.",
-            "Play a short phrase, loop or section with a count-in and intentional ending.",
-            "Where possible, combine the new skill with one familiar skill while preserving the pulse."
+            "Count in and arpeggiate two neighbouring CAGED forms.",
+            "Use C as the start of an original two-bar phrase; move position and resolve to C.",
+            "Keep the pulse through a small error."
           ],
-          "successCriterion": "Demonstrate this week's checkpoint: Trace C, A, G, E and D shapes and name natural-note landmarks through fret 12",
+          "successCriterion": "Move between two CAGED regions, target C in both and finish with a steady pulse.",
           "evidenceType": "recording_reviewed"
         },
         {
           "id": "y2-w03-lesson-reflect",
-          "title": "Recall and reflect",
+          "title": "Recall the map without a chart",
           "type": "reflection",
           "durationMinutes": 3,
           "instructions": [
-            "Put the diagram or notes away and answer the retrieval prompts.",
-            "Record one thing that improved and one issue that still needs attention.",
-            "Choose whether the next session should repeat, simplify, mix or extend the task."
+            "Name C, A, G, E and D in order.",
+            "State two C-root locations and one octave link.",
+            "Choose one position change to revisit."
           ],
-          "successCriterion": "A clear next target is recorded and the concept can be recalled without immediately viewing the explanation.",
+          "successCriterion": "Recall the shape-family order and two correct C-root locations; record a next target.",
           "evidenceType": "self_reported"
         }
       ],
       "musicalApplication": {
-        "prompt": "CAGED map with root notes and octave links across two positions",
+        "prompt": "Two-position CAGED root-to-phrase route in C major",
         "instructions": [
-          "Count in before beginning.",
-          "Play the entire short phrase or loop without stopping for a small error.",
-          "Repeat once with attention to the weakest quality, not simply at a higher speed."
+          "Count in slowly.",
+          "Arpeggiate one form, state its C root, then connect to a neighbouring form with a shared root or octave.",
+          "Create an original phrase that starts and ends on C."
         ],
-        "sourcePolicy": "Use original GuitarLab examples, learner-created material or properly licensed/public-domain repertoire; link to commercial song tabs rather than copying them."
+        "sourcePolicy": "Use original, learner-created or licensed/public-domain material; do not reproduce commercial TAB."
       },
       "successCriteria": [
         {
-          "dimension": "accuracy",
-          "criterion": "Every intended chord tone sounds clearly; excluded strings remain controlled; the learner can identify the root or chord quality being practised."
+          "dimension": "shape-and-root-accuracy",
+          "criterion": "Identify the five CAGED families and name C in each demonstrated position."
+        },
+        {
+          "dimension": "fretboard-landmarks",
+          "criterion": "State the natural-note sequence on all six strings through fret 12 correctly, name at least two C-root locations and use an octave or shared-root landmark to connect positions."
         },
         {
           "dimension": "sound-and-time",
-          "criterion": "The notes or chords are clear enough for the task and the pulse remains understandable."
+          "criterion": "Notes are clear, pulse steady and phrase has an intentional ending."
         },
         {
           "dimension": "control-and-comfort",
-          "criterion": "Movement remains relaxed; stop and reset if pain, numbness or tingling occurs."
-        },
-        {
-          "dimension": "understanding-and-transfer",
-          "criterion": "The learner can explain the key idea and apply it in the week's musical example."
+          "criterion": "Use relaxed movement and partial voicings rather than forcing a stretch."
         },
         {
           "dimension": "curriculum-checkpoint",
@@ -655,19 +662,19 @@
       ],
       "commonMistakesAndCorrections": [
         {
-          "mistake": "Counting fret spaces instead of fret changes.",
-          "correction": "Treat every move to the next fret as one semitone and count from a known open string."
+          "mistake": "Treating CAGED as five unrelated boxes.",
+          "correction": "Name C before each shape and connect neighbouring forms through the same root or an octave."
         },
         {
-          "mistake": "Memorising a shape without checking which note is the root.",
-          "correction": "Say the root note at each shape and verify one location before moving to another."
+          "mistake": "Assuming every full grip must be held.",
+          "correction": "Use partial voicings or arpeggiate the relevant strings without forcing a stretch."
         }
       ],
-      "accessibleAlternative": "Restrict the map to one string or a small fret range. Use note labels initially, then remove them for retrieval practice.",
+      "accessibleAlternative": "Work with C and E forms in a comfortable range. Play the root and two chord tones separately, use a map initially, then remove it for retrieval.",
       "retrievalPrompt": [
-        "How many semitones separate adjacent frets?",
-        "How can an octave shape help you find the same note elsewhere?",
-        "What is one thing you will listen for or change the next time you practise?"
+        "What do C, A, G, E and D name?",
+        "Name two string/fret locations for C and one octave link.",
+        "How can you connect two forms without treating them as separate boxes?"
       ],
       "nextReviewSuggestion": {
         "approach": "Adaptive retrieval; suggested intervals are configurable product heuristics, not scientifically optimal fixed intervals.",
@@ -712,13 +719,23 @@
       "workedExamples": [
         {
           "kind": "fretboard-reference",
-          "label": "Natural-note landmarks",
-          "content": "Standard tuning open strings: E–A–D–G–B–E. Low E string natural notes through fret 5: E(open), F(1), G(3), A(5). A string through fret 5: A(open), B(2), C(3), D(5). Adjacent frets are one semitone apart."
+          "label": "Natural-note anchors through fret 12",
+          "content": "Standard tuning, open to fret 12: low E = E(0), F(1), G(3), A(5), B(7), C(8), D(10), E(12); A = A(0), B(2), C(3), D(5), E(7), F(8), G(10), A(12); D = D(0), E(2), F(3), G(5), A(7), B(9), C(10), D(12); G = G(0), A(2), B(4), C(5), D(7), E(9), F(10), G(12); B = B(0), C(1), D(3), E(5), F(6), G(8), A(10), B(12); high e repeats the low E pattern."
+        },
+        {
+          "kind": "fretboard-reference",
+          "label": "C roots",
+          "content": "C roots: A fret 3, low E fret 8, B fret 1, G fret 5 and D fret 10. Verify octave links by playing both notes."
+        },
+        {
+          "kind": "chord-reference",
+          "label": "CAGED C-major voicings",
+          "content": "C x32010; A-family x35553; G-family 875558; E 8-10-10-9-8-8; D xx10-12-13-12. Partial grips are acceptable."
         },
         {
           "kind": "lesson-application",
           "label": "This week's example",
-          "content": "CAGED map with root notes and octave links across two positions Success target: Trace C, A, G, E and D shapes and name natural-note landmarks through fret 12"
+          "content": "Two-position CAGED root-to-phrase route in C major. Success target: Trace C, A, G, E and D shapes and name natural-note landmarks through fret 12"
         }
       ]
     },
@@ -962,28 +979,32 @@
       "week": 5,
       "route": "core",
       "title": "Minor triad inversions",
-      "focus": "Minor colour across the neck",
+      "focus": "Build minor triads on G–B–high-e, identify root position and first inversion, and connect Am, Dm and Em.",
       "estimatedMinutes": 30,
       "startingTempoBpm": 62,
       "learningObjectives": [
-        "Explain or demonstrate the main idea: minor colour across the neck.",
-        "Perform the target task accurately at a comfortable, controlled tempo.",
-        "Apply the skill in a short musical context and identify one next improvement."
+        "Explain the minor-triad formula root, minor third and perfect fifth (1–b3–5), and identify the lowest chord tone in each inversion.",
+        "Play root-position and first-inversion Am, Dm and Em triads on G–B–high-e, naming their notes and bass chord tone.",
+        "Move between the three triads with deliberate voice-leading while keeping a steady pulse."
       ],
       "prerequisites": [],
       "priorTopicsToRefresh": [],
       "explanation": {
-        "keyIdea": "A chord is a group of notes heard together. Its name describes the root and quality; a guitar shape is one way to arrange those notes. Check the intended strings individually before adding rhythm, and listen for how the chord functions in the progression.",
-        "plainLanguage": "This lesson focuses on minor colour across the neck. First understand the sound or movement, then practise a small part, then return to the musical whole. Treat the written checkpoint as an observable target, not a deadline.",
-        "workedExample": "Am-Dm-Em inversion chain"
+        "keyIdea": "A minor triad contains root (1), minor third (b3) and perfect fifth (5). Root position places the root lowest; first inversion places the minor third lowest; second inversion places the fifth lowest. Rearranging notes does not change the chord identity.",
+        "plainLanguage": "Read each three-number shape from G to B to high e. Pick the strings separately, name the notes and identify the lowest chord tone before strumming. Smooth changes use the smallest practical movement.",
+        "workedExample": "G–B–high-e: Am root 2-1-0 = A-C-E; first inversion 5-5-5 = C-E-A. Dm root 7-6-5 = D-F-A; first inversion 10-10-10 = F-A-D. Em root 9-8-7 = E-G-B; first inversion 12-12-12 = G-B-E."
       },
       "demonstrationOrReference": {
         "kind": "guided-demonstration",
-        "referenceSuggestion": "Use a clear, slow demonstration of minor colour across the neck from a reputable guitar-learning source or your own view of the fretboard. Compare the demonstration with the step-by-step guide here; no paid-course video or protected tab is reproduced.",
+        "referenceSuggestion": "Use the fully specified original GuitarLab fretboard examples below; an optional diagram may support but does not replace the task.",
         "steps": [
-          "Name the chord and identify its root; use the stated chord map or a diagram as a starting point.",
-          "Place fingers close to the fret wires and keep excluded strings muted or untouched.",
-          "Pick each intended string separately, correct any buzzing or muted note, then strum a slow pulse."
+          "Play open G, B and high-e separately; read shapes G to B to high e.",
+          "Am 2-1-0 gives A-C-E; A is lowest, so root position.",
+          "Am 5-5-5 gives C-E-A; C is lowest, so first inversion.",
+          "Dm: 7-6-5 = D-F-A; 10-10-10 = F-A-D.",
+          "Em: 9-8-7 = E-G-B; 12-12-12 = G-B-E.",
+          "Play Am–Dm–Em in root position, then first inversion, keeping four beats per chord.",
+          "Name root, minor third and fifth without looking."
         ]
       },
       "lessonBlocks": [
@@ -991,123 +1012,125 @@
           "id": "y2-w05-lesson-notice",
           "type": "listen-and-notice",
           "title": "Hear the target",
-          "content": "Before playing, listen to the target sound, sing or count it where possible, and identify what you want to notice."
+          "content": "Play Am, Dm and Em separately. Listen to the minor quality, then pick the three notes and notice which is lowest."
         },
         {
           "id": "y2-w05-lesson-concept",
           "type": "explanation",
           "title": "Understand the idea",
-          "content": "A chord is a group of notes heard together. Its name describes the root and quality; a guitar shape is one way to arrange those notes. Check the intended strings individually before adding rhythm, and listen for how the chord functions in the progression."
+          "content": "A minor triad is 1–b3–5. Root position has the root lowest; first inversion has the minor third lowest. Shapes are read G string–B string–high e string."
         },
         {
           "id": "y2-w05-lesson-demo",
           "type": "guided-demonstration",
           "title": "See and try it slowly",
           "content": [
-            "Set up the instrument comfortably and check that the exercise is pain-free.",
-            "Name the chord and identify its root; use the stated chord map or a diagram as a starting point.",
-            "Place fingers close to the fret wires and keep excluded strings muted or untouched.",
-            "Pick each intended string separately, correct any buzzing or muted note, then strum a slow pulse.",
-            "Work on this week's target: Am-Dm-Em inversion chain. Begin below the suggested reference tempo if accuracy is not yet secure.",
-            "Apply the skill in a musical phrase or progression; keep the pulse going through a small error.",
-            "Finish by recalling the key idea without looking and recording one observation."
+            "Play open G, B and high-e separately; read shapes G to B to high e.",
+            "Am 2-1-0 gives A-C-E; A is lowest, so root position.",
+            "Am 5-5-5 gives C-E-A; C is lowest, so first inversion.",
+            "Dm: 7-6-5 = D-F-A; 10-10-10 = F-A-D.",
+            "Em: 9-8-7 = E-G-B; 12-12-12 = G-B-E.",
+            "Play Am–Dm–Em in root position, then first inversion, keeping four beats per chord.",
+            "Name root, minor third and fifth without looking."
           ]
         },
         {
           "id": "y2-w05-lesson-apply",
           "type": "musical-application",
           "title": "Make music with it",
-          "content": "Apply the skill to Am-Dm-Em inversion chain. Preserve the pulse and give the phrase a clear beginning and ending."
+          "content": "Play Am–Dm–Em twice: first root position, then first inversion. Count four beats per chord and listen for the lowest chord tone."
         },
         {
           "id": "y2-w05-lesson-reflect",
           "type": "retrieval",
           "title": "Recall without looking",
           "content": [
-            "What is the root of the chord you practised?",
-            "What changed in the sound when the chord quality or voicing changed?"
+            "What are the three notes in a minor triad?",
+            "Which chord tone is lowest in root position and first inversion?",
+            "Which voice moved the least between chords?"
           ]
         }
       ],
       "exercises": [
         {
           "id": "y2-w05-lesson-orient",
-          "title": "Listen, name and prepare",
+          "title": "Hear and spell a minor triad",
           "type": "recall",
           "durationMinutes": 4,
           "instructions": [
-            "Say what you are trying to make sound or demonstrate.",
-            "Listen to a reference or hum the target before playing.",
-            "Choose a comfortable starting tempo and one observable quality target."
+            "Pick A, C and E separately from Am.",
+            "Say 1–b3–5 and name root, minor third and fifth.",
+            "Check the G–B–high-e string set."
           ],
-          "successCriterion": "You can state the target and identify what a successful attempt should sound or feel like.",
+          "successCriterion": "Name A-C-E as Am and explain 1–b3–5.",
           "evidenceType": "observed_or_self_checked"
         },
         {
           "id": "y2-w05-lesson-focus",
-          "title": "Focused skill drill",
+          "title": "Build and invert three minor triads",
           "type": "focused-practice",
           "durationMinutes": 10,
           "instructions": [
-            "Form each chord or voicing in the lesson. Arpeggiate the intended strings, correct one issue at a time, then change to the next shape without squeezing.",
-            "Work in short sets; pause to identify and correct one specific issue before repeating.",
-            "Only increase tempo after clean, relaxed repetitions; reduce it if accuracy or comfort declines."
+            "Read G to B to high e: Am 2-1-0 and 5-5-5; Dm 7-6-5 and 10-10-10; Em 9-8-7 and 12-12-12.",
+            "Pick strings separately, say the notes and identify the lowest chord tone.",
+            "Play root position then first inversion; release excess pressure between shapes.",
+            "Choose an adjacent pair and notice the smallest practical voice movement."
           ],
-          "successCriterion": "Every intended chord tone is clear, excluded strings are controlled, and the learner can identify the chord name, root or quality.",
+          "successCriterion": "Play at least two triads in root position and first inversion, name their chord tones and identify the bass chord tone.",
           "evidenceType": "observed_or_self_checked"
         },
         {
           "id": "y2-w05-lesson-music",
-          "title": "Musical application",
+          "title": "Connect Am–Dm–Em with inversions",
           "type": "musical-application",
           "durationMinutes": 8,
           "instructions": [
-            "Apply the week's exercise: Am-Dm-Em inversion chain.",
-            "Play a short phrase, loop or section with a count-in and intentional ending.",
-            "Where possible, combine the new skill with one familiar skill while preserving the pulse."
+            "Count four beats per chord and play root-position shapes.",
+            "Repeat with first inversions and listen to each bass note.",
+            "Choose the smoother practical inversion while keeping the pulse."
           ],
-          "successCriterion": "Demonstrate this week's checkpoint: Move Am, Dm and Em triads between close positions",
+          "successCriterion": "Complete Am–Dm–Em in time, name each chord and identify whether the lowest note is root or minor third.",
           "evidenceType": "recording_reviewed"
         },
         {
           "id": "y2-w05-lesson-reflect",
-          "title": "Recall and reflect",
+          "title": "Recall formula and bass note",
           "type": "reflection",
           "durationMinutes": 3,
           "instructions": [
-            "Put the diagram or notes away and answer the retrieval prompts.",
-            "Record one thing that improved and one issue that still needs attention.",
-            "Choose whether the next session should repeat, simplify, mix or extend the task."
+            "State the notes of Am, Dm and Em without the chart.",
+            "Name the lowest note in root position and first inversion for one chord.",
+            "Record one smoother change and one shape to revisit."
           ],
-          "successCriterion": "A clear next target is recorded and the concept can be recalled without immediately viewing the explanation.",
+          "successCriterion": "Recall 1–b3–5 and describe the bass-note change between inversions.",
           "evidenceType": "self_reported"
         }
       ],
       "musicalApplication": {
-        "prompt": "Am-Dm-Em inversion chain",
+        "prompt": "Am–Dm–Em progression on the top three strings",
         "instructions": [
-          "Count in before beginning.",
-          "Play the entire short phrase or loop without stopping for a small error.",
-          "Repeat once with attention to the weakest quality, not simply at a higher speed."
+          "Play root-position triads on G–B–high-e.",
+          "Repeat with first inversions, naming the bass note.",
+          "Finish with an original melodic response using one chord tone from each triad."
         ],
-        "sourcePolicy": "Use original GuitarLab examples, learner-created material or properly licensed/public-domain repertoire; link to commercial song tabs rather than copying them."
+        "sourcePolicy": "Use original, learner-created or licensed/public-domain material; do not reproduce commercial TAB."
       },
       "successCriteria": [
         {
-          "dimension": "accuracy",
-          "criterion": "Every intended chord tone sounds clearly; excluded strings remain controlled; the learner can identify the root or chord quality being practised."
+          "dimension": "triad-spelling",
+          "criterion": "Identify each triad as 1–b3–5 and name chord tones correctly."
         },
         {
-          "dimension": "sound-and-time",
-          "criterion": "The notes or chords are clear enough for the task and the pulse remains understandable."
+          "dimension": "inversion-accuracy",
+          "criterion": "Distinguish root position from first inversion by identifying the lowest note."
+        },
+        {
+          "dimension": "voice-leading-and-time",
+          "criterion": "Am–Dm–Em stays in four-beat pulse with deliberate movements and clear strings."
         },
         {
           "dimension": "control-and-comfort",
-          "criterion": "Movement remains relaxed; stop and reset if pain, numbness or tingling occurs."
-        },
-        {
-          "dimension": "understanding-and-transfer",
-          "criterion": "The learner can explain the key idea and apply it in the week's musical example."
+          "criterion": "Use relaxed pressure; two-note shells are acceptable when needed."
         },
         {
           "dimension": "curriculum-checkpoint",
@@ -1116,19 +1139,23 @@
       ],
       "commonMistakesAndCorrections": [
         {
-          "mistake": "Strumming before checking the strings individually.",
-          "correction": "Arpeggiate each string and isolate the one that needs adjustment."
+          "mistake": "Calling a triad by its bass note.",
+          "correction": "Name all three chord tones and identify the root separately."
         },
         {
-          "mistake": "Changing several fingers randomly or squeezing harder to hide a poor angle.",
-          "correction": "Move one finger at a time, round the fingertips and reduce pressure after the shape is stable."
+          "mistake": "Confusing root position and first inversion.",
+          "correction": "Check the lowest note: root in root position, minor third in first inversion."
+        },
+        {
+          "mistake": "Strumming a muted or buzzing string.",
+          "correction": "Pick G, B and high e individually and adjust one finger."
         }
       ],
-      "accessibleAlternative": "Practise a two- or three-note shell/partial voicing first, or use a slower chord-change cycle with fewer changes per minute.",
+      "accessibleAlternative": "Use two-note shells (root plus minor third), name the missing fifth and practise Am and Dm first; reduce changes per minute but keep the four-beat count.",
       "retrievalPrompt": [
-        "What is the root of the chord you practised?",
-        "What changed in the sound when the chord quality or voicing changed?",
-        "What is one thing you will listen for or change the next time you practise?"
+        "What notes make a minor triad?",
+        "What is lowest in root position and first inversion?",
+        "How can two voicings represent the same chord?"
       ],
       "nextReviewSuggestion": {
         "approach": "Adaptive retrieval; suggested intervals are configurable product heuristics, not scientifically optimal fixed intervals.",
@@ -1172,14 +1199,14 @@
       ],
       "workedExamples": [
         {
-          "kind": "chord-reference",
-          "label": "Chord shapes in this lesson",
-          "content": "Fret numbers are written from low E to high e. x = do not play/mute; 0 = open string; a number = fret. Em: 022000; Am: x02210; Dm: xx0231. Form each shape slowly and check individual strings before strumming."
+          "kind": "triad-reference",
+          "label": "Minor triads on G–B–high-e",
+          "content": "Am 2-1-0 = A-C-E; 5-5-5 = C-E-A. Dm 7-6-5 = D-F-A; 10-10-10 = F-A-D. Em 9-8-7 = E-G-B; 12-12-12 = G-B-E."
         },
         {
           "kind": "lesson-application",
           "label": "This week's example",
-          "content": "Am-Dm-Em inversion chain Success target: Move Am, Dm and Em triads between close positions"
+          "content": "Am–Dm–Em progression on the top three strings. Success target: Move Am, Dm and Em triads between close positions"
         }
       ]
     },
@@ -1190,28 +1217,30 @@
       "week": 6,
       "route": "core",
       "title": "Quarter review: fretboard",
-      "focus": "Test roots, octave links and triads",
+      "focus": "Review natural-note locations, octave links and triad spelling through short independent demonstrations with specific feedback.",
       "estimatedMinutes": 40,
       "startingTempoBpm": 60,
       "learningObjectives": [
-        "Explain or demonstrate the main idea: test roots, octave links and triads.",
-        "Perform the target task accurately at a comfortable, controlled tempo.",
-        "Apply the skill in a short musical context and identify one next improvement."
+        "Recall natural notes on low E and A through fret 5 and locate C at two additional positions.",
+        "Demonstrate two octave links across E–D, A–G or D–B string pairs and explain the fret offset.",
+        "Spell and play a major and minor triad, identify root position or inversion, and record one demonstrated strength and one next target."
       ],
       "prerequisites": [],
       "priorTopicsToRefresh": [],
       "explanation": {
-        "keyIdea": "A performance is a complete musical journey, not a collection of perfect fragments. Preparation includes a clear count-in, reliable transitions, an intentional ending and a recovery plan if a note is missed.",
-        "plainLanguage": "This lesson focuses on test roots, octave links and triads. First understand the sound or movement, then practise a small part, then return to the musical whole. Treat the written checkpoint as an observable target, not a deadline.",
-        "workedExample": "Record a 60-second fretboard demonstration"
+        "keyIdea": "This review checks finding named notes, using octave shapes to relocate pitches, and spelling/playing triads. A correct answer includes the note or chord name and fretboard evidence; speed is secondary to accuracy, explanation and relaxed control.",
+        "plainLanguage": "Treat this as a low-pressure snapshot, not a pass/fail exam. Work without a chart first, then check and correct. Do not infer mastery from one take or time spent practising.",
+        "workedExample": "Name F at low E fret 1 and C at A fret 3; find C octaves at low E fret 8 and D fret 10; spell C major C-E-G and A minor A-C-E; identify the bass note in Am root position and first inversion."
       },
       "demonstrationOrReference": {
         "kind": "guided-demonstration",
-        "referenceSuggestion": "Use a clear, slow demonstration of test roots, octave links and triads from a reputable guitar-learning source or your own view of the fretboard. Compare the demonstration with the step-by-step guide here; no paid-course video or protected tab is reproduced.",
+        "referenceSuggestion": "Use the fully specified original GuitarLab fretboard examples below; an optional diagram may support but does not replace the task.",
         "steps": [
-          "Choose a piece or excerpt with a beginning, middle and ending.",
-          "Mark the two hardest transitions and practise each in a short loop before running the full piece.",
-          "Record one uninterrupted take, listen back for one priority and make a short retake only after targeted practice."
+          "Note-finding: name E, F, G and A on low E and A, B, C and D on A through fret 5; then locate C at A fret 3 and low E fret 8.",
+          "Octaves: play C at low E fret 8 and D fret 10, then C at A fret 3 and G fret 5; name both notes and explain the octave relationship.",
+          "Triads: spell C major C-E-G and A minor A-C-E; pick each tone and name root, third and fifth.",
+          "Inversions: play Am 2-1-0 and 5-5-5 on G–B–high-e; identify A as bass in root position and C in first inversion.",
+          "Mark each task demonstrated, needs another attempt or not yet secure. Record one strength and one next target; do not infer mastery."
         ]
       },
       "lessonBlocks": [
@@ -1219,123 +1248,128 @@
           "id": "y2-w06-lesson-notice",
           "type": "listen-and-notice",
           "title": "Hear the target",
-          "content": "Before playing, listen to the target sound, sing or count it where possible, and identify what you want to notice."
+          "content": "Tune the guitar and choose a comfortable tempo. This review checks note names, octave relationships and chord-tone understanding—not speed."
         },
         {
           "id": "y2-w06-lesson-concept",
           "type": "explanation",
           "title": "Understand the idea",
-          "content": "A performance is a complete musical journey, not a collection of perfect fragments. Preparation includes a clear count-in, reliable transitions, an intentional ending and a recovery plan if a note is missed."
+          "content": "Review note-finding, octave links and triad spelling as separate checks. Record evidence for each; a single take does not establish mastery."
         },
         {
           "id": "y2-w06-lesson-demo",
           "type": "guided-demonstration",
           "title": "See and try it slowly",
           "content": [
-            "Set up the instrument comfortably and check that the exercise is pain-free.",
-            "Choose a piece or excerpt with a beginning, middle and ending.",
-            "Mark the two hardest transitions and practise each in a short loop before running the full piece.",
-            "Record one uninterrupted take, listen back for one priority and make a short retake only after targeted practice.",
-            "Work on this week's target: Record a 60-second fretboard demonstration. Begin below the suggested reference tempo if accuracy is not yet secure.",
-            "Apply the skill in a musical phrase or progression; keep the pulse going through a small error.",
-            "Finish by recalling the key idea without looking and recording one observation."
+            "Note-finding: name E, F, G and A on low E and A, B, C and D on A through fret 5; then locate C at A fret 3 and low E fret 8.",
+            "Octaves: play C at low E fret 8 and D fret 10, then C at A fret 3 and G fret 5; name both notes and explain the octave relationship.",
+            "Triads: spell C major C-E-G and A minor A-C-E; pick each tone and name root, third and fifth.",
+            "Inversions: play Am 2-1-0 and 5-5-5 on G–B–high-e; identify A as bass in root position and C in first inversion.",
+            "Mark each task demonstrated, needs another attempt or not yet secure. Record one strength and one next target; do not infer mastery."
           ]
         },
         {
           "id": "y2-w06-lesson-apply",
           "type": "musical-application",
           "title": "Make music with it",
-          "content": "Apply the skill to Record a 60-second fretboard demonstration. Preserve the pulse and give the phrase a clear beginning and ending."
+          "content": "Complete one note-finding example, two octave links, one major and one minor triad. If a task is missed, mark it for practice and continue."
         },
         {
           "id": "y2-w06-lesson-reflect",
           "type": "retrieval",
           "title": "Recall without looking",
           "content": [
-            "Where is your planned recovery point?",
-            "What one improvement did you hear or notice in the performance?"
+            "Which natural notes could you recall without a chart?",
+            "Which octave pair was easiest to explain, and what fret offset did you use?",
+            "Which triad or inversion needs another practice session?"
           ]
         }
       ],
       "exercises": [
         {
           "id": "y2-w06-lesson-orient",
-          "title": "Listen, name and prepare",
+          "title": "Set up the review and retrieve",
           "type": "recall",
           "durationMinutes": 4,
           "instructions": [
-            "Say what you are trying to make sound or demonstrate.",
-            "Listen to a reference or hum the target before playing.",
-            "Choose a comfortable starting tempo and one observable quality target."
+            "Tune and state the three review areas: note-finding, octave links and triads.",
+            "Choose a comfortable pulse; use a note map only in the later check phase.",
+            "Create headings: demonstrated, needs another attempt, not yet secure."
           ],
-          "successCriterion": "You can state the target and identify what a successful attempt should sound or feel like.",
+          "successCriterion": "Explain the review tasks and distinguish a first attempt from verified evidence.",
           "evidenceType": "observed_or_self_checked"
         },
         {
           "id": "y2-w06-lesson-focus",
-          "title": "Focused skill drill",
+          "title": "Three-part fretboard review",
           "type": "focused-practice",
           "durationMinutes": 10,
           "instructions": [
-            "Perform the selected excerpt from count-in to ending without stopping. If a mistake occurs, keep the pulse and rejoin at the next safe point.",
-            "Work in short sets; pause to identify and correct one specific issue before repeating.",
-            "Only increase tempo after clean, relaxed repetitions; reduce it if accuracy or comfort declines."
+            "Name E, F, G and A on low E and A, B, C and D on A through fret 5; locate C at A fret 3 and low E fret 8.",
+            "Demonstrate low E fret 8 to D fret 10, and A fret 3 to G fret 5; state the string pair and verify the pitch.",
+            "Spell C major C-E-G and A minor A-C-E; play each tone and identify the root.",
+            "Play Am 2-1-0 and 5-5-5 on G–B–high-e; identify the lowest note.",
+            "After the unaided attempt, check a reference, correct one error and repeat the task."
           ],
-          "successCriterion": "The learner completes the form, maintains the pulse or recovers musically, and identifies one specific strength and one next target.",
+          "successCriterion": "Record which note locations, octave links and triad tasks were demonstrated and identify a specific correction for missed items.",
           "evidenceType": "observed_or_self_checked"
         },
         {
           "id": "y2-w06-lesson-music",
-          "title": "Musical application",
+          "title": "Perform or record the review route",
           "type": "musical-application",
           "durationMinutes": 8,
           "instructions": [
-            "Apply the week's exercise: Record a 60-second fretboard demonstration.",
-            "Play a short phrase, loop or section with a count-in and intentional ending.",
-            "Where possible, combine the new skill with one familiar skill while preserving the pulse."
+            "Count in and demonstrate note-finding, octave and triad tasks in one sequence.",
+            "Recording is optional; live instructor observation is also acceptable.",
+            "Review note accuracy, string/fret naming, chord-tone spelling and relaxed control; time is secondary."
           ],
-          "successCriterion": "Demonstrate this week's checkpoint: Demonstrate accurate note-finding, octave links and triad recall; record time as a secondary measure",
+          "successCriterion": "Complete the route or mark unfinished tasks, then identify one strength and one next target.",
           "evidenceType": "recording_reviewed"
         },
         {
           "id": "y2-w06-lesson-reflect",
-          "title": "Recall and reflect",
+          "title": "Turn review evidence into a next step",
           "type": "reflection",
           "durationMinutes": 3,
           "instructions": [
-            "Put the diagram or notes away and answer the retrieval prompts.",
-            "Record one thing that improved and one issue that still needs attention.",
-            "Choose whether the next session should repeat, simplify, mix or extend the task."
+            "State one note location, one octave pair and one triad spelling without looking.",
+            "Choose the least secure task and write a two-minute drill.",
+            "Plan a later retrieval check; do not mark mastery from this review alone."
           ],
-          "successCriterion": "A clear next target is recorded and the concept can be recalled without immediately viewing the explanation.",
+          "successCriterion": "Record a specific next drill and distinguish today's evidence from long-term mastery.",
           "evidenceType": "self_reported"
         }
       ],
       "musicalApplication": {
-        "prompt": "Record a 60-second fretboard demonstration",
+        "prompt": "Independent fretboard review: note map, octave links and triad recall",
         "instructions": [
-          "Count in before beginning.",
-          "Play the entire short phrase or loop without stopping for a small error.",
-          "Repeat once with attention to the weakest quality, not simply at a higher speed."
+          "Count in and complete one note-finding example, two octave links and one major/minor triad pair.",
+          "Play each answer as a short phrase or arpeggio.",
+          "Finish clearly and name one task to revisit."
         ],
-        "sourcePolicy": "Use original GuitarLab examples, learner-created material or properly licensed/public-domain repertoire; link to commercial song tabs rather than copying them."
+        "sourcePolicy": "Use original, learner-created or licensed/public-domain material; do not reproduce commercial TAB."
       },
       "successCriteria": [
         {
-          "dimension": "accuracy",
-          "criterion": "Every intended chord tone sounds clearly; excluded strings remain controlled; the learner can identify the root or chord quality being practised."
+          "dimension": "note-finding",
+          "criterion": "Name the specified natural notes through fret 5 on low E and A and locate C at A fret 3 and low E fret 8."
         },
         {
-          "dimension": "sound-and-time",
-          "criterion": "The notes or chords are clear enough for the task and the pulse remains understandable."
+          "dimension": "octave-accuracy",
+          "criterion": "Play and name two octave pairs and explain the string-pair fret offset."
+        },
+        {
+          "dimension": "triad-understanding",
+          "criterion": "Spell C major C-E-G and A minor A-C-E; identify root position or first inversion by the lowest note."
+        },
+        {
+          "dimension": "evidence-and-next-step",
+          "criterion": "Record demonstrated versus insecure tasks, one strength and one next drill; time is secondary and one take is not mastery."
         },
         {
           "dimension": "control-and-comfort",
-          "criterion": "Movement remains relaxed; stop and reset if pain, numbness or tingling occurs."
-        },
-        {
-          "dimension": "understanding-and-transfer",
-          "criterion": "The learner can explain the key idea and apply it in the week's musical example."
+          "criterion": "Work at a comfortable tempo with clear notes and relaxed movement; partial voicings are accepted."
         },
         {
           "dimension": "curriculum-checkpoint",
@@ -1344,19 +1378,23 @@
       ],
       "commonMistakesAndCorrections": [
         {
-          "mistake": "Stopping every time a note is missed.",
-          "correction": "Practise re-entry points and keep counting through small errors."
+          "mistake": "Using elapsed time or one take as proof of mastery.",
+          "correction": "Record the task demonstrated and schedule a later retrieval check."
         },
         {
-          "mistake": "Changing many things at once after listening to a recording.",
-          "correction": "Choose one observable target per review take, such as timing, transition or dynamics."
+          "mistake": "Naming an octave shape without checking the string pair.",
+          "correction": "State both strings and frets, then play the notes to verify the octave."
+        },
+        {
+          "mistake": "Calling an inversion by shape alone.",
+          "correction": "Name chord tones and identify the lowest sounding note."
         }
       ],
-      "accessibleAlternative": "Record a shorter section or audio-only take; use a click count-in and mark the form on paper.",
+      "accessibleAlternative": "Split the review across two sessions, use a smaller note set, demonstrate one octave pair and use two-note triad shells while naming the missing chord tone.",
       "retrievalPrompt": [
-        "Where is your planned recovery point?",
-        "What one improvement did you hear or notice in the performance?",
-        "What is one thing you will listen for or change the next time you practise?"
+        "Name two natural notes and their string/fret locations.",
+        "Which octave pair can you demonstrate, and what fret offset is used?",
+        "Spell C major and A minor; what is lowest in Am root position and first inversion?"
       ],
       "nextReviewSuggestion": {
         "approach": "Adaptive retrieval; suggested intervals are configurable product heuristics, not scientifically optimal fixed intervals.",
@@ -1401,14 +1439,19 @@
       ],
       "workedExamples": [
         {
-          "kind": "performance-check",
-          "label": "Performance run-through",
-          "content": "Use a count-in, mark the section order, identify one recovery point and plan the ending. Play one uninterrupted take; review it for one priority only."
+          "kind": "fretboard-reference",
+          "label": "Natural notes and octave pairs",
+          "content": "Low E: E(open), F(1), G(3), A(5). A: A(open), B(2), C(3), D(5). Octave pairs: low E fret 8 to D fret 10; A fret 3 to G fret 5; D fret 5 to B fret 8."
+        },
+        {
+          "kind": "triad-reference",
+          "label": "Triad spellings and Am inversions",
+          "content": "C major = C-E-G; A minor = A-C-E. On G–B–high-e, Am 2-1-0 = A-C-E (root) and 5-5-5 = C-E-A (first inversion)."
         },
         {
           "kind": "lesson-application",
           "label": "This week's example",
-          "content": "Record a 60-second fretboard demonstration Success target: Demonstrate accurate note-finding, octave links and triad recall; record time as a secondary measure"
+          "content": "Independent fretboard review: note map, octave links and triad recall. Success target: Demonstrate accurate note-finding, octave links and triad recall; record time as a secondary measure"
         }
       ]
     },

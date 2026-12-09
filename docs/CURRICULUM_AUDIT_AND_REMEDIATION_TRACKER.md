@@ -1,16 +1,17 @@
 # GuitarLab Curriculum Audit & Remediation Tracker
 
-**Status:** In progress — curriculum-v1.0.13 is the active merged release; second-pass authoring, mapping, progression and instructor review remain open  
+**Status:** In progress — curriculum-v1.0.13 is the latest merged release; curriculum-v1.0.14 is the proposed release on the current authoring branch; second-pass authoring, mapping, progression and instructor review remain open  
 **Audit date:** 2026-12-09  
 **Baseline branch:** `main`  
-**Audit baseline commit:** `06d3a1b12cfd83d0ef49ef6204846e7d2e8a7886`  
-**Active curriculum release:** `curriculum-v1.0.13`  
-**Latest documentation merge:** [PR #295](https://github.com/leenusdarnal/guitarlab/pull/295), merged at `06d3a1b12cfd83d0ef49ef6204846e7d2e8a7886`. Post-merge main CI [run #48296152028](https://github.com/leenusdarnal/guitarlab/actions/runs/48296152028) failed on this exact SHA: Node.js 26 compatibility passed, but the application/curriculum job timed out in the lesson browser-acceptance reload check at `scripts/curriculum-browser-acceptance.mjs:296`. This baseline is not CI-verified; the browser-test failure needs root-cause resolution.  
+**Audit baseline commit:** `3a7ef55e65fb39aba321507ead3a51b160b8ee53`  
+**Active merged curriculum release:** `curriculum-v1.0.13`  
+**Proposed release:** `curriculum-v1.0.14` on `curriculum/year2-weeks-3-6-actionable`  
+**Latest main baseline:** PR #300 merged at `3a7ef55e65fb39aba321507ead3a51b160b8ee53`; post-merge GuitarLab CI [run #48359191223](https://github.com/leenusdarnal/guitarlab/actions/runs/48359191223) passed on that exact SHA. The earlier PR #295 failure is historical and was addressed by the subsequent mainline fix.  
 **Scope:** 152 authored lessons across Year 1, Year 2 and four optional Year 3 specialisations
 
 > Working source of truth for closing the curriculum audit. Check tasks only when the change is merged and its acceptance evidence is recorded. A structurally valid lesson is not automatically a pedagogically complete lesson.
 
-**Documentation navigation:** [Curriculum Documentation Index](CURRICULUM_DOCUMENTATION_INDEX.md) identifies authoritative current sources and historical reports. [Curriculum v1.0.13 Lesson-to-Skill Mapping Register](CURRICULUM_V1_0_13_LESSON_SKILL_MAPPING_REGISTER.md) is the generated inventory for the active release; all associations remain pending evidence-based human review. [CURRICULUM_SUPPLEMENTARY_RESOURCE_REGISTER.md](CURRICULUM_SUPPLEMENTARY_RESOURCE_REGISTER.md) records external resources and optional alignment. None of these replaces this tracker or approves mappings.
+**Documentation navigation:** [Curriculum Documentation Index](CURRICULUM_DOCUMENTATION_INDEX.md) identifies authoritative current sources and historical reports. [Curriculum v1.0.14 proposed Lesson-to-Skill Mapping Register](CURRICULUM_V1_0_14_LESSON_SKILL_MAPPING_REGISTER.md) is the generated inventory for the active release; all associations remain pending evidence-based human review. [CURRICULUM_SUPPLEMENTARY_RESOURCE_REGISTER.md](CURRICULUM_SUPPLEMENTARY_RESOURCE_REGISTER.md) records external resources and optional alignment. None of these replaces this tracker or approves mappings.
 
 ---
 
@@ -306,6 +307,24 @@ The exact lesson IDs and source records remain in the three authored lesson JSON
 **Status:** Not started
 
 ---
+
+
+### CURR-P1-10 — Year 2 Weeks 3–6 task-specific authoring
+
+**Batch scope:** Weeks 3, 5 and 6 require substantive rewrites; Week 4 is retained because its objectives, demonstration and checkpoint are already specific.
+
+- [x] Week 3 — task-specific CAGED map, C-major reference voicings, root locations and octave/shared-root navigation.
+- [x] Week 5 — 1–b3–5 minor-triad formula, root position and first inversion with explicit G–B–high-e voicings for Am, Dm and Em.
+- [x] Week 6 — evidence-based review of natural-note locations, octave links and triad spelling; time secondary and mastery unclaimed.
+- [x] Preserve lesson, week, exercise and existing skill identifiers; align authored checkpoints with the outline.
+- [x] Preserve Week 4 without rewriting its authored lesson.
+- [x] Prepare immutable release `curriculum-v1.0.14` and additive seed migration; prior release rows and learner evidence remain unchanged.
+- [ ] Run curriculum validation, application tests, browser acceptance, formatting, lint, type-check and production build on the final PR head.
+- [ ] Verify exact-head CI and post-merge main CI; obtain qualified guitar-instructor review of chord spellings, voicings and fretboard examples.
+
+**Acceptance evidence:** Pending PR and CI. Migration adds v1.0.14 lookup metadata only; it does not update or delete v1.0.13 rows or learner history.
+
+**Status:** In progress — authoring and release candidate prepared; automated validation pending.
 
 ## 7. P1 — Define a real learning progression
 

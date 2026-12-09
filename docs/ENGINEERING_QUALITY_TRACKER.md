@@ -2,7 +2,7 @@
 
 **Status:** Active — canonical engineering-quality tracker  
 **Last reconciled:** 9 December 2026  
-**Audit baseline:** `main` at `06d3a1b12cfd83d0ef49ef6204846e7d2e8a7886` (PR #295 merged 9 December 2026. Post-merge GuitarLab CI [run #48296152028](https://github.com/leenusdarnal/guitarlab/actions/runs/48296152028) failed on this exact SHA: Node.js 26 compatibility passed, but the application/curriculum job timed out in `scripts/curriculum-browser-acceptance.mjs:296` during lesson reload verification. Do not mark this baseline CI-verified until the root cause is fixed and a later exact-SHA run passes. This is the source baseline, not the deployed production SHA. Latest confirmed production deployment evidence remains separately recorded under QA-04.)  
+**Audit baseline:** `main` at `3a7ef55e65fb39aba321507ead3a51b160b8ee53` (PR #300 merged 9 December 2026; post-merge GuitarLab CI [run #48359191223](https://github.com/leenusdarnal/guitarlab/actions/runs/48359191223) passed on this exact SHA. This is the source baseline, not the deployed production SHA. Latest confirmed production deployment evidence remains separately recorded under QA-04.)  
 **Scope:** Architecture, UX, accessibility, performance, offline/PWA, privacy, security, authentication and release acceptance.
 
 > **Single source of truth:** This document owns the live status, priority, evidence and next actions for the engineering-quality work listed below. Do not maintain parallel checklists for these same tasks in the legacy UX, optimization, implementation, execution-priority or real-device tracker files.
