@@ -24,7 +24,6 @@ describe('versioned authored exercise practice taxonomy', () => {
       ['0.2.0', 15],
       ['0.3.0', 24],
       ['0.4.0', 24],
-      ['0.4.1', 24],
       ['0.4.2', 24]
     ]);
   });
