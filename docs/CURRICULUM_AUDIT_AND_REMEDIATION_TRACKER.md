@@ -6,7 +6,7 @@
 **Audit baseline commit:** `0657b1c803fb54a4394c79143a12f2c3bdbf74b2`  
 **Active merged curriculum release:** `curriculum-v1.0.15`  
 **Proposed release:** `curriculum-v1.0.16` on `curriculum/year-2-complete-52-week-authoring`  
-**Latest main baseline:** PR #301 merged at `4bddaa043fc37aac3e5533e227ee34dafbb57fe9`; PR-head GuitarLab CI [run #48363387238](https://github.com/leenusdarnal/guitarlab/actions/runs/48363387238) and curriculum validation [run #48363387677](https://github.com/leenusdarnal/guitarlab/actions/runs/48363387677) passed. Post-merge curriculum validation [run #48365299045](https://github.com/leenusdarnal/guitarlab/actions/runs/48365299045) passed; post-merge GuitarLab CI [run #48365298951](https://github.com/leenusdarnal/guitarlab/actions/runs/48365298951) is still running.  
+**Latest main baseline:** PR #302 merged at `0657b1c803fb54a4394c79143a12f2c3bdbf74b2`; exact-SHA post-merge GuitarLab CI [run #48368214418](https://github.com/leenusdarnal/guitarlab/actions/runs/48368214418) and curriculum validation [run #48368214610](https://github.com/leenusdarnal/guitarlab/actions/runs/48368214610) passed.  
 **Scope:** 152 authored lessons across Year 1, Year 2 and four optional Year 3 specialisations
 
 ## Latest release work — 9 December 2026
