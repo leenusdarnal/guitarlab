@@ -11,6 +11,7 @@ import { chromium } from 'playwright';
 import {
   formatRouteTransferReport,
   normalizeResourceTiming,
+  normalizeWebVitals,
   summarizeRequests
 } from './route-transfer-report.mjs';
 
