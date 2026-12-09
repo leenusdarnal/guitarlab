@@ -492,8 +492,8 @@ Also complete the applicable repository checks for each PR:
 Append one entry for every implementation batch. Keep entries chronological; do not rewrite historical evidence.
 
 | Date | PR / commit | Scope / lesson IDs | Validation | Reviewer | Status / notes |
-| 2026-12-09 | PR #294 / merged release v1.0.13 | All 52 Year 1 lessons; 38 previously generic lessons rewritten | Curriculum validation passed; post-merge GuitarLab CI run #48287794444 was still in progress at the last check | Qualified guitar-instructor review pending | Core task-specific rewrite merged. Follow-up audit found residual generic subfields in 38 lessons; second-pass work tracked under CURR-P1-04. |
 |---|---|---|---|---|---|
+| 2026-12-09 | PR #294 / merged release v1.0.13 | All 52 Year 1 lessons; 38 previously generic lessons rewritten | Curriculum validation passed; post-merge GuitarLab CI run #48287794444 was still in progress at the last check | Qualified guitar-instructor review pending | Core task-specific rewrite merged. Follow-up audit found residual generic subfields in 38 lessons; second-pass work tracked under CURR-P1-04. |
 | 2026-11-18 | Audit baseline | 152 lessons / 391 mappings | Source metrics inspected | Pending | Tracker created; no curriculum data changed by the audit |
 | 2026-12-09 | PR #286 / merged release v1.0.8 | P0: y2-w35 interval lesson | Curriculum validation and required GuitarLab CI passed | Guitar-instructor review pending | Replaced chord-voicing content with interval hearing/singing, semitone examples and transfer practice; stable IDs and learner history preserved |
 | 2026-12-03 | PR #244 / draft, superseded | Jazz & Harmony W9–12; All-Round Musician W1–12 | Draft PR; its own description records curriculum validation pending final CI rerun and migration-fingerprint validation | Qualified guitar-instructor review remains outstanding | Historical candidate for the same 16 lessons later completed and merged through PR #288 / release v1.0.9. PR #244 remains open/draft and is not a separate completion or release; do not count its lessons twice |
@@ -760,5 +760,5 @@ The 68 lessons without matches in these scanned fields are not thereby certified
 - Do not change stable lesson, week, exercise or skill IDs.
 - Do not promote draft assessment profiles to automated grading.
 - Do not infer prerequisite mastery from week order.
-- Do not describe the curriculum audit as complete until all 13 closure criteria above have evidence and qualified musical review is recorded.
+- Do not describe the curriculum audit as complete until all closure criteria above have evidence and qualified musical review is recorded.
 - Recheck the post-merge GuitarLab CI run before starting a curriculum content release that depends on this baseline.
