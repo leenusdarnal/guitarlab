@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "version": "0.4.2",
-  "curriculumReleaseId": "curriculum-v1.0.12",
+  "version": "0.4.3",
+  "curriculumReleaseId": "curriculum-v1.0.13",
   "authoringPolicy": "Only tag dimensions directly stated by the authored exercise instructions or success criterion. Omit unknown string, fret and position details; never infer them from a lesson title, skill name or generic exercise template.",
   "topics": [
     {
@@ -232,7 +232,7 @@
       "fretPositionIds": [
         "position.first-position"
       ],
-      "sourceEvidence": "The learner translates the phrase into the correct string/fret sequence and preserves the order and rhythm."
+      "sourceEvidence": "Translate each written fret into a physical string-and-fret action, preserving note order and the supplied rhythm/count."
     },
     {
       "lessonId": "y1-w11-lesson",
@@ -310,7 +310,7 @@
         1
       ],
       "fretPositionIds": [],
-      "sourceEvidence": "Demonstrate this week's checkpoint: Play a hammer-on and pull-off without re-picking every note."
+      "sourceEvidence": "On the high E string, pick the first note once, hammer onto the next fret, then pull off to the original note without re-picking."
     },
     {
       "lessonId": "y1-w16-lesson",
@@ -382,7 +382,7 @@
         4
       ],
       "fretPositionIds": [],
-      "sourceEvidence": "Apply the week's exercise: G-D string answer melody (TAB core; staff optional)."
+      "sourceEvidence": "Identify the G-string and D-string TAB lines as strings 3 and 4, then play the G-D answer melody in written order."
     },
     {
       "lessonId": "y1-w45-lesson",

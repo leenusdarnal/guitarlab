@@ -82,7 +82,7 @@
       "phaseId": "beginner-base",
       "title": "Open chords A, D and E",
       "focus": "Three essential open-chord shapes",
-      "checkpoint": "Form A, D and E and check every intended string.",
+      "checkpoint": "A-D-E four-bar cycle",
       "practiceExercise": "A-D-E four-bar cycle",
       "startingTempoBpm": 55
     },
@@ -92,7 +92,7 @@
       "phaseId": "beginner-base",
       "title": "First complete chord loop",
       "focus": "Chord changes with pulse and a first musical phrase",
-      "checkpoint": "Play a four-chord loop with four beats per chord.",
+      "checkpoint": "Em-G-D-A loop, one bar each; change on the beat at a comfortable tempo",
       "practiceExercise": "Em-G-D-A loop, one bar each; change on the beat at a comfortable tempo",
       "startingTempoBpm": 60
     },
@@ -112,7 +112,7 @@
       "phaseId": "beginner-base",
       "title": "Optional notation: strings 1 and 2",
       "focus": "Parallel track: first-position notes on high E and B",
-      "checkpoint": "Core: play the melody from TAB. Optional: match the same notes to staff notation.",
+      "checkpoint": "High E-B answer phrase (TAB first; staff-reading optional)",
       "practiceExercise": "High E-B answer phrase (TAB first; staff-reading optional)",
       "startingTempoBpm": 60
     },
@@ -122,7 +122,7 @@
       "phaseId": "beginner-base",
       "title": "Add C, Am and Dm",
       "focus": "Major/minor open chords and smooth transitions",
-      "checkpoint": "Learn C, Am and Dm; move between them at a slow pulse.",
+      "checkpoint": "C-Am-Dm-Am, one bar each",
       "practiceExercise": "C-Am-Dm-Am, one bar each",
       "startingTempoBpm": 52
     },
@@ -132,7 +132,7 @@
       "phaseId": "beginner-base",
       "title": "Make rhythm musical",
       "focus": "Accents, rests and dynamics",
-      "checkpoint": "Play a pattern with one accent and one intentional rest.",
+      "checkpoint": "Accent beats 2 and 4; rest on beat 3",
       "practiceExercise": "Accent beats 2 and 4; rest on beat 3",
       "startingTempoBpm": 62
     },
@@ -152,7 +152,7 @@
       "phaseId": "beginner-base",
       "title": "Quarter 1 review and recording",
       "focus": "Consolidate tuning, reading, open chords and pulse",
-      "checkpoint": "Review Weeks 1-11: tune, keep a pulse, play open chords and a short melody; record a clean 45-second excerpt",
+      "checkpoint": "Four-skill mini medley",
       "practiceExercise": "Four-skill mini medley",
       "startingTempoBpm": 55
     },
@@ -162,7 +162,7 @@
       "phaseId": "skills-in-context",
       "title": "Optional notation: strings 3 and 4",
       "focus": "Parallel track: extend staff-reading to G and D strings",
-      "checkpoint": "Core: play the TAB phrase. Optional: identify matching G- and D-string notes.",
+      "checkpoint": "G-D string answer melody (TAB core; staff optional)",
       "practiceExercise": "G-D string answer melody (TAB core; staff optional)",
       "startingTempoBpm": 62
     },
@@ -172,7 +172,7 @@
       "phaseId": "skills-in-context",
       "title": "Optional notation: low E and A landmarks",
       "focus": "Parallel track: low-string fretboard landmarks",
-      "checkpoint": "Core: find listed frets and play TAB. Optional: connect note names to staff positions.",
+      "checkpoint": "Low-string landmark walk (TAB first; notation optional)",
       "practiceExercise": "Low-string landmark walk (TAB first; notation optional)",
       "startingTempoBpm": 58
     },
@@ -212,7 +212,7 @@
       "phaseId": "skills-in-context",
       "title": "Shell chords: roots and guide tones",
       "focus": "Three-note chord grips as a bridge to movable chords",
-      "checkpoint": "Play Cmaj7, Dm7 and G7 shell grips; move Dm7-G7-Cmaj7 in time.",
+      "checkpoint": "Three-note shell progression: Dm7-G7-Cmaj7, one bar each",
       "practiceExercise": "Three-note shell progression: Dm7-G7-Cmaj7, one bar each",
       "startingTempoBpm": 50
     },
@@ -222,7 +222,7 @@
       "phaseId": "skills-in-context",
       "title": "Your first 12-bar blues",
       "focus": "Blues form, dominant seventh colour and groove",
-      "checkpoint": "Play a 12-bar blues in A with a steady quarter-note pulse.",
+      "checkpoint": "12-bar blues in A",
       "practiceExercise": "12-bar blues in A",
       "startingTempoBpm": 68
     },
@@ -242,7 +242,7 @@
       "phaseId": "skills-in-context",
       "title": "Movable power chords",
       "focus": "Root-5 shapes, muting and rock rhythm",
-      "checkpoint": "Move a power-chord shape and mute unwanted strings.",
+      "checkpoint": "Two-bar power chord riff",
       "practiceExercise": "Two-bar power chord riff",
       "startingTempoBpm": 76
     },
@@ -252,7 +252,7 @@
       "phaseId": "skills-in-context",
       "title": "Approach barre chords safely",
       "focus": "Partial barre shape and efficient pressure",
-      "checkpoint": "Build a partial F shape and test each string individually.",
+      "checkpoint": "F partial to C change",
       "practiceExercise": "F partial to C change",
       "startingTempoBpm": 46
     },
@@ -272,7 +272,7 @@
       "phaseId": "skills-in-context",
       "title": "Half-year playing test",
       "focus": "Integrate chords, rhythm, melody and recording",
-      "checkpoint": "Perform one chord piece, one melody and one lead phrase.",
+      "checkpoint": "Three-part mid-year medley",
       "practiceExercise": "Three-part mid-year medley",
       "startingTempoBpm": 65
     },
@@ -282,7 +282,7 @@
       "phaseId": "early-intermediate",
       "title": "Find roots and octaves",
       "focus": "Fretboard navigation beyond open position",
-      "checkpoint": "Find the same root in two positions and play an octave jump.",
+      "checkpoint": "A-root octave jumps",
       "practiceExercise": "A-root octave jumps",
       "startingTempoBpm": 64
     },
@@ -302,7 +302,7 @@
       "phaseId": "early-intermediate",
       "title": "Chords in keys",
       "focus": "Roman numerals and diatonic chord families",
-      "checkpoint": "Build I, IV, V and vi in C and G major.",
+      "checkpoint": "I-vi-IV-V in C, then G",
       "practiceExercise": "I-vi-IV-V in C, then G",
       "startingTempoBpm": 68
     },
@@ -312,7 +312,7 @@
       "phaseId": "early-intermediate",
       "title": "Capo and transposition",
       "focus": "Move a song to a comfortable singing key",
-      "checkpoint": "Use a capo or transpose a short progression and explain the result.",
+      "checkpoint": "Four-chord capo loop",
       "practiceExercise": "Four-chord capo loop",
       "startingTempoBpm": 65
     },
@@ -322,7 +322,7 @@
       "phaseId": "early-intermediate",
       "title": "Suspended and seventh chords",
       "focus": "Add colour tones without losing pulse",
-      "checkpoint": "Compare D-Dsus4-D and A-A7-A.",
+      "checkpoint": "D-Dsus4-D; A-A7-A",
       "practiceExercise": "D-Dsus4-D; A-A7-A",
       "startingTempoBpm": 62
     },
@@ -332,7 +332,7 @@
       "phaseId": "early-intermediate",
       "title": "Sixteenth-note rhythm",
       "focus": "Count subdivisions and control accents",
-      "checkpoint": "Count 1-e-and-a at a slow tempo and play a clean muted pattern.",
+      "checkpoint": "One-bar sixteenth groove",
       "practiceExercise": "One-bar sixteenth groove",
       "startingTempoBpm": 52
     },
@@ -342,7 +342,7 @@
       "phaseId": "early-intermediate",
       "title": "Hammer-ons and pull-offs",
       "focus": "Legato notes with consistent volume",
-      "checkpoint": "Play a hammer-on and pull-off without re-picking every note.",
+      "checkpoint": "High-E legato cell",
       "practiceExercise": "High-E legato cell",
       "startingTempoBpm": 52
     },
@@ -352,7 +352,7 @@
       "phaseId": "early-intermediate",
       "title": "Quarter 2 review",
       "focus": "Revisit notes, chords, fingerstyle, scales and blues",
-      "checkpoint": "Select two weak skills from Weeks 13-31 and retest them.",
+      "checkpoint": "Review medley at a comfortable tempo",
       "practiceExercise": "Review medley at a comfortable tempo",
       "startingTempoBpm": 58
     },
@@ -362,7 +362,7 @@
       "phaseId": "early-intermediate",
       "title": "Major pentatonic and phrasing",
       "focus": "Contrast major and minor pentatonic colour",
-      "checkpoint": "Play a short major pentatonic phrase over a major chord.",
+      "checkpoint": "Major-pentatonic question / minor-pentatonic answer",
       "practiceExercise": "Major-pentatonic question / minor-pentatonic answer",
       "startingTempoBpm": 66
     },
@@ -372,7 +372,7 @@
       "phaseId": "early-intermediate",
       "title": "Improvise with motifs",
       "focus": "Repeat, vary and resolve short melodic ideas",
-      "checkpoint": "Create a four-bar solo from a two-note motif.",
+      "checkpoint": "Two-note motif over Am",
       "practiceExercise": "Two-note motif over Am",
       "startingTempoBpm": 62
     },
@@ -382,7 +382,7 @@
       "phaseId": "early-intermediate",
       "title": "Arpeggios and chord tones",
       "focus": "Outline harmony with notes of each chord",
-      "checkpoint": "Play an arpeggio that follows Em-G-D-C without losing the beat.",
+      "checkpoint": "Em-G-D-C arpeggio cycle",
       "practiceExercise": "Em-G-D-C arpeggio cycle",
       "startingTempoBpm": 58
     },
@@ -392,7 +392,7 @@
       "phaseId": "early-intermediate",
       "title": "Three notes per string",
       "focus": "Extend the scale beyond first position",
-      "checkpoint": "Play a short three-notes-per-string fragment with alternate picking.",
+      "checkpoint": "G major three-note fragment",
       "practiceExercise": "G major three-note fragment",
       "startingTempoBpm": 55
     },
@@ -412,7 +412,7 @@
       "phaseId": "intermediate-bridge",
       "title": "Songwriting and arrangement",
       "focus": "Create an original 4- or 8-bar section",
-      "checkpoint": "Write a progression and pair it with a melody or picking pattern.",
+      "checkpoint": "Original Em-C-G-D eight-bar sketch",
       "practiceExercise": "Original Em-C-G-D eight-bar sketch",
       "startingTempoBpm": 64
     },
@@ -422,7 +422,7 @@
       "phaseId": "intermediate-bridge",
       "title": "Blues turnarounds",
       "focus": "End a blues chorus and lead into the next cycle",
-      "checkpoint": "Play a short turnaround and return to the I chord on time.",
+      "checkpoint": "A blues turnaround into bar 1",
       "practiceExercise": "A blues turnaround into bar 1",
       "startingTempoBpm": 66
     },
@@ -432,7 +432,7 @@
       "phaseId": "intermediate-bridge",
       "title": "Rock rhythm and muting",
       "focus": "Palm muting, power-chord changes and silence",
-      "checkpoint": "Play two power chords with tight starts and stops.",
+      "checkpoint": "E5-G5-A5-G5 rock cell",
       "practiceExercise": "E5-G5-A5-G5 rock cell",
       "startingTempoBpm": 78
     },
@@ -442,7 +442,7 @@
       "phaseId": "intermediate-bridge",
       "title": "Jazz chord grips",
       "focus": "Basic maj7, m7 and dominant 7 colour",
-      "checkpoint": "Play Dm7-G7-Cmaj7 as a slow ii-V-I.",
+      "checkpoint": "Dm7-G7-Cmaj7, two beats each",
       "practiceExercise": "Dm7-G7-Cmaj7, two beats each",
       "startingTempoBpm": 55
     },
@@ -452,7 +452,7 @@
       "phaseId": "intermediate-bridge",
       "title": "The ii-V-I connection",
       "focus": "Connect jazz chords with voice leading",
-      "checkpoint": "Move Dm7-G7-Cmaj7 using the smallest hand movement.",
+      "checkpoint": "Dm7-G7-Cmaj7 voice-leading loop",
       "practiceExercise": "Dm7-G7-Cmaj7 voice-leading loop",
       "startingTempoBpm": 58
     },
@@ -462,7 +462,7 @@
       "phaseId": "intermediate-bridge",
       "title": "Comping styles",
       "focus": "Change the accompaniment rhythm without changing harmony",
-      "checkpoint": "Play the same progression as straight eighths, shuffle and sparse accents.",
+      "checkpoint": "One progression, three groove feels",
       "practiceExercise": "One progression, three groove feels",
       "startingTempoBpm": 68
     },
@@ -472,7 +472,7 @@
       "phaseId": "intermediate-bridge",
       "title": "Quarter 3 review",
       "focus": "Retest barre, triads, ear skills, 16ths and lead phrasing",
-      "checkpoint": "Choose a chord task, rhythm task and melody task from Weeks 25-43.",
+      "checkpoint": "Three-skill review medley",
       "practiceExercise": "Three-skill review medley",
       "startingTempoBpm": 66
     },
@@ -492,7 +492,7 @@
       "phaseId": "intermediate-bridge",
       "title": "Move between positions",
       "focus": "Connect two scale areas using a guide tone",
-      "checkpoint": "Link two positions of G major and land on B or G.",
+      "checkpoint": "G major position-link phrase",
       "practiceExercise": "G major position-link phrase",
       "startingTempoBpm": 60
     },
@@ -502,7 +502,7 @@
       "phaseId": "intermediate-bridge",
       "title": "Chord melody basics",
       "focus": "Place melody notes above simple chord tones",
-      "checkpoint": "Harmonise a three-note melody using small chord shapes.",
+      "checkpoint": "Three-note chord-melody sketch",
       "practiceExercise": "Three-note chord-melody sketch",
       "startingTempoBpm": 52
     },
@@ -512,7 +512,7 @@
       "phaseId": "intermediate-bridge",
       "title": "Compose a complete study",
       "focus": "Write an 8-bar piece with clear form",
-      "checkpoint": "Build an A section and contrasting B section from your motifs.",
+      "checkpoint": "Original 8-bar A-B-A sketch",
       "practiceExercise": "Original 8-bar A-B-A sketch",
       "startingTempoBpm": 64
     },
@@ -522,7 +522,7 @@
       "phaseId": "intermediate-bridge",
       "title": "Dynamics and articulation",
       "focus": "Control volume, note length and phrase endings",
-      "checkpoint": "Perform the same phrase softly, loudly and with a clear final note.",
+      "checkpoint": "Four-bar dynamic arc",
       "practiceExercise": "Four-bar dynamic arc",
       "startingTempoBpm": 60
     },
@@ -532,7 +532,7 @@
       "phaseId": "intermediate-bridge",
       "title": "Repertoire polishing",
       "focus": "Bring one complete piece close to performance-ready",
-      "checkpoint": "Choose a piece with a beginning, middle and ending and polish transitions.",
+      "checkpoint": "Personal repertoire piece: weakest transition loop",
       "practiceExercise": "Personal repertoire piece: weakest transition loop",
       "startingTempoBpm": 70
     },
@@ -542,7 +542,7 @@
       "phaseId": "intermediate-bridge",
       "title": "Mock performance and transcription",
       "focus": "Perform, listen back and reproduce one short phrase",
-      "checkpoint": "Record a complete take and transcribe a short phrase by ear.",
+      "checkpoint": "Mock performance plus 5-note transcription",
       "practiceExercise": "Mock performance plus 5-note transcription",
       "startingTempoBpm": 72
     },
@@ -552,7 +552,7 @@
       "phaseId": "intermediate-bridge",
       "title": "Year-end playing test",
       "focus": "Demonstrate rhythm, chords, reading, lead/fingerstyle and musicianship",
-      "checkpoint": "Perform a prepared piece, a sight-read excerpt and a short improvised phrase.",
+      "checkpoint": "Year-end three-part audition",
       "practiceExercise": "Year-end three-part audition",
       "startingTempoBpm": 72
     }
