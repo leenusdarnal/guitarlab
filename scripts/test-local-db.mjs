@@ -93,15 +93,19 @@ const immutableReleaseIds = [
   'curriculum-v1.0.3',
   'curriculum-v1.0.4',
   'curriculum-v1.0.5',
-  'curriculum-v1.0.6'
+  'curriculum-v1.0.6',
+  'curriculum-v1.0.7',
+  'curriculum-v1.0.8'
 ];
 const releaseCountResult = runSql(
-  "SELECT COUNT(*) AS releaseCount FROM curriculum_releases WHERE id IN ('curriculum-v1', 'curriculum-v1.0.1', 'curriculum-v1.0.2', 'curriculum-v1.0.3', 'curriculum-v1.0.4', 'curriculum-v1.0.5', 'curriculum-v1.0.6');"
+  'SELECT COUNT(*) AS releaseCount FROM curriculum_releases WHERE id IN (' +
+    immutableReleaseIds.map(quote).join(', ') +
+    ');'
 );
 assert.equal(
   Number(findValue(parseOutput(releaseCountResult.stdout), 'releaseCount')),
-  7,
-  'All seven immutable curriculum releases must remain available.'
+  immutableReleaseIds.length,
+  'All nine immutable curriculum releases must remain available.'
 );
 for (const releaseId of immutableReleaseIds) {
   const lessonCountResult = runSql(
@@ -121,8 +125,8 @@ for (const releaseId of immutableReleaseIds) {
   );
   assert.equal(
     Number(findValue(parseOutput(skillCountResult.stdout), 'skillCount')),
-    34,
-    'Every immutable release must retain the 34 stable skill identifiers.'
+    releaseId === 'curriculum-v1.0.7' || releaseId === 'curriculum-v1.0.8' ? 35 : 34,
+    'Every immutable release must retain its complete stable skill set.'
   );
 }
 
@@ -169,7 +173,9 @@ const releaseProgressFixtures = [
     quote(randomUUID()),
     quote('curriculum-v1.0.6'),
     quote('y3-jazz-harmony-w08-lesson')
-  ]
+  ],
+  [quote(randomUUID()), quote('curriculum-v1.0.7'), quote('y2-w35-lesson')],
+  [quote(randomUUID()), quote('curriculum-v1.0.8'), quote('y2-w35-lesson')]
 ];
 for (const [
   progressIdForRelease,
@@ -193,14 +199,14 @@ for (const [
 const versionedProgressResult = runSql(
   'SELECT COUNT(*) AS progressCount FROM lesson_progress WHERE learner_id = ' +
     learner +
-    " AND ((curriculum_release_id = 'curriculum-v1' AND lesson_id = 'y1-w01-lesson') OR (curriculum_release_id = 'curriculum-v1.0.1' AND lesson_id = 'y3-rock-blues-w01-lesson') OR (curriculum_release_id = 'curriculum-v1.0.2' AND lesson_id = 'y1-w04-lesson') OR (curriculum_release_id = 'curriculum-v1.0.3' AND lesson_id = 'y3-rock-blues-w01-lesson') OR (curriculum_release_id = 'curriculum-v1.0.4' AND lesson_id = 'y1-w04-lesson') OR (curriculum_release_id = 'curriculum-v1.0.5' AND lesson_id = 'y3-jazz-harmony-w01-lesson') OR (curriculum_release_id = 'curriculum-v1.0.6' AND lesson_id = 'y3-jazz-harmony-w08-lesson'));"
+    " AND ((curriculum_release_id = 'curriculum-v1' AND lesson_id = 'y1-w01-lesson') OR (curriculum_release_id = 'curriculum-v1.0.1' AND lesson_id = 'y3-rock-blues-w01-lesson') OR (curriculum_release_id = 'curriculum-v1.0.2' AND lesson_id = 'y1-w04-lesson') OR (curriculum_release_id = 'curriculum-v1.0.3' AND lesson_id = 'y3-rock-blues-w01-lesson') OR (curriculum_release_id = 'curriculum-v1.0.4' AND lesson_id = 'y1-w04-lesson') OR (curriculum_release_id = 'curriculum-v1.0.5' AND lesson_id = 'y3-jazz-harmony-w01-lesson') OR (curriculum_release_id = 'curriculum-v1.0.6' AND lesson_id = 'y3-jazz-harmony-w08-lesson') OR (curriculum_release_id = 'curriculum-v1.0.7' AND lesson_id = 'y2-w35-lesson') OR (curriculum_release_id = 'curriculum-v1.0.8' AND lesson_id = 'y2-w35-lesson'));"
 );
 assert.equal(
   Number(
     findValue(parseOutput(versionedProgressResult.stdout), 'progressCount')
   ),
-  7,
-  'Learner progress must be independently stored against all seven immutable releases.'
+  9,
+  'Learner progress must be independently stored against all nine immutable releases.'
 );
 
 const result = runSql(

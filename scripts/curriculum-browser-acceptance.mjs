@@ -1,10 +1,14 @@
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
+import { readFileSync } from 'node:fs';
 import { setTimeout as delay } from 'node:timers/promises';
 import { chromium } from 'playwright';
 
 const port = Number(process.env.GUITARLAB_PREVIEW_PORT ?? 8787);
 const inspectorPort = Number(process.env.GUITARLAB_PREVIEW_INSPECTOR_PORT ?? port + 1000);
+const activeCurriculumReleaseId = JSON.parse(
+  readFileSync(new URL('../content/curriculum/release.json', import.meta.url), 'utf8')
+).id;
 const origin = `http://127.0.0.1:${port}`;
 let output = '';
 let server;
@@ -376,7 +380,7 @@ try {
     );
   });
   assert.ok(savedAssessment, 'The objective assessment must be saved locally');
-  assert.equal(savedAssessment.curriculumReleaseId, 'curriculum-v1.0.7');
+  assert.equal(savedAssessment.curriculumReleaseId, activeCurriculumReleaseId);
   assert.equal(savedAssessment.skillId, 'instrument.tuning');
   assert.equal(savedAssessment.score, 100);
   assert.equal(savedAssessment.outcome, 'passed');

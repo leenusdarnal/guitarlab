@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import releaseManifest from '../../../../content/curriculum/release.json';
 import {
   scoreStandardTuningAssessment,
   standardTuningAssessment
@@ -14,7 +15,8 @@ const correctAnswers = {
 } as const;
 
 describe('standard tuning assessment', () => {
-  it('uses stable item IDs and the expected six standard open pitches', () => {
+  it('uses the active curriculum release and stable standard open-pitch items', () => {
+    expect(standardTuningAssessment.curriculumReleaseId).toBe(releaseManifest.id);
     expect(standardTuningAssessment.items.map((item) => item.id)).toEqual([
       'standard-tuning.string-6-open-pitch',
       'standard-tuning.string-5-open-pitch',
