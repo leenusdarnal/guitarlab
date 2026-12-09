@@ -157,3 +157,22 @@ test('normalizes LCP and CLS while preserving unavailable measurements', () => {
     { lcpMs: null, cls: null }
   );
 });
+
+
+test('formats synthetic interaction latency as a lab diagnostic, not field INP', () => {
+  const markdown = formatRouteTransferReport({
+    commitSha: 'abc123',
+    generatedAt: '2026-12-09T00:00:00.000Z',
+    browserVersion: 'Chromium',
+    routes: [],
+    inp: { routes: [{
+      path: '/', profile: 'mobile', eventTimingSupported: true,
+      captureStatus: 'captured', interactionCount: 2, inpMs: 86.4,
+      interactionScenarios: [{ ok: true }, { ok: false }]
+    }] }
+  });
+  assert.match(markdown, /Synthetic interaction latency/);
+  assert.match(markdown, /86.4/);
+  assert.match(markdown, /not field INP/);
+  assert.match(markdown, /captured/);
+});
