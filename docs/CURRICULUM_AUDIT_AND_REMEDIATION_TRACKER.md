@@ -781,3 +781,16 @@ Research and benchmark review covered:
 | P2 | Complete accessibility, physical-comfort and repertoire review | Human review covers adaptation, instrument/style assumptions, repertoire choice and safe practice boundaries |
 
 **Audit closure remains blocked** until task-specific authoring, progression decisions, mapping dispositions, human musical review and the existing validation checklist are complete. No lesson content or application code was changed by this audit.
+
+
+---
+
+## 15. Year 1 actionable-authoring batch — 9 December 2026
+
+**Baseline:** `main` after `curriculum-v1.0.12`  
+**Proposed release:** `curriculum-v1.0.13`  
+**Scope:** all 52 Year 1 lessons; 38 lessons whose objectives still used the generic authoring template were rewritten. The other 14 already had task-specific objectives and were retained.  
+**Stable data:** lesson/week/exercise IDs and existing skill IDs and mappings are preserved.  
+**Authoring changes:** objectives, explanations, worked examples, demonstrations, all four exercise instructions and success criteria, musical applications, retrieval prompts, checkpoints, common mistakes and accessible alternatives are tied to each week's stated practice task.  
+**Review boundary:** structural validation does not establish musical accuracy or instructor approval. Qualified guitar-instructor and curriculum-owner review remains required; no assessment profile is approved for automated mastery decisions.  
+**Release integrity:** prior releases and learner evidence remain unchanged.
