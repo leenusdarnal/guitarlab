@@ -70,6 +70,9 @@ describe('versioned authored curriculum catalogue', () => {
       expect(route?.weeks[0].week).toBe(1);
       expect(route?.weeks[11].week).toBe(12);
       expect(route?.phases).toHaveLength(1);
+      expect(route?.entryReadiness?.essentialFoundations.length).toBeGreaterThanOrEqual(3);
+      expect(route?.entryReadiness?.diagnostic.tasks.length).toBeGreaterThanOrEqual(2);
+      expect(route?.entryReadiness?.diagnostic.interpretation).toMatch(/not.*(exam|lock)|not required/i);
     }
   });
 
@@ -91,7 +94,7 @@ describe('versioned authored curriculum catalogue', () => {
     const result = findCurriculumLesson('y3-jazz-harmony-w01-lesson');
     expect(result?.route.id).toBe('jazz-harmony');
     expect(result?.week.id).toBe('y3-jazz-harmony-w01');
-    expect(result?.route.contentVersion).toBe('1.0.7');
+    expect(result?.route.contentVersion).toBe('1.0.8');
     expect(result?.lesson.route).toBe('jazz-harmony');
   });
 
