@@ -165,6 +165,23 @@ async function captureRoute(browser, path, profile) {
     });
     await delay(500);
 
+    const webVitals = await page.evaluate(() => {
+      const lcpObserver = window.__guitarlabLcpObserver;
+      const clsObserver = window.__guitarlabClsObserver;
+      for (const entry of lcpObserver?.takeRecords() ?? []) {
+        window.__guitarlabWebVitals.lcpMs = entry.startTime;
+      }
+      for (const entry of clsObserver?.takeRecords() ?? []) {
+        if (!entry.hadRecentInput) window.__guitarlabWebVitals.cls += entry.value;
+      }
+      lcpObserver?.disconnect();
+      clsObserver?.disconnect();
+      return {
+        lcpMs: window.__guitarlabWebVitals.lcpMs,
+        cls: window.__guitarlabWebVitals.cls
+      };
+    });
+
     const timingEntries = await page.evaluate(() => {
       const readEntry = (entry) => ({
         name: entry.name,
