@@ -1,25 +1,27 @@
 # GuitarLab Curriculum Audit & Remediation Tracker
 
-**Status:** In progress — curriculum-v1.0.15 is the latest merged release; curriculum-v1.0.16 is the proposed complete Year 2 authoring release on the current authoring branch; PR validation, evidence-based mapping, progression and instructor review remain open  
-**Audit date:** 2026-12-09  
+**Status:** In progress — active merged release `curriculum-v1.0.16` is complete; this PR proposes `curriculum-v1.0.17` for Year 3 route-readiness metadata. Year 1 second-pass authoring, Year 3 instructor sign-off, mapping dispositions, prerequisite decisions, skill progression and qualified musical review remain open.  
+**Audit date:** 2026-12-10  
 **Baseline branch:** `main`  
-**Audit baseline commit:** `0657b1c803fb54a4394c79143a12f2c3bdbf74b2`  
-**Active merged curriculum release:** `curriculum-v1.0.15`  
-**Proposed release:** `curriculum-v1.0.16` on `curriculum/year-2-complete-52-week-authoring`  
-**Latest main baseline:** PR #302 merged at `0657b1c803fb54a4394c79143a12f2c3bdbf74b2`; exact-SHA post-merge GuitarLab CI [run #48368214418](https://github.com/leenusdarnal/guitarlab/actions/runs/48368214418) and curriculum validation [run #48368214610](https://github.com/leenusdarnal/guitarlab/actions/runs/48368214610) passed.  
+**Audit baseline commit:** `7c963dba968091b5c2ef9403ff43273d18ce06ba` (PR #303 merge)  
+**Active merged curriculum release:** `curriculum-v1.0.16`  
+**Proposed release:** `curriculum-v1.0.17` on `curriculum/year-3-route-readiness`  
+**Latest main baseline:** PR #303 merged at `7c963dba968091b5c2ef9403ff43273d18ce06ba`; exact-merge-SHA GuitarLab CI [#48373677122](https://github.com/leenusdarnal/guitarlab/actions/runs/48373677122) and browser acceptance [#48373677217](https://github.com/leenusdarnal/guitarlab/actions/runs/48373677217) passed.  
 **Scope:** 152 authored lessons across Year 1, Year 2 and four optional Year 3 specialisations
 
-## Latest release work — 9 December 2026
+## Latest release work — 10 December 2026
 
-- PR [#302](https://github.com/leenusdarnal/guitarlab/pull/302) merged `curriculum-v1.0.15` at `0657b1c803fb54a4394c79143a12f2c3bdbf74b2`; post-merge full CI [#48368214418](https://github.com/leenusdarnal/guitarlab/actions/runs/48368214418) and curriculum validation [#48368214610](https://github.com/leenusdarnal/guitarlab/actions/runs/48368214610) passed.
+- PR [#303](https://github.com/leenusdarnal/guitarlab/pull/303) merged the full Year 2 52-week authoring release `curriculum-v1.0.16` at `7c963dba968091b5c2ef9403ff43273d18ce06ba`.
+- The release contains 52 Year 2 lessons and 208 Year 2 exercises; the repository-wide inventory remains 152 lessons, 608 exercises, 35 stable skill IDs and 393 lesson-to-skill associations.
+- PR [#304](https://github.com/leenusdarnal/guitarlab/pull/304) adds route-specific Year 3 readiness foundations, optional enrichment and fresh formative diagnostics. Because the route outline and authored lesson library are part of the immutable curriculum content hash, the changes must publish a new release rather than reusing v1.0.16.
+- This PR now proposes `curriculum-v1.0.17`, parented to `curriculum-v1.0.16`, with additive migration generation left to the existing CI finalizer. No existing migration, release row or learner history is rewritten.
+- PR #304 CI initially exposed two independent issues: the missing v1.0.17 release manifest and an unkeyed Svelte diagnostic task loop. Both are corrected in the latest PR commits; exact-head CI is required before merge.
+- The v1.0.16 mapping register contains 152 lessons, 35 skill IDs and 393 associations. All associations remain pending evidence-based human review.
+- Year 2 authoring is complete in PR #303; qualified guitar-instructor review of musical examples, playability, ergonomics and accessibility remains open.
 
-- PR [#301](https://github.com/leenusdarnal/guitarlab/pull/301) merged as `curriculum-v1.0.14`, authoring Year 2 Weeks 3, 5 and 6 while retaining Week 4 and stable identifiers. PR-head CI and curriculum validation passed.
-- Post-merge review found that Week 3's rendered guided-demonstration block had not been updated with the all-six-string natural-note map, despite the canonical demonstration steps and worked reference containing it. The v1.0.14 release is preserved unchanged; PR #302 subsequently merged the corrective immutable v1.0.15 release and additive seed migration.
-- Week 4 remains intentionally unchanged. Lesson-to-skill associations remain pending evidence review; no automatic mapping approval or learner-history migration is claimed.
+> This file remains the sole live curriculum checklist. A structurally valid lesson, clean generic-template scan or green CI run does not alone prove musical accuracy, pedagogical effectiveness, approved mappings or learner mastery.
 
-> Working source of truth for closing the curriculum audit. Check tasks only when the change is merged and its acceptance evidence is recorded. A structurally valid lesson is not automatically a pedagogically complete lesson.
-
-**Documentation navigation:** [Curriculum Documentation Index](CURRICULUM_DOCUMENTATION_INDEX.md) identifies authoritative current sources and historical reports. [Curriculum v1.0.16 proposed Lesson-to-Skill Mapping Register](CURRICULUM_V1_0_16_LESSON_SKILL_MAPPING_REGISTER.md) is the generated inventory for the proposed release; all associations remain pending evidence-based human review. [CURRICULUM_SUPPLEMENTARY_RESOURCE_REGISTER.md](CURRICULUM_SUPPLEMENTARY_RESOURCE_REGISTER.md) records external resources and optional alignment. None of these replaces this tracker or approves mappings.
+**Documentation navigation:** [Curriculum Documentation Index](CURRICULUM_DOCUMENTATION_INDEX.md) identifies authoritative current sources and historical reports. [Curriculum v1.0.16 Lesson-to-Skill Mapping Register](CURRICULUM_V1_0_16_LESSON_SKILL_MAPPING_REGISTER.md) is the current merged source-aligned inventory; all associations remain pending human review. [Curriculum supplementary resource register](CURRICULUM_SUPPLEMENTARY_RESOURCE_REGISTER.md) records external resources and optional alignment. None of these replaces this tracker or approves mappings.
 
 ---
 
@@ -214,19 +216,18 @@ All Year 3 lessons must meet the same instructional contract. Keep the four rout
 
 ### CURR-P1-03 — Year 3 route entry requirements
 
-- [x] Define route-specific recommended entry skills for Rock & Blues, Fingerstyle & Acoustic, Jazz & Harmony and All-Round Musician.
-- [x] Distinguish shared essential foundations from optional enrichment skills using existing stable skill IDs.
-- [x] Add route readiness guidance to the route outline and public route selection experience.
-- [x] Provide a fresh route-specific placement / diagnostic option that does not import prior learner history.
-- [x] Allow a learner to attempt any route while making useful refreshers visible; no calendar locks or mastery gates are introduced.
-- [ ] Validate the source, rendered route selection, accessibility and CI on the final PR head.
-- [ ] Obtain qualified guitar-instructor / curriculum-owner review of the route entry guidance and diagnostic examples.
+- [x] Define route-specific recommended readiness foundations for Rock & Blues, Fingerstyle & Acoustic, Jazz & Harmony and All-Round Musician.
+- [x] Distinguish shared essential foundations from optional enrichment using existing stable skill IDs.
+- [x] Add route readiness guidance to the Year 3 specialisation outline and public route directory.
+- [x] Provide route-specific formative diagnostic tasks without importing prior learner history.
+- [x] Preserve route access: readiness guidance is not a pass/fail test, calendar lock or mastery gate.
+- [x] Publish the route metadata as a new immutable curriculum release, `curriculum-v1.0.17`, parented to v1.0.16.
+- [ ] Complete exact-head CI, generated migration verification and rendered browser / accessibility acceptance.
+- [ ] Obtain qualified guitar-instructor / curriculum-owner review of each route's foundations, diagnostic and optional enrichment.
 
-**Implementation note:** The readiness checks are formative orientation, not pass/fail tests. Essential foundations describe useful starting capabilities; enrichment is explicitly optional. Route lessons remain accessible even when a learner cannot yet demonstrate an item. No prior progress, recording, assessment attempt or inferred mastery is read.
+**Implementation evidence:** PR #304 adds `entryReadiness` metadata for all four routes, exposes it through the curriculum catalogue and renders it in the public route directory. The release manifest is advanced to v1.0.17 because the content hash changed after v1.0.16. The migration finalizer remains authoritative for producing the additive seed migration. No stable route, week, lesson or skill IDs are changed.
 
-**Acceptance evidence:** Each route exposes understandable foundations, optional enrichment and a practical fresh diagnostic; stable route/week/lesson/skill identifiers remain unchanged; no access lock is introduced.
-
-**Status:** In progress — source and route-selection implementation prepared; automated validation and human review pending.
+**Status:** In progress — implementation and release-version correction prepared in PR #304; final CI and qualified review remain open.
 
 ---
 
@@ -252,22 +253,24 @@ PR #294 merged `curriculum-v1.0.13` and rewrote the 38 previously generic Year 1
 
 **Status:** In progress — PR #294 core authoring is merged; second-pass remediation remains open.
 
-### CURR-P1-05 — Year 2 task-specific authoring (46 remaining)
+### CURR-P1-05 — Year 2 task-specific authoring
 
-- [ ] Process lessons in stable week order, in small reviewable batches.
-- [ ] Replace generic objective 2 and objective 3 with specific performance, understanding and transfer outcomes.
-- [ ] Make success criteria specific to the target skill and level.
-- [ ] Add worked examples for fretboard, triads, chord voicings, rhythm, scales, blues, fingerstyle, ear training and jazz.
-- [ ] Distinguish recognition, explanation, performance and transfer instead of treating them as interchangeable.
-- [ ] Include review lessons that actually retest prior skills and identify evidence for the next learning target.
-- [ ] Ensure Year 2 develops and revisits Year 1 foundations rather than only increasing topic difficulty.
-- [ ] Complete a musical accuracy and accessibility review.
+**Status:** Done in PR #303 (merged; active release `curriculum-v1.0.16`).
 
-**Current candidate:** 6 of 52 have no detected generic templates in the scanned authoring fields; 46 remain. Weeks 1, 2 and 35 have task-specific corrections.
+- [x] Complete all 52 Year 2 weeks; Weeks 1–6 retain their prior authored material and Weeks 7–52 receive week-specific authoring.
+- [x] Provide task-specific objectives, explanations, worked examples, demonstrations, exercises, musical applications, observable success criteria, corrections, accessible alternatives and retrieval tasks.
+- [x] Make all 52 Year 2 outline practice exercises actionable and align the outline source version to 1.1.2.
+- [x] Align guided-demonstration blocks with their canonical step arrays.
+- [x] Preserve all 52 lesson IDs, 208 exercise IDs, 35 stable skill IDs, existing mappings and outline checkpoint text.
+- [x] Publish immutable release `curriculum-v1.0.16` with additive migration `0016_curriculum_release_1_0_16.sql`; preserve previous release rows and learner history.
+- [x] Rebuild the source-aligned v1.0.16 mapping inventory: 152 lessons, 35 skills, 393 associations and zero unknown skill references.
+- [x] Verify no matches for the checked generic authoring patterns across final Year 2 records. This narrow scan is not a complete quality or instructor review.
+- [ ] Complete independent guitar-instructor / curriculum-owner review of Year 2 musical examples, playability, ergonomics and accessibility.
 
-**Acceptance evidence:** Every remaining lesson is self-contained, level-appropriate, task-specific and aligned to its outline checkpoint.
+**Acceptance evidence:** PR #303 merged at `7c963dba968091b5c2ef9403ff43273d18ce06ba`. Exact-merge-SHA GuitarLab CI [#48373677122](https://github.com/leenusdarnal/guitarlab/actions/runs/48373677122) and browser acceptance [#48373677217](https://github.com/leenusdarnal/guitarlab/actions/runs/48373677217) passed. Content inventory confirms 52 Year 2 lessons and 208 Year 2 exercises.
 
-**Status:** In progress — 46 Year 2 lessons still need task-specific authoring.
+**Status:** Done — engineering/content authoring and merge complete; qualified musical review remains open.
+
 
 ---
 
@@ -278,7 +281,7 @@ The historical per-week checkbox tables below were based on the pre-PR #294 auth
 
 Current lesson-level authoring status is:
 - Year 1: 52 core lesson rewrites merged in PR #294; 14 lessons have no detected residual generic template, while 38 require second-pass remediation under CURR-P1-04.
-- Year 2: 6 lessons have no detected generic template in the scanned fields; 46 remain under CURR-P1-05.
+- Year 2: 52 / 52 task-specific authoring completed in merged v1.0.16; qualified musical review remains open under CURR-P1-05.
 - Year 3+: all 48 lessons have no detected generic template in the scanned fields; qualified musical and mapping review remains open.
 
 The exact lesson IDs and source records remain in the three authored lesson JSON files. Future lesson-level checklists must be generated from the active release and must not duplicate or override these task summaries.
@@ -287,11 +290,11 @@ The exact lesson IDs and source records remain in the three authored lesson JSON
 
 ## 6. P1 — Complete the lesson-to-skill mapping audit
 
-### CURR-P1-06 — Rebaseline the mapping register to v1.0.13
+### CURR-P1-06 — Rebaseline the mapping register to v1.0.16
 
-**Current finding:** `docs/M7_2_LESSON_SKILL_MAPPING_REGISTER.md` is retained as a historical snapshot. The current source-aligned inventory is `docs/CURRICULUM_V1_0_13_LESSON_SKILL_MAPPING_REGISTER.md`.
+**Current finding:** `docs/M7_2_LESSON_SKILL_MAPPING_REGISTER.md` is retained as a historical snapshot. The current source-aligned inventory is `docs/CURRICULUM_V1_0_16_LESSON_SKILL_MAPPING_REGISTER.md`.
 
-- [x] Generate a 152-row register from the current v1.0.13 lesson sources.
+- [x] Generate a 152-row register from the active v1.0.16 lesson sources.
 - [ ] Review every current skill association and record an evidence-backed disposition; the generated inventory currently labels all 393 associations **Pending evidence review**.
 - [x] Capture source evidence cues from lesson focus, objective, key idea, worked example and checkpoint where available; reviewers must still inspect full lesson blocks before deciding.
 - [ ] Record explicit human dispositions: Keep, Remove, Clarify or Owner decision.
@@ -301,7 +304,7 @@ The exact lesson IDs and source records remain in the three authored lesson JSON
 
 **Acceptance evidence:** The current register matches all 152 lessons and all 393 associations; every association ultimately has a human-reviewed rationale and disposition or a clearly assigned owner decision.
 
-**Status:** Generated for v1.0.13; substantive evidence review and dispositions remain open.
+**Status:** Generated for v1.0.16; substantive evidence review and dispositions remain open.
 
 ### CURR-P1-07 — Review all mapping associations
 
@@ -777,7 +780,7 @@ The scan looked for exact repeated template language and known generic authoring
 | Level | Lessons with residual generic templates | Findings |
 |---|---:|---|
 | Year 1 | 38 / 52 | Repeated third objective (38); four generic success criteria per lesson (152); three generic exercise success statements per lesson (114); three generic retrieval prompts per lesson (114); four repeated common-mistake/correction pairs per lesson (152). |
-| Year 2 | 46 / 52 | Three generic learning objectives per lesson (138); generic plain-language explanation (46); three generic success criteria per lesson (138); two generic exercise success statements per lesson (92); generic retrieval prompt (46). |
+| Year 2 | 46 / 52 | Historical v1.0.13 scan only. PR #303 completed task-specific authoring for all 52 lessons in v1.0.16; qualified instructor review remains open. |
 | Year 3+ | 0 / 48 | No matches for the scanned generic templates; qualified musical and mapping review remains required. |
 
 The 68 lessons without matches in these scanned fields are not thereby certified as pedagogically complete. All 152 still require the broader checks in this tracker, including accuracy, mapping, progression and instructor review.
@@ -785,8 +788,8 @@ The 68 lessons without matches in these scanned fields are not thereby certified
 ### 16.3 Corrected priority order
 
 1. **CURR-P1-04:** finish the 38 Year 1 second-pass lessons; replace the exact generic fields with evidence tied to each actual task and add regression coverage.
-2. **CURR-P1-05:** continue Year 2 in stable week order, beginning with Week 3; author objectives, explanation, demonstrations, exercises, criteria, corrections, retrieval and transfer together.
-3. **CURR-P1-06 / P1-07:** regenerate the mapping evidence register for v1.0.13 and review all 393 lesson-skill associations.
+2. **CURR-P1-05:** Year 2 task-specific authoring is complete in merged v1.0.16; complete qualified instructor review.
+3. **CURR-P1-06 / P1-07:** use the active v1.0.16 mapping evidence register and review all 393 lesson-skill associations.
 4. **CURR-P1-08 / P1-09:** decide prerequisites and map introduction, guided practice, independent performance, retention and transfer across all 35 skills.
 5. **CURR-P2-01 / P2-04:** review the 35 draft assessment profiles and resolve candidate skill-definition gaps with curriculum-owner approval.
 
