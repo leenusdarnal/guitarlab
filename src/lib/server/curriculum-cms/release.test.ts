@@ -1,9 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import year1Lessons from '../../../../content/curriculum/year-1-lessons.json';
+import releaseManifest from '../../../../content/curriculum/release.json';
 import { createCanonicalSnapshot } from './domain';
 import { buildCurriculumCmsReleaseCandidate, compressCurriculumReleaseBundle, decompressCurriculumReleaseBundle } from './release';
 
 const firstLesson = (year1Lessons as { lessons: Array<Record<string, unknown> & { id: string }> }).lessons[0]!;
+const [releaseMajor, releaseMinor, releasePatch] = releaseManifest.version.split('.').map(Number);
+const nextReleaseVersion = `${releaseMajor}.${releaseMinor}.${releasePatch + 1}`;
 
 async function revision(overrides: Partial<{
   revisionId: string;
@@ -38,9 +41,9 @@ describe('curriculum CMS release candidate assembly', () => {
       sourceRevisionIds: string[];
       files: Record<string, string>;
     };
-    expect(built.baseReleaseId).toBe('curriculum-v1.0.7');
-    expect(built.candidateVersion).toBe('1.0.8');
-    expect(built.candidateReleaseId).toBe('curriculum-v1.0.8');
+    expect(built.baseReleaseId).toBe(releaseManifest.id);
+    expect(built.candidateVersion).toBe(nextReleaseVersion);
+    expect(built.candidateReleaseId).toBe(`curriculum-v${nextReleaseVersion}`);
     expect(bundle.schemaVersion).toBe(2);
     expect(bundle.kind).toBe('guitarlab-curriculum-release-candidate');
     expect(bundle.baseContentSha256).toMatch(/^[a-f0-9]{64}$/);
