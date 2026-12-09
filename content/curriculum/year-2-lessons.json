@@ -57,7 +57,7 @@
         {
           "id": "y2-w01-lesson-demo",
           "type": "guided-demonstration",
-          "title": "Find and name each note",
+          "title": "Demonstrate fretboard map 1",
           "content": [
             "Name the low E string and play it open: E.",
             "Move one fret to F at fret 1, then two more frets to G at fret 3; A is at fret 5.",
@@ -69,7 +69,7 @@
         {
           "id": "y2-w01-lesson-apply",
           "type": "musical-application",
-          "title": "Use the note map in a phrase",
+          "title": "Apply natural notes on the low e and a strings from open position through fret 5",
           "content": "Play E–F–G–A on the low E string and A–B–C–D on the A string as two short, even note lines. Count steadily and name each note before playing."
         },
         {
@@ -297,7 +297,7 @@
         {
           "id": "y2-w02-lesson-demo",
           "type": "guided-demonstration",
-          "title": "Find C and G octave pairs",
+          "title": "Demonstrate fretboard map 2",
           "content": [
             "Find C on low E fret 8. Move to D string fret 10; both notes are C, one octave apart.",
             "Find C on A-string fret 3. Move to G-string fret 5; this is the same two-fret octave shape on the next pair.",
@@ -309,7 +309,7 @@
         {
           "id": "y2-w02-lesson-apply",
           "type": "musical-application",
-          "title": "Make a root-to-octave phrase",
+          "title": "Apply octave shapes on e–d, a–g and d–b string pairs",
           "content": "Alternate C3–C4 using low E fret 8 and D fret 10, then A fret 3 and G fret 5. Answer with G3–G4 using D fret 5 and B fret 8. Keep a steady pulse and name each root."
         },
         {
@@ -545,7 +545,7 @@
         {
           "id": "y2-w03-lesson-demo",
           "type": "guided-demonstration",
-          "title": "See and try it slowly",
+          "title": "Demonstrate caged and advanced fretboard map",
           "content": [
             "Play C form x32010 and identify C on A-string fret 3.",
             "Find C at low E fret 8 and form E-family C major 8-10-10-9-8-8; pick strings separately.",
@@ -559,7 +559,7 @@
         {
           "id": "y2-w03-lesson-apply",
           "type": "musical-application",
-          "title": "Make music with it",
+          "title": "Apply map the five caged c-major forms, identify each root and connect octave landmarks across two fretboard positions.",
           "content": "Play a slow C-major route through two neighbouring CAGED regions. State the root at each change and finish with an original two-bar phrase that resolves to C."
         },
         {
@@ -788,7 +788,7 @@
         {
           "id": "y2-w04-lesson-demo",
           "type": "guided-demonstration",
-          "title": "See and try it slowly",
+          "title": "Demonstrate triad inversions",
           "content": [
             "Name the root, third and fifth of the selected major triad.",
             "Play the root-position voicing on the top string set and identify the lowest chord tone.",
@@ -800,7 +800,7 @@
         {
           "id": "y2-w04-lesson-apply",
           "type": "musical-application",
-          "title": "Make music with it",
+          "title": "Apply major triad root position and inversions on the top string set",
           "content": "A C–F–G top-string triad cycle using the selected inversion sequence. Choose one major triad and play its three inversions in order. Name the lowest chord tone before each voicing. Apply the same inversion sequence to the next chord in the C–F–G cycle."
         },
         {
@@ -1023,7 +1023,7 @@
         {
           "id": "y2-w05-lesson-demo",
           "type": "guided-demonstration",
-          "title": "See and try it slowly",
+          "title": "Demonstrate minor triad inversions",
           "content": [
             "Play open G, B and high-e separately; read shapes G to B to high e.",
             "Am 2-1-0 gives A-C-E; A is lowest, so root position.",
@@ -1037,7 +1037,7 @@
         {
           "id": "y2-w05-lesson-apply",
           "type": "musical-application",
-          "title": "Make music with it",
+          "title": "Apply build minor triads on g–b–high-e, identify root position and first inversion, and connect am, dm and em.",
           "content": "Play Am–Dm–Em twice: first root position, then first inversion. Count four beats per chord and listen for the lowest chord tone."
         },
         {
@@ -1259,7 +1259,7 @@
         {
           "id": "y2-w06-lesson-demo",
           "type": "guided-demonstration",
-          "title": "See and try it slowly",
+          "title": "Demonstrate quarter review: fretboard",
           "content": [
             "Note-finding: name E, F, G and A on low E and A, B, C and D on A through fret 5; then locate C at A fret 3 and low E fret 8.",
             "Octaves: play C at low E fret 8 and D fret 10, then C at A fret 3 and G fret 5; name both notes and explain the octave relationship.",
@@ -1271,7 +1271,7 @@
         {
           "id": "y2-w06-lesson-apply",
           "type": "musical-application",
-          "title": "Make music with it",
+          "title": "Apply review natural-note locations, octave links and triad spelling through short independent demonstrations with specific feedback.",
           "content": "Complete one note-finding example, two octave links, one major and one minor triad. If a task is missed, mark it for practice and continue."
         },
         {
@@ -1503,7 +1503,7 @@
         {
           "id": "y2-w07-lesson-demo",
           "type": "guided-demonstration",
-          "title": "See and try it slowly",
+          "title": "Demonstrate power-chord accuracy",
           "content": [
             "Say the root before forming each shape: E5 uses open low E, G5 uses low-E fret 3, and A5 uses open A.",
             "Form E5 (022xxx), G5 (355xxx) and A5 (x022xx); pick each included string separately and mute every x string.",
@@ -1514,7 +1514,7 @@
         {
           "id": "y2-w07-lesson-apply",
           "type": "musical-application",
-          "title": "Make music with it",
+          "title": "Apply root-6 and root-5 power chords",
           "content": "Play a four-bar original rock loop: E5 for two bars, G5 for one bar and A5 for one bar. Use continuous eighth notes, then repeat with C5–D5 on the A-string root shape."
         },
         {
@@ -1746,7 +1746,7 @@
         {
           "id": "y2-w08-lesson-demo",
           "type": "guided-demonstration",
-          "title": "See and try it slowly",
+          "title": "Demonstrate palm-muted groove",
           "content": [
             "Set a metronome to the outline's 80 BPM or slower. Count 1 & 2 & 3 & 4 & aloud before playing.",
             "Form E5 (022xxx). Play eight alternate-picked eighth notes with the picking-hand heel clear of the strings.",
@@ -1757,7 +1757,7 @@
         {
           "id": "y2-w08-lesson-apply",
           "type": "musical-application",
-          "title": "Make music with it",
+          "title": "Apply switch between open and palm-muted notes",
           "content": "Record an eight-bar texture study: open E5 in odd-numbered bars and palm-muted E5 in even-numbered bars. Keep the same count-in and note pattern throughout."
         },
         {
@@ -1991,7 +1991,7 @@
         {
           "id": "y2-w09-lesson-demo",
           "type": "guided-demonstration",
-          "title": "See and try it slowly",
+          "title": "Demonstrate barre chord refresh",
           "content": [
             "Form F major 133211 and name the low-E fret-1 root F. Check all six strings one at a time.",
             "Move the same major shape to G major 355433 and A major 577655; identify roots at low-E frets 3 and 5.",
@@ -2002,7 +2002,7 @@
         {
           "id": "y2-w09-lesson-apply",
           "type": "musical-application",
-          "title": "Make music with it",
+          "title": "Apply e-shape major and minor forms",
           "content": "Play an original four-bar progression F–G–Am–G, one chord per bar. Use short holds and release left-hand pressure between changes without losing the beat."
         },
         {
@@ -2234,7 +2234,7 @@
         {
           "id": "y2-w10-lesson-demo",
           "type": "guided-demonstration",
-          "title": "See and try it slowly",
+          "title": "Demonstrate a-shape barre chords",
           "content": [
             "Form Bm x24432. Name B at A-string fret 2 and pick strings A through high e separately.",
             "Move the same minor shape to C#m x46654 (root A-string fret 4) and Dm x57765 (root A-string fret 5).",
@@ -2245,7 +2245,7 @@
         {
           "id": "y2-w10-lesson-apply",
           "type": "musical-application",
-          "title": "Make music with it",
+          "title": "Apply five-string movable shapes and muting",
           "content": "Play Bm–C#m–Dm–C#m as four one-bar chords. Record the loop and listen specifically for low-E rumble and clear fifth-string roots."
         },
         {
@@ -2477,7 +2477,7 @@
         {
           "id": "y2-w11-lesson-demo",
           "type": "guided-demonstration",
-          "title": "See and try it slowly",
+          "title": "Demonstrate quarter review: rhythm guitar",
           "content": [
             "Write a 16-bar map with four-bar sections and label the chord family and texture for each section.",
             "Practise the two hardest transitions as one-bar loops, keeping the final beat of each bar available for the change.",
@@ -2488,7 +2488,7 @@
         {
           "id": "y2-w11-lesson-apply",
           "type": "musical-application",
-          "title": "Make music with it",
+          "title": "Apply combine power chords, barres and muting",
           "content": "Record one uninterrupted 16-bar original rock study with a count-in, at least one power-chord section, one barre-chord section, an open/muted contrast and a planned ending."
         },
         {
@@ -2721,7 +2721,7 @@
         {
           "id": "y2-w12-lesson-demo",
           "type": "guided-demonstration",
-          "title": "See and try it slowly",
+          "title": "Demonstrate major scale position 1",
           "content": [
             "Say the G major notes and point out F# as the leading tone before playing.",
             "Choose one comfortable one-octave position; name each note as you play ascending and descending.",
@@ -2732,7 +2732,7 @@
         {
           "id": "y2-w12-lesson-apply",
           "type": "musical-application",
-          "title": "Make music with it",
+          "title": "Apply c major/g major scale and root awareness",
           "content": "Create a two-bar ascending and descending scale phrase in G, then repeat it in C with the same rhythm and a clear tonic ending."
         },
         {
@@ -2964,7 +2964,7 @@
         {
           "id": "y2-w13-lesson-demo",
           "type": "guided-demonstration",
-          "title": "See and try it slowly",
+          "title": "Demonstrate scale sequences",
           "content": [
             "Play and name the G major scale once in straight ascending order.",
             "Play scale degrees in thirds: G-B, A-C, B-D, C-E, D-F#, E-G, F#-A, G-B.",
@@ -2975,7 +2975,7 @@
         {
           "id": "y2-w13-lesson-apply",
           "type": "musical-application",
-          "title": "Make music with it",
+          "title": "Apply thirds and four-note sequences",
           "content": "Record one ascending scale, one thirds sequence and one four-note sequence at the same tempo; compare whether the pulse stays even."
         },
         {
@@ -3207,7 +3207,7 @@
         {
           "id": "y2-w14-lesson-demo",
           "type": "guided-demonstration",
-          "title": "See and try it slowly",
+          "title": "Demonstrate position changes",
           "content": [
             "Play the first G major position and identify one note that also appears in the next position.",
             "Sing the shared note, then locate it in both positions before connecting the patterns.",
@@ -3218,7 +3218,7 @@
         {
           "id": "y2-w14-lesson-apply",
           "type": "musical-application",
-          "title": "Make music with it",
+          "title": "Apply link positions by a shared note",
           "content": "Create a two-bar G major line that starts in the lower position, shifts at the shared note and ends on a higher G. Repeat descending."
         },
         {
@@ -3450,7 +3450,7 @@
         {
           "id": "y2-w15-lesson-demo",
           "type": "guided-demonstration",
-          "title": "See and try it slowly",
+          "title": "Demonstrate major scale phrase-making",
           "content": [
             "Play or arpeggiate a G major chord and sing its chord tones G-B-D.",
             "Create a two-bar question using three to five notes from G major; leave a short space at the end.",
@@ -3461,7 +3461,7 @@
         {
           "id": "y2-w15-lesson-apply",
           "type": "musical-application",
-          "title": "Make music with it",
+          "title": "Apply build melody with chord tones",
           "content": "Record a four-bar question-and-answer phrase in G major with a rest between phrases and a final chord-tone landing."
         },
         {
@@ -3693,7 +3693,7 @@
         {
           "id": "y2-w16-lesson-demo",
           "type": "guided-demonstration",
-          "title": "See and try it slowly",
+          "title": "Demonstrate quarter review: melody",
           "content": [
             "Record one octave of G major ascending and descending with note names and a steady pulse.",
             "Record a four-bar question-and-answer phrase with a rest and a clear ending.",
@@ -3704,7 +3704,7 @@
         {
           "id": "y2-w16-lesson-apply",
           "type": "musical-application",
-          "title": "Make music with it",
+          "title": "Apply assess scale accuracy, phrasing and timing",
           "content": "Submit one short recording containing the scale, the four-bar phrase and the chord-tone landing, each announced before playing."
         },
         {
@@ -3937,7 +3937,7 @@
         {
           "id": "y2-w17-lesson-demo",
           "type": "guided-demonstration",
-          "title": "See and try it slowly",
+          "title": "Demonstrate blues shuffle 1",
           "content": [
             "Tap four steady quarter-note beats and speak a triplet grid: 1-trip-let, 2-trip-let.",
             "Play the shuffle pair on the first and third triplet slots, leaving the middle slot silent.",
@@ -3948,7 +3948,7 @@
         {
           "id": "y2-w17-lesson-apply",
           "type": "musical-application",
-          "title": "Make music with it",
+          "title": "Apply swing subdivision and shuffle feel",
           "content": "Play one complete 12-bar A shuffle with a count-in and a clear bar-12 turnaround or ending."
         },
         {
@@ -4181,7 +4181,7 @@
         {
           "id": "y2-w18-lesson-demo",
           "type": "guided-demonstration",
-          "title": "See and try it slowly",
+          "title": "Demonstrate blues shuffle 2",
           "content": [
             "Form A7 (x02020), D7 (xx0212) and E7 (020100); check the chord tones and mute strings marked x.",
             "Play two steady shuffle attacks per bar while counting four beats.",
@@ -4192,7 +4192,7 @@
         {
           "id": "y2-w18-lesson-apply",
           "type": "musical-application",
-          "title": "Make music with it",
+          "title": "Apply open seventh chords and chord changes",
           "content": "Perform one full 12-bar A blues using A7, D7 and E7, two strums per bar and a clear final bar."
         },
         {
@@ -4425,7 +4425,7 @@
         {
           "id": "y2-w19-lesson-demo",
           "type": "guided-demonstration",
-          "title": "See and try it slowly",
+          "title": "Demonstrate blues lead vocabulary",
           "content": [
             "Play A minor pentatonic notes A-C-D-E-G in one comfortable position and sing the root A.",
             "Create a one-bar motif using no more than four notes; include a rest.",
@@ -4436,7 +4436,7 @@
         {
           "id": "y2-w19-lesson-apply",
           "type": "musical-application",
-          "title": "Make music with it",
+          "title": "Apply mix minor pentatonic with chord tones",
           "content": "Record two different one- or two-bar motifs over an A blues loop; identify the final note of each phrase."
         },
         {
@@ -4668,7 +4668,7 @@
         {
           "id": "y2-w20-lesson-demo",
           "type": "guided-demonstration",
-          "title": "See and try it slowly",
+          "title": "Demonstrate bends and vibrato",
           "content": [
             "Choose a comfortable bend on the G or B string and identify a target pitch that can also be played fretted on a neighbouring string.",
             "Play the target first, listen, then fret the bend note and raise it gradually until it matches the target.",
@@ -4679,7 +4679,7 @@
         {
           "id": "y2-w20-lesson-apply",
           "type": "musical-application",
-          "title": "Make music with it",
+          "title": "Apply bend to target pitch and control vibrato",
           "content": "Play a two-note bend-and-release phrase with a pause between attempts, then repeat with gentle vibrato on the held target."
         },
         {
@@ -4912,7 +4912,7 @@
         {
           "id": "y2-w21-lesson-demo",
           "type": "guided-demonstration",
-          "title": "See and try it slowly",
+          "title": "Demonstrate blues turnaround",
           "content": [
             "Count the 12-bar A blues and mark bars 11 and 12 as the turnaround window.",
             "Choose a simple A-based turnaround phrase that fits exactly two bars; speak its rhythm before playing.",
@@ -4923,7 +4923,7 @@
         {
           "id": "y2-w21-lesson-apply",
           "type": "musical-application",
-          "title": "Make music with it",
+          "title": "Apply connect bar 12 to the next chorus",
           "content": "Play one 12-bar A blues and use the turnaround to connect into a second chorus; on the final chorus, replace the loop with a clear ending."
         },
         {
@@ -5155,7 +5155,7 @@
         {
           "id": "y2-w22-lesson-demo",
           "type": "guided-demonstration",
-          "title": "See and try it slowly",
+          "title": "Demonstrate quarter review: blues",
           "content": [
             "Announce the key and count in four beats; play 12 bars of A7/D7/E7 rhythm with the shuffle feel.",
             "Keep the pulse through all changes and use the agreed bar-12 turnaround or ending.",
@@ -5166,7 +5166,7 @@
         {
           "id": "y2-w22-lesson-apply",
           "type": "musical-application",
-          "title": "Make music with it",
+          "title": "Apply play a complete blues form and lead chorus",
           "content": "Submit one recording with two complete choruses: 12-bar rhythm and 12-bar lead, including a clear beginning and ending."
         },
         {
@@ -5399,7 +5399,7 @@
         {
           "id": "y2-w23-lesson-demo",
           "type": "guided-demonstration",
-          "title": "See and try it slowly",
+          "title": "Demonstrate fingerstyle bass independence",
           "content": [
             "Form C and G chords and identify the bass notes: C on A-string fret 3; G on low E fret 3 or open G where appropriate.",
             "Assign the thumb to alternating bass strings and index/middle to the treble strings used in the pattern.",
@@ -5410,7 +5410,7 @@
         {
           "id": "y2-w23-lesson-apply",
           "type": "musical-application",
-          "title": "Make music with it",
+          "title": "Apply keep bass steady while treble notes vary",
           "content": "Perform an eight-bar C–G loop with alternating bass and a simple treble pattern; record to check that the thumb does not speed up."
         },
         {
@@ -5642,7 +5642,7 @@
         {
           "id": "y2-w24-lesson-demo",
           "type": "guided-demonstration",
-          "title": "See and try it slowly",
+          "title": "Demonstrate fingerstyle pattern changes",
           "content": [
             "Play the bass pattern alone through C–Am–F–G and count four beats per chord.",
             "Add a simple even treble arpeggio, keeping the thumb's bass notes on the planned beats.",
@@ -5653,7 +5653,7 @@
         {
           "id": "y2-w24-lesson-apply",
           "type": "musical-application",
-          "title": "Make music with it",
+          "title": "Apply shift from arpeggio to syncopated pattern",
           "content": "Play an eight-bar C–Am–F–G loop: first pass with even arpeggios, second pass with the syncopated treble pattern."
         },
         {
@@ -5885,7 +5885,7 @@
         {
           "id": "y2-w25-lesson-demo",
           "type": "guided-demonstration",
-          "title": "See and try it slowly",
+          "title": "Demonstrate fingerstyle melody balance",
           "content": [
             "Choose a four-bar melody that fits the chord progression and identify the top-voice notes.",
             "Play the bass pattern alone for four bars at a comfortable tempo.",
@@ -5896,7 +5896,7 @@
         {
           "id": "y2-w25-lesson-apply",
           "type": "musical-application",
-          "title": "Make music with it",
+          "title": "Apply bring out top melody over accompaniment",
           "content": "Perform the four-bar melody over the alternating bass pattern twice; make the second pass slightly more expressive without changing tempo."
         },
         {
@@ -6128,7 +6128,7 @@
         {
           "id": "y2-w26-lesson-demo",
           "type": "guided-demonstration",
-          "title": "See and try it slowly",
+          "title": "Demonstrate percussive and muted accents",
           "content": [
             "Count 1 & 2 & 3 & 4 & while playing the groove without accents.",
             "Choose one fixed accent location, such as beat 4, and mark it in the bar before playing.",
@@ -6139,7 +6139,7 @@
         {
           "id": "y2-w26-lesson-apply",
           "type": "musical-application",
-          "title": "Make music with it",
+          "title": "Apply add light percussive texture safely",
           "content": "Record an eight-bar acoustic groove with exactly one light muted accent per bar and a clear ending."
         },
         {
@@ -6372,7 +6372,7 @@
         {
           "id": "y2-w27-lesson-demo",
           "type": "guided-demonstration",
-          "title": "See and try it slowly",
+          "title": "Demonstrate arrange a folk piece",
           "content": [
             "Choose a four-chord progression and write its order and bar length.",
             "Create a short fingerstyle intro or verse using the progression; keep the harmony and pulse clear.",
@@ -6383,7 +6383,7 @@
         {
           "id": "y2-w27-lesson-apply",
           "type": "musical-application",
-          "title": "Make music with it",
+          "title": "Apply create intro, verse and ending from one progression",
           "content": "Record an original A/B acoustic arrangement with an intro, two contrasting sections and a planned ending."
         },
         {
@@ -6615,7 +6615,7 @@
         {
           "id": "y2-w28-lesson-demo",
           "type": "guided-demonstration",
-          "title": "See and try it slowly",
+          "title": "Demonstrate quarter review: acoustic",
           "content": [
             "Choose one verse-length progression and set a comfortable tempo.",
             "Record a rhythm-only strummed take with a count-in and planned ending.",
@@ -6626,7 +6626,7 @@
         {
           "id": "y2-w28-lesson-apply",
           "type": "musical-application",
-          "title": "Make music with it",
+          "title": "Apply record an acoustic piece with stable dynamics",
           "content": "Submit two recordings of the same acoustic section: strummed and fingerpicked, with matching tempo and form."
         },
         {
@@ -6859,7 +6859,7 @@
         {
           "id": "y2-w29-lesson-demo",
           "type": "guided-demonstration",
-          "title": "See and try it slowly",
+          "title": "Demonstrate song form and sections",
           "content": [
             "Listen to the whole reference and mark each section change without playing.",
             "Label sections verse, chorus, bridge, intro, outro or turnaround only when the listening evidence supports it.",
@@ -6870,7 +6870,7 @@
         {
           "id": "y2-w29-lesson-apply",
           "type": "musical-application",
-          "title": "Make music with it",
+          "title": "Apply hear verse, chorus, bridge and turnarounds",
           "content": "Submit a simple form map for one song and play an original eight-bar A/B loop with a clear transition."
         },
         {
@@ -7101,7 +7101,7 @@
         {
           "id": "y2-w30-lesson-demo",
           "type": "guided-demonstration",
-          "title": "See and try it slowly",
+          "title": "Demonstrate learn by ear: rhythm",
           "content": [
             "Listen once without writing and identify the meter or repeating beat grouping.",
             "Tap quarter notes and count eighth-note subdivisions aloud while listening again.",
@@ -7112,7 +7112,7 @@
         {
           "id": "y2-w30-lesson-apply",
           "type": "musical-application",
-          "title": "Make music with it",
+          "title": "Apply hear and transcribe strumming accents, attacks and rests",
           "content": "Create a four-bar rhythm map and perform it by clapping, muted strumming or a single chord; preserve the accents and rests."
         },
         {
@@ -7343,7 +7343,7 @@
         {
           "id": "y2-w31-lesson-demo",
           "type": "guided-demonstration",
-          "title": "See and try it slowly",
+          "title": "Demonstrate learn by ear: bass",
           "content": [
             "Listen to the progression and hum the lowest note at each chord change.",
             "Find each pitch on the low E or A string and verify it against a tuner or reference pitch.",
@@ -7354,7 +7354,7 @@
         {
           "id": "y2-w31-lesson-apply",
           "type": "musical-application",
-          "title": "Make music with it",
+          "title": "Apply find the root movement under a progression",
           "content": "Perform a four-bar G-key bass line with one root per bar, then play the full progression and check the root sequence."
         },
         {
@@ -7588,7 +7588,7 @@
         {
           "id": "y2-w32-lesson-demo",
           "type": "guided-demonstration",
-          "title": "See and try it slowly",
+          "title": "Demonstrate learn by ear: melody",
           "content": [
             "Listen to the short phrase several times and sing it back before touching the guitar.",
             "Find the first note using a reference pitch, then work out each following note by comparing direction and distance.",
@@ -7599,7 +7599,7 @@
         {
           "id": "y2-w32-lesson-apply",
           "type": "musical-application",
-          "title": "Make music with it",
+          "title": "Apply transcribe a 5-8 note phrase",
           "content": "Perform the complete five-to-eight-note phrase from memory, then show the written note or TAB record and one correction made after checking."
         },
         {
@@ -7833,7 +7833,7 @@
         {
           "id": "y2-w33-lesson-demo",
           "type": "guided-demonstration",
-          "title": "See and try it slowly",
+          "title": "Demonstrate chord melody ii",
           "content": [
             "Choose a short melody over three chords and write its top notes.",
             "Find a compact voicing for each chord that includes the melody note on the highest sounding string.",
@@ -7844,7 +7844,7 @@
         {
           "id": "y2-w33-lesson-apply",
           "type": "musical-application",
-          "title": "Make music with it",
+          "title": "Apply add inner voices to a short melody",
           "content": "Perform a three-chord melody with connected top notes and restrained inner voices; record a melody-only and a chord-melody version."
         },
         {
@@ -8075,7 +8075,7 @@
         {
           "id": "y2-w34-lesson-demo",
           "type": "guided-demonstration",
-          "title": "See and try it slowly",
+          "title": "Demonstrate quarter review: repertoire",
           "content": [
             "Map the piece's sections and mark the start, two hardest transitions and ending.",
             "Learn each section in short loops, then join adjacent sections from the final bar of one into the first bar of the next.",
@@ -8086,7 +8086,7 @@
         {
           "id": "y2-w34-lesson-apply",
           "type": "musical-application",
-          "title": "Make music with it",
+          "title": "Apply learn a complete piece from map to performance",
           "content": "Submit a form map and one uninterrupted performance recording of the selected piece, with count-in and planned ending."
         },
         {
@@ -8319,7 +8319,7 @@
         {
           "id": "y2-w35-lesson-demo",
           "type": "guided-demonstration",
-          "title": "Sing, locate and compare",
+          "title": "Demonstrate music theory: intervals",
           "content": [
             "Use C as the reference and play/sing C with itself (unison), then E♭ (minor third), E (major third), G (perfect fifth) and the next C (octave).",
             "Sing each interval from C before locating the second note on the guitar.",
@@ -8330,7 +8330,7 @@
         {
           "id": "y2-w35-lesson-apply",
           "type": "musical-application",
-          "title": "Make music with intervals",
+          "title": "Apply identify intervals by sound and fretboard distance",
           "content": "Create a short call-and-response in C using the four target intervals, then repeat from a different starting note."
         },
         {
@@ -8561,7 +8561,7 @@
         {
           "id": "y2-w36-lesson-demo",
           "type": "guided-demonstration",
-          "title": "See and try it slowly",
+          "title": "Demonstrate build seventh chords",
           "content": [
             "Write the four chord tones for Dm7, G7 and Cmaj7 before playing.",
             "Say the formula for each quality and identify which chord tone differs between dominant 7 and maj7.",
@@ -8572,7 +8572,7 @@
         {
           "id": "y2-w36-lesson-apply",
           "type": "musical-application",
-          "title": "Make music with it",
+          "title": "Apply construct maj7, m7 and dominant 7 from formulas",
           "content": "Perform a four-bar ii–V–I in C using Dm7–G7–Cmaj7, one chord per bar, and name the chord tones during the count-in."
         },
         {
@@ -8803,7 +8803,7 @@
         {
           "id": "y2-w37-lesson-demo",
           "type": "guided-demonstration",
-          "title": "See and try it slowly",
+          "title": "Demonstrate chord extensions",
           "content": [
             "Spell C major as C-E-G and play a clear C voicing.",
             "Add D to form Cadd9 while retaining the triad's identity; compare the sound with plain C.",
@@ -8814,7 +8814,7 @@
         {
           "id": "y2-w37-lesson-apply",
           "type": "musical-application",
-          "title": "Make music with it",
+          "title": "Apply add 9ths and suspended tones tastefully",
           "content": "Play C–Cadd9–Am7–G as a four-bar progression; hold the added tone long enough to hear its colour."
         },
         {
@@ -9045,7 +9045,7 @@
         {
           "id": "y2-w38-lesson-demo",
           "type": "guided-demonstration",
-          "title": "See and try it slowly",
+          "title": "Demonstrate chord substitution",
           "content": [
             "Play C–Am–F–G and name the Roman numerals I–vi–IV–V.",
             "Play C–Am–Dm–G and name I–vi–ii–V; identify the F-to-D change.",
@@ -9056,7 +9056,7 @@
         {
           "id": "y2-w38-lesson-apply",
           "type": "musical-application",
-          "title": "Make music with it",
+          "title": "Apply try one substitution and explain its function",
           "content": "Perform both four-chord progressions with the same rhythm and melody note where practical; explain one difference in sound or function."
         },
         {
@@ -9287,7 +9287,7 @@
         {
           "id": "y2-w39-lesson-demo",
           "type": "guided-demonstration",
-          "title": "See and try it slowly",
+          "title": "Demonstrate quarter review: harmony",
           "content": [
             "Write I–vi–IV–V in C as C–Am–F–G and name each chord quality.",
             "Transpose the same pattern to G as G–Em–C–D; verify the roots against the G major scale.",
@@ -9298,7 +9298,7 @@
         {
           "id": "y2-w39-lesson-apply",
           "type": "musical-application",
-          "title": "Make music with it",
+          "title": "Apply create a progression, analyse and perform it",
           "content": "Submit two four-bar performances, one in C and one in G, with Roman numerals written above each chord."
         },
         {
@@ -9531,7 +9531,7 @@
         {
           "id": "y2-w40-lesson-demo",
           "type": "guided-demonstration",
-          "title": "See and try it slowly",
+          "title": "Demonstrate jazz swing comping",
           "content": [
             "Tap beats 2 and 4 while counting four quarter notes per bar.",
             "Play compact Dm7, G7 and Cmaj7 voicings with a light attack; leave rests between chord stabs.",
@@ -9542,7 +9542,7 @@
         {
           "id": "y2-w40-lesson-apply",
           "type": "musical-application",
-          "title": "Make music with it",
+          "title": "Apply use a relaxed swing feel and sparse voicings",
           "content": "Play a short ii–V–I comping study with sparse chord attacks, clear changes and an audible swing pulse."
         },
         {
@@ -9775,7 +9775,7 @@
         {
           "id": "y2-w41-lesson-demo",
           "type": "guided-demonstration",
-          "title": "See and try it slowly",
+          "title": "Demonstrate jazz ii-v-i voice leading",
           "content": [
             "Write the third and seventh for Dm7 (F/C), G7 (B/F) and Cmaj7 (E/B).",
             "Play the two guide tones for each chord in one register and name them aloud.",
@@ -9786,7 +9786,7 @@
         {
           "id": "y2-w41-lesson-apply",
           "type": "musical-application",
-          "title": "Make music with it",
+          "title": "Apply resolve guide tones with small movements",
           "content": "Perform Dm7–G7–Cmaj7 as a two-voice guide-tone line over a simple bass or metronome, then explain the common tones and semitone resolutions."
         },
         {
@@ -10017,7 +10017,7 @@
         {
           "id": "y2-w42-lesson-demo",
           "type": "guided-demonstration",
-          "title": "See and try it slowly",
+          "title": "Demonstrate bossa nova foundation",
           "content": [
             "Identify the bass roots A and D and choose comfortable bass-string locations.",
             "Count the two-bar rhythm aloud, marking bass attacks and chord responses separately.",
@@ -10028,7 +10028,7 @@
         {
           "id": "y2-w42-lesson-apply",
           "type": "musical-application",
-          "title": "Make music with it",
+          "title": "Apply play a repeating bass/chord pattern",
           "content": "Perform a four-cycle two-bar bossa pattern over Am–Dm with a clear count-in and consistent dynamics."
         },
         {
@@ -10261,7 +10261,7 @@
         {
           "id": "y2-w43-lesson-demo",
           "type": "guided-demonstration",
-          "title": "See and try it slowly",
+          "title": "Demonstrate jazz melody phrasing",
           "content": [
             "Choose an eight-bar jazz progression and mark the chord changes and melody notes.",
             "Play the melody once with clear phrasing and rests; do not comp simultaneously yet.",
@@ -10272,7 +10272,7 @@
         {
           "id": "y2-w43-lesson-apply",
           "type": "musical-application",
-          "title": "Make music with it",
+          "title": "Apply play melody, comp and short solo over a form",
           "content": "Record an eight-bar arrangement with melody, sparse comp and a short solo response, making each role distinct."
         },
         {
@@ -10504,7 +10504,7 @@
         {
           "id": "y2-w44-lesson-demo",
           "type": "guided-demonstration",
-          "title": "See and try it slowly",
+          "title": "Demonstrate jazz blues",
           "content": [
             "Write the chosen F jazz-blues 12-bar chart and label every chord change before playing.",
             "Play the roots or guide tones through the form, counting bars aloud.",
@@ -10515,7 +10515,7 @@
         {
           "id": "y2-w44-lesson-apply",
           "type": "musical-application",
-          "title": "Make music with it",
+          "title": "Apply combine 12-bar form and seventh chords",
           "content": "Record one F jazz-blues chorus with clear comping and a second short lead chorus over the same form."
         },
         {
@@ -10747,7 +10747,7 @@
         {
           "id": "y2-w45-lesson-demo",
           "type": "guided-demonstration",
-          "title": "See and try it slowly",
+          "title": "Demonstrate quarter review: jazz",
           "content": [
             "Choose a familiar short jazz form and rehearse its chord changes and section order.",
             "Practise the melody, comp pattern and solo motif separately with a count-in.",
@@ -10758,7 +10758,7 @@
         {
           "id": "y2-w45-lesson-apply",
           "type": "musical-application",
-          "title": "Make music with it",
+          "title": "Apply record a short melody-comp-solo arrangement",
           "content": "Submit one uninterrupted chorus containing melody, comp and solo, with clear role changes and ending."
         },
         {
@@ -10991,7 +10991,7 @@
         {
           "id": "y2-w46-lesson-demo",
           "type": "guided-demonstration",
-          "title": "See and try it slowly",
+          "title": "Demonstrate practice architecture",
           "content": [
             "List current repertoire, one maintenance skill and one growth target based on recent evidence.",
             "Allocate short blocks for maintenance, focused growth and repertoire; include a warm-up and breaks as needed.",
@@ -11002,7 +11002,7 @@
         {
           "id": "y2-w46-lesson-apply",
           "type": "musical-application",
-          "title": "Make music with it",
+          "title": "Apply build a weekly practice menu by priority",
           "content": "Submit a seven-day practice menu with priorities, session lengths, outcomes and one review point."
         },
         {
@@ -11234,7 +11234,7 @@
         {
           "id": "y2-w47-lesson-demo",
           "type": "guided-demonstration",
-          "title": "See and try it slowly",
+          "title": "Demonstrate transcribe a phrase",
           "content": [
             "Listen to the phrase and sing it back; mark its rhythm and articulation before locating notes.",
             "Transcribe four to eight notes as note names or string/fret positions and include the rhythmic values or count grid.",
@@ -11245,7 +11245,7 @@
         {
           "id": "y2-w47-lesson-apply",
           "type": "musical-application",
-          "title": "Make music with it",
+          "title": "Apply copy articulation, rhythm and pitch from a reference",
           "content": "Submit the transcription and perform both the source phrase and one original variation with matching pulse."
         },
         {
@@ -11479,7 +11479,7 @@
         {
           "id": "y2-w48-lesson-demo",
           "type": "guided-demonstration",
-          "title": "See and try it slowly",
+          "title": "Demonstrate write a solo chorus",
           "content": [
             "Map the 12-bar progression and mark the main chord changes.",
             "Create motif 1 for bars 1–4, then repeat or answer it with a rhythmic or melodic variation in bars 5–8.",
@@ -11490,7 +11490,7 @@
         {
           "id": "y2-w48-lesson-apply",
           "type": "musical-application",
-          "title": "Make music with it",
+          "title": "Apply use motifs, space and chord tones over progression",
           "content": "Record one 12-bar solo chorus with three related motifs, at least two intentional rests and a planned final resolution."
         },
         {
@@ -11722,7 +11722,7 @@
         {
           "id": "y2-w49-lesson-demo",
           "type": "guided-demonstration",
-          "title": "See and try it slowly",
+          "title": "Demonstrate arrangement, dynamics and style comparison",
           "content": [
             "Choose an eight-bar progression and write the chord sequence and tempo.",
             "Record take A as an acoustic strum with a defined dynamic level and consistent pulse.",
@@ -11733,7 +11733,7 @@
         {
           "id": "y2-w49-lesson-apply",
           "type": "musical-application",
-          "title": "Make music with it",
+          "title": "Apply create contrast without losing the pulse",
           "content": "Submit two recordings of the same eight-bar progression in contrasting styles and a short written comparison."
         },
         {
@@ -11965,7 +11965,7 @@
         {
           "id": "y2-w50-lesson-demo",
           "type": "guided-demonstration",
-          "title": "See and try it slowly",
+          "title": "Demonstrate recording craft",
           "content": [
             "Tune the guitar and check the recording level with a short test; avoid clipping or excessive background noise.",
             "Mark the excerpt's start, two difficult transitions and ending; choose one safe re-entry point.",
@@ -11976,7 +11976,7 @@
         {
           "id": "y2-w50-lesson-apply",
           "type": "musical-application",
-          "title": "Make music with it",
+          "title": "Apply record, review and recover through a one-take performance",
           "content": "Submit the 60-second take and a short review note covering tuning, unwanted noise, timing, dynamic balance and recovery point."
         },
         {
@@ -12209,7 +12209,7 @@
         {
           "id": "y2-w51-lesson-demo",
           "type": "guided-demonstration",
-          "title": "See and try it slowly",
+          "title": "Demonstrate rehearsal, stamina and a 3-piece set",
           "content": [
             "Choose three short contrasting pieces and write their order, key, tempo and ending cue.",
             "Practise each piece's opening and ending, then rehearse the transition from piece 1 to 2 and 2 to 3.",
@@ -12220,7 +12220,7 @@
         {
           "id": "y2-w51-lesson-apply",
           "type": "musical-application",
-          "title": "Make music with it",
+          "title": "Apply prepare a short set with reliable transitions",
           "content": "Record the three-piece set as one continuous performance, including count-ins, planned endings and any necessary recovery."
         },
         {
@@ -12453,7 +12453,7 @@
         {
           "id": "y2-w52-lesson-demo",
           "type": "guided-demonstration",
-          "title": "See and try it slowly",
+          "title": "Demonstrate year 2 mock exam and next-path plan",
           "content": [
             "Prepare one short repertoire excerpt and perform it with count-in, form and ending.",
             "Read a short TAB or notation excerpt, stating string/fret or note values before playing.",
@@ -12464,7 +12464,7 @@
         {
           "id": "y2-w52-lesson-apply",
           "type": "musical-application",
-          "title": "Make music with it",
+          "title": "Apply assess repertoire, fretboard, harmony and performance readiness",
           "content": "Submit a mock-exam recording or set of clips, the TAB/reading response, progression names and a short written next-path rationale."
         },
         {
