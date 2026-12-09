@@ -12,7 +12,7 @@ import {
 describe('versioned authored exercise practice taxonomy', () => {
   it('is scoped to the active curriculum release and exposes the expanded author-reviewed scope', () => {
     expect(PRACTICE_TAXONOMY_RELEASE_ID).toBe(ACTIVE_CURRICULUM_RELEASE_ID);
-    expect(PRACTICE_TAXONOMY_VERSION).toBe('0.4.1');
+    expect(PRACTICE_TAXONOMY_VERSION).toBe('0.4.2');
     expect(listAuthoredPracticeScopes()).toHaveLength(24);
     expect(
       listAuthoredPracticeScopeSnapshots().map((snapshot) => [
@@ -24,7 +24,8 @@ describe('versioned authored exercise practice taxonomy', () => {
       ['0.2.0', 15],
       ['0.3.0', 24],
       ['0.4.0', 24],
-      ['0.4.1', 24]
+      ['0.4.1', 24],
+      ['0.4.2', 24]
     ]);
   });
 
