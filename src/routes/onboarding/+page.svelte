@@ -148,7 +148,7 @@
     <p class="intro">Keep your guitar setup, experience, musical goals and practice preferences up to date. Everything here is optional and remains in this browser, whether you use GuitarLab as a guest or while signed in.</p>
 
     <form onsubmit={submitSetup} onchange={clearSaveConfirmation}>
-      <fieldset>
+      <fieldset disabled={isLoading}>
         <legend>01 · Your guitar setup and experience</legend>
         <div class="profile-fields">
           <label>
@@ -185,7 +185,7 @@
         </div>
         <p class="preference-effect">These details are saved to your learner profile for future personalization. They do not yet change lesson content or recommendations. Leave anything blank when you are unsure.</p>
       </fieldset>
-      <fieldset>
+      <fieldset disabled={isLoading}>
         <legend>02 · What would you like to work towards?</legend>
         <div class="choices">
           {#each goalOptions as item (item.value)}
@@ -194,7 +194,7 @@
         </div>
         <p class="preference-effect">These goals shape the musical application suggestions in your daily plan.</p>
       </fieldset>
-      <fieldset>
+      <fieldset disabled={isLoading}>
         <legend>03 · How long would you like to practise?</legend>
         <div class="choices four">
           {#each practiceOptions as minutes (minutes)}
@@ -209,7 +209,7 @@
           {customPracticeError || 'Your saved target pre-fills Practice Studio and guides your daily plan. It is a flexible target, not a quota.'}
         </p>
       </fieldset>
-      <fieldset>
+      <fieldset disabled={isLoading}>
         <legend>04 · How should a lesson be presented?</legend>
         <div class="choices presentation-choices">
           {#each lessonPresentationOptions as item (item.value)}

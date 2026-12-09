@@ -222,6 +222,12 @@ try {
   ];
   for (const presentation of presentationCases) {
     await page.goto(origin + '/onboarding', { waitUntil: 'domcontentloaded' });
+    // Do not interact with preferences until the existing profile has hydrated;
+    // otherwise the asynchronous read can overwrite the newly selected value.
+    await page.waitForFunction(() => {
+      const button = document.querySelector('.form-actions button');
+      return button instanceof HTMLButtonElement && !button.disabled;
+    });
     await page
       .getByRole('radio', { name: new RegExp(presentation.label) })
       .check();
@@ -246,6 +252,8 @@ try {
       .waitFor();
     const initialState = await lessonContent.evaluate((article) => ({
       presentation: article.getAttribute('data-presentation'),
+      loadState: article.getAttribute('data-presentation-load-state'),
+      loadError: article.getAttribute('data-presentation-load-error'),
       sections: Array.from(
         article.querySelectorAll('.content-section'),
         (section) => ({
@@ -255,15 +263,22 @@ try {
       )
     }));
     assert.equal(
+      initialState.loadState,
+      'loaded',
+      presentation.label + ' profile hydration should succeed; observed ' +
+        initialState.loadState + ': ' + (initialState.loadError ?? 'no storage error detail')
+    );
+    assert.equal(
       initialState.presentation,
       presentation.value,
-      `${presentation.label} should hydrate from the saved learner profile`
+      presentation.label + ' should hydrate from the saved learner profile'
     );
     const orderedSections = initialState.sections;
     assert.equal(
       orderedSections.length,
       11,
-      'Every authored lesson section should remain rendered'
+      'Every authored lesson section should remain rendered; observed ' +
+        JSON.stringify(orderedSections.map((section) => section.id))
     );
     assert.equal(
       orderedSections[0]?.id,
@@ -286,18 +301,32 @@ try {
       .waitFor();
     const reloadedState = await lessonContent.evaluate((article) => ({
       presentation: article.getAttribute('data-presentation'),
+      loadState: article.getAttribute('data-presentation-load-state'),
+      loadError: article.getAttribute('data-presentation-load-error'),
       sectionIds: Array.from(
         article.querySelectorAll('.content-section'),
         (section) => section.id
       )
     }));
     assert.equal(
+      reloadedState.loadState,
+      'loaded',
+      'Reloaded profile hydration should succeed; observed ' +
+        reloadedState.loadState + ': ' + (reloadedState.loadError ?? 'no storage error detail')
+    );
+    assert.equal(
       reloadedState.presentation,
       presentation.value,
-      `Reload should restore ${presentation.value}; observed ${reloadedState.presentation}`
+      'Reload should restore ' + presentation.value + '; observed ' +
+        reloadedState.presentation
     );
     const reloadedSections = reloadedState.sectionIds;
-    assert.equal(reloadedSections.length, 11);
+    assert.equal(
+      reloadedSections.length,
+      11,
+      'Reload should render all 11 sections; observed ' +
+        JSON.stringify(reloadedSections)
+    );
     assert.equal(
       reloadedSections[0],
       presentation.firstSection,
