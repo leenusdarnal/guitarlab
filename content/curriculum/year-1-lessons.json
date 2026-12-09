@@ -3033,7 +3033,7 @@
           "type": "musical-application",
           "durationMinutes": 8,
           "instructions": [
-            "G-D string answer melody (TAB core; staff optional)",
+            "Identify the G-string and D-string TAB lines as strings 3 and 4, then play the G-D answer melody in written order.",
             "Count in and perform the complete example at 62 BPM or slower.",
             "Keep the stated order, pulse and form through transitions; if an error occurs, recover at the next planned boundary rather than stopping.",
             "Record or perform a second attempt after making one specific correction."
@@ -7412,7 +7412,7 @@
           "type": "musical-application",
           "durationMinutes": 8,
           "instructions": [
-            "High-E legato cell",
+            "On the high E string, pick the first note once, hammer onto the next fret, then pull off to the original note without re-picking.",
             "Count in and perform the complete example at 52 BPM or slower.",
             "Keep the stated order, pulse and form through transitions; if an error occurs, recover at the next planned boundary rather than stopping.",
             "Record or perform a second attempt after making one specific correction."
