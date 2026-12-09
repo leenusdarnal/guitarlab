@@ -1761,3 +1761,16 @@ The repository documentation inventory contains 84 Markdown documents under `doc
 **Guardrails:** Existing formal prerequisite arrays remain empty. No lesson source, route metadata, skill mapping, assessment profile, migration or learner record changed. The workbook does not approve gates or infer dependencies from week order or shared mappings.
 
 **Acceptance:** 48 lesson decisions have a consistent evidence template and an explicit Hard prerequisite / Optional non-blocking refresher / No dependency decision field. Any approved hard gate requires canonical source change, cycle validation, new additive immutable release and access / progress-preservation tests.
+
+
+## CURR-P1-13 — Skill assessment profile evidence audit
+
+**Status:** Source-derived structural audit authored; all 35 profiles remain draft and qualified instructor / curriculum-owner review remains open.  
+**Baseline:** `curriculum-v1.0.18`; skill catalogue v1.0.1; source commit `07421ce3dfe33c493ae6550298f9da9afa44089b`.  
+**Scope:** 35 profiles mapped one-to-one to 35 stable skill IDs.
+
+**Implementation:** Added `docs/SKILL_ASSESSMENT_PROFILE_EVIDENCE_AUDIT.md`, checking criteria/evidence/retention/transfer completeness, human-review flags, automated-decision boundaries and focused construct-fit questions. Structural coverage is not pedagogical validation.
+
+**Findings:** All 35 profiles have three criteria, two or three evidence types, distinct retention and transfer probes, and `automatedDecisionStatus: not_approved`. Thirty-one require human review; four set `humanReviewRequired: false` (`ear.intervals`, `fretboard.natural-notes`, `fretboard.octaves`, `fretboard.string-map`) and require governance clarification. All 35 remain draft.
+
+**Guardrails:** No profile, catalogue definition, lesson, mapping, prerequisite, route, migration, learner record or release changed. No mastery threshold or automated decision was introduced. Any approved canonical change requires qualified review and a new additive immutable release with validation and preservation tests.

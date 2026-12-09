@@ -3,7 +3,7 @@
 **Reconciled:** 2026-12-10  
 **Active merged curriculum release:** `curriculum-v1.0.18`  
 **Latest release:** PR #307 merged `curriculum-v1.0.18` (Year 3 formative progression checkpoints); PR #304 introduced Year 3 route readiness  
-**Source baseline:** `main` commit `9ca3d622990a566f0c649566e46fe4f0ce5d80f4` (PR #307 merged 10 December 2026; exact-merge-SHA curriculum validation [#48386500304](https://github.com/leenusdarnal/guitarlab/actions/runs/48386500304) passed; exact-merge-SHA GuitarLab CI [#48386500549](https://github.com/leenusdarnal/guitarlab/actions/runs/48386500549) pending at reconciliation)
+**Source baseline:** `main` commit `07421ce3dfe33c493ae6550298f9da9afa44089b` (PR #311 merged 10 December 2026; exact-merge-SHA GuitarLab CI run [#48398066229](https://github.com/leenusdarnal/guitarlab/actions/runs/48398066229) is the post-merge verification run).
 
 This index prevents dated audit reports and implementation notes from being mistaken for current status. It does not replace the curriculum JSON, immutable release manifest or review evidence.
 
@@ -66,8 +66,9 @@ The following reports preserve dated findings, methods, implementation decisions
 
 ### Current focused review registers
 
-- [Year 3 mapping evidence workbook](YEAR_3_MAPPING_EVIDENCE_WORKBOOK.md)
-- [Year 3 prerequisite sequence evidence workbook](YEAR_3_PREREQUISITE_SEQUENCE_EVIDENCE_WORKBOOK.md) — all 48 route lessons paired with immediate predecessor objectives, checkpoints and shared-skill clues; decisions remain pending reviewer approval. — source-derived objectives, exercise criteria and checkpoints alongside all 172 Year 3 lesson-to-skill associations; all dispositions remain pending instructor review.
+- [Year 3 mapping evidence workbook](YEAR_3_MAPPING_EVIDENCE_WORKBOOK.md) — source-derived objectives, exercise criteria and checkpoints alongside all 172 Year 3 lesson-to-skill associations; all dispositions remain pending instructor review.
+- [Year 3 prerequisite sequence evidence workbook](YEAR_3_PREREQUISITE_SEQUENCE_EVIDENCE_WORKBOOK.md) — all 48 route lessons paired with immediate predecessor objectives, checkpoints and shared-skill clues; decisions remain pending reviewer approval.
+- [Skill assessment profile evidence audit](SKILL_ASSESSMENT_PROFILE_EVIDENCE_AUDIT.md) — structural coverage and focused construct-fit review questions for all 35 draft profiles; no profile is approved.
 
 - [Year 3 mapping evidence triage](YEAR_3_MAPPING_EVIDENCE_TRIAGE.md) — three evidence-based mapping concerns for instructor / curriculum-owner disposition; no source mappings changed.
 - [Year 4 skill-gap decision register](YEAR_4_SKILL_GAP_DECISION_REGISTER.md) — compares five proposed advanced outcomes with the 35-ID catalogue; no new IDs or learner-facing Year 4 content approved.
@@ -85,7 +86,7 @@ The following reports preserve dated findings, methods, implementation decisions
 
 ## Reconciled source counts
 
-| Measure | curriculum-v1.0.13 |
+| Measure | curriculum-v1.0.13 snapshot (historical) |
 |---|---:|
 | Lessons | 152 (52 Year 1, 52 Year 2, 48 Year 3+) |
 | Exercises | 608 |
