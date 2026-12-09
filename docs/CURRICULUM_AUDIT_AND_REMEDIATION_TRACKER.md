@@ -1748,3 +1748,16 @@ The repository documentation inventory contains 84 Markdown documents under `doc
 **Review still required:** Each association needs an independent construct-fit disposition and exact evidence rationale from a qualified instructor, with curriculum-owner confirmation where a mapping or skill definition is changed. The workbook does not auto-approve mappings or establish mastery.
 
 **Release boundary:** Any approved content or mapping correction must be made in canonical source files and published as a new additive immutable curriculum release with generated inventory, migration and tests. Do not rewrite v1.0.18.
+
+
+## CURR-P1-12 — Year 3 prerequisite sequence evidence workbook
+
+**Status:** Evidence workbook authored; all 48 prerequisite / refresher / no-dependency decisions remain pending qualified instructor and curriculum-owner review.  
+**Baseline:** `curriculum-v1.0.18`; Year 3 specialist lesson source v1.0.9.  
+**Scope:** All 48 lessons across Rock & Blues, Fingerstyle & Acoustic, Jazz & Harmony and All-Round Musician.
+
+**Implementation:** Added `docs/YEAR_3_PREREQUISITE_SEQUENCE_EVIDENCE_WORKBOOK.md`. For each lesson it places current objectives, checkpoint, mapped skills and refresh guidance beside the immediate prior lesson's objectives and checkpoint, including shared skill IDs only as sequence clues. Route-entry lessons are explicitly separated from within-route progression.
+
+**Guardrails:** Existing formal prerequisite arrays remain empty. No lesson source, route metadata, skill mapping, assessment profile, migration or learner record changed. The workbook does not approve gates or infer dependencies from week order or shared mappings.
+
+**Acceptance:** 48 lesson decisions have a consistent evidence template and an explicit Hard prerequisite / Optional non-blocking refresher / No dependency decision field. Any approved hard gate requires canonical source change, cycle validation, new additive immutable release and access / progress-preservation tests.
