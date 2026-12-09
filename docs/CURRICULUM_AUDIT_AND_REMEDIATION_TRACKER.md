@@ -1776,16 +1776,19 @@ The repository documentation inventory contains 84 Markdown documents under `doc
 **Guardrails:** No profile, catalogue definition, lesson, mapping, prerequisite, route, migration, learner record or release changed. No mastery threshold or automated decision was introduced. Any approved canonical change requires qualified review and a new additive immutable release with validation and preservation tests.
 
 
-### CURR-P1-14 — Year 4 graduate outcome and evidence review
+### CURR-P1-14 — Year 4 graduate outcome, evidence review and 52-week draft authoring
 
 - [x] Translate the seven proposed graduate outcomes into outcome-specific, observable capstone evidence proposals.
 - [x] Compare outcome evidence with current 35-skill catalogue definitions and five candidate gap concepts without minting IDs.
 - [x] Define owner disposition fields, cross-cutting assessment/accessibility/provenance constraints and approval gates.
 - [x] Add a gate-by-gate reviewer acceptance rubric and reusable decision-record template; keep all decisions pending until qualified review.
+- [x] Draft task-specific briefs for all 52 proposed weeks, with learner outcomes, worked-example focus, progressive practice, evidence checks, retrieval/transfer and access/safety guidance.
+- [x] Reconcile the documentation index and tracker so the draft package is discoverable and its proposal-only status is explicit.
 - [ ] Obtain qualified instructor / curriculum-owner dispositions for all seven outcomes and six taxonomy/portfolio decisions.
 - [ ] Reconcile Year 3 mapping, prerequisite and assessment review dependencies before approving Year 4 assumptions.
-- [ ] Only after G1–G4 approval, create any required skill definitions/profiles and author the approved Year 4 scope.
+- [ ] After G1–G4 approval, convert approved drafts into canonical lesson records, resolve mappings and profiles, add route/outline integration, tests and an additive immutable release.
+- [ ] Complete qualified musical, notation, ergonomic, recording, ensemble and accessibility review before activation.
 
-**Evidence:** `docs/YEAR_4_GRADUATE_OUTCOME_EVIDENCE_REVIEW.md`. This is a decision framework, not approval or authoring. Year 4 remains proposal-only.
+**Evidence:** `docs/YEAR_4_GRADUATE_OUTCOME_EVIDENCE_REVIEW.md` and `docs/YEAR_4_52_WEEK_LESSON_DRAFT_SPECIFICATION.md`. The 52-week document is a task-specific draft specification, not 52 canonical lesson records. Year 4 remains proposal-only; no active route, learner-facing release, skill ID, prerequisite, migration or learner record is created.
 
-**Status:** Evidence framework authored; all outcome and taxonomy decisions remain pending human review.
+**Status:** Outcome/evidence framework and all 52 week-specific lesson drafts authored; canonical authoring and activation remain blocked on G1–G4 and qualified review.
