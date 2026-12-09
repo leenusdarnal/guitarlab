@@ -11,6 +11,7 @@ import { chromium } from 'playwright';
 import {
   formatRouteTransferReport,
   normalizeResourceTiming,
+  normalizeWebVitals,
   summarizeRequests
 } from './route-transfer-report.mjs';
 
@@ -137,6 +138,35 @@ async function captureRoute(browser, path, profile) {
     await cdp.send('Network.setCacheDisabled', { cacheDisabled: true });
     await page.addInitScript(() => {
       performance.setResourceTimingBufferSize(2000);
+      const metrics = { lcpMs: null, cls: 0 };
+      Object.defineProperty(window, '__guitarlabWebVitals', {
+        value: metrics,
+        configurable: false
+      });
+
+      if ('PerformanceObserver' in window) {
+        try {
+          const observer = new PerformanceObserver((list) => {
+            for (const entry of list.getEntries()) metrics.lcpMs = entry.startTime;
+          });
+          observer.observe({ type: 'largest-contentful-paint', buffered: true });
+          window.__guitarlabLcpObserver = observer;
+        } catch {
+          // Unsupported LCP observation remains unavailable in the report.
+        }
+
+        try {
+          const observer = new PerformanceObserver((list) => {
+            for (const entry of list.getEntries()) {
+              if (!entry.hadRecentInput) metrics.cls += entry.value;
+            }
+          });
+          observer.observe({ type: 'layout-shift', buffered: true });
+          window.__guitarlabClsObserver = observer;
+        } catch {
+          // Unsupported layout-shift observation remains unavailable in the report.
+        }
+      }
     });
 
     const statuses = new Map();
@@ -164,6 +194,23 @@ async function captureRoute(browser, path, profile) {
       return true;
     });
     await delay(500);
+
+    const webVitals = await page.evaluate(() => {
+      const lcpObserver = window.__guitarlabLcpObserver;
+      const clsObserver = window.__guitarlabClsObserver;
+      for (const entry of lcpObserver?.takeRecords() ?? []) {
+        window.__guitarlabWebVitals.lcpMs = entry.startTime;
+      }
+      for (const entry of clsObserver?.takeRecords() ?? []) {
+        if (!entry.hadRecentInput) window.__guitarlabWebVitals.cls += entry.value;
+      }
+      lcpObserver?.disconnect();
+      clsObserver?.disconnect();
+      return {
+        lcpMs: window.__guitarlabWebVitals.lcpMs,
+        cls: window.__guitarlabWebVitals.cls
+      };
+    });
 
     const timingEntries = await page.evaluate(() => {
       const readEntry = (entry) => ({
@@ -203,7 +250,8 @@ async function captureRoute(browser, path, profile) {
       profile: profile.name,
       viewport: { width: profile.width, height: profile.height },
       status: response.status(),
-      ...summary
+      ...summary,
+      webVitals: normalizeWebVitals(webVitals)
     };
   } finally {
     await context.close();

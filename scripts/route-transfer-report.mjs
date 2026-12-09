@@ -73,7 +73,9 @@ export function formatRouteTransferReport(report) {
       route.requestCount,
       route.encodedBodyBytes,
       route.transferBytes,
-      route.unmeasuredTransferCount
+      route.unmeasuredTransferCount,
+      route.webVitals?.lcpMs ?? 'n/a',
+      route.webVitals?.cls ?? 'n/a'
     ];
   });
 
@@ -86,14 +88,26 @@ export function formatRouteTransferReport(report) {
     '- Environment: local Wrangler Worker preview in CI',
     '- Cache policy: fresh browser context and disabled HTTP cache for each route',
     '',
-    '| Route | Profile | HTTP | Requests | Encoded body (B) | Transfer (B) | Unmeasured |',
-    '|---|---|---:|---:|---:|---:|---:|',
+    '| Route | Profile | HTTP | Requests | Encoded body (B) | Transfer (B) | Unmeasured | LCP (ms) | CLS |',
+    '|---|---|---:|---:|---:|---:|---:|---:|---:|',
     ...rows.map((row) => `|${row.join('|')}|`),
     '',
-    'Transfer bytes use the same-origin Resource Timing transferSize value, which includes response headers. Encoded body bytes use encodedBodySize; decoded bytes are retained in the JSON report.',
+    'Transfer bytes use the same-origin Resource Timing transferSize value, which includes response headers. Encoded body bytes use encodedBodySize; decoded bytes are retained in the JSON report. LCP and CLS are captured with buffered PerformanceObservers during this initial-load lab run; unavailable browser metrics are reported as n/a.',
     '',
-    'This is a repeatable CI lab measurement against the local Worker preview. It is not a production-edge transfer measurement, a physical-device result, a field Core Web Vitals report, or a bundle budget. Browser cache and service-worker reuse are disabled; only requests from the initial page load are measured.'
+    'This is a repeatable CI lab measurement against the local Worker preview. LCP/CLS are lab diagnostics, not field Core Web Vitals. INP is not measured because this run does not exercise representative user interactions. This is not a production-edge transfer measurement, a physical-device result or a bundle budget. Browser cache and service-worker reuse are disabled; only requests from the initial page load are measured.'
   ];
 
   return lines.join('\n');
+}
+
+
+export function normalizeWebVitals(metrics = {}) {
+  const lcpMs = Number.isFinite(metrics.lcpMs) && metrics.lcpMs >= 0
+    ? roundMilliseconds(metrics.lcpMs)
+    : null;
+  const cls = Number.isFinite(metrics.cls) && metrics.cls >= 0
+    ? Math.round(metrics.cls * 1000) / 1000
+    : null;
+
+  return { lcpMs, cls };
 }
