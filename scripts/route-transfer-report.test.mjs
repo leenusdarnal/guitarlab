@@ -142,7 +142,7 @@ test('formats the measurement environment and its limitations', () => {
   assert.match(markdown, /local Wrangler Worker preview/);
   assert.match(markdown, /Transfer bytes use the same-origin Resource Timing/);
   assert.match(markdown, /not a production-edge transfer measurement/);
-  assert.match(markdown, /INP is not measured/);
+  assert.match(markdown, /Synthetic INP lab candidates are captured separately/);
   assert.match(markdown, /\|\/learn\|mobile\|200\|12\|3000\|3200\|0\|/);
 });
 
