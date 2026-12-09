@@ -71,7 +71,8 @@ The following reports preserve dated findings, methods, implementation decisions
 - [Skill assessment profile evidence audit](SKILL_ASSESSMENT_PROFILE_EVIDENCE_AUDIT.md) — structural coverage and focused construct-fit review questions for all 35 draft profiles; no profile is approved.
 
 - [Year 3 mapping evidence triage](YEAR_3_MAPPING_EVIDENCE_TRIAGE.md) — three evidence-based mapping concerns for instructor / curriculum-owner disposition; no source mappings changed.
-- [Year 4 skill-gap decision register](YEAR_4_SKILL_GAP_DECISION_REGISTER.md) — compares five proposed advanced outcomes with the 35-ID catalogue; no new IDs or learner-facing Year 4 content approved.\n- [Year 4 graduate outcome and evidence review](YEAR_4_GRADUATE_OUTCOME_EVIDENCE_REVIEW.md) — translates seven proposed outcomes into observable evidence proposals and owner decisions; all remain pending.
+- [Year 4 skill-gap decision register](YEAR_4_SKILL_GAP_DECISION_REGISTER.md) — compares five proposed advanced outcomes with the 35-ID catalogue; no new IDs or learner-facing Year 4 content approved.
+- [Year 4 graduate outcome and evidence review](YEAR_4_GRADUATE_OUTCOME_EVIDENCE_REVIEW.md) — translates seven proposed outcomes into observable evidence proposals and owner decisions; all remain pending.
 
 ## Rules for future updates
 
