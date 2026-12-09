@@ -239,6 +239,12 @@ try {
       `.lesson-content[data-presentation="${presentation.value}"]`
     );
     await lessonContent.waitFor();
+    // The presentation attribute can become observable as the profile is hydrated
+    // just before Svelte finishes reconciling the keyed section snippet list.
+    // Wait for the final authored section before reading the DOM snapshot.
+    await lessonContent.locator('.content-section').nth(10).waitFor({
+      state: 'attached'
+    });
     const orderedSections = await lessonContent
       .locator('.content-section')
       .evaluateAll((sections) =>
