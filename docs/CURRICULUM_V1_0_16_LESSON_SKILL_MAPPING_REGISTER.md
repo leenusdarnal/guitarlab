@@ -2,7 +2,7 @@
 
 **Source release:** `curriculum-v1.0.16`  
 **Parent release:** `curriculum-v1.0.15`  
-**Source commit:** `2170dd4ff53bf5ba33b82c83bf37b05f138f7182`  
+**Source commit:** `734617013fb72e609ff18481488e8a7f16e50798`  
 **Generated:** 2026-12-09  
 **Scope:** 152 lessons, 35 skill identifiers, 393 lesson-to-skill associations. Year 2 contains 52 week-specific authored lessons; existing skill associations are preserved and remain pending evidence-based human review.
 
@@ -831,7 +831,7 @@ For each association, reviewers should record one of: **Keep**, **Remove**, **Cl
 ### Year 2 Week 42 — Bossa nova foundation
 
 - **Lesson:** `y2-w42-lesson`
-- **Evidence cues:** **Focus:** Play a repeating bass/chord pattern · **Objective:** Play a two-bar bossa nova bass-and-chord pattern over Am–Dm, keeping bass pulse steady and chord attacks quiet. · **Key idea:** A basic bossa texture separates low bass notes from short chord responses. The bass provides a stable pulse; chord attacks are lighter and placed deliberately. Count the two-bar pattern before adding speed or syncopation. · **Worked example:** Two-bar harmonic loop: Am for bar 1, Dm for bar 2; bass roots A then D. · **Checkpoint:** Keep bass pulse stable and chord attacks quiet
+- **Evidence cues:** **Focus:** Play a repeating bass/chord pattern · **Objective:** Play a two-bar bossa nova bass-and-chord pattern over Am–Dm, keeping bass pulse steady and chord attacks quiet. · **Key idea:** This original two-bar bossa-inspired cell separates bass and chord roles in 4/4. Bar 1: bass A on beat 1, light Am chord on 2&, bass E on 3, light Am chord on 4&. Bar 2: bass D on beat 1, light Dm chord on 2&, bass A on 3, light Dm chord on 4&. Keep the bass pulse even and chord attacks quiet; the written cell is an exercise pattern, not the only bossa pattern. · **Worked example:** Bar 1 Am: bass A on 1, quiet Am chord on 2&, bass E on 3, quiet Am chord on 4&. Bar 2 Dm: bass D on 1, quiet Dm chord on 2&, bass A on 3, quiet Dm chord on 4&. · **Checkpoint:** Keep bass pulse stable and chord attacks quiet
 - **Associations:**
   - `rhythm.pulse` — Steady pulse — **Pending evidence review**. Reviewer evidence / disposition: not yet recorded.
   - `rhythm.subdivision` — Rhythmic subdivision — **Pending evidence review**. Reviewer evidence / disposition: not yet recorded.
@@ -840,7 +840,7 @@ For each association, reviewers should record one of: **Keep**, **Remove**, **Cl
 ### Year 2 Week 43 — Jazz melody phrasing
 
 - **Lesson:** `y2-w43-lesson`
-- **Evidence cues:** **Focus:** Play melody, comp and short solo over a form · **Objective:** Perform an eight-bar jazz melody, comp the harmony and add a short improvised response while leaving space and targeting chord tones. · **Key idea:** A melody, comp and solo have different roles. The melody states the theme, comp supports the harmony, and the solo develops a small idea. Chord tones at changes create clarity; rests make the phrasing conversational. · **Worked example:** Eight-bar form: melody for bars 1–4, sparse comp for bars 5–6, short chord-tone response for bars 7–8. · **Checkpoint:** Leave space and use chord tones at changes
+- **Evidence cues:** **Focus:** Play melody, comp and short solo over a form · **Objective:** Perform an eight-bar jazz melody, comp the harmony and add a short improvised response while leaving space and targeting chord tones. · **Key idea:** Use a clear eight-bar ii–V–I setting in C: Dm7 for bars 1–2, G7 for bars 3–4, and Cmaj7 for bars 5–8. The melody states a short theme, comping uses sparse chord attacks, and the solo response develops a motif while targeting chord tones at each harmonic change. · **Worked example:** Eight-bar form: Dm7 | Dm7 | G7 | G7 | Cmaj7 | Cmaj7 | Cmaj7 | Cmaj7. Guide-tone targets: F/C, B/F, E/B. · **Checkpoint:** Leave space and use chord tones at changes
 - **Associations:**
   - `arrangement.song-form` — Song form and arrangement — **Pending evidence review**. Reviewer evidence / disposition: not yet recorded.
   - `lead.phrasing` — Melodic phrasing — **Pending evidence review**. Reviewer evidence / disposition: not yet recorded.
@@ -848,7 +848,7 @@ For each association, reviewers should record one of: **Keep**, **Remove**, **Cl
 ### Year 2 Week 44 — Jazz blues
 
 - **Lesson:** `y2-w44-lesson`
-- **Evidence cues:** **Focus:** Combine 12-bar form and seventh chords · **Objective:** Play an F jazz blues with clear 12-bar form, seventh-chord changes and lead phrases that reflect the harmony. · **Key idea:** Jazz blues expands the basic blues with additional dominant seventh chords and often a turnaround. The form must be counted accurately; lead phrases should acknowledge the chord changes rather than using one scale indiscriminately. · **Worked example:** Write the exact F jazz-blues chord chart used for the exercise before playing; do not infer unspecified substitutions. · **Checkpoint:** Keep chord changes clear through a jazz blues
+- **Evidence cues:** **Focus:** Combine 12-bar form and seventh chords · **Objective:** Play an F jazz blues with clear 12-bar form, seventh-chord changes and lead phrases that reflect the harmony. · **Key idea:** Use this explicit 12-bar F jazz-blues chart: F7 | Bb7 | F7 | Cm7 F7 | Bb7 | Bdim7 | F7 D7 | Gm7 C7 | Am7 | D7 | Gm7 | C7. Bars with two chords split the bar into two beats per chord. First play roots or guide tones and count all 12 bars; then add sparse seventh-chord comping and a short lead phrase that responds to the changes. · **Worked example:** F jazz blues: F7 | Bb7 | F7 | Cm7 F7 | Bb7 | Bdim7 | F7 D7 | Gm7 C7 | Am7 | D7 | Gm7 | C7. In bars with two chords, change at beat 3; all other bars hold one chord for four beats. · **Checkpoint:** Keep chord changes clear through a jazz blues
 - **Associations:**
   - `lead.pentatonic` — Pentatonic scale patterns — **Pending evidence review**. Reviewer evidence / disposition: not yet recorded.
   - `lead.phrasing` — Melodic phrasing — **Pending evidence review**. Reviewer evidence / disposition: not yet recorded.
