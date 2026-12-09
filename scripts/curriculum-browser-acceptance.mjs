@@ -235,32 +235,28 @@ try {
     await page.goto(origin + '/learn/y1-w01-lesson', {
       waitUntil: 'domcontentloaded'
     });
-    const lessonContent = page.locator(
-      `.lesson-content[data-presentation="${presentation.value}"]`
-    );
+    const lessonContent = page.locator('.lesson-content');
+    // The SSR response intentionally starts with the balanced fallback. Wait
+    // for the client-side IndexedDB profile read to finish before asserting the
+    // selected format; otherwise a failed hydration looks like a generic
+    // 30-second selector timeout.
     await lessonContent.waitFor();
-    // Profile hydration updates the presentation and keyed snippets in separate
-    // Svelte flushes. Wait for the complete section set on the current article,
-    // then take one synchronous DOM snapshot so a replaced article cannot yield
-    // an empty evaluateAll result between two locator operations.
-    const orderedSections = await page
-      .waitForFunction(
-        (value) => {
-          const article = document.querySelector(
-            `.lesson-content[data-presentation="${value}"]`
-          );
-          const sections = article?.querySelectorAll('.content-section');
-          if (!sections || sections.length !== 11) return false;
-          // Return the snapshot from the same browser task that observes the
-          // complete article; a second locator query can race a Svelte update.
-          return Array.from(sections, (section) => ({
-            id: section.id,
-            visible: section.getClientRects().length > 0
-          }));
-        },
-        presentation.value
-      )
-      .then((handle) => handle.jsonValue());
+    await page
+      .locator('.lesson-content[data-presentation-ready="true"]')
+      .waitFor();
+    const initialState = await lessonContent.evaluate((article) => ({
+      presentation: article.getAttribute('data-presentation'),
+      sections: Array.from(article.querySelectorAll('.content-section'), (section) => ({
+        id: section.id,
+        visible: section.getClientRects().length > 0
+      }))
+    }));
+    assert.equal(
+      initialState.presentation,
+      presentation.value,
+      `${presentation.label} should hydrate from the saved learner profile`
+    );
+    const orderedSections = initialState.sections;
     assert.equal(
       orderedSections.length,
       11,
@@ -279,50 +275,25 @@ try {
       `Checking lesson presentation reload persistence: ${presentation.value}`
     );
     await page.reload({ waitUntil: 'domcontentloaded' });
-    let reloadedSections;
-    try {
-      await lessonContent.waitFor();
-      reloadedSections = await page
-        .waitForFunction(
-          (value) => {
-            const article = document.querySelector(
-              `.lesson-content[data-presentation="${value}"]`
-            );
-            const sections = article?.querySelectorAll('.content-section');
-            if (!sections || sections.length !== 11) return false;
-            return Array.from(sections, (section) => section.id);
-          },
-          presentation.value
-        )
-        .then((handle) => handle.jsonValue());
-    } catch (error) {
-      const reloadState = await page.evaluate((expectedPresentation) => {
-        const articles = Array.from(
-          document.querySelectorAll('.lesson-content')
-        );
-        return {
-          expectedPresentation,
-          readyState: document.readyState,
-          pathname: window.location.pathname,
-          articles: articles.map((article) => {
-            const sections = Array.from(
-              article.querySelectorAll('.content-section')
-            );
-            return {
-              presentation: article.getAttribute('data-presentation'),
-              sectionCount: sections.length,
-              sectionIds: sections.map((section) => section.id)
-            };
-          })
-        };
-      }, presentation.value);
-      throw new Error(
-        `Lesson presentation reload failed for ${presentation.value}. ` +
-          `Observed DOM: ${JSON.stringify(reloadState)}. ` +
-          `Original wait failure: ${error instanceof Error ? error.message : String(error)}`,
-        { cause: error }
-      );
-    }
+    // Wait for profile hydration, not for the expected value selector. If
+    // IndexedDB returns a fallback or invalid preference, report that actual
+    // state immediately instead of masking it as a long selector timeout.
+    await page
+      .locator('.lesson-content[data-presentation-ready="true"]')
+      .waitFor();
+    const reloadedState = await lessonContent.evaluate((article) => ({
+      presentation: article.getAttribute('data-presentation'),
+      sectionIds: Array.from(
+        article.querySelectorAll('.content-section'),
+        (section) => section.id
+      )
+    }));
+    assert.equal(
+      reloadedState.presentation,
+      presentation.value,
+      `Reload should restore ${presentation.value}; observed ${reloadedState.presentation}`
+    );
+    const reloadedSections = reloadedState.sectionIds;
     assert.equal(reloadedSections.length, 11);
     assert.equal(
       reloadedSections[0],
