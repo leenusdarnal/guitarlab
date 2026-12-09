@@ -1,10 +1,10 @@
 # GuitarLab Curriculum Audit & Remediation Tracker
 
-**Status:** In progress — curriculum-v1.0.10 is the active merged release; remaining P0/P1/P2 audit work stays open  
+**Status:** In progress — curriculum-v1.0.11 is the active merged release; remaining P0/P1/P2 audit work stays open  
 **Audit date:** 2026-12-09  
 **Baseline branch:** `main`  
 **Audit baseline commit:** `89df652c85c43fecbb8e12ab6a98ed0f9d825957`  
-**Active curriculum release:** `curriculum-v1.0.10`  
+**Active curriculum release:** `curriculum-v1.0.11`  
 **Scope:** 152 authored lessons across Year 1, Year 2 and four optional Year 3 specialisations
 
 > Working source of truth for closing the curriculum audit. Check tasks only when the change is merged and its acceptance evidence is recorded. A structurally valid lesson is not automatically a pedagogically complete lesson.
@@ -15,14 +15,14 @@
 
 ## 1. Current executive status
 
-**Overall assessment:** The curriculum architecture, authored content breadth and stable data model are established, but detailed lesson authoring, mapping decisions, progression review and human musical review remain incomplete. The figures below describe the active merged release `curriculum-v1.0.10` only.
+**Overall assessment:** The curriculum architecture, authored content breadth and stable data model are established, but detailed lesson authoring, mapping decisions, progression review and human musical review remain incomplete. The figures below describe the active merged release `curriculum-v1.0.11` only.
 
 | Measure | Current release |
 |---|---:|
 | Authored lessons | 152 (52 Year 1, 52 Year 2, 48 Year 3+) |
 | Authored exercises | 608 |
-| Task-specific lesson authoring | 66 / 152 (43.4%); 86 remain generic |
-| Year 1 task-specific lessons | 12 / 52; 40 remain |
+| Task-specific lesson authoring | 67 / 152 (44.1%); 85 remain generic |
+| Year 1 task-specific lessons | 13 / 52; 39 remain |
 | Year 2 task-specific lessons | 6 / 52; 46 remain |
 | Year 3+ task-specific lessons | 48 / 48; 0 remain |
 | Skill catalogue | 35 stable identifiers |
@@ -215,7 +215,7 @@ All Year 3 lessons must meet the same instructional contract. Keep the four rout
 
 ## 5. P1 — Complete Year 1 and Year 2 lesson authoring
 
-### CURR-P1-04 — Year 1 task-specific authoring (40 remaining)
+### CURR-P1-04 — Year 1 task-specific authoring (39 remaining)
 
 - [ ] Process lessons in stable week order, in small reviewable batches.
 - [ ] Replace generic objective 2 and objective 3 with distinct, observable tasks and transfer outcomes.
@@ -228,11 +228,11 @@ All Year 3 lessons must meet the same instructional contract. Keep the four rout
 - [ ] Keep optional staff notation genuinely optional where the route says it is optional.
 - [ ] Complete a musical accuracy review of chord names, fingerings, TAB, rhythms and scale examples.
 
-**Current candidate:** 12 of 52 are task-specific; 40 remain. Week 45 was corrected in PR #289 (merged).
+**Current candidate:** 13 of 52 are task-specific; 39 remain. Week 3 was corrected in PR #291 (merged into `main`, release v1.0.11); Week 45 was corrected in PR #289 (merged, release v1.0.10).
 
 **Acceptance evidence:** Every remaining lesson meets the authoring standard in Section 9 and is checked against its weekly outline.
 
-**Status:** Not started
+**Status:** In progress — Week 3 merged in PR #291; 39 lessons remain.
 
 ### CURR-P1-05 — Year 2 task-specific authoring (46 remaining)
 
@@ -256,9 +256,9 @@ All Year 3 lessons must meet the same instructional contract. Keep the four rout
 
 ### Lesson-level checkbox appendix
 
-Use these stable IDs to track the 92 in-scope Year 1 / Year 2 lessons individually. Six are already task-specific (three Year 1 and three Year 2); 86 remain in the generic-authoring pool. These records are included in the route-level totals above, not additional work. Check a row only after the lesson meets the authoring standard and its review evidence is recorded.
+Use these stable IDs to track the 92 in-scope Year 1 / Year 2 lessons individually. Seven are already task-specific (four Year 1 and three Year 2); 85 remain in the generic-authoring pool. These records are included in the route-level totals above, not additional work. Check a row only after the lesson meets the authoring standard and its review evidence is recorded.
 
-#### Year 1 — 43 in-scope lessons (3 task-specific; 40 remain)
+#### Year 1 — 43 in-scope lessons (4 task-specific; 39 remain)
 
 Complete all remaining records below. CURR-001 and CURR-002 are priority corrections within this list.
 
@@ -266,7 +266,7 @@ Complete all remaining records below. CURR-001 and CURR-002 are priority correct
 |---|---:|---|---|
 | [ ] | 1 | `y1-w01-lesson` | Meet your guitar |
 | [x] | 2 | `y1-w02-lesson` | Clear single notes |
-| [ ] | 3 | `y1-w03-lesson` | Read guitar maps |
+| [x] | 3 | `y1-w03-lesson` | Read guitar maps |
 | [ ] | 5 | `y1-w05-lesson` | Open chords A, D and E |
 | [ ] | 6 | `y1-w06-lesson` | First complete chord loop |
 | [ ] | 8 | `y1-w08-lesson` | Optional notation: strings 1 and 2 |
@@ -366,11 +366,11 @@ CURR-003 and CURR-004 are priority corrections within this list.
 
 ## 6. P1 — Complete the lesson-to-skill mapping audit
 
-### CURR-P1-06 — Rebaseline the mapping register to v1.0.10
+### CURR-P1-06 — Rebaseline the mapping register to v1.0.11
 
 **Original finding (resolved in v1.0.7):** `docs/M7_2_LESSON_SKILL_MAPPING_REGISTER.md` still identifies v1.0.2 as its source baseline, while the active curriculum release is v1.0.7. Its stated disposition summary does not amount to a complete review of all current lesson mappings.
 
-- [ ] Regenerate the 152-row register from the current v1.0.10 lesson sources.
+- [ ] Regenerate the 152-row register from the current v1.0.11 lesson sources.
 - [ ] Include every current skill association, with one review decision per association.
 - [ ] Capture the evidence source: objective, teaching passage, exercise, worked example or checkpoint.
 - [ ] Use explicit dispositions: keep, remove, clarify, or owner decision.
@@ -592,6 +592,7 @@ Append one entry for every implementation batch. Keep entries chronological; do 
 | 2026-12-03 | PR #244 / draft, superseded | Jazz & Harmony W9–12; All-Round Musician W1–12 | Draft PR; its own description records curriculum validation pending final CI rerun and migration-fingerprint validation | Qualified guitar-instructor review remains outstanding | Historical candidate for the same 16 lessons later completed and merged through PR #288 / release v1.0.9. PR #244 remains open/draft and is not a separate completion or release; do not count its lessons twice |
 | 2026-12-09 | PR #288 / merged release v1.0.9 | Jazz & Harmony W9–12; All-Round Musician W1–12 | Curriculum validation and required GuitarLab CI passed | Qualified guitar-instructor review pending | Completed task-specific specialist-route authoring; preserved stable IDs and learner history |
 | 2026-12-09 | PR #289 / merged release v1.0.10 | Year 1 W45 TAB sight-reading | Curriculum validation and required GuitarLab CI passed | Qualified guitar-instructor review pending | Clarified TAB sight-reading with an original two-bar phrase, repeated note and full-beat rest; taxonomy evidence aligned; stable IDs preserved |
+| 2026-12-09 | PR #291 / merged release v1.0.11 | Year 1 W03 TAB and chord-box map reading | Full GuitarLab CI run #2354 passed, including curriculum validation, migration checks, unit tests, production build and browser acceptance | Qualified guitar-instructor review pending | Replaced generic objectives and criteria with explicit six-line standard-tuning TAB and open-position Em chord-box reading; stable IDs and learner history preserved |
 | 2026-11-18 | PR #180 / merged release v1.0.7 | P0: y1-w02, y1-w20, y2-w01, y2-w02; add `instrument.fretting`; octave mapping correction | Curriculum validation [#44287911106](https://github.com/leenusdarnal/guitarlab/actions/runs/44287911106) and required PR CI [#44287911608](https://github.com/leenusdarnal/guitarlab/actions/runs/44287911608) passed | Curriculum-owner / guitar-instructor review pending | Four P0 corrections merged in v1.0.7; stable lesson/week IDs preserved; manual content review remains open |
 
 ### Decision log
