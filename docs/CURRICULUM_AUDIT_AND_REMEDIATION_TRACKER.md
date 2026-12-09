@@ -1,23 +1,29 @@
 # GuitarLab Curriculum Audit & Remediation Tracker
 
-**Status:** In progress — curriculum-v1.0.13 is the latest merged release; curriculum-v1.0.14 is the proposed release on the current authoring branch; second-pass authoring, mapping, progression and instructor review remain open  
+**Status:** In progress — curriculum-v1.0.14 is the latest merged release; curriculum-v1.0.15 is a proposed corrective release on the current authoring branch; second-pass authoring, mapping, progression and instructor review remain open  
 **Audit date:** 2026-12-09  
 **Baseline branch:** `main`  
-**Audit baseline commit:** `3a7ef55e65fb39aba321507ead3a51b160b8ee53`  
-**Active merged curriculum release:** `curriculum-v1.0.13`  
-**Proposed release:** `curriculum-v1.0.14` on `curriculum/year2-weeks-3-6-actionable`  
-**Latest main baseline:** PR #300 merged at `3a7ef55e65fb39aba321507ead3a51b160b8ee53`; post-merge GuitarLab CI [run #48359191223](https://github.com/leenusdarnal/guitarlab/actions/runs/48359191223) passed on that exact SHA. The earlier PR #295 failure is historical and was addressed by the subsequent mainline fix.  
+**Audit baseline commit:** `4bddaa043fc37aac3e5533e227ee34dafbb57fe9`  
+**Active merged curriculum release:** `curriculum-v1.0.14`  
+**Proposed release:** `curriculum-v1.0.15` on `curriculum/v1-0-15-week3-demo-correction`  
+**Latest main baseline:** PR #301 merged at `4bddaa043fc37aac3e5533e227ee34dafbb57fe9`; PR-head GuitarLab CI [run #48363387238](https://github.com/leenusdarnal/guitarlab/actions/runs/48363387238) and curriculum validation [run #48363387677](https://github.com/leenusdarnal/guitarlab/actions/runs/48363387677) passed. Post-merge curriculum validation [run #48365299045](https://github.com/leenusdarnal/guitarlab/actions/runs/48365299045) passed; post-merge GuitarLab CI [run #48365298951](https://github.com/leenusdarnal/guitarlab/actions/runs/48365298951) is still running.  
 **Scope:** 152 authored lessons across Year 1, Year 2 and four optional Year 3 specialisations
+
+## Latest release work — 9 December 2026
+
+- PR [#301](https://github.com/leenusdarnal/guitarlab/pull/301) merged as `curriculum-v1.0.14`, authoring Year 2 Weeks 3, 5 and 6 while retaining Week 4 and stable identifiers. PR-head CI and curriculum validation passed.
+- Post-merge review found that Week 3's rendered guided-demonstration block had not been updated with the all-six-string natural-note map, despite the canonical demonstration steps and worked reference containing it. The v1.0.14 release is preserved unchanged; proposed v1.0.15 adds a corrective immutable release and additive seed migration.
+- Week 4 remains intentionally unchanged. Lesson-to-skill associations remain pending evidence review; no automatic mapping approval or learner-history migration is claimed.
 
 > Working source of truth for closing the curriculum audit. Check tasks only when the change is merged and its acceptance evidence is recorded. A structurally valid lesson is not automatically a pedagogically complete lesson.
 
-**Documentation navigation:** [Curriculum Documentation Index](CURRICULUM_DOCUMENTATION_INDEX.md) identifies authoritative current sources and historical reports. [Curriculum v1.0.14 proposed Lesson-to-Skill Mapping Register](CURRICULUM_V1_0_14_LESSON_SKILL_MAPPING_REGISTER.md) is the generated inventory for the active release; all associations remain pending evidence-based human review. [CURRICULUM_SUPPLEMENTARY_RESOURCE_REGISTER.md](CURRICULUM_SUPPLEMENTARY_RESOURCE_REGISTER.md) records external resources and optional alignment. None of these replaces this tracker or approves mappings.
+**Documentation navigation:** [Curriculum Documentation Index](CURRICULUM_DOCUMENTATION_INDEX.md) identifies authoritative current sources and historical reports. [Curriculum v1.0.15 proposed Lesson-to-Skill Mapping Register](CURRICULUM_V1_0_15_LESSON_SKILL_MAPPING_REGISTER.md) is the generated inventory for the active release; all associations remain pending evidence-based human review. [CURRICULUM_SUPPLEMENTARY_RESOURCE_REGISTER.md](CURRICULUM_SUPPLEMENTARY_RESOURCE_REGISTER.md) records external resources and optional alignment. None of these replaces this tracker or approves mappings.
 
 ---
 
 ## 1. Current executive status
 
-**Overall assessment:** The curriculum has 152 structurally complete lesson records, but content specificity, evidence-backed mapping decisions, progression review and qualified human musical review remain incomplete. The figures below describe the active merged release `curriculum-v1.0.13`. The strict authoring scan below checks repeated generic templates in objectives, explanation, criteria, exercises, retrieval and correction fields; it is not a substitute for a full pedagogical or musical review.
+**Overall assessment:** The curriculum has 152 structurally complete lesson records, but content specificity, evidence-backed mapping decisions, progression review and qualified human musical review remain incomplete. The figures below are the last strict-scan baseline from `curriculum-v1.0.13`; they have not yet been recomputed against the merged v1.0.14 content. Do not treat them as a current post-remediation count. The strict authoring scan below checks repeated generic templates in objectives, explanation, criteria, exercises, retrieval and correction fields; it is not a substitute for a full pedagogical or musical review.
 
 | Measure | Current release |
 |---|---:|

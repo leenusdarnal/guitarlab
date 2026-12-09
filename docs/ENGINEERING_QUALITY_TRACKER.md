@@ -2,7 +2,7 @@
 
 **Status:** Active — canonical engineering-quality tracker  
 **Last reconciled:** 9 December 2026  
-**Audit baseline:** `main` at `3a7ef55e65fb39aba321507ead3a51b160b8ee53` (PR #300 merged 9 December 2026; post-merge GuitarLab CI [run #48359191223](https://github.com/leenusdarnal/guitarlab/actions/runs/48359191223) passed on this exact SHA. This is the source baseline, not the deployed production SHA. Latest confirmed production deployment evidence remains separately recorded under QA-04.)  
+**Audit baseline:** `main` at `4bddaa043fc37aac3e5533e227ee34dafbb57fe9` (PR #301 merged 9 December 2026; PR-head GuitarLab CI [run #48363387238](https://github.com/leenusdarnal/guitarlab/actions/runs/48363387238) passed on the exact PR head; post-merge curriculum validation [run #48365299045](https://github.com/leenusdarnal/guitarlab/actions/runs/48365299045) passed; post-merge GuitarLab CI [run #48365298951](https://github.com/leenusdarnal/guitarlab/actions/runs/48365298951) was in progress at reconciliation. This is the source baseline, not the deployed production SHA. Latest confirmed production deployment evidence remains separately recorded under QA-04.)  
 **Scope:** Architecture, UX, accessibility, performance, offline/PWA, privacy, security, authentication and release acceptance.
 
 > **Single source of truth:** This document owns the live status, priority, evidence and next actions for the engineering-quality work listed below. Do not maintain parallel checklists for these same tasks in the legacy UX, optimization, implementation, execution-priority or real-device tracker files.
