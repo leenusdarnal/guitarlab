@@ -1,9 +1,9 @@
 # Curriculum documentation index and source-of-truth rules
 
 **Reconciled:** 2026-12-09  
-**Active merged curriculum release:** `curriculum-v1.0.15`  
-**Proposed release:** `curriculum-v1.0.16` on `curriculum/year-2-complete-52-week-authoring`  
-**Source baseline:** `main` commit `0657b1c803fb54a4394c79143a12f2c3bdbf74b2` (PR #302 merged 9 December 2026; post-merge GuitarLab CI [#48368214418](https://github.com/leenusdarnal/guitarlab/actions/runs/48368214418) and curriculum validation [#48368214610](https://github.com/leenusdarnal/guitarlab/actions/runs/48368214610) passed on the exact main SHA)
+**Active merged curriculum release:** `curriculum-v1.0.16`  
+**Proposed release:** `curriculum-v1.0.17` on `curriculum/year-3-route-readiness` (PR #304); Year 2 v1.0.16 is merged in PR #303  
+**Source baseline:** `main` commit `7c963dba968091b5c2ef9403ff43273d18ce06ba` (PR #303 merged 9 December 2026; exact-merge-SHA GuitarLab CI [#48373677122](https://github.com/leenusdarnal/guitarlab/actions/runs/48373677122) and browser acceptance [#48373677217](https://github.com/leenusdarnal/guitarlab/actions/runs/48373677217) passed)
 
 This index prevents dated audit reports and implementation notes from being mistaken for current status. It does not replace the curriculum JSON, immutable release manifest or review evidence.
 
@@ -83,6 +83,6 @@ The following reports preserve dated findings, methods, implementation decisions
 | Assessment profiles | 35, all draft |
 
 
-## Current Year 2 authoring release in review
+## Current Year 2 authoring release — merged
 
-The proposed `curriculum-v1.0.16` release covers all 52 Year 2 weeks in one PR. The generated [v1.0.16 Lesson-to-Skill Mapping Register](CURRICULUM_V1_0_16_LESSON_SKILL_MAPPING_REGISTER.md) preserves the 393 existing associations as pending human review. Weeks 1–6 retain their previously authored content; Weeks 7–52 have been rewritten with week-specific learning tasks and evidence. Do not treat the proposed release as active until its PR merges.
+The active `curriculum-v1.0.16` release merged in PR #303 and covers all 52 Year 2 weeks. Weeks 1–6 retain their previously authored content; Weeks 7–52 have week-specific learning tasks and evidence. The generated [v1.0.16 Lesson-to-Skill Mapping Register](CURRICULUM_V1_0_16_LESSON_SKILL_MAPPING_REGISTER.md) preserves the 393 existing associations as pending human review. PR #304 proposes `curriculum-v1.0.17` for Year 3 route-readiness metadata; it remains unmerged until exact-head CI and review pass.
