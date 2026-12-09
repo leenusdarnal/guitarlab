@@ -443,13 +443,13 @@ The following are candidates for review, not approved new identifiers:
 - [x] Retain the old mapping register as a dated historical snapshot and create a source-aligned v1.0.13 mapping inventory.
 - [x] Distinguish historical findings and release-specific counts from current source facts in the documentation index.
 - [x] Add an index that points to the canonical tracker, active release manifest, current lesson datasets, skill catalogue, assessment profiles and generated mapping inventory.
-- [x] Reconcile historical curriculum reports that could be mistaken for live status: the 20 M7.2 snapshot reports and the 3 December audit report carry explicit historical-snapshot banners; the retained M7.2 integrity-plan filename is an authority pointer to the live tracker.
-- [x] Link the index and tracker from the repository documentation README and the curriculum overview.
+- [ ] Reconcile historical curriculum reports that could be mistaken for live status: the 20 M7.2 snapshot reports and the 3 December audit report carry explicit historical-snapshot banners; the retained M7.2 integrity-plan filename is an authority pointer to the live tracker. Verified on this PR branch; check only after merge and CI.
+- [ ] Link the index and tracker from the repository documentation README and the curriculum overview. Implemented on this PR branch; check only after merge and CI.
 - [x] Update this tracker after merged batches with PR number, changed lesson IDs, validation result and reviewer evidence where available.
 
 **Acceptance evidence:** The active curriculum tracker and source index identify the current release and canonical sources; dated reports are explicitly historical; entry points direct maintainers to one live tracker. Future documentation changes must preserve these rules.
 
-**Status:** Done — PR #295 reconciled the current authority map, historical report classification and canonical entry-point links. This documentation task does not close any curriculum authoring, mapping, progression, assessment or instructor-review task.
+**Status:** In progress — PR #295 established the initial index and mapping inventory; follow-up PR #296 completes the historical-banner sweep, entry-point links and post-merge evidence reconciliation. Mark Done only after PR #296 merges and its required CI passes. This documentation task does not close any curriculum authoring, mapping, progression, assessment or instructor-review task.
 
 ---
 
@@ -808,4 +808,4 @@ The repository documentation inventory contains 84 Markdown documents under `doc
 - Do not deploy based solely on a green CI run. Production source SHA, smoke tests, database migration state and rollback rehearsal remain separate QA-04 evidence.
 - Preserve the distinction between automated validation, qualified musical review and owner decisions.
 
-**Status:** Tracker and navigation reconciliation merged in PR #295; post-merge main CI failed on the exact SHA; the browser-acceptance reload timeout remains open for root-cause resolution. Content remediation remains the next implementation work, beginning with CURR-P1-04.
+**Status:** PR #295's initial documentation reconciliation is merged; this follow-up reconciliation is proposed in PR #296 and is not complete until that PR merges with passing CI. The post-merge main CI for PR #295 failed on the exact SHA; the browser-acceptance reload timeout remains open for root-cause resolution. Content remediation remains the next curriculum implementation work, beginning with CURR-P1-04.
