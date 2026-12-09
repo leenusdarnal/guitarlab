@@ -1,8 +1,10 @@
+import releaseManifest from '../../../../content/curriculum/release.json';
+
 export const standardTuningAssessment = {
   definitionId: 'guitar.standard-tuning-open-pitches',
   definitionVersion: 1,
   scoringRuleVersion: 'exact-pitch-five-of-six-v1',
-  curriculumReleaseId: 'curriculum-v1.0.7',
+  curriculumReleaseId: releaseManifest.id,
   lessonId: 'y1-w01-lesson',
   skillId: 'instrument.tuning',
   passThreshold: 5,
