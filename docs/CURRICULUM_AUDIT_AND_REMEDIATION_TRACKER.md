@@ -3,10 +3,10 @@
 **Status:** In progress — active merged release `curriculum-v1.0.18` includes Year 3 route-readiness metadata and eight formative midpoint/capstone checkpoints. PR #305 merged the Year 3 skill-progression audit, prerequisite decision register and proposed Year 4 blueprint. Year 1 second-pass authoring, mapping dispositions, prerequisite decisions and qualified musical review remain open.  
 **Audit date:** 2026-12-10  
 **Baseline branch:** `main`  
-**Audit baseline commit:** `9ca3d622990a566f0c649566e46fe4f0ce5d80f4` (PR #307 merge)  
+**Audit baseline commit:** `6e478a222058548a175af3054c7cc8f9ba9f0dfd` (PR #308 documentation reconciliation merge)  
 **Active merged curriculum release:** `curriculum-v1.0.18`  
 **Latest completed release:** PR #307 merged as `curriculum-v1.0.18`; PR #305 merged documentation-only audit artifacts  
-**Latest main baseline:** PR #307 merged at `9ca3d622990a566f0c649566e46fe4f0ce5d80f4`. Exact PR-head GuitarLab CI [#48385133968](https://github.com/leenusdarnal/guitarlab/actions/runs/48385133968) and curriculum validation [#48385133922](https://github.com/leenusdarnal/guitarlab/actions/runs/48385133922) passed. Exact merge-SHA curriculum validation [#48386500304](https://github.com/leenusdarnal/guitarlab/actions/runs/48386500304) passed; merge-SHA GuitarLab CI [#48386500549](https://github.com/leenusdarnal/guitarlab/actions/runs/48386500549) is pending.  
+**Latest main baseline:** PR #308 merged at `6e478a222058548a175af3054c7cc8f9ba9f0dfd`. PR #307's exact merge-SHA curriculum validation [#48386500304](https://github.com/leenusdarnal/guitarlab/actions/runs/48386500304) and GuitarLab CI [#48386500549](https://github.com/leenusdarnal/guitarlab/actions/runs/48386500549) both passed. PR #308 exact-head GuitarLab CI [#48387156546](https://github.com/leenusdarnal/guitarlab/actions/runs/48387156546) passed.  
 **Scope:** 152 authored lessons across Year 1, Year 2 and four optional Year 3 specialisations
 
 ## Latest release work — 10 December 2026
@@ -176,7 +176,7 @@ All Year 3 lessons must meet the same instructional contract. Keep the four rout
 
 ### CURR-P1-01 — Jazz & Harmony Weeks 9–12
 
-**Current remaining lessons:** 0
+**Current remaining lessons:** 0 / 4. All four lesson records are authored in the active Year 3 specialist lesson source.
 
 - [x] Week 9 — Chord-tone soloing: specify the chord progression, target chord tones, timing at changes and a playable solo exercise.
 - [x] Week 10 — Tune learning workflow: teach a repeatable listening, form, bass, melody, harmony and recall process; include an original short tune example.
@@ -186,33 +186,33 @@ All Year 3 lessons must meet the same instructional contract. Keep the four rout
 - [ ] Review skill mappings against what the learner actually demonstrates. Do not retain `harmony.open-chords` merely as a generic harmony label.
 - [ ] Check chord spelling, voicing feasibility, harmonic function and voice-leading with a qualified reviewer.
 
-**Acceptance evidence:** Four distinct, self-contained lessons with playable original examples, task-specific criteria and defensible skill mappings.
+**Acceptance evidence:** 12 Jazz & Harmony lesson records exist across Weeks 1–12; all four Week 9–12 lessons satisfy the checked lesson-content structure. The 48-lesson Year 3 source scan and 172-association inventory are recorded in [Year 3 implementation completion report](YEAR_3_IMPLEMENTATION_COMPLETION_REPORT.md).
 
-**Status:** Done in PR #288 (merged); qualified guitar-instructor review remains open
+**Status:** Authoring done in merged PR #288; mapping disposition and qualified musical review remain open.
 
 ### CURR-P1-02 — All-Round Musician Weeks 1–12
 
-**Current remaining lessons:** 0
+**Current remaining lessons:** 0 / 12. All twelve lesson records are authored in the active Year 3 specialist lesson source.
 
-- [ ] Week 1 — Listening journal: give a structured listen / notice / describe / compare prompt.
-- [ ] Week 2 — Ear intervals: define the interval set, reference note, direction and instrument/voice response.
-- [ ] Week 3 — Sight-reading routine: distinguish staff notation from TAB and provide a readable original excerpt.
-- [ ] Week 4 — Harmony analysis: use an original progression with chord quality, function and evidence prompts.
-- [ ] Week 5 — Transposition: demonstrate a progression moved to a new key with verifiable note/chord changes.
-- [ ] Week 6 — Musicianship review: integrate listening, reading, harmony and performance with separate criteria.
-- [ ] Week 7 — Arranging texture: compare at least two contrasting textures using an original musical seed.
-- [ ] Week 8 — Recording feedback: provide an actionable review process that distinguishes audible evidence from subjective preference.
-- [ ] Week 9 — Songwriting form: teach motif, section contrast, repetition and an intentional ending.
-- [ ] Week 10 — Ensemble preparation: include count-ins, cues, listening, role awareness and recovery.
-- [ ] Week 11 — Teaching a skill: require a clear explanation, demonstration, learner check and correction sequence.
-- [ ] Week 12 — Path capstone: integrate route outcomes into an original, assessable musical presentation.
+- [x] Week 1 — Listening journal: give a structured listen / notice / describe / compare prompt.
+- [x] Week 2 — Ear intervals: define the interval set, reference note, direction and instrument/voice response.
+- [x] Week 3 — Sight-reading routine: distinguish staff notation from TAB and provide a readable original excerpt.
+- [x] Week 4 — Harmony analysis: use an original progression with chord quality, function and evidence prompts.
+- [x] Week 5 — Transposition: demonstrate a progression moved to a new key with verifiable note/chord changes.
+- [x] Week 6 — Musicianship review: integrate listening, reading, harmony and performance with separate criteria.
+- [x] Week 7 — Arranging texture: compare at least two contrasting textures using an original musical seed.
+- [x] Week 8 — Recording feedback: provide an actionable review process that distinguishes audible evidence from subjective preference.
+- [x] Week 9 — Songwriting form: teach motif, section contrast, repetition and an intentional ending.
+- [x] Week 10 — Ensemble preparation: include count-ins, cues, listening, role awareness and recovery.
+- [x] Week 11 — Teaching a skill: require a clear explanation, demonstration, learner check and correction sequence.
+- [x] Week 12 — Path capstone: integrate route outcomes into an original, assessable musical presentation.
 - [x] Replace generic objectives and generic checkpoints with task-specific material in every lesson.
 - [ ] Review the existing mappings, especially broad `harmony.open-chords` labels where no open-chord task is actually taught.
 - [ ] Review the whole route for appropriate sequencing and a coherent progression from listening to independent musicianship.
 
-**Acceptance evidence:** 12 complete lessons with distinct objectives, original examples, clear learner actions, specific evidence criteria and route-level capstone alignment.
+**Acceptance evidence:** All twelve lessons exist with three objectives, four exercises, five success criteria, correction guidance, retrieval, musical application, accessible alternative and checkpoint. The source scan is documented in [Year 3 implementation completion report](YEAR_3_IMPLEMENTATION_COMPLETION_REPORT.md).
 
-**Status:** Done in PR #288 (merged); qualified guitar-instructor review remains open
+**Status:** Authoring done in merged PR #288; mapping disposition, sequence review and qualified musical review remain open.
 
 ### CURR-P1-03 — Year 3 route entry requirements
 
@@ -221,13 +221,29 @@ All Year 3 lessons must meet the same instructional contract. Keep the four rout
 - [x] Add route readiness guidance to the Year 3 specialisation outline and public route directory.
 - [x] Provide route-specific formative diagnostic tasks without importing prior learner history.
 - [x] Preserve route access: readiness guidance is not a pass/fail test, calendar lock or mastery gate.
-- [x] Publish the route metadata as a new immutable curriculum release, `curriculum-v1.0.17`, parented to v1.0.16.
-- [ ] Complete exact-head CI, generated migration verification and rendered browser / accessibility acceptance.
+- [x] Publish the route metadata as immutable release `curriculum-v1.0.17`, parented to v1.0.16.
+- [x] Complete implementation CI, generated migration verification and rendered browser acceptance in the merged release sequence.
 - [ ] Obtain qualified guitar-instructor / curriculum-owner review of each route's foundations, diagnostic and optional enrichment.
 
-**Implementation evidence:** PR #304 adds `entryReadiness` metadata for all four routes, exposes it through the curriculum catalogue and renders it in the public route directory. The release manifest is advanced to v1.0.17 because the content hash changed after v1.0.16. The migration finalizer remains authoritative for producing the additive seed migration. No stable route, week, lesson or skill IDs are changed.
+**Implementation evidence:** PR #304 introduced `entryReadiness` metadata for all four routes and rendered it in the public route directory. PR #307 then published v1.0.18 with eight formative checkpoints. Exact v1.0.18 merge-SHA curriculum validation [#48386500304](https://github.com/leenusdarnal/guitarlab/actions/runs/48386500304) and GuitarLab CI [#48386500549](https://github.com/leenusdarnal/guitarlab/actions/runs/48386500549) passed. Readiness remains advisory; no route gates or mastery decisions are introduced.
 
-**Status:** In progress — implementation and release-version correction prepared in PR #304; final CI and qualified review remain open.
+**Status:** Implementation and CI done; qualified instructor / curriculum-owner review remains open.
+
+### CURR-P1-10 — Year 3 formative checkpoints and source-contract reconciliation
+
+- [x] Add a formative Week 6 midpoint checkpoint for each of the four specialist routes.
+- [x] Add a formative Week 12 capstone checkpoint for each of the four specialist routes.
+- [x] Preserve stable route, week, lesson, exercise and skill IDs; do not add mastery gates or rewrite learner history.
+- [x] Verify all 48 Year 3 lesson IDs are unique and grouped as 12 lessons per route.
+- [x] Verify all 172 Year 3 skill associations resolve to the 35-ID catalogue.
+- [x] Verify all 48 lessons contain the checked objective, exercise, criteria, correction, retrieval, musical-application, accessibility and checkpoint fields.
+- [ ] Complete evidence-based disposition of all 172 Year 3 associations.
+- [ ] Complete all 48 lesson-level prerequisite / optional refresher / no-dependency decisions.
+- [ ] Complete qualified musical, ergonomic, accessibility and route-readiness review.
+
+**Acceptance evidence:** Source inventory and limitations are recorded in [Year 3 implementation completion report](YEAR_3_IMPLEMENTATION_COMPLETION_REPORT.md). The source scan is structural, not proof of musical correctness or learner mastery.
+
+**Status:** Engineering/source-contract checks done; human evidence and instructor gates remain open.
 
 ---
 
@@ -1707,3 +1723,13 @@ The repository documentation inventory contains 84 Markdown documents under `doc
 - The deterministic release migration, matching snapshot and journal entry are committed as `0018_curriculum_release_1_0_18`. The existing v1.0.17 migration and learner evidence remain unchanged.
 - Existing route, week, lesson, exercise and skill IDs and lesson-to-skill mappings are preserved. No prerequisites, mastery decisions or route gates are introduced.
 - **Acceptance pending:** exact-head curriculum validation, full GuitarLab CI, migration finalizer no-diff check, inventory/stable-ID parity and post-merge exact-SHA CI. Qualified guitar-instructor review remains separate.
+
+
+## Year 3 mapping triage and Year 4 skill-gap decisions — 10 December 2026
+
+- Added `docs/YEAR_3_MAPPING_EVIDENCE_TRIAGE.md` with three focused review candidates: All-Round Musician Week 1 listening journal → `arrangement.song-form`; Fingerstyle & Acoustic Week 10 open-D pedal → `ear.intervals`; and Fingerstyle & Acoustic Week 12 capstone → `harmony.open-chords`.
+- These are evidence questions, not automatic mapping removals. No lesson, mapping, stable ID, assessment profile, prerequisite, migration or learner record changed. Qualified instructor / curriculum-owner dispositions remain pending.
+- Added `docs/YEAR_4_SKILL_GAP_DECISION_REGISTER.md` comparing the proposed Year 4 outcomes with all 35 stable catalogue definitions. It identifies partial coverage for harmonic improvisation, composition / motif development and guitar orchestration, and material gaps in production workflow and ensemble communication / live-set planning.
+- Candidate Year 4 concepts are not approved IDs. No catalogue, assessment, lesson, route or migration changes were made. The 52-week Year 4 blueprint remains proposal-only pending outcome and taxonomy approval.
+- PR #308 documentation reconciliation is merged at `6e478a222058548a175af3054c7cc8f9ba9f0dfd`; its exact PR-head GuitarLab CI run [#48387156546](https://github.com/leenusdarnal/guitarlab/actions/runs/48387156546) passed. The preceding Year 3 v1.0.18 merge-SHA GuitarLab CI [#48386500549](https://github.com/leenusdarnal/guitarlab/actions/runs/48386500549) and curriculum validation [#48386500304](https://github.com/leenusdarnal/guitarlab/actions/runs/48386500304) both passed.
+- This documentation batch is advisory and does not close the full 393-association mapping review or author / publish Year 4.

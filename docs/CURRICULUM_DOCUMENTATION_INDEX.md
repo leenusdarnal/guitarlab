@@ -61,7 +61,13 @@ The following reports preserve dated findings, methods, implementation decisions
 
 - [Year 3 specialist skill progression audit](YEAR_3_SKILL_PROGRESSION_AUDIT.md) — full 35-skill / 393-association inventory, with explicit limits on what mapping counts prove.
 - [Year 3 prerequisite decision register](YEAR_3_PREREQUISITE_DECISION_REGISTER.md) — all 48 specialist lessons and non-approved candidate refresher references; no new gates.
+- [Year 3 implementation completion report](YEAR_3_IMPLEMENTATION_COMPLETION_REPORT.md) — 48-lesson / 172-association structural inventory, completed implementation and remaining human review gates.
 - [Year 4 Advanced Guitarist blueprint](YEAR_4_ADVANCED_CURRICULUM_BLUEPRINT.md) — proposed 52-week, six-phase advanced curriculum; not yet an active learner route.
+
+### Current focused review registers
+
+- [Year 3 mapping evidence triage](YEAR_3_MAPPING_EVIDENCE_TRIAGE.md) — three evidence-based mapping concerns for instructor / curriculum-owner disposition; no source mappings changed.
+- [Year 4 skill-gap decision register](YEAR_4_SKILL_GAP_DECISION_REGISTER.md) — compares five proposed advanced outcomes with the 35-ID catalogue; no new IDs or learner-facing Year 4 content approved.
 
 ## Rules for future updates
 
@@ -91,7 +97,7 @@ The following reports preserve dated findings, methods, implementation decisions
 
 ## Current Year 3 checkpoint release — merged
 
-The active `curriculum-v1.0.18` release merged in PR #307 and adds eight formative midpoint/capstone checkpoints across the four optional Year 3 routes. PR #305 merged the Year 3 skill-progression audit, prerequisite decision register and proposed Year 4 blueprint. PR #307 exact-head curriculum validation and GuitarLab CI passed; exact merge-SHA curriculum validation passed and merge-SHA GuitarLab CI is pending.
+The active `curriculum-v1.0.18` release merged in PR #307 and adds eight formative midpoint/capstone checkpoints across the four optional Year 3 routes. PR #305 merged the Year 3 skill-progression audit, prerequisite decision register and proposed Year 4 blueprint. PR #307 exact-head curriculum validation and GuitarLab CI passed; both exact merge-SHA curriculum validation and GuitarLab CI passed. PR #308 then reconciled this documentation on main at `6e478a222058548a175af3054c7cc8f9ba9f0dfd`; its exact-head GuitarLab CI passed.
 
 
 ## Year 3 progression and Year 4 planning artifacts
