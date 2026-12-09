@@ -1,9 +1,9 @@
 # Curriculum documentation index and source-of-truth rules
 
-**Reconciled:** 2026-12-09  
-**Active merged curriculum release:** `curriculum-v1.0.16`  
-**Proposed release:** `curriculum-v1.0.17` on `curriculum/year-3-route-readiness` (PR #304); Year 2 v1.0.16 is merged in PR #303  
-**Source baseline:** `main` commit `7c963dba968091b5c2ef9403ff43273d18ce06ba` (PR #303 merged 9 December 2026; exact-merge-SHA GuitarLab CI [#48373677122](https://github.com/leenusdarnal/guitarlab/actions/runs/48373677122) and browser acceptance [#48373677217](https://github.com/leenusdarnal/guitarlab/actions/runs/48373677217) passed)
+**Reconciled:** 2026-12-10  
+**Active merged curriculum release:** `curriculum-v1.0.17`  
+**Latest release:** PR #304 merged `curriculum-v1.0.17` (Year 3 route readiness); Year 2 v1.0.16 remains its parent release  
+**Source baseline:** `main` commit `0321e747bc22167e6afd7024eb0cff6eb7de3f59` (PR #304 merged 10 December 2026; exact-merge-SHA curriculum validation [#48379772973](https://github.com/leenusdarnal/guitarlab/actions/runs/48379772973) passed)
 
 This index prevents dated audit reports and implementation notes from being mistaken for current status. It does not replace the curriculum JSON, immutable release manifest or review evidence.
 
@@ -56,6 +56,12 @@ The following reports preserve dated findings, methods, implementation decisions
 | [Year 3 Jazz & Harmony batch 2](M7_2_Y3_JAZZ_HARMONY_AUTHORING_BATCH_2.md) | Historical route authoring record |
 | [Year 3 Rock & Blues pilot](M7_2_Y3_ROCK_BLUES_AUTHORING_PILOT.md) | Historical route authoring record |
 | [Year 3 Rock & Blues full route](M7_2_Y3_ROCK_BLUES_FULL_ROUTE_AUTHORING.md) | Historical route authoring record |
+
+## Year 3 and Year 4 progression work
+
+- [Year 3 specialist skill progression audit](YEAR_3_SKILL_PROGRESSION_AUDIT.md) — full 35-skill / 393-association inventory, with explicit limits on what mapping counts prove.
+- [Year 3 prerequisite decision register](YEAR_3_PREREQUISITE_DECISION_REGISTER.md) — all 48 specialist lessons and non-approved candidate refresher references; no new gates.
+- [Year 4 Advanced Guitarist blueprint](YEAR_4_ADVANCED_CURRICULUM_BLUEPRINT.md) — proposed 52-week, six-phase advanced curriculum; not yet an active learner route.
 
 ## Rules for future updates
 
