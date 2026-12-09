@@ -74,6 +74,77 @@ Every row is intentionally **Pending**. A reviewer must record a disposition, ra
 | G6 — Integration and release | Schema, validator, route, UI, tests, migration, inventory and immutable release pass together. | Not started |
 | G7 — Qualified review | Musical, ergonomic, notation, recording, accessibility and copyright review is documented. | Required before activation |
 
+
+## Reviewer acceptance rubric
+
+Use this rubric to decide whether a gate is genuinely reviewable. A gate remains **Pending** when evidence is absent, ambiguous, internally inconsistent or supplied only by an unqualified structural check. Reviewers should cite source sections or artefacts rather than rely on an overall impression.
+
+### G1 — Graduate outcome quality
+
+For each of the seven outcomes, record all of the following:
+
+- **Observable verb and product:** the learner action and resulting musical performance, artefact or explanation are identifiable.
+- **Musical purpose:** the outcome explains why the capability matters in a real musical context.
+- **Boundary:** adjacent constructs that are not being claimed are named.
+- **Year 3 progression:** the reviewer identifies the added independence, complexity, variation, decision-making or transfer demanded.
+- **Evidence sufficiency:** the proposed capstone evidence can support the claim; limitations and alternative evidence are explicit.
+- **Decision:** Approve, Revise, Defer or Remove, with rationale, reviewer role, date and evidence references.
+
+Do not approve an outcome solely because its wording sounds advanced or because a proposed week range exists.
+
+### G2 — Scope and phase sequence
+
+The reviewer should reconcile the proposed six phases and weekly scope against the approved G1 outcomes. For each phase, record:
+
+1. outcomes served and explicit out-of-scope content;
+2. prerequisite knowledge assumed, distinguishing a refresher from a blocking dependency;
+3. practice and application contexts, including a changed-context transfer opportunity;
+4. formative checkpoint purpose and the evidence it collects;
+5. cumulative workload, recovery time and accessible/equipment-neutral alternatives;
+6. dependencies on unresolved Year 3 mapping, prerequisite or assessment decisions.
+
+A week count or phase label is not evidence of teachable scope. If G1 changes, update the phase map before approving G2.
+
+### G3 — Taxonomy disposition
+
+Apply the following tests to each candidate concept independently:
+
+- **Use existing:** the current skill definition already names the construct and its observable evidence can assess it without stretching neighbouring definitions.
+- **New skill required:** the construct is distinct, observable, instructionally useful and cannot be represented faithfully by existing definitions; state its boundary and nearest neighbours.
+- **Defer:** the construct may be valuable, but scope, evidence, sequencing or review expertise is not yet sufficient.
+- **Remove:** the concept is redundant, outside the approved graduate outcomes or not supportable with valid evidence.
+
+Every disposition needs a rationale and catalogue references. Do not create stable IDs during this review. A proposed new skill is not approved until its definition, category, prerequisites and profile are separately reviewed.
+
+### G4 — Assessment design readiness
+
+For every approved new or materially revised skill, a draft assessment profile must specify:
+
+- construct definition, exclusions and observable criteria;
+- at least two appropriate evidence modes, with the limitations of each;
+- a task-specific descriptive rubric that accepts legitimate musical variation;
+- delayed-retention and changed-context transfer probes, without an unvalidated universal delay or cut score;
+- accessibility, instrument and equipment alternatives, including what each alternative cannot establish;
+- human-review responsibility, uncertainty handling and a clear prohibition on automated mastery decisions.
+
+G4 is not complete while a taxonomy decision is unresolved or a profile measures a neighbouring construct instead of the approved one.
+
+### Decision record template
+
+Copy one record per outcome, taxonomy concept or gate. Keep the decision status pending until a qualified reviewer completes it.
+
+| Field | Required entry |
+|---|---|
+| Item and gate | Outcome number, taxonomy concept or G1–G7 |
+| Disposition | Approve / Revise / Defer / Remove; or gate pass / not yet pass |
+| Evidence reviewed | Exact document, lesson, catalogue definition or artefact reference |
+| Rationale and limitations | Why evidence supports the decision; what it does not establish |
+| Dependencies | Open Year 3 mapping, prerequisite, profile or accessibility decisions |
+| Reviewer | Qualified role / name recorded in the project review process |
+| Date and follow-up | Review date and owner for any required revision |
+
+**No implied approval:** a blank field, checkbox, CI result, structural validator or PR merge is not a curriculum-owner disposition. G5–G7 remain downstream controls and cannot be treated as passed by this rubric.
+
 ## Explicit non-changes
 
 - No new skill ID, category, assessment profile, lesson, outline, route or learner-facing content is created by this review.
