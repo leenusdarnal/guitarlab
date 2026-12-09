@@ -7957,41 +7957,45 @@
       "exercises": [
         {
           "id": "y2-w35-lesson-orient",
-          "title": "Listen, name and prepare",
+          "title": "Listen and prepare",
           "type": "recall",
           "durationMinutes": 4,
           "instructions": [
-            "Say what you are trying to make sound or demonstrate.",
-            "Listen to a reference or hum the target before playing.",
-            "Choose a comfortable starting tempo and one observable quality target."
+            "Listen to the starting C and sing or hum it.",
+            "Listen to each target before looking at its fret number.",
+            "Name the interval distance you expect to hear."
           ],
-          "successCriterion": "You can state the target and identify what a successful attempt should sound or feel like.",
+          "successCriterion": "You can hear and describe whether the second pitch is the same, a major third, a perfect fifth or an octave above the starting pitch.",
           "evidenceType": "observed_or_self_checked"
         },
         {
           "id": "y2-w35-lesson-focus",
-          "title": "Focused skill drill",
+          "title": "Sing and locate four intervals",
           "type": "focused-practice",
           "durationMinutes": 10,
           "instructions": [
-            "Form each chord or voicing in the lesson. Arpeggiate the intended strings, correct one issue at a time, then change to the next shape without squeezing.",
-            "Work in short sets; pause to identify and correct one specific issue before repeating.",
-            "Only increase tempo after clean, relaxed repetitions; reduce it if accuracy or comfort declines."
+            "Play C at A-string fret 3, then play C at fret 3 again for a unison.",
+            "Play C at fret 3 followed by E at fret 7. Sing or hum the major third.",
+            "Play C at fret 3 followed by G at fret 10. Sing or hum the perfect fifth.",
+            "Play C at fret 3 followed by C at fret 15. Sing or hum the octave.",
+            "Repeat each pair in reverse order. Keep the notes clear and separate.",
+            "Use G at low-E-string fret 3 as a new starting note and repeat the same fret distances."
           ],
-          "successCriterion": "Every intended chord tone is clear, excluded strings are controlled, and the learner can identify the chord name, root or quality.",
-          "evidenceType": "observed_or_self_checked"
+          "successCriterion": "You can sing or hum and locate all four target relationships, and state their semitone distances: 0, 4, 7 and 12.",
+          "evidenceType": "recording_reviewed"
         },
         {
           "id": "y2-w35-lesson-music",
-          "title": "Musical application",
+          "title": "Interval call-and-response",
           "type": "musical-application",
           "durationMinutes": 8,
           "instructions": [
-            "Apply the week's exercise: Interval call-and-response in C.",
-            "Play a short phrase, loop or section with a count-in and intentional ending.",
-            "Where possible, combine the new skill with one familiar skill while preserving the pulse."
+            "Play the starting note C and leave a short pause.",
+            "Call a unison, major third, perfect fifth or octave; sing or hum the target before playing it.",
+            "Repeat the calls from G, using the same interval distances.",
+            "Keep a steady count-in and finish each response clearly."
           ],
-          "successCriterion": "Demonstrate this week's checkpoint: Play and sing unison, thirds, fifths and octaves",
+          "successCriterion": "Respond accurately to all four interval calls from both C and G without relying on the original fret numbers.",
           "evidenceType": "recording_reviewed"
         },
         {
@@ -8000,11 +8004,11 @@
           "type": "reflection",
           "durationMinutes": 3,
           "instructions": [
-            "Put the diagram or notes away and answer the retrieval prompts.",
-            "Record one thing that improved and one issue that still needs attention.",
-            "Choose whether the next session should repeat, simplify, mix or extend the task."
+            "Put the interval map away and recall the four semitone distances.",
+            "Describe one sound difference between the major third and perfect fifth.",
+            "Record one interval that needs more listening practice and choose a next review target."
           ],
-          "successCriterion": "A clear next target is recorded and the concept can be recalled without immediately viewing the explanation.",
+          "successCriterion": "You can recall the interval names and distances without looking, and identify one next practice target.",
           "evidenceType": "self_reported"
         }
       ],
