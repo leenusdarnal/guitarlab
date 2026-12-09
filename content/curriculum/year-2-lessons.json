@@ -59,11 +59,11 @@
           "type": "guided-demonstration",
           "title": "Find and name each note",
           "content": [
-            "Play low E open, then F at fret 1, G at fret 3 and A at fret 5.",
-            "Play A open, then B at fret 2, C at fret 3 and D at fret 5.",
-            "Say the note name before playing it. Use the open string and semitone steps to verify your answer.",
-            "Mix the eight note names and find each one without following the written sequence.",
-            "Remove the chart and repeat the recall task from a different starting note."
+            "Name the low E string and play it open: E.",
+            "Move one fret to F at fret 1, then two more frets to G at fret 3; A is at fret 5.",
+            "Name the A string and play it open: A. Find B at fret 2, C at fret 3 and D at fret 5.",
+            "Say the note name before playing each target, then reverse the task by asking yourself for a note name and finding its fret.",
+            "Remove the diagram and recall the eight natural-note locations in mixed order."
           ]
         },
         {
@@ -299,11 +299,11 @@
           "type": "guided-demonstration",
           "title": "Find C and G octave pairs",
           "content": [
-            "Play C at low E fret 8, then C at D fret 10.",
-            "Play C at A-string fret 3, then C at G fret 5.",
-            "Play G at D-string fret 5, then G at B fret 8.",
-            "Say the note name at both positions and compare the two-fret and three-fret offsets.",
-            "Repeat the shapes without the diagram, then try a different root and verify both notes."
+            "Find C on low E fret 8. Move to D string fret 10; both notes are C, one octave apart.",
+            "Find C on A-string fret 3. Move to G-string fret 5; this is the same two-fret octave shape on the next pair.",
+            "Find G on D-string fret 5. Move to B-string fret 8; the octave shape uses three frets on this pair.",
+            "Compare the offsets. The B string is tuned a major third above G, so the D–B shape needs three frets rather than two.",
+            "Name the note at both ends before playing a root-to-octave phrase. Then try a different root without looking at the examples."
           ]
         },
         {
