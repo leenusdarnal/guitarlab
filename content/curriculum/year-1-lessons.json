@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "version": "1.0.2",
+  "version": "1.0.3",
   "id": "guitarlab-year-1-authored-lessons",
   "title": "Year 1 — Beginner to intermediate bridge",
   "sourceCurriculumId": "year-1-core",
-  "sourceCurriculumVersion": "1.1.1",
+  "sourceCurriculumVersion": "1.1.2",
   "description": "Fully authored lesson content for every Year 1 weekly curriculum card. Exercises use original, non-copyrighted examples and the lesson pace is flexible.",
   "authoringStandard": "GuitarLab lesson-content contract v1",
   "lessons": [
@@ -193,11 +193,7 @@
         "adaptation": "Review sooner after errors, hesitation, low confidence or loss of control; extend the interval after confident retrieval on separate occasions."
       },
       "practiceOptions": {
-        "tenMinutes": [
-          "2 min: prepare and retrieve",
-          "5 min: focused drill",
-          "3 min: musical application"
-        ],
+        "tenMinutes": ["2 min: prepare and retrieve", "5 min: focused drill", "3 min: musical application"],
         "twentyMinutes": [
           "3 min: prepare and listen",
           "10 min: focused drill",
@@ -219,10 +215,7 @@
         "masteryBoundary": "Lesson completion, time spent and video viewing do not equal mastery. Record evidence separately and require more than one successful demonstration over time for a stable skill."
       },
       "checkpoint": "Tune all six strings; name them low-to-high E-A-D-G-B-E.",
-      "skillIds": [
-        "instrument.tuning",
-        "instrument.posture"
-      ],
+      "skillIds": ["instrument.tuning", "instrument.posture"],
       "workedExamples": [
         {
           "kind": "lesson-application",
@@ -452,9 +445,7 @@
         "masteryBoundary": "A single clean ladder is useful evidence, not proof of stable fretting skill. Seek a later demonstration on a second string and in a short melody; lesson completion and time spent do not establish mastery."
       },
       "checkpoint": "Fret one note close behind the fret and coordinate both hands.",
-      "skillIds": [
-        "instrument.fretting"
-      ],
+      "skillIds": ["instrument.fretting"],
       "workedExamples": [
         {
           "kind": "fretboard-reference",
@@ -536,10 +527,7 @@
           "id": "y1-w03-lesson-reflect",
           "type": "retrieval",
           "title": "Recall without looking",
-          "content": [
-            "Which TAB line is the high E string?",
-            "What does the number 0 mean?"
-          ]
+          "content": ["Which TAB line is the high E string?", "What does the number 0 mean?"]
         }
       ],
       "exercises": [
@@ -653,11 +641,7 @@
         "adaptation": "Review sooner after errors, hesitation, low confidence or loss of control; extend the interval after confident retrieval on separate occasions."
       },
       "practiceOptions": {
-        "tenMinutes": [
-          "2 min: prepare and retrieve",
-          "5 min: focused drill",
-          "3 min: musical application"
-        ],
+        "tenMinutes": ["2 min: prepare and retrieve", "5 min: focused drill", "3 min: musical application"],
         "twentyMinutes": [
           "3 min: prepare and listen",
           "10 min: focused drill",
@@ -679,9 +663,7 @@
         "masteryBoundary": "Lesson completion, time spent and video viewing do not equal mastery. Record evidence separately and require more than one successful demonstration over time for a stable skill."
       },
       "checkpoint": "Translate a short TAB line into string and fret movements.",
-      "skillIds": [
-        "notation.tab"
-      ],
+      "skillIds": ["notation.tab"],
       "workedExamples": [
         {
           "kind": "notation-reference",
@@ -885,11 +867,7 @@
         "adaptation": "Review sooner after errors, hesitation, low confidence or loss of control; extend the interval after confident retrieval on separate occasions."
       },
       "practiceOptions": {
-        "tenMinutes": [
-          "2 min: prepare and retrieve",
-          "5 min: focused drill",
-          "3 min: musical application"
-        ],
+        "tenMinutes": ["2 min: prepare and retrieve", "5 min: focused drill", "3 min: musical application"],
         "twentyMinutes": [
           "3 min: prepare and listen",
           "10 min: focused drill",
@@ -911,9 +889,7 @@
         "masteryBoundary": "Lesson completion, time spent and video viewing do not equal mastery. Record evidence separately and require more than one successful demonstration over time for a stable skill."
       },
       "checkpoint": "Form Em (022000) and G (320003), sound each intended string clearly, then change between the shapes while keeping a steady four-beat pulse.",
-      "skillIds": [
-        "harmony.open-chords"
-      ],
+      "skillIds": ["harmony.open-chords"],
       "workedExamples": [
         {
           "kind": "chord-reference",
@@ -1112,11 +1088,7 @@
         "adaptation": "Review sooner after errors, hesitation, low confidence or loss of control; extend the interval after confident retrieval on separate occasions."
       },
       "practiceOptions": {
-        "tenMinutes": [
-          "2 min: prepare and retrieve",
-          "5 min: focused drill",
-          "3 min: musical application"
-        ],
+        "tenMinutes": ["2 min: prepare and retrieve", "5 min: focused drill", "3 min: musical application"],
         "twentyMinutes": [
           "3 min: prepare and listen",
           "10 min: focused drill",
@@ -1138,9 +1110,7 @@
         "masteryBoundary": "Lesson completion, time spent and video viewing do not equal mastery. Record evidence separately and require more than one successful demonstration over time for a stable skill."
       },
       "checkpoint": "Form A, D and E and check every intended string.",
-      "skillIds": [
-        "harmony.open-chords"
-      ],
+      "skillIds": ["harmony.open-chords"],
       "workedExamples": [
         {
           "kind": "chord-reference",
@@ -1339,11 +1309,7 @@
         "adaptation": "Review sooner after errors, hesitation, low confidence or loss of control; extend the interval after confident retrieval on separate occasions."
       },
       "practiceOptions": {
-        "tenMinutes": [
-          "2 min: prepare and retrieve",
-          "5 min: focused drill",
-          "3 min: musical application"
-        ],
+        "tenMinutes": ["2 min: prepare and retrieve", "5 min: focused drill", "3 min: musical application"],
         "twentyMinutes": [
           "3 min: prepare and listen",
           "10 min: focused drill",
@@ -1365,10 +1331,7 @@
         "masteryBoundary": "Lesson completion, time spent and video viewing do not equal mastery. Record evidence separately and require more than one successful demonstration over time for a stable skill."
       },
       "checkpoint": "Play a four-chord loop with four beats per chord.",
-      "skillIds": [
-        "harmony.open-chords",
-        "harmony.transitions"
-      ],
+      "skillIds": ["harmony.open-chords", "harmony.transitions"],
       "workedExamples": [
         {
           "kind": "chord-reference",
@@ -1572,11 +1535,7 @@
         "adaptation": "Review sooner after errors, hesitation, low confidence or loss of control; extend the interval after confident retrieval on separate occasions."
       },
       "practiceOptions": {
-        "tenMinutes": [
-          "2 min: prepare and retrieve",
-          "5 min: focused drill",
-          "3 min: musical application"
-        ],
+        "tenMinutes": ["2 min: prepare and retrieve", "5 min: focused drill", "3 min: musical application"],
         "twentyMinutes": [
           "3 min: prepare and listen",
           "10 min: focused drill",
@@ -1598,11 +1557,7 @@
         "masteryBoundary": "Lesson completion, time spent and video viewing do not equal mastery. Record evidence separately and require more than one successful demonstration over time for a stable skill."
       },
       "checkpoint": "Count eighth notes evenly, play a down-up pattern on muted strings, and keep the hand moving through one deliberately skipped stroke.",
-      "skillIds": [
-        "rhythm.pulse",
-        "rhythm.subdivision",
-        "rhythm.strumming"
-      ],
+      "skillIds": ["rhythm.pulse", "rhythm.subdivision", "rhythm.strumming"],
       "workedExamples": [
         {
           "kind": "rhythm-reference",
@@ -1684,10 +1639,7 @@
           "id": "y1-w08-lesson-reflect",
           "type": "retrieval",
           "title": "Recall without looking",
-          "content": [
-            "Which TAB line is the high E string?",
-            "What does the number 0 mean?"
-          ]
+          "content": ["Which TAB line is the high E string?", "What does the number 0 mean?"]
         }
       ],
       "exercises": [
@@ -1801,11 +1753,7 @@
         "adaptation": "Review sooner after errors, hesitation, low confidence or loss of control; extend the interval after confident retrieval on separate occasions."
       },
       "practiceOptions": {
-        "tenMinutes": [
-          "2 min: prepare and retrieve",
-          "5 min: focused drill",
-          "3 min: musical application"
-        ],
+        "tenMinutes": ["2 min: prepare and retrieve", "5 min: focused drill", "3 min: musical application"],
         "twentyMinutes": [
           "3 min: prepare and listen",
           "10 min: focused drill",
@@ -1827,9 +1775,7 @@
         "masteryBoundary": "Lesson completion, time spent and video viewing do not equal mastery. Record evidence separately and require more than one successful demonstration over time for a stable skill."
       },
       "checkpoint": "Core: play the melody from TAB. Optional: match the same notes to staff notation.",
-      "skillIds": [
-        "notation.tab"
-      ],
+      "skillIds": ["notation.tab"],
       "workedExamples": [
         {
           "kind": "chord-reference",
@@ -2033,11 +1979,7 @@
         "adaptation": "Review sooner after errors, hesitation, low confidence or loss of control; extend the interval after confident retrieval on separate occasions."
       },
       "practiceOptions": {
-        "tenMinutes": [
-          "2 min: prepare and retrieve",
-          "5 min: focused drill",
-          "3 min: musical application"
-        ],
+        "tenMinutes": ["2 min: prepare and retrieve", "5 min: focused drill", "3 min: musical application"],
         "twentyMinutes": [
           "3 min: prepare and listen",
           "10 min: focused drill",
@@ -2059,10 +2001,7 @@
         "masteryBoundary": "Lesson completion, time spent and video viewing do not equal mastery. Record evidence separately and require more than one successful demonstration over time for a stable skill."
       },
       "checkpoint": "Learn C, Am and Dm; move between them at a slow pulse.",
-      "skillIds": [
-        "harmony.triads",
-        "harmony.voice-leading"
-      ],
+      "skillIds": ["harmony.triads", "harmony.voice-leading"],
       "workedExamples": [
         {
           "kind": "chord-reference",
@@ -2261,11 +2200,7 @@
         "adaptation": "Review sooner after errors, hesitation, low confidence or loss of control; extend the interval after confident retrieval on separate occasions."
       },
       "practiceOptions": {
-        "tenMinutes": [
-          "2 min: prepare and retrieve",
-          "5 min: focused drill",
-          "3 min: musical application"
-        ],
+        "tenMinutes": ["2 min: prepare and retrieve", "5 min: focused drill", "3 min: musical application"],
         "twentyMinutes": [
           "3 min: prepare and listen",
           "10 min: focused drill",
@@ -2287,10 +2222,7 @@
         "masteryBoundary": "Lesson completion, time spent and video viewing do not equal mastery. Record evidence separately and require more than one successful demonstration over time for a stable skill."
       },
       "checkpoint": "Play a pattern with one accent and one intentional rest.",
-      "skillIds": [
-        "rhythm.pulse",
-        "rhythm.subdivision"
-      ],
+      "skillIds": ["rhythm.pulse", "rhythm.subdivision"],
       "workedExamples": [
         {
           "kind": "rhythm-reference",
@@ -2494,11 +2426,7 @@
         "adaptation": "Review sooner after errors, hesitation, low confidence or loss of control; extend the interval after confident retrieval on separate occasions."
       },
       "practiceOptions": {
-        "tenMinutes": [
-          "2 min: prepare and retrieve",
-          "5 min: focused drill",
-          "3 min: musical application"
-        ],
+        "tenMinutes": ["2 min: prepare and retrieve", "5 min: focused drill", "3 min: musical application"],
         "twentyMinutes": [
           "3 min: prepare and listen",
           "10 min: focused drill",
@@ -2520,10 +2448,7 @@
         "masteryBoundary": "Lesson completion, time spent and video viewing do not equal mastery. Record evidence separately and require more than one successful demonstration over time for a stable skill."
       },
       "checkpoint": "Name the open strings E–A–D–G–B–E, explain that adjacent frets are one semitone apart, and locate two requested natural notes on the low E and A strings.",
-      "skillIds": [
-        "fretboard.string-map",
-        "fretboard.natural-notes"
-      ],
+      "skillIds": ["fretboard.string-map", "fretboard.natural-notes"],
       "workedExamples": [
         {
           "kind": "fretboard-reference",
@@ -2722,11 +2647,7 @@
         "adaptation": "Review sooner after errors, hesitation, low confidence or loss of control; extend the interval after confident retrieval on separate occasions."
       },
       "practiceOptions": {
-        "tenMinutes": [
-          "2 min: prepare and retrieve",
-          "5 min: focused drill",
-          "3 min: musical application"
-        ],
+        "tenMinutes": ["2 min: prepare and retrieve", "5 min: focused drill", "3 min: musical application"],
         "twentyMinutes": [
           "3 min: prepare and listen",
           "10 min: focused drill",
@@ -2748,11 +2669,7 @@
         "masteryBoundary": "Lesson completion, time spent and video viewing do not equal mastery. Record evidence separately and require more than one successful demonstration over time for a stable skill."
       },
       "checkpoint": "Review Weeks 1-11: tune, keep a pulse, play open chords and a short melody; record a clean 45-second excerpt",
-      "skillIds": [
-        "repertoire.song-learning",
-        "performance.recording",
-        "performance.recovery"
-      ],
+      "skillIds": ["repertoire.song-learning", "performance.recording", "performance.recovery"],
       "workedExamples": [
         {
           "kind": "performance-check",
@@ -2834,10 +2751,7 @@
           "id": "y1-w13-lesson-reflect",
           "type": "retrieval",
           "title": "Recall without looking",
-          "content": [
-            "Which TAB line is the high E string?",
-            "What does the number 0 mean?"
-          ]
+          "content": ["Which TAB line is the high E string?", "What does the number 0 mean?"]
         }
       ],
       "exercises": [
@@ -2951,11 +2865,7 @@
         "adaptation": "Review sooner after errors, hesitation, low confidence or loss of control; extend the interval after confident retrieval on separate occasions."
       },
       "practiceOptions": {
-        "tenMinutes": [
-          "2 min: prepare and retrieve",
-          "5 min: focused drill",
-          "3 min: musical application"
-        ],
+        "tenMinutes": ["2 min: prepare and retrieve", "5 min: focused drill", "3 min: musical application"],
         "twentyMinutes": [
           "3 min: prepare and listen",
           "10 min: focused drill",
@@ -2977,9 +2887,7 @@
         "masteryBoundary": "Lesson completion, time spent and video viewing do not equal mastery. Record evidence separately and require more than one successful demonstration over time for a stable skill."
       },
       "checkpoint": "Core: play the TAB phrase. Optional: identify matching G- and D-string notes.",
-      "skillIds": [
-        "notation.tab"
-      ],
+      "skillIds": ["notation.tab"],
       "workedExamples": [
         {
           "kind": "chord-reference",
@@ -3066,10 +2974,7 @@
           "id": "y1-w14-lesson-reflect",
           "type": "retrieval",
           "title": "Recall without looking",
-          "content": [
-            "Which TAB line is the high E string?",
-            "What does the number 0 mean?"
-          ]
+          "content": ["Which TAB line is the high E string?", "What does the number 0 mean?"]
         }
       ],
       "exercises": [
@@ -3183,11 +3088,7 @@
         "adaptation": "Review sooner after errors, hesitation, low confidence or loss of control; extend the interval after confident retrieval on separate occasions."
       },
       "practiceOptions": {
-        "tenMinutes": [
-          "2 min: prepare and retrieve",
-          "5 min: focused drill",
-          "3 min: musical application"
-        ],
+        "tenMinutes": ["2 min: prepare and retrieve", "5 min: focused drill", "3 min: musical application"],
         "twentyMinutes": [
           "3 min: prepare and listen",
           "10 min: focused drill",
@@ -3209,9 +3110,7 @@
         "masteryBoundary": "Lesson completion, time spent and video viewing do not equal mastery. Record evidence separately and require more than one successful demonstration over time for a stable skill."
       },
       "checkpoint": "Core: find listed frets and play TAB. Optional: connect note names to staff positions.",
-      "skillIds": [
-        "notation.tab"
-      ],
+      "skillIds": ["notation.tab"],
       "workedExamples": [
         {
           "kind": "chord-reference",
@@ -3420,11 +3319,7 @@
         "adaptation": "Review sooner after errors, hesitation, low confidence or loss of control; extend the interval after confident retrieval on separate occasions."
       },
       "practiceOptions": {
-        "tenMinutes": [
-          "2 min: prepare and retrieve",
-          "5 min: focused drill",
-          "3 min: musical application"
-        ],
+        "tenMinutes": ["2 min: prepare and retrieve", "5 min: focused drill", "3 min: musical application"],
         "twentyMinutes": [
           "3 min: prepare and listen",
           "10 min: focused drill",
@@ -3446,10 +3341,7 @@
         "masteryBoundary": "Lesson completion, time spent and video viewing do not equal mastery. Record evidence separately and require more than one successful demonstration over time for a stable skill."
       },
       "checkpoint": "Play a down-up-down-up sequence on one string, then carry the alternating sequence across two neighbouring strings without losing an even attack.",
-      "skillIds": [
-        "technique.alternate-picking",
-        "technique.string-crossing"
-      ],
+      "skillIds": ["technique.alternate-picking", "technique.string-crossing"],
       "workedExamples": [
         {
           "kind": "technique-reference",
@@ -3653,11 +3545,7 @@
         "adaptation": "Review sooner after errors, hesitation, low confidence or loss of control; extend the interval after confident retrieval on separate occasions."
       },
       "practiceOptions": {
-        "tenMinutes": [
-          "2 min: prepare and retrieve",
-          "5 min: focused drill",
-          "3 min: musical application"
-        ],
+        "tenMinutes": ["2 min: prepare and retrieve", "5 min: focused drill", "3 min: musical application"],
         "twentyMinutes": [
           "3 min: prepare and listen",
           "10 min: focused drill",
@@ -3679,10 +3567,7 @@
         "masteryBoundary": "Lesson completion, time spent and video viewing do not equal mastery. Record evidence separately and require more than one successful demonstration over time for a stable skill."
       },
       "checkpoint": "Keep a steady bass-thumb pulse while adding a four-note treble pattern without interrupting the bass role.",
-      "skillIds": [
-        "fingerstyle.thumb-independence",
-        "fingerstyle.patterns"
-      ],
+      "skillIds": ["fingerstyle.thumb-independence", "fingerstyle.patterns"],
       "workedExamples": [
         {
           "kind": "fingerstyle-reference",
@@ -3886,11 +3771,7 @@
         "adaptation": "Review sooner after errors, hesitation, low confidence or loss of control; extend the interval after confident retrieval on separate occasions."
       },
       "practiceOptions": {
-        "tenMinutes": [
-          "2 min: prepare and retrieve",
-          "5 min: focused drill",
-          "3 min: musical application"
-        ],
+        "tenMinutes": ["2 min: prepare and retrieve", "5 min: focused drill", "3 min: musical application"],
         "twentyMinutes": [
           "3 min: prepare and listen",
           "10 min: focused drill",
@@ -3912,10 +3793,7 @@
         "masteryBoundary": "Lesson completion, time spent and video viewing do not equal mastery. Record evidence separately and require more than one successful demonstration over time for a stable skill."
       },
       "checkpoint": "Play and name a one-octave C major fragment, then identify A–C–D–E–G as A minor pentatonic and resolve a short phrase to A.",
-      "skillIds": [
-        "lead.major-scale",
-        "lead.pentatonic"
-      ],
+      "skillIds": ["lead.major-scale", "lead.pentatonic"],
       "workedExamples": [
         {
           "kind": "chord-reference",
@@ -4119,11 +3997,7 @@
         "adaptation": "Review sooner after errors, hesitation, low confidence or loss of control; extend the interval after confident retrieval on separate occasions."
       },
       "practiceOptions": {
-        "tenMinutes": [
-          "2 min: prepare and retrieve",
-          "5 min: focused drill",
-          "3 min: musical application"
-        ],
+        "tenMinutes": ["2 min: prepare and retrieve", "5 min: focused drill", "3 min: musical application"],
         "twentyMinutes": [
           "3 min: prepare and listen",
           "10 min: focused drill",
@@ -4145,10 +4019,7 @@
         "masteryBoundary": "Lesson completion, time spent and video viewing do not equal mastery. Record evidence separately and require more than one successful demonstration over time for a stable skill."
       },
       "checkpoint": "Play Cmaj7, Dm7 and G7 shell grips; move Dm7-G7-Cmaj7 in time.",
-      "skillIds": [
-        "harmony.seventh-chords",
-        "harmony.voice-leading"
-      ],
+      "skillIds": ["harmony.seventh-chords", "harmony.voice-leading"],
       "workedExamples": [
         {
           "kind": "chord-reference",
@@ -4347,11 +4218,7 @@
         "adaptation": "Review sooner after errors, hesitation, low confidence or loss of control; extend the interval after confident retrieval on separate occasions."
       },
       "practiceOptions": {
-        "tenMinutes": [
-          "2 min: prepare and retrieve",
-          "5 min: focused drill",
-          "3 min: musical application"
-        ],
+        "tenMinutes": ["2 min: prepare and retrieve", "5 min: focused drill", "3 min: musical application"],
         "twentyMinutes": [
           "3 min: prepare and listen",
           "10 min: focused drill",
@@ -4373,10 +4240,7 @@
         "masteryBoundary": "Lesson completion, time spent and video viewing do not equal mastery. Record evidence separately and require more than one successful demonstration over time for a stable skill."
       },
       "checkpoint": "Play a 12-bar blues in A with a steady quarter-note pulse.",
-      "skillIds": [
-        "lead.pentatonic",
-        "lead.phrasing"
-      ],
+      "skillIds": ["lead.pentatonic", "lead.phrasing"],
       "workedExamples": [
         {
           "kind": "chord-reference",
@@ -4620,10 +4484,7 @@
         "masteryBoundary": "One accurate bend or expressive phrase is not proof of retained skill. Revisit the target pitch later and use the slide/bend in a different musical phrase before treating the skill as stable."
       },
       "checkpoint": "Play a two-bar A-centred phrase with one controlled slide or bend, one planned dynamic contrast and an intentional ending while keeping the pulse.",
-      "skillIds": [
-        "lead.phrasing",
-        "technique.bends"
-      ],
+      "skillIds": ["lead.phrasing", "technique.bends"],
       "workedExamples": [
         {
           "kind": "fretboard-reference",
@@ -4827,11 +4688,7 @@
         "adaptation": "Review sooner after errors, hesitation, low confidence or loss of control; extend the interval after confident retrieval on separate occasions."
       },
       "practiceOptions": {
-        "tenMinutes": [
-          "2 min: prepare and retrieve",
-          "5 min: focused drill",
-          "3 min: musical application"
-        ],
+        "tenMinutes": ["2 min: prepare and retrieve", "5 min: focused drill", "3 min: musical application"],
         "twentyMinutes": [
           "3 min: prepare and listen",
           "10 min: focused drill",
@@ -4853,9 +4710,7 @@
         "masteryBoundary": "Lesson completion, time spent and video viewing do not equal mastery. Record evidence separately and require more than one successful demonstration over time for a stable skill."
       },
       "checkpoint": "Move a power-chord shape and mute unwanted strings.",
-      "skillIds": [
-        "harmony.power-chords"
-      ],
+      "skillIds": ["harmony.power-chords"],
       "workedExamples": [
         {
           "kind": "lesson-application",
@@ -5049,11 +4904,7 @@
         "adaptation": "Review sooner after errors, hesitation, low confidence or loss of control; extend the interval after confident retrieval on separate occasions."
       },
       "practiceOptions": {
-        "tenMinutes": [
-          "2 min: prepare and retrieve",
-          "5 min: focused drill",
-          "3 min: musical application"
-        ],
+        "tenMinutes": ["2 min: prepare and retrieve", "5 min: focused drill", "3 min: musical application"],
         "twentyMinutes": [
           "3 min: prepare and listen",
           "10 min: focused drill",
@@ -5075,9 +4926,7 @@
         "masteryBoundary": "Lesson completion, time spent and video viewing do not equal mastery. Record evidence separately and require more than one successful demonstration over time for a stable skill."
       },
       "checkpoint": "Build a partial F shape and test each string individually.",
-      "skillIds": [
-        "harmony.barre-chords"
-      ],
+      "skillIds": ["harmony.barre-chords"],
       "workedExamples": [
         {
           "kind": "chord-reference",
@@ -5281,11 +5130,7 @@
         "adaptation": "Review sooner after errors, hesitation, low confidence or loss of control; extend the interval after confident retrieval on separate occasions."
       },
       "practiceOptions": {
-        "tenMinutes": [
-          "2 min: prepare and retrieve",
-          "5 min: focused drill",
-          "3 min: musical application"
-        ],
+        "tenMinutes": ["2 min: prepare and retrieve", "5 min: focused drill", "3 min: musical application"],
         "twentyMinutes": [
           "3 min: prepare and listen",
           "10 min: focused drill",
@@ -5307,9 +5152,7 @@
         "masteryBoundary": "Lesson completion, time spent and video viewing do not equal mastery. Record evidence separately and require more than one successful demonstration over time for a stable skill."
       },
       "checkpoint": "Play A minor pentatonic box 1 across the six strings, identify the root A locations and end a short phrase on A.",
-      "skillIds": [
-        "lead.pentatonic"
-      ],
+      "skillIds": ["lead.pentatonic"],
       "workedExamples": [
         {
           "kind": "chord-reference",
@@ -5513,11 +5356,7 @@
         "adaptation": "Review sooner after errors, hesitation, low confidence or loss of control; extend the interval after confident retrieval on separate occasions."
       },
       "practiceOptions": {
-        "tenMinutes": [
-          "2 min: prepare and retrieve",
-          "5 min: focused drill",
-          "3 min: musical application"
-        ],
+        "tenMinutes": ["2 min: prepare and retrieve", "5 min: focused drill", "3 min: musical application"],
         "twentyMinutes": [
           "3 min: prepare and listen",
           "10 min: focused drill",
@@ -5539,11 +5378,7 @@
         "masteryBoundary": "Lesson completion, time spent and video viewing do not equal mastery. Record evidence separately and require more than one successful demonstration over time for a stable skill."
       },
       "checkpoint": "Perform one chord piece, one melody and one lead phrase.",
-      "skillIds": [
-        "repertoire.song-learning",
-        "performance.recording",
-        "performance.recovery"
-      ],
+      "skillIds": ["repertoire.song-learning", "performance.recording", "performance.recovery"],
       "workedExamples": [
         {
           "kind": "performance-check",
@@ -5742,11 +5577,7 @@
         "adaptation": "Review sooner after errors, hesitation, low confidence or loss of control; extend the interval after confident retrieval on separate occasions."
       },
       "practiceOptions": {
-        "tenMinutes": [
-          "2 min: prepare and retrieve",
-          "5 min: focused drill",
-          "3 min: musical application"
-        ],
+        "tenMinutes": ["2 min: prepare and retrieve", "5 min: focused drill", "3 min: musical application"],
         "twentyMinutes": [
           "3 min: prepare and listen",
           "10 min: focused drill",
@@ -5768,11 +5599,7 @@
         "masteryBoundary": "Lesson completion, time spent and video viewing do not equal mastery. Record evidence separately and require more than one successful demonstration over time for a stable skill."
       },
       "checkpoint": "Find the same root in two positions and play an octave jump.",
-      "skillIds": [
-        "fretboard.string-map",
-        "fretboard.natural-notes",
-        "fretboard.octaves"
-      ],
+      "skillIds": ["fretboard.string-map", "fretboard.natural-notes", "fretboard.octaves"],
       "workedExamples": [
         {
           "kind": "chord-reference",
@@ -5981,11 +5808,7 @@
         "adaptation": "Review sooner after errors, hesitation, low confidence or loss of control; extend the interval after confident retrieval on separate occasions."
       },
       "practiceOptions": {
-        "tenMinutes": [
-          "2 min: prepare and retrieve",
-          "5 min: focused drill",
-          "3 min: musical application"
-        ],
+        "tenMinutes": ["2 min: prepare and retrieve", "5 min: focused drill", "3 min: musical application"],
         "twentyMinutes": [
           "3 min: prepare and listen",
           "10 min: focused drill",
@@ -6007,9 +5830,7 @@
         "masteryBoundary": "Lesson completion, time spent and video viewing do not equal mastery. Record evidence separately and require more than one successful demonstration over time for a stable skill."
       },
       "checkpoint": "Play C, F and G triads on the top three strings, name each root and identify the three chord tones in the selected voicing.",
-      "skillIds": [
-        "harmony.triads"
-      ],
+      "skillIds": ["harmony.triads"],
       "workedExamples": [
         {
           "kind": "lesson-application",
@@ -6203,11 +6024,7 @@
         "adaptation": "Review sooner after errors, hesitation, low confidence or loss of control; extend the interval after confident retrieval on separate occasions."
       },
       "practiceOptions": {
-        "tenMinutes": [
-          "2 min: prepare and retrieve",
-          "5 min: focused drill",
-          "3 min: musical application"
-        ],
+        "tenMinutes": ["2 min: prepare and retrieve", "5 min: focused drill", "3 min: musical application"],
         "twentyMinutes": [
           "3 min: prepare and listen",
           "10 min: focused drill",
@@ -6229,9 +6046,7 @@
         "masteryBoundary": "Lesson completion, time spent and video viewing do not equal mastery. Record evidence separately and require more than one successful demonstration over time for a stable skill."
       },
       "checkpoint": "Build I, IV, V and vi in C and G major.",
-      "skillIds": [
-        "harmony.open-chords"
-      ],
+      "skillIds": ["harmony.open-chords"],
       "workedExamples": [
         {
           "kind": "chord-reference",
@@ -6430,11 +6245,7 @@
         "adaptation": "Review sooner after errors, hesitation, low confidence or loss of control; extend the interval after confident retrieval on separate occasions."
       },
       "practiceOptions": {
-        "tenMinutes": [
-          "2 min: prepare and retrieve",
-          "5 min: focused drill",
-          "3 min: musical application"
-        ],
+        "tenMinutes": ["2 min: prepare and retrieve", "5 min: focused drill", "3 min: musical application"],
         "twentyMinutes": [
           "3 min: prepare and listen",
           "10 min: focused drill",
@@ -6456,10 +6267,7 @@
         "masteryBoundary": "Lesson completion, time spent and video viewing do not equal mastery. Record evidence separately and require more than one successful demonstration over time for a stable skill."
       },
       "checkpoint": "Use a capo or transpose a short progression and explain the result.",
-      "skillIds": [
-        "fretboard.string-map",
-        "fretboard.natural-notes"
-      ],
+      "skillIds": ["fretboard.string-map", "fretboard.natural-notes"],
       "workedExamples": [
         {
           "kind": "fretboard-reference",
@@ -6658,11 +6466,7 @@
         "adaptation": "Review sooner after errors, hesitation, low confidence or loss of control; extend the interval after confident retrieval on separate occasions."
       },
       "practiceOptions": {
-        "tenMinutes": [
-          "2 min: prepare and retrieve",
-          "5 min: focused drill",
-          "3 min: musical application"
-        ],
+        "tenMinutes": ["2 min: prepare and retrieve", "5 min: focused drill", "3 min: musical application"],
         "twentyMinutes": [
           "3 min: prepare and listen",
           "10 min: focused drill",
@@ -6684,10 +6488,7 @@
         "masteryBoundary": "Lesson completion, time spent and video viewing do not equal mastery. Record evidence separately and require more than one successful demonstration over time for a stable skill."
       },
       "checkpoint": "Compare D-Dsus4-D and A-A7-A.",
-      "skillIds": [
-        "harmony.open-chords",
-        "harmony.seventh-chords"
-      ],
+      "skillIds": ["harmony.open-chords", "harmony.seventh-chords"],
       "workedExamples": [
         {
           "kind": "chord-reference",
@@ -6886,11 +6687,7 @@
         "adaptation": "Review sooner after errors, hesitation, low confidence or loss of control; extend the interval after confident retrieval on separate occasions."
       },
       "practiceOptions": {
-        "tenMinutes": [
-          "2 min: prepare and retrieve",
-          "5 min: focused drill",
-          "3 min: musical application"
-        ],
+        "tenMinutes": ["2 min: prepare and retrieve", "5 min: focused drill", "3 min: musical application"],
         "twentyMinutes": [
           "3 min: prepare and listen",
           "10 min: focused drill",
@@ -6912,10 +6709,7 @@
         "masteryBoundary": "Lesson completion, time spent and video viewing do not equal mastery. Record evidence separately and require more than one successful demonstration over time for a stable skill."
       },
       "checkpoint": "Count 1-e-and-a at a slow tempo and play a clean muted pattern.",
-      "skillIds": [
-        "rhythm.pulse",
-        "rhythm.subdivision"
-      ],
+      "skillIds": ["rhythm.pulse", "rhythm.subdivision"],
       "workedExamples": [
         {
           "kind": "rhythm-reference",
@@ -7114,11 +6908,7 @@
         "adaptation": "Review sooner after errors, hesitation, low confidence or loss of control; extend the interval after confident retrieval on separate occasions."
       },
       "practiceOptions": {
-        "tenMinutes": [
-          "2 min: prepare and retrieve",
-          "5 min: focused drill",
-          "3 min: musical application"
-        ],
+        "tenMinutes": ["2 min: prepare and retrieve", "5 min: focused drill", "3 min: musical application"],
         "twentyMinutes": [
           "3 min: prepare and listen",
           "10 min: focused drill",
@@ -7140,11 +6930,7 @@
         "masteryBoundary": "Lesson completion, time spent and video viewing do not equal mastery. Record evidence separately and require more than one successful demonstration over time for a stable skill."
       },
       "checkpoint": "Play a hammer-on and pull-off without re-picking every note.",
-      "skillIds": [
-        "technique.alternate-picking",
-        "technique.string-crossing",
-        "technique.legato"
-      ],
+      "skillIds": ["technique.alternate-picking", "technique.string-crossing", "technique.legato"],
       "workedExamples": [
         {
           "kind": "chord-reference",
@@ -7348,11 +7134,7 @@
         "adaptation": "Review sooner after errors, hesitation, low confidence or loss of control; extend the interval after confident retrieval on separate occasions."
       },
       "practiceOptions": {
-        "tenMinutes": [
-          "2 min: prepare and retrieve",
-          "5 min: focused drill",
-          "3 min: musical application"
-        ],
+        "tenMinutes": ["2 min: prepare and retrieve", "5 min: focused drill", "3 min: musical application"],
         "twentyMinutes": [
           "3 min: prepare and listen",
           "10 min: focused drill",
@@ -7374,11 +7156,7 @@
         "masteryBoundary": "Lesson completion, time spent and video viewing do not equal mastery. Record evidence separately and require more than one successful demonstration over time for a stable skill."
       },
       "checkpoint": "Select two weak skills from Weeks 13-31 and retest them.",
-      "skillIds": [
-        "repertoire.song-learning",
-        "performance.recording",
-        "performance.recovery"
-      ],
+      "skillIds": ["repertoire.song-learning", "performance.recording", "performance.recovery"],
       "workedExamples": [
         {
           "kind": "performance-check",
@@ -7577,11 +7355,7 @@
         "adaptation": "Review sooner after errors, hesitation, low confidence or loss of control; extend the interval after confident retrieval on separate occasions."
       },
       "practiceOptions": {
-        "tenMinutes": [
-          "2 min: prepare and retrieve",
-          "5 min: focused drill",
-          "3 min: musical application"
-        ],
+        "tenMinutes": ["2 min: prepare and retrieve", "5 min: focused drill", "3 min: musical application"],
         "twentyMinutes": [
           "3 min: prepare and listen",
           "10 min: focused drill",
@@ -7603,10 +7377,7 @@
         "masteryBoundary": "Lesson completion, time spent and video viewing do not equal mastery. Record evidence separately and require more than one successful demonstration over time for a stable skill."
       },
       "checkpoint": "Play a short major pentatonic phrase over a major chord.",
-      "skillIds": [
-        "lead.major-scale",
-        "lead.pentatonic"
-      ],
+      "skillIds": ["lead.major-scale", "lead.pentatonic"],
       "workedExamples": [
         {
           "kind": "scale-reference",
@@ -7805,11 +7576,7 @@
         "adaptation": "Review sooner after errors, hesitation, low confidence or loss of control; extend the interval after confident retrieval on separate occasions."
       },
       "practiceOptions": {
-        "tenMinutes": [
-          "2 min: prepare and retrieve",
-          "5 min: focused drill",
-          "3 min: musical application"
-        ],
+        "tenMinutes": ["2 min: prepare and retrieve", "5 min: focused drill", "3 min: musical application"],
         "twentyMinutes": [
           "3 min: prepare and listen",
           "10 min: focused drill",
@@ -7831,10 +7598,7 @@
         "masteryBoundary": "Lesson completion, time spent and video viewing do not equal mastery. Record evidence separately and require more than one successful demonstration over time for a stable skill."
       },
       "checkpoint": "Create a four-bar solo from a two-note motif.",
-      "skillIds": [
-        "arrangement.song-form",
-        "lead.phrasing"
-      ],
+      "skillIds": ["arrangement.song-form", "lead.phrasing"],
       "workedExamples": [
         {
           "kind": "chord-reference",
@@ -8038,11 +7802,7 @@
         "adaptation": "Review sooner after errors, hesitation, low confidence or loss of control; extend the interval after confident retrieval on separate occasions."
       },
       "practiceOptions": {
-        "tenMinutes": [
-          "2 min: prepare and retrieve",
-          "5 min: focused drill",
-          "3 min: musical application"
-        ],
+        "tenMinutes": ["2 min: prepare and retrieve", "5 min: focused drill", "3 min: musical application"],
         "twentyMinutes": [
           "3 min: prepare and listen",
           "10 min: focused drill",
@@ -8064,9 +7824,7 @@
         "masteryBoundary": "Lesson completion, time spent and video viewing do not equal mastery. Record evidence separately and require more than one successful demonstration over time for a stable skill."
       },
       "checkpoint": "Play an arpeggio that follows Em-G-D-C without losing the beat.",
-      "skillIds": [
-        "harmony.open-chords"
-      ],
+      "skillIds": ["harmony.open-chords"],
       "workedExamples": [
         {
           "kind": "chord-reference",
@@ -8265,11 +8023,7 @@
         "adaptation": "Review sooner after errors, hesitation, low confidence or loss of control; extend the interval after confident retrieval on separate occasions."
       },
       "practiceOptions": {
-        "tenMinutes": [
-          "2 min: prepare and retrieve",
-          "5 min: focused drill",
-          "3 min: musical application"
-        ],
+        "tenMinutes": ["2 min: prepare and retrieve", "5 min: focused drill", "3 min: musical application"],
         "twentyMinutes": [
           "3 min: prepare and listen",
           "10 min: focused drill",
@@ -8291,10 +8045,7 @@
         "masteryBoundary": "Lesson completion, time spent and video viewing do not equal mastery. Record evidence separately and require more than one successful demonstration over time for a stable skill."
       },
       "checkpoint": "Play a short three-notes-per-string fragment with alternate picking.",
-      "skillIds": [
-        "lead.major-scale",
-        "lead.pentatonic"
-      ],
+      "skillIds": ["lead.major-scale", "lead.pentatonic"],
       "workedExamples": [
         {
           "kind": "chord-reference",
@@ -8506,11 +8257,7 @@
         "adaptation": "Review sooner after errors, hesitation, low confidence or loss of control; extend the interval after confident retrieval on separate occasions."
       },
       "practiceOptions": {
-        "tenMinutes": [
-          "2 min: prepare and retrieve",
-          "5 min: focused drill",
-          "3 min: musical application"
-        ],
+        "tenMinutes": ["2 min: prepare and retrieve", "5 min: focused drill", "3 min: musical application"],
         "twentyMinutes": [
           "3 min: prepare and listen",
           "10 min: focused drill",
@@ -8532,12 +8279,7 @@
         "masteryBoundary": "Lesson completion, time spent and video viewing do not equal mastery. Record evidence separately and require more than one successful demonstration over time for a stable skill."
       },
       "checkpoint": "Transcribe a two-bar melody from sound without first reading TAB, preserving its note order and rhythm and describing one interval movement.",
-      "skillIds": [
-        "ear.pitch",
-        "ear.rhythm",
-        "ear.melody-transcription",
-        "ear.intervals"
-      ],
+      "skillIds": ["ear.pitch", "ear.rhythm", "ear.melody-transcription", "ear.intervals"],
       "workedExamples": [
         {
           "kind": "ear-practice",
@@ -8736,11 +8478,7 @@
         "adaptation": "Review sooner after errors, hesitation, low confidence or loss of control; extend the interval after confident retrieval on separate occasions."
       },
       "practiceOptions": {
-        "tenMinutes": [
-          "2 min: prepare and retrieve",
-          "5 min: focused drill",
-          "3 min: musical application"
-        ],
+        "tenMinutes": ["2 min: prepare and retrieve", "5 min: focused drill", "3 min: musical application"],
         "twentyMinutes": [
           "3 min: prepare and listen",
           "10 min: focused drill",
@@ -8762,10 +8500,7 @@
         "masteryBoundary": "Lesson completion, time spent and video viewing do not equal mastery. Record evidence separately and require more than one successful demonstration over time for a stable skill."
       },
       "checkpoint": "Write a progression and pair it with a melody or picking pattern.",
-      "skillIds": [
-        "arrangement.song-form",
-        "lead.phrasing"
-      ],
+      "skillIds": ["arrangement.song-form", "lead.phrasing"],
       "workedExamples": [
         {
           "kind": "chord-reference",
@@ -8969,11 +8704,7 @@
         "adaptation": "Review sooner after errors, hesitation, low confidence or loss of control; extend the interval after confident retrieval on separate occasions."
       },
       "practiceOptions": {
-        "tenMinutes": [
-          "2 min: prepare and retrieve",
-          "5 min: focused drill",
-          "3 min: musical application"
-        ],
+        "tenMinutes": ["2 min: prepare and retrieve", "5 min: focused drill", "3 min: musical application"],
         "twentyMinutes": [
           "3 min: prepare and listen",
           "10 min: focused drill",
@@ -8995,10 +8726,7 @@
         "masteryBoundary": "Lesson completion, time spent and video viewing do not equal mastery. Record evidence separately and require more than one successful demonstration over time for a stable skill."
       },
       "checkpoint": "Play a short turnaround and return to the I chord on time.",
-      "skillIds": [
-        "lead.pentatonic",
-        "lead.phrasing"
-      ],
+      "skillIds": ["lead.pentatonic", "lead.phrasing"],
       "workedExamples": [
         {
           "kind": "chord-reference",
@@ -9202,11 +8930,7 @@
         "adaptation": "Review sooner after errors, hesitation, low confidence or loss of control; extend the interval after confident retrieval on separate occasions."
       },
       "practiceOptions": {
-        "tenMinutes": [
-          "2 min: prepare and retrieve",
-          "5 min: focused drill",
-          "3 min: musical application"
-        ],
+        "tenMinutes": ["2 min: prepare and retrieve", "5 min: focused drill", "3 min: musical application"],
         "twentyMinutes": [
           "3 min: prepare and listen",
           "10 min: focused drill",
@@ -9228,11 +8952,7 @@
         "masteryBoundary": "Lesson completion, time spent and video viewing do not equal mastery. Record evidence separately and require more than one successful demonstration over time for a stable skill."
       },
       "checkpoint": "Play two power chords with tight starts and stops.",
-      "skillIds": [
-        "rhythm.pulse",
-        "rhythm.subdivision",
-        "rhythm.muting"
-      ],
+      "skillIds": ["rhythm.pulse", "rhythm.subdivision", "rhythm.muting"],
       "workedExamples": [
         {
           "kind": "chord-reference",
@@ -9436,11 +9156,7 @@
         "adaptation": "Review sooner after errors, hesitation, low confidence or loss of control; extend the interval after confident retrieval on separate occasions."
       },
       "practiceOptions": {
-        "tenMinutes": [
-          "2 min: prepare and retrieve",
-          "5 min: focused drill",
-          "3 min: musical application"
-        ],
+        "tenMinutes": ["2 min: prepare and retrieve", "5 min: focused drill", "3 min: musical application"],
         "twentyMinutes": [
           "3 min: prepare and listen",
           "10 min: focused drill",
@@ -9462,9 +9178,7 @@
         "masteryBoundary": "Lesson completion, time spent and video viewing do not equal mastery. Record evidence separately and require more than one successful demonstration over time for a stable skill."
       },
       "checkpoint": "Play Dm7-G7-Cmaj7 as a slow ii-V-I.",
-      "skillIds": [
-        "harmony.open-chords"
-      ],
+      "skillIds": ["harmony.open-chords"],
       "workedExamples": [
         {
           "kind": "chord-reference",
@@ -9663,11 +9377,7 @@
         "adaptation": "Review sooner after errors, hesitation, low confidence or loss of control; extend the interval after confident retrieval on separate occasions."
       },
       "practiceOptions": {
-        "tenMinutes": [
-          "2 min: prepare and retrieve",
-          "5 min: focused drill",
-          "3 min: musical application"
-        ],
+        "tenMinutes": ["2 min: prepare and retrieve", "5 min: focused drill", "3 min: musical application"],
         "twentyMinutes": [
           "3 min: prepare and listen",
           "10 min: focused drill",
@@ -9689,9 +9399,7 @@
         "masteryBoundary": "Lesson completion, time spent and video viewing do not equal mastery. Record evidence separately and require more than one successful demonstration over time for a stable skill."
       },
       "checkpoint": "Move Dm7-G7-Cmaj7 using the smallest hand movement.",
-      "skillIds": [
-        "harmony.voice-leading"
-      ],
+      "skillIds": ["harmony.voice-leading"],
       "workedExamples": [
         {
           "kind": "chord-reference",
@@ -9890,11 +9598,7 @@
         "adaptation": "Review sooner after errors, hesitation, low confidence or loss of control; extend the interval after confident retrieval on separate occasions."
       },
       "practiceOptions": {
-        "tenMinutes": [
-          "2 min: prepare and retrieve",
-          "5 min: focused drill",
-          "3 min: musical application"
-        ],
+        "tenMinutes": ["2 min: prepare and retrieve", "5 min: focused drill", "3 min: musical application"],
         "twentyMinutes": [
           "3 min: prepare and listen",
           "10 min: focused drill",
@@ -9916,11 +9620,7 @@
         "masteryBoundary": "Lesson completion, time spent and video viewing do not equal mastery. Record evidence separately and require more than one successful demonstration over time for a stable skill."
       },
       "checkpoint": "Play the same progression as straight eighths, shuffle and sparse accents.",
-      "skillIds": [
-        "rhythm.pulse",
-        "rhythm.subdivision",
-        "rhythm.strumming"
-      ],
+      "skillIds": ["rhythm.pulse", "rhythm.subdivision", "rhythm.strumming"],
       "workedExamples": [
         {
           "kind": "rhythm-reference",
@@ -10119,11 +9819,7 @@
         "adaptation": "Review sooner after errors, hesitation, low confidence or loss of control; extend the interval after confident retrieval on separate occasions."
       },
       "practiceOptions": {
-        "tenMinutes": [
-          "2 min: prepare and retrieve",
-          "5 min: focused drill",
-          "3 min: musical application"
-        ],
+        "tenMinutes": ["2 min: prepare and retrieve", "5 min: focused drill", "3 min: musical application"],
         "twentyMinutes": [
           "3 min: prepare and listen",
           "10 min: focused drill",
@@ -10145,11 +9841,7 @@
         "masteryBoundary": "Lesson completion, time spent and video viewing do not equal mastery. Record evidence separately and require more than one successful demonstration over time for a stable skill."
       },
       "checkpoint": "Choose a chord task, rhythm task and melody task from Weeks 25-43.",
-      "skillIds": [
-        "repertoire.song-learning",
-        "performance.recording",
-        "performance.recovery"
-      ],
+      "skillIds": ["repertoire.song-learning", "performance.recording", "performance.recovery"],
       "workedExamples": [
         {
           "kind": "performance-check",
@@ -10169,112 +9861,122 @@
       "curriculumWeekId": "y1-w45",
       "week": 45,
       "route": "core",
-      "title": "Sight-read across strings",
-      "focus": "Read pitch and rhythm together",
+      "title": "Sight-read a melody in TAB",
+      "focus": "Read string, fret and rhythm together from guitar tablature",
       "estimatedMinutes": 30,
       "startingTempoBpm": 58,
       "learningObjectives": [
-        "Explain or demonstrate the main idea: read pitch and rhythm together.",
-        "Perform the target task accurately at a comfortable, controlled tempo.",
-        "Apply the skill in a short musical context and identify one next improvement."
+        "Identify the top four TAB lines as strings 1–4 (high E, B, G and D) and translate each fret number into the correct string-and-fret action.",
+        "Sight-read the original two-bar, 4/4 phrase below at a steady count, including the repeated C4 and the quarter-note rest, without losing the beat.",
+        "Play the phrase from an unfamiliar starting point or at a different comfortable tempo while preserving note order, note duration and the rest."
       ],
       "prerequisites": [],
       "priorTopicsToRefresh": [],
       "explanation": {
-        "keyIdea": "Guitar TAB maps strings and fret numbers. The top line is the thinnest string (high E), the bottom line is the thickest string (low E), and a number tells you the fret to play; 0 means an open string. Staff notation is a parallel, optional way to represent pitch and rhythm.",
-        "plainLanguage": "This lesson focuses on read pitch and rhythm together. First understand the sound or movement, then practise a small part, then return to the musical whole. Treat the written checkpoint as an observable target, not a deadline.",
-        "workedExample": "Four-string sight-reading phrase"
+        "keyIdea": "Guitar tablature (TAB) shows which string to play and which fret to use; it does not reliably show note duration by itself. The top line is string 1 (high E), followed by strings 2 (B), 3 (G) and 4 (D). A 0 means an open string. In this lesson, the separate count-and-rhythm row supplies the timing: each q is one quarter-note beat and rest is one silent quarter-note beat.",
+        "plainLanguage": "This is a TAB sight-reading lesson, not a standard-staff-reading lesson. Read each beat from left to right: use the TAB line to find the string and fret, and the rhythm row to know when to play and when to remain silent. Dots in the TAB excerpt mean that no new note is attacked on that string at that beat; they are not rests.",
+        "workedExample": "Original two-bar phrase in standard tuning (E–A–D–G–B–E), 4/4. Bar 1: open high E (E4), open B (B3), open G (G3), open D (D3). Bar 2: B-string fret 1 (C4), repeat C4, quarter rest, G-string fret 2 (A3)."
       },
       "demonstrationOrReference": {
         "kind": "guided-demonstration",
-        "referenceSuggestion": "Use a clear, slow demonstration of read pitch and rhythm together from a reputable guitar-learning source or your own view of the fretboard. Compare the demonstration with the step-by-step guide here; no paid-course video or protected tab is reproduced.",
+        "referenceSuggestion": "The complete original example and instructions below are sufficient; an instructor may demonstrate the same phrase slowly. Do not substitute a chord-box diagram or a commercial song tab for the sight-reading task.",
         "steps": [
-          "Check the tuning labels and identify the six string lines before playing.",
-          "Read numbers from left to right; stacked numbers are played together, while separated numbers are played in sequence.",
-          "For chord diagrams, read vertical lines as strings and horizontal spaces as frets; dots show finger locations and X/O mark muted/open strings."
+          "Tune to standard tuning (low to high: E–A–D–G–B–E). Identify the four TAB lines used here: top to bottom they are string 1 high E, string 2 B, string 3 G and string 4 D.",
+          "Read the count row and rhythm row together. Each q is one quarter note; the word rest is one silent quarter-note beat. Count 1, 2, 3, 4 in each bar.",
+          "Read the TAB excerpt from left to right. A fret number is played on the string line where it appears; 0 means play that string open. A dot means there is no new attack on that string at that beat.",
+          "Bar 1: play E4, B3, G3 and D3 as four quarter notes, one per beat.",
+          "Bar 2: play C4 on beats 1 and 2 using B-string fret 1; make the second C4 a fresh attack. Stay silent for beat 3, then play A3 on G-string fret 2 on beat 4.",
+          "Clap and speak the count before playing. Then play at or below 58 BPM, keeping each note for its beat and observing the full rest.",
+          "Repeat once without looking at the note-name explanation. Change the starting tempo or begin from bar 2 to check that you are reading rather than memorising."
         ]
       },
       "lessonBlocks": [
         {
           "id": "y1-w45-lesson-notice",
           "type": "listen-and-notice",
-          "title": "Hear the target",
-          "content": "Before playing, listen to the target sound, sing or count it where possible, and identify what you want to notice."
+          "title": "Hear the phrase and its pulse",
+          "content": "Listen to or hum the two-bar phrase. Tap four even quarter-note beats per bar. Notice that the second bar repeats C4 and contains one full beat of silence."
         },
         {
           "id": "y1-w45-lesson-concept",
           "type": "explanation",
-          "title": "Understand the idea",
-          "content": "Guitar TAB maps strings and fret numbers. The top line is the thinnest string (high E), the bottom line is the thickest string (low E), and a number tells you the fret to play; 0 means an open string. Staff notation is a parallel, optional way to represent pitch and rhythm."
+          "title": "Read TAB and rhythm as a pair",
+          "content": "TAB tells you the string and fret, while the count-and-rhythm row tells you when to attack and how long the note or rest lasts. The top line is high E (string 1); the next lines are B (2), G (3) and D (4). A 0 is an open string. Read left to right and count every beat, including rests."
         },
         {
           "id": "y1-w45-lesson-demo",
           "type": "guided-demonstration",
-          "title": "See and try it slowly",
+          "title": "Read the original two-bar phrase",
           "content": [
-            "Set up the instrument comfortably and check that the exercise is pain-free.",
-            "Check the tuning labels and identify the six string lines before playing.",
-            "Read numbers from left to right; stacked numbers are played together, while separated numbers are played in sequence.",
-            "For chord diagrams, read vertical lines as strings and horizontal spaces as frets; dots show finger locations and X/O mark muted/open strings.",
-            "Work on this week's target: Four-string sight-reading phrase. Begin below the suggested reference tempo if accuracy is not yet secure.",
-            "Apply the skill in a musical phrase or progression; keep the pulse going through a small error.",
-            "Finish by recalling the key idea without looking and recording one observation."
+            "Tune to standard tuning. Use the four TAB lines from top to bottom: e (string 1, high E), B (string 2), G (string 3), D (string 4).",
+            "Count:       1  2  3  4 | 1  2  3  4",
+            "Rhythm:      q  q  q  q | q  q  rest q",
+            "e (1):       0  .  .  . | .  .  .  .",
+            "B (2):       .  0  .  . | 1  1  .  .",
+            "G (3):       .  .  0  . | .  .  .  2",
+            "D (4):       .  .  .  0 | .  .  .  .",
+            "Each column is one quarter-note beat. A number is the fret to play on that string; 0 is open. A dot means no new attack on that string. The word rest in the rhythm row means silence for the whole beat.",
+            "The notes are E4, B3, G3, D3 | C4, C4, rest, A3. Play the second C4 again; do not let it ring through beat 2 without a fresh attack.",
+            "Clap the rhythm, speak the count, then play the phrase slowly. Keep the rest silent and continue counting."
           ]
         },
         {
           "id": "y1-w45-lesson-apply",
           "type": "musical-application",
-          "title": "Make music with it",
-          "content": "Apply the skill to Four-string sight-reading phrase. Preserve the pulse and give the phrase a clear beginning and ending."
+          "title": "Perform and transfer the phrase",
+          "content": "Perform the two-bar phrase from the TAB and rhythm rows. Keep four even beats in each bar, make the repeated C4 a separate attack, observe the full rest, and finish on A3. Then start from bar 2 or choose a different comfortable tempo without changing the rhythm."
         },
         {
           "id": "y1-w45-lesson-reflect",
           "type": "retrieval",
           "title": "Recall without looking",
           "content": [
-            "Which TAB line is the high E string?",
-            "What does the number 0 mean?"
+            "Which note and string does the top TAB line represent in standard tuning?",
+            "What does a fret number tell you, and what does 0 mean?",
+            "Where does the full-beat rest occur in the example?",
+            "Why do you need a count-and-rhythm row alongside ordinary TAB?"
           ]
         }
       ],
       "exercises": [
         {
           "id": "y1-w45-lesson-orient",
-          "title": "Listen, name and prepare",
+          "title": "Map the TAB lines and count",
           "type": "recall",
           "durationMinutes": 4,
           "instructions": [
-            "Say what you are trying to make sound or demonstrate.",
-            "Listen to a reference or hum the target before playing.",
-            "Choose a comfortable starting tempo and one observable quality target."
+            "Without playing, name the four lines from top to bottom: high E (string 1), B (string 2), G (string 3), D (string 4).",
+            "Explain that a number is a fret, 0 is an open string, and the count row supplies note timing.",
+            "Clap two bars of four quarter-note beats and include one silent beat on bar 2 beat 3."
           ],
-          "successCriterion": "You can state the target and identify what a successful attempt should sound or feel like.",
+          "successCriterion": "The learner correctly names strings 1–4, explains open-string 0, and claps four beats per bar with the rest silent.",
           "evidenceType": "observed_or_self_checked"
         },
         {
           "id": "y1-w45-lesson-focus",
-          "title": "Focused skill drill",
+          "title": "Sight-read the two-bar TAB phrase",
           "type": "focused-practice",
           "durationMinutes": 10,
           "instructions": [
-            "Choose a short four-to-eight-note phrase. Say each string and fret aloud, then play it slowly while keeping the written order.",
-            "Work in short sets; pause to identify and correct one specific issue before repeating.",
-            "Only increase tempo after clean, relaxed repetitions; reduce it if accuracy or comfort declines."
+            "Read the original phrase one beat at a time: E4, B3, G3, D3 | C4, C4, rest, A3.",
+            "Locate each note from its TAB line and fret number: open strings 1–4, then B-string fret 1 twice, then G-string fret 2.",
+            "First clap and speak the count; next play at or below 58 BPM. Attack the repeated C4 again on beat 2 and make no sound on beat 3.",
+            "Repeat in short sets. If the string or fret is wrong, stop and identify the TAB line before trying again; do not guess by hand position."
           ],
-          "successCriterion": "The learner translates the phrase into the correct string/fret sequence and preserves the order and rhythm.",
+          "successCriterion": "The learner plays all seven notes on the correct strings/frets in order, gives each note one quarter-note beat, re-attacks the repeated C4, and keeps the quarter rest silent without losing the 4/4 pulse.",
           "evidenceType": "observed_or_self_checked"
         },
         {
           "id": "y1-w45-lesson-music",
-          "title": "Musical application",
+          "title": "Perform and vary the reading",
           "type": "musical-application",
           "durationMinutes": 8,
           "instructions": [
-            "Apply the week's exercise: Four-string sight-reading phrase.",
-            "Play a short phrase, loop or section with a count-in and intentional ending.",
-            "Where possible, combine the new skill with one familiar skill while preserving the pulse."
+            "Count in and perform both bars from the written TAB and rhythm rows without using the note-name sequence as a prompt.",
+            "Repeat once beginning directly at bar 2; preserve the repeated C4, the silent third beat and the final A3.",
+            "If secure, choose another comfortable tempo and perform again while keeping the same quarter-note values and rest."
           ],
-          "successCriterion": "Demonstrate this week's checkpoint: Read a short melody on strings 1-4 with rests and repeated notes.",
+          "successCriterion": "Two attempts preserve the correct string/fret sequence, four-beat bars, repeated-note re-attack and silent rest; the learner can restart at bar 2 without losing the pulse.",
           "evidenceType": "recording_reviewed"
         },
         {
@@ -10283,60 +9985,75 @@
           "type": "reflection",
           "durationMinutes": 3,
           "instructions": [
-            "Put the diagram or notes away and answer the retrieval prompts.",
-            "Record one thing that improved and one issue that still needs attention.",
-            "Choose whether the next session should repeat, simplify, mix or extend the task."
+            "Put the TAB and rhythm rows away and name the four strings from top to bottom.",
+            "Recall the meaning of 0, a fret number, a repeated note and a rest.",
+            "Record whether the main difficulty was line orientation, fret choice, timing or maintaining the rest, then choose one next practice target."
           ],
-          "successCriterion": "A clear next target is recorded and the concept can be recalled without immediately viewing the explanation.",
+          "successCriterion": "The learner recalls the TAB conventions and identifies a specific reading or timing improvement target.",
           "evidenceType": "self_reported"
         }
       ],
       "musicalApplication": {
-        "prompt": "Four-string sight-reading phrase",
+        "prompt": "Perform the original two-bar TAB phrase in 4/4: E4, B3, G3, D3 | C4, C4, quarter rest, A3.",
         "instructions": [
-          "Count in before beginning.",
-          "Play the entire short phrase or loop without stopping for a small error.",
-          "Repeat once with attention to the weakest quality, not simply at a higher speed."
+          "Count four even quarter-note beats in each bar before playing.",
+          "Read the string and fret from TAB and the timing from the separate rhythm row; play each note for one beat.",
+          "Re-attack C4 on bar 2 beat 2, remain silent for beat 3, and finish with A3 on beat 4.",
+          "Repeat from bar 2 or at another comfortable tempo while preserving the written rhythm."
         ],
-        "sourcePolicy": "Use original GuitarLab examples, learner-created material or properly licensed/public-domain repertoire; link to commercial song tabs rather than copying them."
+        "sourcePolicy": "This is an original GuitarLab example. Use original, learner-created or properly licensed material for any extension; do not copy commercial song tablature."
       },
       "successCriteria": [
         {
           "dimension": "accuracy",
-          "criterion": "The learner translates the line into the correct string/fret sequence and keeps the written order and rhythm."
+          "criterion": "All seven notes are played on the correct string and fret in the written order: E4, B3, G3, D3, C4, C4 and A3."
         },
         {
           "dimension": "sound-and-time",
-          "criterion": "The notes or chords are clear enough for the task and the pulse remains understandable."
+          "criterion": "Each note receives one quarter-note beat in 4/4; the repeated C4 is re-attacked and bar 2 beat 3 remains silent."
         },
         {
           "dimension": "control-and-comfort",
-          "criterion": "Movement remains relaxed; stop and reset if pain, numbness or tingling occurs."
+          "criterion": "The learner moves between strings without unnecessary tension and uses a comfortable tempo; stop and reset if pain, numbness or tingling occurs."
         },
         {
           "dimension": "understanding-and-transfer",
-          "criterion": "The learner can explain the key idea and apply it in the week's musical example."
+          "criterion": "The learner explains the difference between TAB pitch-location information and the separate rhythm/count information, then reads the second bar from notation without the note-name prompt."
         },
         {
           "dimension": "curriculum-checkpoint",
-          "criterion": "Read a short melody on strings 1-4 with rests and repeated notes."
+          "criterion": "Sight-read a short melody on strings 1–4 with a repeated note and a full quarter-note rest while maintaining a four-beat bar."
         }
       ],
       "commonMistakesAndCorrections": [
         {
           "mistake": "Reading the top TAB line as the thickest string.",
-          "correction": "Remember that the top TAB line is high E and the bottom line is low E; verify the labels."
+          "correction": "The top line is string 1, high E; the bottom line in standard six-line TAB is string 6, low E. Check the labels before playing."
         },
         {
-          "mistake": "Treating fret numbers as finger numbers or ignoring notes played together.",
-          "correction": "Say string plus fret before playing; stacked numbers sound together."
+          "mistake": "Treating a fret number as a finger number, or moving to the wrong string.",
+          "correction": "Name the string and fret together before playing. For example, B-string fret 1 produces C4 in standard tuning."
+        },
+        {
+          "mistake": "Playing the repeated C4 only once or letting it ring through the next beat.",
+          "correction": "Make a fresh pick attack on bar 2 beat 2, even though the pitch and fret are unchanged."
+        },
+        {
+          "mistake": "Playing during the rest or stopping the count.",
+          "correction": "Keep counting through bar 2 beat 3 while making no sound; the pulse continues during silence."
+        },
+        {
+          "mistake": "Assuming ordinary TAB always gives complete rhythmic values.",
+          "correction": "Use the separate rhythm row in this lesson. TAB identifies string and fret; the rhythm row specifies note/rest duration."
         }
       ],
-      "accessibleAlternative": "Use large-print TAB with one measure visible at a time, or mark string labels clearly. Keep staff notation optional.",
+      "accessibleAlternative": "Use a large-print version with one bar visible at a time. Point to each beat and say the string/fret before playing; clap the count first. A learner who needs a slower motor response may speak the note names or tap the beat while an instructor plays the notes. Keep the same reading and rest-recognition goal; standard staff notation remains optional enrichment, not a required substitute.",
       "retrievalPrompt": [
-        "Which TAB line is the high E string?",
-        "What does the number 0 mean?",
-        "What is one thing you will listen for or change the next time you practise?"
+        "Which note does the top TAB line represent in standard tuning?",
+        "What does a fret number tell you, and what does 0 mean?",
+        "Where is the silent beat in the two-bar phrase?",
+        "Why does this task provide a separate rhythm row alongside TAB?",
+        "What will you listen for or change at the next practice?"
       ],
       "nextReviewSuggestion": {
         "approach": "Adaptive retrieval; suggested intervals are configurable product heuristics, not scientifically optimal fixed intervals.",
@@ -10348,11 +10065,7 @@
         "adaptation": "Review sooner after errors, hesitation, low confidence or loss of control; extend the interval after confident retrieval on separate occasions."
       },
       "practiceOptions": {
-        "tenMinutes": [
-          "2 min: prepare and retrieve",
-          "5 min: focused drill",
-          "3 min: musical application"
-        ],
+        "tenMinutes": ["2 min: prepare and retrieve", "5 min: focused drill", "3 min: musical application"],
         "twentyMinutes": [
           "3 min: prepare and listen",
           "10 min: focused drill",
@@ -10373,20 +10086,18 @@
         "tempoGuidance": "The outline tempo of 58 BPM is a reference only. Begin slower if needed; increase only after accuracy and comfort remain steady.",
         "masteryBoundary": "Lesson completion, time spent and video viewing do not equal mastery. Record evidence separately and require more than one successful demonstration over time for a stable skill."
       },
-      "checkpoint": "Read a short melody on strings 1-4 with rests and repeated notes.",
-      "skillIds": [
-        "notation.tab"
-      ],
+      "checkpoint": "Sight-read a two-bar melody on strings 1–4 in 4/4, including a repeated note and a full quarter-note rest, while maintaining the pulse.",
+      "skillIds": ["notation.tab"],
       "workedExamples": [
         {
           "kind": "notation-reference",
-          "label": "TAB orientation",
-          "content": "Six TAB lines, top to bottom: high E, B, G, D, A, low E. Read left to right; 0 is open; stacked fret numbers are played together. Read the rhythm separately when it is not fully shown in the TAB."
+          "label": "Original TAB and rhythm excerpt",
+          "content": "Count:       1  2  3  4 | 1  2  3  4\nRhythm:      q  q  q  q | q  q  rest q\ne (string 1):0  .  .  . | .  .  .  .\nB (string 2):.  0  .  . | 1  1  .  .\nG (string 3):.  .  0  . | .  .  .  2\nD (string 4):.  .  .  0 | .  .  .  .\n\nNotes: E4, B3, G3, D3 | C4, C4, rest, A3. Each q is one quarter-note beat; dots mean no new attack on that string; rest means silence for the full beat."
         },
         {
           "kind": "lesson-application",
-          "label": "This week's example",
-          "content": "Four-string sight-reading phrase Success target: Read a short melody on strings 1-4 with rests and repeated notes."
+          "label": "Transfer check",
+          "content": "Start from bar 2 or choose a different comfortable tempo. Preserve the repeated C4, the silent third beat and the final A3."
         }
       ]
     },
@@ -10575,11 +10286,7 @@
         "adaptation": "Review sooner after errors, hesitation, low confidence or loss of control; extend the interval after confident retrieval on separate occasions."
       },
       "practiceOptions": {
-        "tenMinutes": [
-          "2 min: prepare and retrieve",
-          "5 min: focused drill",
-          "3 min: musical application"
-        ],
+        "tenMinutes": ["2 min: prepare and retrieve", "5 min: focused drill", "3 min: musical application"],
         "twentyMinutes": [
           "3 min: prepare and listen",
           "10 min: focused drill",
@@ -10601,10 +10308,7 @@
         "masteryBoundary": "Lesson completion, time spent and video viewing do not equal mastery. Record evidence separately and require more than one successful demonstration over time for a stable skill."
       },
       "checkpoint": "Link two positions of G major and land on B or G.",
-      "skillIds": [
-        "fretboard.string-map",
-        "fretboard.natural-notes"
-      ],
+      "skillIds": ["fretboard.string-map", "fretboard.natural-notes"],
       "workedExamples": [
         {
           "kind": "chord-reference",
@@ -10808,11 +10512,7 @@
         "adaptation": "Review sooner after errors, hesitation, low confidence or loss of control; extend the interval after confident retrieval on separate occasions."
       },
       "practiceOptions": {
-        "tenMinutes": [
-          "2 min: prepare and retrieve",
-          "5 min: focused drill",
-          "3 min: musical application"
-        ],
+        "tenMinutes": ["2 min: prepare and retrieve", "5 min: focused drill", "3 min: musical application"],
         "twentyMinutes": [
           "3 min: prepare and listen",
           "10 min: focused drill",
@@ -10834,9 +10534,7 @@
         "masteryBoundary": "Lesson completion, time spent and video viewing do not equal mastery. Record evidence separately and require more than one successful demonstration over time for a stable skill."
       },
       "checkpoint": "Harmonise a three-note melody using small chord shapes.",
-      "skillIds": [
-        "harmony.open-chords"
-      ],
+      "skillIds": ["harmony.open-chords"],
       "workedExamples": [
         {
           "kind": "lesson-application",
@@ -11030,11 +10728,7 @@
         "adaptation": "Review sooner after errors, hesitation, low confidence or loss of control; extend the interval after confident retrieval on separate occasions."
       },
       "practiceOptions": {
-        "tenMinutes": [
-          "2 min: prepare and retrieve",
-          "5 min: focused drill",
-          "3 min: musical application"
-        ],
+        "tenMinutes": ["2 min: prepare and retrieve", "5 min: focused drill", "3 min: musical application"],
         "twentyMinutes": [
           "3 min: prepare and listen",
           "10 min: focused drill",
@@ -11056,10 +10750,7 @@
         "masteryBoundary": "Lesson completion, time spent and video viewing do not equal mastery. Record evidence separately and require more than one successful demonstration over time for a stable skill."
       },
       "checkpoint": "Build an A section and contrasting B section from your motifs.",
-      "skillIds": [
-        "arrangement.song-form",
-        "lead.phrasing"
-      ],
+      "skillIds": ["arrangement.song-form", "lead.phrasing"],
       "workedExamples": [
         {
           "kind": "chord-reference",
@@ -11263,11 +10954,7 @@
         "adaptation": "Review sooner after errors, hesitation, low confidence or loss of control; extend the interval after confident retrieval on separate occasions."
       },
       "practiceOptions": {
-        "tenMinutes": [
-          "2 min: prepare and retrieve",
-          "5 min: focused drill",
-          "3 min: musical application"
-        ],
+        "tenMinutes": ["2 min: prepare and retrieve", "5 min: focused drill", "3 min: musical application"],
         "twentyMinutes": [
           "3 min: prepare and listen",
           "10 min: focused drill",
@@ -11289,10 +10976,7 @@
         "masteryBoundary": "Lesson completion, time spent and video viewing do not equal mastery. Record evidence separately and require more than one successful demonstration over time for a stable skill."
       },
       "checkpoint": "Perform the same phrase softly, loudly and with a clear final note.",
-      "skillIds": [
-        "arrangement.song-form",
-        "lead.phrasing"
-      ],
+      "skillIds": ["arrangement.song-form", "lead.phrasing"],
       "workedExamples": [
         {
           "kind": "creative-prompt",
@@ -11491,11 +11175,7 @@
         "adaptation": "Review sooner after errors, hesitation, low confidence or loss of control; extend the interval after confident retrieval on separate occasions."
       },
       "practiceOptions": {
-        "tenMinutes": [
-          "2 min: prepare and retrieve",
-          "5 min: focused drill",
-          "3 min: musical application"
-        ],
+        "tenMinutes": ["2 min: prepare and retrieve", "5 min: focused drill", "3 min: musical application"],
         "twentyMinutes": [
           "3 min: prepare and listen",
           "10 min: focused drill",
@@ -11517,11 +11197,7 @@
         "masteryBoundary": "Lesson completion, time spent and video viewing do not equal mastery. Record evidence separately and require more than one successful demonstration over time for a stable skill."
       },
       "checkpoint": "Choose a piece with a beginning, middle and ending and polish transitions.",
-      "skillIds": [
-        "repertoire.song-learning",
-        "performance.recording",
-        "performance.recovery"
-      ],
+      "skillIds": ["repertoire.song-learning", "performance.recording", "performance.recovery"],
       "workedExamples": [
         {
           "kind": "performance-check",
@@ -11720,11 +11396,7 @@
         "adaptation": "Review sooner after errors, hesitation, low confidence or loss of control; extend the interval after confident retrieval on separate occasions."
       },
       "practiceOptions": {
-        "tenMinutes": [
-          "2 min: prepare and retrieve",
-          "5 min: focused drill",
-          "3 min: musical application"
-        ],
+        "tenMinutes": ["2 min: prepare and retrieve", "5 min: focused drill", "3 min: musical application"],
         "twentyMinutes": [
           "3 min: prepare and listen",
           "10 min: focused drill",
@@ -11746,11 +11418,7 @@
         "masteryBoundary": "Lesson completion, time spent and video viewing do not equal mastery. Record evidence separately and require more than one successful demonstration over time for a stable skill."
       },
       "checkpoint": "Record a complete take and transcribe a short phrase by ear.",
-      "skillIds": [
-        "repertoire.song-learning",
-        "performance.recording",
-        "performance.recovery"
-      ],
+      "skillIds": ["repertoire.song-learning", "performance.recording", "performance.recovery"],
       "workedExamples": [
         {
           "kind": "performance-check",
@@ -11949,11 +11617,7 @@
         "adaptation": "Review sooner after errors, hesitation, low confidence or loss of control; extend the interval after confident retrieval on separate occasions."
       },
       "practiceOptions": {
-        "tenMinutes": [
-          "2 min: prepare and retrieve",
-          "5 min: focused drill",
-          "3 min: musical application"
-        ],
+        "tenMinutes": ["2 min: prepare and retrieve", "5 min: focused drill", "3 min: musical application"],
         "twentyMinutes": [
           "3 min: prepare and listen",
           "10 min: focused drill",
@@ -11975,11 +11639,7 @@
         "masteryBoundary": "Lesson completion, time spent and video viewing do not equal mastery. Record evidence separately and require more than one successful demonstration over time for a stable skill."
       },
       "checkpoint": "Perform a prepared piece, a sight-read excerpt and a short improvised phrase.",
-      "skillIds": [
-        "repertoire.song-learning",
-        "performance.recording",
-        "performance.recovery"
-      ],
+      "skillIds": ["repertoire.song-learning", "performance.recording", "performance.recovery"],
       "workedExamples": [
         {
           "kind": "performance-check",
