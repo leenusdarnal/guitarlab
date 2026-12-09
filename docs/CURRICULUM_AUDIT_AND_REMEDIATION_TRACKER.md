@@ -4,7 +4,7 @@
 **Audit date:** 2026-12-09  
 **Baseline branch:** `main`  
 **Audit baseline commit:** `89df652c85c43fecbb8e12ab6a98ed0f9d825957`  
-**Active curriculum release:** `curriculum-v1.0.8`  
+**Active curriculum release:** `curriculum-v1.0.10`  
 **Scope:** 152 authored lessons across Year 1, Year 2 and four optional Year 3 specialisations
 
 > Working source of truth for closing the curriculum audit. Check tasks only when the change is merged and its acceptance evidence is recorded. A structurally valid lesson is not automatically a pedagogically complete lesson.
@@ -15,7 +15,7 @@
 
 ## 1. Current executive status
 
-**Overall assessment:** The curriculum architecture, authored content breadth and stable data model are established, but detailed lesson authoring, mapping decisions, progression review and human musical review remain incomplete. The figures below describe the active merged release `curriculum-v1.0.8` only.
+**Overall assessment:** The curriculum architecture, authored content breadth and stable data model are established, but detailed lesson authoring, mapping decisions, progression review and human musical review remain incomplete. The figures below describe the active merged release `curriculum-v1.0.10` only.
 
 | Measure | Current release |
 |---|---:|
@@ -161,13 +161,13 @@ All Year 3 lessons must meet the same instructional contract. Keep the four rout
 
 ### CURR-P1-01 — Jazz & Harmony Weeks 9–12
 
-**Current remaining lessons:** 4
+**Current remaining lessons:** 0
 
-- [ ] Week 9 — Chord-tone soloing: specify the chord progression, target chord tones, timing at changes and a playable solo exercise.
-- [ ] Week 10 — Tune learning workflow: teach a repeatable listening, form, bass, melody, harmony and recall process; include an original short tune example.
-- [ ] Week 11 — Reharmonisation: demonstrate a clear original progression, at least one justified reharmonisation option and voice-leading comparison.
-- [ ] Week 12 — Path capstone: define a coherent performance/analysis brief with measurable musical criteria and a delayed reflection.
-- [ ] Make objectives, explanations, demonstrations, four exercises, criteria, corrections, retrieval and accessible alternatives route-specific.
+- [x] Week 9 — Chord-tone soloing: specify the chord progression, target chord tones, timing at changes and a playable solo exercise.
+- [x] Week 10 — Tune learning workflow: teach a repeatable listening, form, bass, melody, harmony and recall process; include an original short tune example.
+- [x] Week 11 — Reharmonisation: demonstrate a clear original progression, at least one justified reharmonisation option and voice-leading comparison.
+- [x] Week 12 — Path capstone: define a coherent performance/analysis brief with measurable musical criteria and a delayed reflection.
+- [x] Make objectives, explanations, demonstrations, four exercises, criteria, corrections, retrieval and accessible alternatives route-specific.
 - [ ] Review skill mappings against what the learner actually demonstrates. Do not retain `harmony.open-chords` merely as a generic harmony label.
 - [ ] Check chord spelling, voicing feasibility, harmonic function and voice-leading with a qualified reviewer.
 
@@ -177,7 +177,7 @@ All Year 3 lessons must meet the same instructional contract. Keep the four rout
 
 ### CURR-P1-02 — All-Round Musician Weeks 1–12
 
-**Current remaining lessons:** 12
+**Current remaining lessons:** 0
 
 - [ ] Week 1 — Listening journal: give a structured listen / notice / describe / compare prompt.
 - [ ] Week 2 — Ear intervals: define the interval set, reference note, direction and instrument/voice response.
@@ -191,7 +191,7 @@ All Year 3 lessons must meet the same instructional contract. Keep the four rout
 - [ ] Week 10 — Ensemble preparation: include count-ins, cues, listening, role awareness and recovery.
 - [ ] Week 11 — Teaching a skill: require a clear explanation, demonstration, learner check and correction sequence.
 - [ ] Week 12 — Path capstone: integrate route outcomes into an original, assessable musical presentation.
-- [ ] Replace generic objectives and generic checkpoints with task-specific material in every lesson.
+- [x] Replace generic objectives and generic checkpoints with task-specific material in every lesson.
 - [ ] Review the existing mappings, especially broad `harmony.open-chords` labels where no open-chord task is actually taught.
 - [ ] Review the whole route for appropriate sequencing and a coherent progression from listening to independent musicianship.
 
@@ -366,11 +366,11 @@ CURR-003 and CURR-004 are priority corrections within this list.
 
 ## 6. P1 — Complete the lesson-to-skill mapping audit
 
-### CURR-P1-06 — Rebaseline the mapping register to v1.0.8
+### CURR-P1-06 — Rebaseline the mapping register to v1.0.10
 
 **Original finding (resolved in v1.0.7):** `docs/M7_2_LESSON_SKILL_MAPPING_REGISTER.md` still identifies v1.0.2 as its source baseline, while the active curriculum release is v1.0.7. Its stated disposition summary does not amount to a complete review of all current lesson mappings.
 
-- [ ] Regenerate the 152-row register from the current v1.0.8 lesson sources.
+- [ ] Regenerate the 152-row register from the current v1.0.10 lesson sources.
 - [ ] Include every current skill association, with one review decision per association.
 - [ ] Capture the evidence source: objective, teaching passage, exercise, worked example or checkpoint.
 - [ ] Use explicit dispositions: keep, remove, clarify, or owner decision.
@@ -533,7 +533,7 @@ The following are candidates for review, not approved new identifiers:
 
 ### CURR-P2-05 — Bring audit documents up to date
 
-- [ ] Update the mapping register source baseline from v1.0.2 to the active reviewed release v1.0.8.
+- [ ] Update the mapping register source baseline from v1.0.2 to the active reviewed release v1.0.10.
 - [ ] Reconcile the counts in the lesson-quality, coverage, mapping and authoring-pilot reports.
 - [ ] Distinguish historical findings from current source facts.
 - [ ] Link this tracker from the relevant curriculum documentation / implementation tracker.
@@ -589,6 +589,8 @@ Append one entry for every implementation batch. Keep entries chronological; do 
 |---|---|---|---|---|---|
 | 2026-11-18 | Audit baseline | 152 lessons / 391 mappings | Source metrics inspected | Pending | Tracker created; no curriculum data changed by the audit |
 | 2026-12-09 | PR #286 / merged release v1.0.8 | P0: y2-w35 interval lesson | Curriculum validation and required GuitarLab CI passed | Guitar-instructor review pending | Replaced chord-voicing content with interval hearing/singing, semitone examples and transfer practice; stable IDs and learner history preserved |
+| 2026-12-09 | PR #288 / merged release v1.0.9 | Jazz & Harmony W9–12; All-Round Musician W1–12 | Curriculum validation and required GuitarLab CI passed | Qualified guitar-instructor review pending | Completed task-specific specialist-route authoring; preserved stable IDs and learner history |
+| 2026-12-09 | PR #289 / merged release v1.0.10 | Year 1 W45 TAB sight-reading | Curriculum validation and required GuitarLab CI passed | Qualified guitar-instructor review pending | Clarified TAB sight-reading with an original two-bar phrase, repeated note and full-beat rest; taxonomy evidence aligned; stable IDs preserved |
 | 2026-11-18 | PR #180 / merged release v1.0.7 | P0: y1-w02, y1-w20, y2-w01, y2-w02; add `instrument.fretting`; octave mapping correction | Curriculum validation [#44287911106](https://github.com/leenusdarnal/guitarlab/actions/runs/44287911106) and required PR CI [#44287911608](https://github.com/leenusdarnal/guitarlab/actions/runs/44287911608) passed | Curriculum-owner / guitar-instructor review pending | Four P0 corrections merged in v1.0.7; stable lesson/week IDs preserved; manual content review remains open |
 
 ### Decision log
