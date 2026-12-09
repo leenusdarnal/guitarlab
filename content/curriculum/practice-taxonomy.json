@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "version": "0.4.3",
-  "curriculumReleaseId": "curriculum-v1.0.15",
+  "curriculumReleaseId": "curriculum-v1.0.16",
   "authoringPolicy": "Only tag dimensions directly stated by the authored exercise instructions or success criterion. Omit unknown string, fret and position details; never infer them from a lesson title, skill name or generic exercise template.",
   "topics": [
     {
@@ -368,7 +368,7 @@
       "techniqueIds": [],
       "stringNumbers": [],
       "fretPositionIds": [],
-      "sourceEvidence": "Extend the pattern to four bars, noting repetitions or changes."
+      "sourceEvidence": "Transcribe one bar at a time. Do not add chord names or pitch information until the rhythm grid is stable."
     },
     {
       "lessonId": "y1-w13-lesson",

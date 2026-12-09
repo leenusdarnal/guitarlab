@@ -2,7 +2,7 @@
 
 **Status:** Active — canonical engineering-quality tracker  
 **Last reconciled:** 9 December 2026  
-**Audit baseline:** `main` at `4bddaa043fc37aac3e5533e227ee34dafbb57fe9` (PR #301 merged 9 December 2026; PR-head GuitarLab CI [run #48363387238](https://github.com/leenusdarnal/guitarlab/actions/runs/48363387238) passed on the exact PR head; post-merge curriculum validation [run #48365299045](https://github.com/leenusdarnal/guitarlab/actions/runs/48365299045) passed; post-merge GuitarLab CI [run #48365298951](https://github.com/leenusdarnal/guitarlab/actions/runs/48365298951) was in progress at reconciliation. This is the source baseline, not the deployed production SHA. Latest confirmed production deployment evidence remains separately recorded under QA-04.)  
+**Audit baseline:** `main` at `0657b1c803fb54a4394c79143a12f2c3bdbf74b2` (PR #302 merged 9 December 2026; post-merge full GuitarLab CI [run #48368214418](https://github.com/leenusdarnal/guitarlab/actions/runs/48368214418) and curriculum validation [run #48368214610](https://github.com/leenusdarnal/guitarlab/actions/runs/48368214610) passed on the exact main SHA. This is the source baseline, not the deployed production SHA. Latest confirmed production deployment evidence remains separately recorded under QA-04.)  
 **Scope:** Architecture, UX, accessibility, performance, offline/PWA, privacy, security, authentication and release acceptance.
 
 > **Single source of truth:** This document owns the live status, priority, evidence and next actions for the engineering-quality work listed below. Do not maintain parallel checklists for these same tasks in the legacy UX, optimization, implementation, execution-priority or real-device tracker files.
@@ -528,3 +528,11 @@ When updating this tracker:
 6. Keep [ROADMAP.md](ROADMAP.md) at milestone level and link back here for detailed engineering-quality status.
 
 **Current exit criterion:** OFF-01 and OFF-02 are automated-complete on merged PR #193; OFF-03 is automated-complete on merged PR #195 with required CI and real multi-tab update/waiting/activation acceptance; OFF-04 is deliberately DEFERRED and is not a blocker for the current implementation sequence. Revisit OFF-04 before describing offline behaviour as physically device-verified. OFF-01 and OFF-02 must pass before offline caching is described as privacy-verified. Other P1 physical-device, accessibility, authentication and production evidence gates remain subject to their own acceptance before declaring M9 release hardening verified.
+
+
+## Curriculum release baseline update — 9 December 2026
+
+- Main baseline: `0657b1c803fb54a4394c79143a12f2c3bdbf74b2` (PR #302 merge).
+- Exact-SHA post-merge GuitarLab CI [#48368214418](https://github.com/leenusdarnal/guitarlab/actions/runs/48368214418): passed.
+- Exact-SHA post-merge curriculum validation [#48368214610](https://github.com/leenusdarnal/guitarlab/actions/runs/48368214610): passed.
+- Proposed curriculum PR: complete Year 2 52-week authoring in one PR; automated and independent musical review remain release gates.

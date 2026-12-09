@@ -1,9 +1,9 @@
 # Curriculum documentation index and source-of-truth rules
 
 **Reconciled:** 2026-12-09  
-**Active merged curriculum release:** `curriculum-v1.0.14`  
-**Proposed release:** `curriculum-v1.0.15` on `curriculum/v1-0-15-week3-demo-correction`  
-**Source baseline:** `main` commit `4bddaa043fc37aac3e5533e227ee34dafbb57fe9` (PR #301 merged 9 December 2026; PR-head GuitarLab CI [#48363387238](https://github.com/leenusdarnal/guitarlab/actions/runs/48363387238) passed; post-merge curriculum validation [#48365299045](https://github.com/leenusdarnal/guitarlab/actions/runs/48365299045) passed; post-merge GuitarLab CI [#48365298951](https://github.com/leenusdarnal/guitarlab/actions/runs/48365298951) was in progress at reconciliation)
+**Active merged curriculum release:** `curriculum-v1.0.15`  
+**Proposed release:** `curriculum-v1.0.16` on `curriculum/year-2-complete-52-week-authoring`  
+**Source baseline:** `main` commit `0657b1c803fb54a4394c79143a12f2c3bdbf74b2` (PR #302 merged 9 December 2026; post-merge GuitarLab CI [#48368214418](https://github.com/leenusdarnal/guitarlab/actions/runs/48368214418) and curriculum validation [#48368214610](https://github.com/leenusdarnal/guitarlab/actions/runs/48368214610) passed on the exact main SHA)
 
 This index prevents dated audit reports and implementation notes from being mistaken for current status. It does not replace the curriculum JSON, immutable release manifest or review evidence.
 
@@ -16,7 +16,7 @@ This index prevents dated audit reports and implementation notes from being mist
 | Skill catalogue | `content/curriculum/skill-catalog.json` | Source of the 35 stable skill IDs and definitions |
 | Assessment profiles | `content/curriculum/skill-assessment-profiles.json` | Source of profile status; all 35 remain draft |
 | Current audit status and priorities | [Curriculum Audit & Remediation Tracker](CURRICULUM_AUDIT_AND_REMEDIATION_TRACKER.md) | Sole live checklist, status and priority source |
-| Proposed v1.0.15 mapping inventory | [Curriculum v1.0.15 Lesson-to-Skill Mapping Register](CURRICULUM_V1_0_15_LESSON_SKILL_MAPPING_REGISTER.md) | Current source-aligned inventory; all 393 associations are pending evidence review, not approved decisions |
+| Proposed v1.0.16 mapping inventory | [Curriculum v1.0.16 Lesson-to-Skill Mapping Register](CURRICULUM_V1_0_16_LESSON_SKILL_MAPPING_REGISTER.md) | Current source-aligned inventory; all 393 associations are pending evidence review, not approved decisions |
 
 ## Supporting documents
 
@@ -81,3 +81,8 @@ The following reports preserve dated findings, methods, implementation decisions
 | Lessons with prior-topic refresh | 44 |
 | Prior-topic refresh records | 87 |
 | Assessment profiles | 35, all draft |
+
+
+## Current Year 2 authoring release in review
+
+The proposed `curriculum-v1.0.16` release covers all 52 Year 2 weeks in one PR. The generated [v1.0.16 Lesson-to-Skill Mapping Register](CURRICULUM_V1_0_16_LESSON_SKILL_MAPPING_REGISTER.md) preserves the 393 existing associations as pending human review. Weeks 1–6 retain their previously authored content; Weeks 7–52 have been rewritten with week-specific learning tasks and evidence. Do not treat the proposed release as active until its PR merges.
