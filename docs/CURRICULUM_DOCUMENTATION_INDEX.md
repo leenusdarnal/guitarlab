@@ -1,9 +1,9 @@
 # Curriculum documentation index and source-of-truth rules
 
 **Reconciled:** 2026-12-10  
-**Active merged curriculum release:** `curriculum-v1.0.17`  
-**Latest release:** PR #304 merged `curriculum-v1.0.17` (Year 3 route readiness); Year 2 v1.0.16 remains its parent release  
-**Source baseline:** `main` commit `0321e747bc22167e6afd7024eb0cff6eb7de3f59` (PR #304 merged 10 December 2026; exact-merge-SHA curriculum validation [#48379772973](https://github.com/leenusdarnal/guitarlab/actions/runs/48379772973) passed)
+**Active merged curriculum release:** `curriculum-v1.0.18`  
+**Latest release:** PR #307 merged `curriculum-v1.0.18` (Year 3 formative progression checkpoints); PR #304 introduced Year 3 route readiness  
+**Source baseline:** `main` commit `9ca3d622990a566f0c649566e46fe4f0ce5d80f4` (PR #307 merged 10 December 2026; exact-merge-SHA curriculum validation [#48386500304](https://github.com/leenusdarnal/guitarlab/actions/runs/48386500304) passed; exact-merge-SHA GuitarLab CI [#48386500549](https://github.com/leenusdarnal/guitarlab/actions/runs/48386500549) pending at reconciliation)
 
 This index prevents dated audit reports and implementation notes from being mistaken for current status. It does not replace the curriculum JSON, immutable release manifest or review evidence.
 
@@ -91,7 +91,7 @@ The following reports preserve dated findings, methods, implementation decisions
 
 ## Current Year 2 authoring release — merged
 
-The active `curriculum-v1.0.17` release merged in PR #304 and adds Year 3 route-readiness foundations. PR #305 subsequently merged the Year 3 skill-progression audit, prerequisite decision register and proposed Year 4 blueprint. PR #307 proposes `curriculum-v1.0.18` for eight formative checkpoints across the four optional Year 3 routes; it remains unmerged pending exact-head validation and full CI.
+The active `curriculum-v1.0.18` release merged in PR #307 and adds eight formative midpoint/capstone checkpoints across the four optional Year 3 routes. PR #305 merged the Year 3 skill-progression audit, prerequisite decision register and proposed Year 4 blueprint. PR #307 exact-head curriculum validation and GuitarLab CI passed; exact merge-SHA curriculum validation passed and merge-SHA GuitarLab CI is pending.
 
 
 ## Year 3 progression and Year 4 planning artifacts
@@ -100,4 +100,4 @@ The active `curriculum-v1.0.17` release merged in PR #304 and adds Year 3 route-
 - [Year 3 Prerequisite Decision Register](YEAR_3_PREREQUISITE_DECISION_REGISTER.md) — 48 lesson-level dependency decisions; candidate matches do not create prerequisites or learner gates.
 - [Year 4 Advanced Curriculum Blueprint](YEAR_4_ADVANCED_CURRICULUM_BLUEPRINT.md) — proposed 52-week advanced route, not an active learner curriculum.
 - [PR #305](https://github.com/leenusdarnal/guitarlab/pull/305) merged these audit and planning artifacts.
-- [PR #307](https://github.com/leenusdarnal/guitarlab/pull/307) proposes the Year 3 formative midpoint and capstone checkpoints as release v1.0.18.
+- [PR #307](https://github.com/leenusdarnal/guitarlab/pull/307) merged the Year 3 formative midpoint and capstone checkpoints as release v1.0.18.
