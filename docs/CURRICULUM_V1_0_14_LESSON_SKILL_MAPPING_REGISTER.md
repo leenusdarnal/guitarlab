@@ -1,7 +1,7 @@
 # Curriculum v1.0.14 — Lesson-to-skill Mapping Register
 
 **Source release:** `curriculum-v1.0.14`  
-**Parent release:** `curriculum-v1.0.12`  
+**Parent release:** `curriculum-v1.0.13`  
 **Source commit:** `6ac2ae4f89e7678e8fa10814028cf23df2d06360`  
 **Generated:** 2026-12-09  
 **Scope:** 152 lessons, 35 skill identifiers, 393 lesson-to-skill associations.
