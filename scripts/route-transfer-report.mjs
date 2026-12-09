@@ -94,8 +94,19 @@ export function formatRouteTransferReport(report) {
     '',
     'Transfer bytes use the same-origin Resource Timing transferSize value, which includes response headers. Encoded body bytes use encodedBodySize; decoded bytes are retained in the JSON report. LCP and CLS are captured with buffered PerformanceObservers during this initial-load lab run; unavailable browser metrics are reported as n/a.',
     '',
-    'This is a repeatable CI lab measurement against the local Worker preview. LCP/CLS are lab diagnostics, not field Core Web Vitals. INP is not measured because this run does not exercise representative user interactions. This is not a production-edge transfer measurement, a physical-device result or a bundle budget. Browser cache and service-worker reuse are disabled; only requests from the initial page load are measured.'
+    'This is a repeatable CI lab measurement against the local Wrangler Worker preview. LCP/CLS are lab diagnostics, not field Core Web Vitals. Synthetic INP lab candidates are captured separately by exercising labelled theme and primary-navigation controls with Playwright and observing Chromium Event Timing entries grouped by interactionId. The maximum observed interaction latency is a lab diagnostic, not field INP. Unsupported observers and scenarios with no observable entries remain explicitly marked. This is not a production-edge transfer measurement, a physical-device result or a bundle budget. Browser cache and service-worker reuse are disabled for initial-load route measurements.'
   ];
+
+
+  if (report.inp?.routes?.length) {
+    lines.push('', '## Synthetic interaction latency (INP lab candidates)', '');
+    lines.push('| Route | Profile | Event Timing | Capture | Interactions | Max observed latency (ms) | Successful scenarios |');
+    lines.push('|---|---|---:|---|---:|---:|---:|');
+    for (const route of report.inp.routes) {
+      const successful = route.interactionScenarios.filter((scenario) => scenario.ok).length;
+      lines.push(`|${route.path}|${route.profile}|${route.eventTimingSupported ? 'yes' : 'no'}|${route.captureStatus}|${route.interactionCount}|${route.inpMs ?? 'n/a'}|${successful}/${route.interactionScenarios.length}|`);
+    }
+  }
 
   return lines.join('\n');
 }

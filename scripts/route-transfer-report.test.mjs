@@ -142,7 +142,7 @@ test('formats the measurement environment and its limitations', () => {
   assert.match(markdown, /local Wrangler Worker preview/);
   assert.match(markdown, /Transfer bytes use the same-origin Resource Timing/);
   assert.match(markdown, /not a production-edge transfer measurement/);
-  assert.match(markdown, /INP is not measured/);
+  assert.match(markdown, /Synthetic INP lab candidates are captured separately/);
   assert.match(markdown, /\|\/learn\|mobile\|200\|12\|3000\|3200\|0\|/);
 });
 
@@ -156,4 +156,23 @@ test('normalizes LCP and CLS while preserving unavailable measurements', () => {
     normalizeWebVitals({ lcpMs: Number.NaN, cls: -1 }),
     { lcpMs: null, cls: null }
   );
+});
+
+
+test('formats synthetic interaction latency as a lab diagnostic, not field INP', () => {
+  const markdown = formatRouteTransferReport({
+    commitSha: 'abc123',
+    generatedAt: '2026-12-09T00:00:00.000Z',
+    browserVersion: 'Chromium',
+    routes: [],
+    inp: { routes: [{
+      path: '/', profile: 'mobile', eventTimingSupported: true,
+      captureStatus: 'captured', interactionCount: 2, inpMs: 86.4,
+      interactionScenarios: [{ ok: true }, { ok: false }]
+    }] }
+  });
+  assert.match(markdown, /Synthetic interaction latency/);
+  assert.match(markdown, /86.4/);
+  assert.match(markdown, /not field INP/);
+  assert.match(markdown, /captured/);
 });

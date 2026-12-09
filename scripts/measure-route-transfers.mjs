@@ -258,6 +258,139 @@ async function captureRoute(browser, path, profile) {
   }
 }
 
+
+async function captureInteractionInp(browser, path, profile) {
+  const context = await browser.newContext({
+    viewport: { width: profile.width, height: profile.height },
+    deviceScaleFactor: 1,
+    serviceWorkers: 'block'
+  });
+
+  try {
+    const page = await context.newPage();
+    page.setDefaultTimeout(15000);
+    await page.addInitScript(() => {
+      const state = { supported: false, entries: [], observerError: null };
+      Object.defineProperty(window, '__guitarlabInp', { value: state, configurable: false });
+      if (!('PerformanceObserver' in window)) return;
+      try {
+        if (!(PerformanceObserver.supportedEntryTypes ?? []).includes('event')) return;
+        const observer = new PerformanceObserver((list) => {
+          for (const entry of list.getEntries()) {
+            if (entry.interactionId > 0) state.entries.push({
+              name: entry.name, startTime: entry.startTime, duration: entry.duration,
+              processingStart: entry.processingStart, processingEnd: entry.processingEnd,
+              interactionId: entry.interactionId
+            });
+          }
+        });
+        observer.observe({ type: 'event', buffered: true, durationThreshold: 16 });
+        state.supported = true;
+        window.__guitarlabInpObserver = observer;
+      } catch (error) {
+        state.observerError = String(error);
+      }
+    });
+
+    const response = await page.goto(new URL(path, origin).toString(), { waitUntil: 'load' });
+    assert.ok(response?.ok(), `INP route ${path} did not load successfully.`);
+    await page.waitForFunction(() => document.documentElement.dataset.guitarlabReady === 'true');
+    await page.evaluate(() => document.fonts.ready);
+
+    const scenarios = [
+      {
+        name: 'theme-preference-change',
+        run: async () => {
+          const appearance = page.getByRole('combobox', { name: 'Appearance' }).first();
+          await appearance.selectOption('dark');
+          await page.waitForTimeout(50);
+          await appearance.selectOption('system');
+        }
+      },
+      {
+        name: 'learner-planner-toggle',
+        run: async () => {
+          const planner = page.locator('#practice-planner-details');
+          if (await planner.count()) {
+            const summary = planner.locator('summary');
+            if (!(await planner.evaluate((node) => node.open))) await summary.click();
+            await page.waitForFunction(() => document.querySelector('#practice-planner-details')?.open === true);
+            if (await planner.evaluate((node) => node.open)) await summary.click();
+          } else {
+            throw new Error('Practice planner disclosure is not present on this route.');
+          }
+        }
+      },
+      {
+        name: 'primary-route-navigation',
+        run: async () => {
+          const practice = page.getByRole('link', { name: 'Practice', exact: true }).first();
+          await practice.click();
+          await page.waitForURL('**/practice');
+          await page.getByRole('heading').first().waitFor();
+        }
+      }
+    ];
+
+    const completed = [];
+    for (const scenario of scenarios) {
+      try {
+        await scenario.run();
+        completed.push({ name: scenario.name, ok: true });
+      } catch (error) {
+        completed.push({ name: scenario.name, ok: false, error: String(error) });
+      }
+      await page.waitForTimeout(150);
+    }
+
+    const snapshot = await page.evaluate(() => {
+      const state = window.__guitarlabInp;
+      const observer = window.__guitarlabInpObserver;
+      for (const entry of observer?.takeRecords() ?? []) {
+        if (entry.interactionId > 0) state.entries.push({
+          name: entry.name, startTime: entry.startTime, duration: entry.duration,
+          processingStart: entry.processingStart, processingEnd: entry.processingEnd,
+          interactionId: entry.interactionId
+        });
+      }
+      observer?.disconnect();
+      return { supported: state.supported, observerError: state.observerError, entries: state.entries };
+    });
+
+    const grouped = new Map();
+    for (const entry of snapshot.entries) {
+      const current = grouped.get(entry.interactionId) ?? {
+        interactionId: entry.interactionId, latencyMs: 0, events: []
+      };
+      current.latencyMs = Math.max(current.latencyMs, entry.duration);
+      current.events.push({
+        name: entry.name,
+        durationMs: Math.round(entry.duration * 10) / 10,
+        inputDelayMs: Math.round((entry.processingStart - entry.startTime) * 10) / 10,
+        processingMs: Math.round((entry.processingEnd - entry.processingStart) * 10) / 10,
+        presentationDelayMs: Math.max(0, Math.round((entry.startTime + entry.duration - entry.processingEnd) * 10) / 10)
+      });
+      grouped.set(entry.interactionId, current);
+    }
+    const interactions = [...grouped.values()].map((value) => ({
+      ...value, latencyMs: Math.round(value.latencyMs * 10) / 10
+    }));
+    const successful = completed.filter((item) => item.ok).length;
+
+    return {
+      path, profile: profile.name, interactionScenarios: completed,
+      eventTimingSupported: snapshot.supported, observerError: snapshot.observerError,
+      interactionCount: interactions.length,
+      inpMs: interactions.length ? Math.max(...interactions.map((item) => item.latencyMs)) : null,
+      interactions,
+      captureStatus: !snapshot.supported ? 'unsupported' :
+        successful === 0 ? 'no-interactions' : interactions.length === 0 ? 'no-event-timing-entries' : 'captured'
+    };
+  } finally {
+    await context.close();
+  }
+}
+
 let browser;
 
 try {
@@ -279,6 +412,15 @@ try {
     }
   }
 
+  const measuredInp = [];
+  for (const profile of profiles) {
+    for (const path of ['/', '/learn', '/practice']) {
+      const result = await captureInteractionInp(browser, path, profile);
+      measuredInp.push(result);
+      console.log(`${profile.name} ${path}: ${result.interactionCount} interactions; INP lab candidate ${result.inpMs ?? 'n/a'} ms (${result.captureStatus}).`);
+    }
+  }
+
   const report = {
     schemaVersion: 1,
     generatedAt: new Date().toISOString(),
@@ -290,7 +432,11 @@ try {
     browser: 'Chromium',
     browserVersion: browser.version(),
     cachePolicy: 'fresh context per route; HTTP cache disabled; service workers blocked',
-    routes: measuredRoutes
+    routes: measuredRoutes,
+    inp: {
+      methodology: 'synthetic Playwright interactions observed through Chromium Event Timing; maximum observed interaction latency is a lab diagnostic, not field INP',
+      routes: measuredInp
+    }
   };
 
   await mkdir(dirname(reportPath), { recursive: true });
@@ -304,7 +450,7 @@ try {
   }
 
   console.log(
-    `\nJSON browser route-transfer report: ${relative(process.cwd(), reportPath)}`
+    `\nJSON browser route-transfer and INP report: ${relative(process.cwd(), reportPath)}`
   );
 } finally {
   await browser?.close();
