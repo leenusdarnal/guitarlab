@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "version": "0.4.1",
-  "curriculumReleaseId": "curriculum-v1.0.11",
+  "version": "0.4.2",
+  "curriculumReleaseId": "curriculum-v1.0.12",
   "authoringPolicy": "Only tag dimensions directly stated by the authored exercise instructions or success criterion. Omit unknown string, fret and position details; never infer them from a lesson title, skill name or generic exercise template.",
   "topics": [
     {
@@ -172,7 +172,7 @@
         6
       ],
       "fretPositionIds": [],
-      "sourceEvidence": "Tune all six strings, then play four even quarter notes on each string."
+      "sourceEvidence": "Tune the open strings to standard tuning in string order: 6 E2, 5 A2, 4 D3, 3 G3, 2 B3, 1 E4. Use small peg movements and check the tuner after each pluck."
     },
     {
       "lessonId": "y1-w03-lesson",

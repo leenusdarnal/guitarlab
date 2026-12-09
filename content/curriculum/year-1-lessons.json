@@ -19,24 +19,29 @@
       "estimatedMinutes": 30,
       "startingTempoBpm": 50,
       "learningObjectives": [
-        "Explain or demonstrate the main idea: setup, posture, string names and tuning.",
-        "Perform the target task accurately at a comfortable, controlled tempo.",
-        "Apply the skill in a short musical context and identify one next improvement."
+        "Set the guitar in a stable seated or standing position, support its weight with the body or strap, and keep shoulders, wrists and fretting hand relaxed.",
+        "Identify strings by number from 1 (thinnest, highest E) to 6 (thickest, lowest E), and name them from string 6 to string 1: E–A–D–G–B–E.",
+        "Tune each open string to standard tuning: string 6 E2, string 5 A2, string 4 D3, string 3 G3, string 2 B3 and string 1 E4; check all six again after tuning.",
+        "Play four evenly spaced quarter notes on each open string, moving from string 6 to string 1, while counting four beats per string and keeping a steady pulse."
       ],
       "prerequisites": [],
       "priorTopicsToRefresh": [],
       "explanation": {
-        "keyIdea": "Instrument setup, tuning and relaxed posture affect the sound you hear and the movements you repeat. Support the guitar with the body or strap rather than gripping it with the fretting hand; tune one string at a time and recheck the result.",
-        "plainLanguage": "This lesson focuses on setup, posture, string names and tuning. First understand the sound or movement, then practise a small part, then return to the musical whole. Treat the written checkpoint as an observable target, not a deadline.",
-        "workedExample": "Open-string pulse: four relaxed quarter notes per string; listen, hum the string names and tap a steady beat"
+        "keyIdea": "A guitar is ready to play when it is supported comfortably, its six strings are identified correctly and each open string is tuned to the standard pitches E2–A2–D3–G3–B3–E4 (from string 6 to string 1). A quarter-note pulse gives each note one beat: count 1–2–3–4 on a string before moving to the next.",
+        "plainLanguage": "First place the guitar so it stays supported without your fretting hand gripping the neck. String numbers run from 1 on the thinnest string to 6 on the thickest; pitch names are usually spoken from the thickest string upward: E, A, D, G, B, E. Tune each open string to its target, recheck the set, then play four evenly timed notes on each string.",
+        "workedExample": "Starting on string 6, play its open E and count 1–2–3–4, one note per beat. Move to string 5 and do the same on A, then string 4 D, string 3 G, string 2 B and string 1 E. At 50 BPM each beat lasts about 1.2 seconds; use a slower tempo if needed. Keep the notes even and let each string ring clearly."
       },
       "demonstrationOrReference": {
         "kind": "guided-demonstration",
         "referenceSuggestion": "Use a clear, slow demonstration of setup, posture, string names and tuning from a reputable guitar-learning source or your own view of the fretboard. Compare the demonstration with the step-by-step guide here; no paid-course video or protected tab is reproduced.",
         "steps": [
-          "Support the instrument at a height where both hands can move without holding its weight.",
-          "Name the strings from thickest to thinnest: E–A–D–G–B–E.",
-          "Tune one string at a time with small peg movements; recheck each string after the full set is tuned."
+          "Sit with both feet supported, or stand with a correctly adjusted strap. Rest the guitar body against you so its weight is supported without squeezing the neck.",
+          "Keep shoulders relaxed and wrists reasonably straight. The fretting hand should be free to move; pause and reposition if you feel pain, numbness or tingling.",
+          "Find the six strings: string 1 is the thinnest/high E; string 6 is the thickest/low E. From string 6 to string 1, say E–A–D–G–B–E.",
+          "Use a tuner and pluck one open string at a time. Match string 6 to E2, 5 to A2, 4 to D3, 3 to G3, 2 to B3 and 1 to E4. Make small tuning-peg movements and follow the tuner's pitch direction.",
+          "After tuning all six, play and check them again in the same order; strings can shift slightly as the set settles.",
+          "For the pulse, count 1–2–3–4 evenly on open string 6, then repeat on strings 5, 4, 3, 2 and 1. Give each note one beat and keep the spacing steady.",
+          "Finish by naming the strings without looking, then repeat the pulse while saying each string number and note name."
         ]
       },
       "lessonBlocks": [
@@ -44,41 +49,44 @@
           "id": "y1-w01-lesson-notice",
           "type": "listen-and-notice",
           "title": "Hear the target",
-          "content": "Before playing, listen to the target sound, sing or count it where possible, and identify what you want to notice."
+          "content": "Listen to each open string separately. Notice that string 6 is the thickest and lowest, while string 1 is the thinnest and highest. Tap four evenly spaced beats before you play."
         },
         {
           "id": "y1-w01-lesson-concept",
           "type": "explanation",
           "title": "Understand the idea",
-          "content": "Instrument setup, tuning and relaxed posture affect the sound you hear and the movements you repeat. Support the guitar with the body or strap rather than gripping it with the fretting hand; tune one string at a time and recheck the result."
+          "content": "A guitar is ready to play when it is supported comfortably, its six strings are identified correctly and each open string is tuned to the standard pitches E2–A2–D3–G3–B3–E4 (from string 6 to string 1). A quarter-note pulse gives each note one beat: count 1–2–3–4 on a string before moving to the next."
         },
         {
           "id": "y1-w01-lesson-demo",
           "type": "guided-demonstration",
           "title": "See and try it slowly",
           "content": [
-            "Set up the instrument comfortably and check that the exercise is pain-free.",
-            "Support the instrument at a height where both hands can move without holding its weight.",
-            "Name the strings from thickest to thinnest: E–A–D–G–B–E.",
-            "Tune one string at a time with small peg movements; recheck each string after the full set is tuned.",
-            "Work on this week's target: Open-string pulse: four relaxed quarter notes per string; listen, hum the string names and tap a steady beat. Begin below the suggested reference tempo if accuracy is not yet secure.",
-            "Apply the skill in a musical phrase or progression; keep the pulse going through a small error.",
-            "Finish by recalling the key idea without looking and recording one observation."
+            "Sit with both feet supported, or stand with a correctly adjusted strap. Rest the guitar body against you so its weight is supported without squeezing the neck.",
+            "Keep shoulders relaxed and wrists reasonably straight. The fretting hand should be free to move; pause and reposition if you feel pain, numbness or tingling.",
+            "Find the six strings: string 1 is the thinnest/high E; string 6 is the thickest/low E. From string 6 to string 1, say E–A–D–G–B–E.",
+            "Use a tuner and pluck one open string at a time. Match string 6 to E2, 5 to A2, 4 to D3, 3 to G3, 2 to B3 and 1 to E4. Make small tuning-peg movements and follow the tuner's pitch direction.",
+            "After tuning all six, play and check them again in the same order; strings can shift slightly as the set settles.",
+            "For the pulse, count 1–2–3–4 evenly on open string 6, then repeat on strings 5, 4, 3, 2 and 1. Give each note one beat and keep the spacing steady.",
+            "Finish by naming the strings without looking, then repeat the pulse while saying each string number and note name.",
+            "Play four quarter notes on each string from 6 down to 1. Count 1–2–3–4 for every string; each note receives one beat."
           ]
         },
         {
           "id": "y1-w01-lesson-apply",
           "type": "musical-application",
           "title": "Make music with it",
-          "content": "Apply the skill to Open-string pulse: four relaxed quarter notes per string; listen, hum the string names and tap a steady beat. Preserve the pulse and give the phrase a clear beginning and ending."
+          "content": "Play the six open strings in order from string 6 to string 1. Give each string four quarter notes, counting 1–2–3–4 evenly; say the string number and note name as you move. Keep the guitar supported and the sound clear."
         },
         {
           "id": "y1-w01-lesson-reflect",
           "type": "retrieval",
           "title": "Recall without looking",
           "content": [
-            "Name the six strings from low to high.",
-            "How can you tell that your instrument is ready to practise?"
+            "Without looking, name the strings from string 6 to string 1 and then state their string numbers from 1 to 6.",
+            "What are the six standard-tuning pitches, including which E is low (E2) and which E is high (E4)?",
+            "How many beats do you play on each string in the quarter-note exercise, and what does one quarter note receive?",
+            "What adjustment helps your guitar stay supported without gripping the neck?"
           ]
         }
       ],
@@ -89,11 +97,11 @@
           "type": "recall",
           "durationMinutes": 4,
           "instructions": [
-            "Say what you are trying to make sound or demonstrate.",
-            "Listen to a reference or hum the target before playing.",
-            "Choose a comfortable starting tempo and one observable quality target."
+            "Set the guitar on your leg or adjust the strap so the instrument is supported without your fretting hand holding its weight.",
+            "Point to string 1 (thinnest) and string 6 (thickest); say the string names from 6 to 1: E–A–D–G–B–E.",
+            "Tap four even quarter-note beats and count 1–2–3–4 before playing."
           ],
-          "successCriterion": "You can state the target and identify what a successful attempt should sound or feel like.",
+          "successCriterion": "The guitar remains supported while both hands can move freely; the learner correctly identifies strings 1 and 6 and counts four even beats.",
           "evidenceType": "observed_or_self_checked"
         },
         {
@@ -102,11 +110,12 @@
           "type": "focused-practice",
           "durationMinutes": 10,
           "instructions": [
-            "Tune all six strings, then play four even quarter notes on each string. Pause and listen for a stable pitch before moving to the next string.",
-            "Work in short sets; pause to identify and correct one specific issue before repeating.",
-            "Only increase tempo after clean, relaxed repetitions; reduce it if accuracy or comfort declines."
+            "Tune the open strings to standard tuning in string order: 6 E2, 5 A2, 4 D3, 3 G3, 2 B3, 1 E4. Use small peg movements and check the tuner after each pluck.",
+            "Play the six strings again and recheck tuning from string 6 to string 1.",
+            "On each open string, play four quarter notes while counting 1–2–3–4. Move to the next string only after completing four even beats.",
+            "Repeat in short sets. If notes buzz, the pulse becomes uneven or your body tenses, slow down, reset and try again."
           ],
-          "successCriterion": "All six strings are close to standard tuning and can be named low-to-high without relying on the tuner display.",
+          "successCriterion": "All six open strings are within the tuner's in-tune indication for standard E2–A2–D3–G3–B3–E4, the learner names strings 6 to 1 correctly, and completes four evenly spaced quarter notes on every string.",
           "evidenceType": "observed_or_self_checked"
         },
         {
@@ -115,11 +124,11 @@
           "type": "musical-application",
           "durationMinutes": 8,
           "instructions": [
-            "Apply the week's exercise: Open-string pulse: four relaxed quarter notes per string; listen, hum the string names and tap a steady beat.",
-            "Play a short phrase, loop or section with a count-in and intentional ending.",
-            "Where possible, combine the new skill with one familiar skill while preserving the pulse."
+            "Count in four beats, then play four quarter notes on string 6 (E), followed by four on string 5 (A), 4 (D), 3 (G), 2 (B) and 1 (E).",
+            "Keep one note per beat and say each string number and pitch name as you move.",
+            "Complete the full six-string sequence without stopping; if you lose the pulse, finish the current string, pause and restart at a slower tempo."
           ],
-          "successCriterion": "Demonstrate this week's checkpoint: Tune all six strings; name them low-to-high E-A-D-G-B-E.",
+          "successCriterion": "The learner completes all six strings in order, playing four quarter notes per string with a consistent count and a clear open-string sound.",
           "evidenceType": "recording_reviewed"
         },
         {
@@ -128,60 +137,69 @@
           "type": "reflection",
           "durationMinutes": 3,
           "instructions": [
-            "Put the diagram or notes away and answer the retrieval prompts.",
-            "Record one thing that improved and one issue that still needs attention.",
-            "Choose whether the next session should repeat, simplify, mix or extend the task."
+            "Put away the tuner display, diagram and notes; recall string numbers and standard-tuning pitches from memory.",
+            "State which string or transition made the pulse least steady and describe one correction.",
+            "Record whether the guitar setup felt supported and comfortable, and choose one target for the next session."
           ],
-          "successCriterion": "A clear next target is recorded and the concept can be recalled without immediately viewing the explanation.",
+          "successCriterion": "The learner recalls string numbering and standard tuning without prompts, identifies one specific practice observation and records a measurable next target.",
           "evidenceType": "self_reported"
         }
       ],
       "musicalApplication": {
-        "prompt": "Open-string pulse: four relaxed quarter notes per string; listen, hum the string names and tap a steady beat",
+        "prompt": "Six-string quarter-note pulse: play four even beats on each open string from string 6 (E2) through string 1 (E4), counting 1–2–3–4 on every string.",
         "instructions": [
-          "Count in before beginning.",
-          "Play the entire short phrase or loop without stopping for a small error.",
-          "Repeat once with attention to the weakest quality, not simply at a higher speed."
+          "Count four beats before starting if needed, then play one open-string note per beat.",
+          "Move through strings 6, 5, 4, 3, 2 and 1, playing four quarter notes on each.",
+          "Keep the beat spacing even and the instrument supported; complete the sequence without rushing the string changes."
         ],
         "sourcePolicy": "Use original GuitarLab examples, learner-created material or properly licensed/public-domain repertoire; link to commercial song tabs rather than copying them."
       },
       "successCriteria": [
         {
-          "dimension": "accuracy",
-          "criterion": "All six strings are close to standard tuning and the learner can name them in order without relying on the tuner display."
+          "dimension": "setup-and-comfort",
+          "criterion": "The guitar is stable on the leg or strap, both hands can move freely, and shoulders and wrists remain relaxed without gripping the neck to support the instrument."
         },
         {
-          "dimension": "sound-and-time",
-          "criterion": "The notes or chords are clear enough for the task and the pulse remains understandable."
+          "dimension": "string-identification",
+          "criterion": "The learner identifies string 1 as the thinnest/high E and string 6 as the thickest/low E, and names strings 6 to 1 as E–A–D–G–B–E."
         },
         {
-          "dimension": "control-and-comfort",
-          "criterion": "Movement remains relaxed; stop and reset if pain, numbness or tingling occurs."
+          "dimension": "standard-tuning",
+          "criterion": "A tuner indicates the open strings are in tune at E2, A2, D3, G3, B3 and E4 in string order 6 to 1; all six are rechecked after the first pass."
+        },
+        {
+          "dimension": "quarter-note-pulse",
+          "criterion": "The learner plays four evenly spaced quarter notes on each open string, strings 6 through 1, counting four beats per string without losing the pulse."
         },
         {
           "dimension": "understanding-and-transfer",
-          "criterion": "The learner can explain the key idea and apply it in the week's musical example."
-        },
-        {
-          "dimension": "curriculum-checkpoint",
-          "criterion": "Tune all six strings; name them low-to-high E-A-D-G-B-E."
+          "criterion": "Without notes, the learner explains the string-number direction, states the standard tuning and performs the six-string pulse in the correct order."
         }
       ],
       "commonMistakesAndCorrections": [
         {
-          "mistake": "Turning a tuning peg too quickly or continuing beyond the target pitch.",
-          "correction": "Make small peg adjustments and check pitch after each one."
+          "mistake": "Confusing string number with pitch order, or assuming string 1 is the thickest.",
+          "correction": "Remember: string 1 is the thinnest/high E; string 6 is the thickest/low E. Say the number and pitch together from 6 to 1."
         },
         {
-          "mistake": "Holding the guitar up with the fretting hand and creating unnecessary shoulder or wrist tension.",
-          "correction": "Reposition the instrument or strap so the body is supported; relax the shoulders and pause if discomfort appears."
+          "mistake": "Tuning the wrong octave or moving a peg too far.",
+          "correction": "Use the tuner’s octave/pitch reading where available: E2–A2–D3–G3–B3–E4. Pluck one string at a time and make small adjustments."
+        },
+        {
+          "mistake": "Counting faster on some strings or playing more or fewer than four notes.",
+          "correction": "Tap and say 1–2–3–4 at a comfortable pace before playing; give every note one beat and restart slowly if the spacing changes."
+        },
+        {
+          "mistake": "Holding the guitar up with the fretting hand and creating shoulder or wrist tension.",
+          "correction": "Adjust the seated position or strap so the body supports the guitar. Relax the fretting hand and pause if discomfort appears."
         }
       ],
-      "accessibleAlternative": "Tune one string at a time and practise naming only two strings per round. Use a supported seated position if standing is uncomfortable.",
+      "accessibleAlternative": "Use a stable seated position and tune one string at a time. If naming all six at once is difficult, practise two adjacent strings per round, then join the rounds. A metronome, spoken count or gentle foot tap may support the quarter-note pulse.",
       "retrievalPrompt": [
-        "Name the six strings from low to high.",
-        "How can you tell that your instrument is ready to practise?",
-        "What is one thing you will listen for or change the next time you practise?"
+        "Which string is number 1, and which string is number 6?",
+        "Name the standard-tuning pitches from string 6 to string 1, including octave numbers.",
+        "How many quarter notes do you play on each string, and how many beats does each note receive?",
+        "What tells you the guitar is supported comfortably rather than held up by your fretting hand?"
       ],
       "nextReviewSuggestion": {
         "approach": "Adaptive retrieval; suggested intervals are configurable product heuristics, not scientifically optimal fixed intervals.",
@@ -218,16 +236,16 @@
         "tempoGuidance": "The outline tempo of 50 BPM is a reference only. Begin slower if needed; increase only after accuracy and comfort remain steady.",
         "masteryBoundary": "Lesson completion, time spent and video viewing do not equal mastery. Record evidence separately and require more than one successful demonstration over time for a stable skill."
       },
-      "checkpoint": "Tune all six strings; name them low-to-high E-A-D-G-B-E.",
+      "checkpoint": "Support the guitar comfortably; identify strings 1–6; tune strings 6 to 1 to E2–A2–D3–G3–B3–E4; play four even quarter notes on each string.",
       "skillIds": [
         "instrument.tuning",
         "instrument.posture"
       ],
       "workedExamples": [
         {
-          "kind": "lesson-application",
-          "label": "This week's example",
-          "content": "Open-string pulse: four relaxed quarter notes per string; listen, hum the string names and tap a steady beat Success target: Tune all six strings; name them low-to-high E-A-D-G-B-E."
+          "kind": "guided-performance",
+          "label": "Six-string quarter-note pulse",
+          "content": "Count 1–2–3–4 on each open string: string 6 E2, string 5 A2, string 4 D3, string 3 G3, string 2 B3, string 1 E4. Play one note per beat, four notes per string, keeping the beat spacing even. Success target: all six strings are correctly identified and in standard tuning, and the full 24-note sequence is completed with a steady pulse."
         }
       ]
     },

@@ -41,9 +41,9 @@
       "week": 1,
       "phaseId": "beginner-base",
       "title": "Meet your guitar",
-      "focus": "Setup, posture, string names and tuning",
-      "checkpoint": "Tune all six strings; name them low-to-high E-A-D-G-B-E.",
-      "practiceExercise": "Open-string pulse: four relaxed quarter notes per string; listen, hum the string names and tap a steady beat",
+      "focus": "Comfortable setup, string numbering (1–6), standard tuning and a six-string quarter-note pulse",
+      "checkpoint": "Support the guitar comfortably; identify strings 1–6; tune strings 6 to 1 to E2–A2–D3–G3–B3–E4; play four even quarter notes on each string.",
+      "practiceExercise": "Six-string quarter-note pulse: play four open-string quarter notes on strings 6, 5, 4, 3, 2 and 1; count 1–2–3–4 on each string and say its number and pitch.",
       "startingTempoBpm": 50
     },
     {

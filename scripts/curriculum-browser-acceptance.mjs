@@ -326,7 +326,7 @@ try {
   await page.getByRole('link', { name: /Open tuner/ }).waitFor();
   assert.match(
     await page.locator('.checkpoint').innerText(),
-    /Tune all six strings/
+    /tune strings 6 to 1/i
   );
 
   // M7.2: objectively score standard open-string pitch recall and persist item outcomes.
