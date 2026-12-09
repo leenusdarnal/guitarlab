@@ -9,7 +9,7 @@
 
 > Working source of truth for closing the curriculum audit. Check tasks only when the change is merged and its acceptance evidence is recorded. A structurally valid lesson is not automatically a pedagogically complete lesson.
 
-**Supplementary references:** [CURRICULUM_SUPPLEMENTARY_RESOURCE_REGISTER.md](CURRICULUM_SUPPLEMENTARY_RESOURCE_REGISTER.md) records the nine external resources, their access and reuse classifications, corrections to the supplied directory, and topic-level optional alignment. It does not replace this tracker or approve lesson/skill mappings.
+**Documentation navigation:** [Curriculum Documentation Index](CURRICULUM_DOCUMENTATION_INDEX.md) identifies authoritative current sources and historical reports. [Curriculum v1.0.13 Lesson-to-Skill Mapping Register](CURRICULUM_V1_0_13_LESSON_SKILL_MAPPING_REGISTER.md) is the generated inventory for the active release; all associations remain pending evidence-based human review. [CURRICULUM_SUPPLEMENTARY_RESOURCE_REGISTER.md](CURRICULUM_SUPPLEMENTARY_RESOURCE_REGISTER.md) records external resources and optional alignment. None of these replaces this tracker or approves mappings.
 
 ---
 
@@ -274,19 +274,19 @@ The exact lesson IDs and source records remain in the three authored lesson JSON
 
 ### CURR-P1-06 — Rebaseline the mapping register to v1.0.13
 
-**Current finding:** `docs/M7_2_LESSON_SKILL_MAPPING_REGISTER.md` is a historical snapshot, not a live register. It predates curriculum-v1.0.13 and does not record a disposition for every current lesson-skill association.
+**Current finding:** `docs/M7_2_LESSON_SKILL_MAPPING_REGISTER.md` is retained as a historical snapshot. The current source-aligned inventory is `docs/CURRICULUM_V1_0_13_LESSON_SKILL_MAPPING_REGISTER.md`.
 
-- [ ] Regenerate the 152-row register from the current v1.0.13 lesson sources.
-- [ ] Include every current skill association, with one review decision per association.
-- [ ] Capture the evidence source: objective, teaching passage, exercise, worked example or checkpoint.
-- [ ] Use explicit dispositions: keep, remove, clarify, or owner decision.
-- [ ] Separate advisory lexical flags from evidence-backed mapping decisions.
-- [ ] Record current totals and the active release ID at the top of the register.
-- [ ] Update the curriculum audit documents that cite older mapping totals or release versions.
+- [x] Generate a 152-row register from the current v1.0.13 lesson sources.
+- [ ] Review every current skill association and record an evidence-backed disposition; the generated inventory currently labels all 393 associations **Pending evidence review**.
+- [x] Capture source evidence cues from lesson focus, objective, key idea, worked example and checkpoint where available; reviewers must still inspect full lesson blocks before deciding.
+- [ ] Record explicit human dispositions: Keep, Remove, Clarify or Owner decision.
+- [x] Separate the generated evidence inventory from advisory lexical screens and historical mapping decisions.
+- [x] Record current totals and the active release ID at the top of the register.
+- [x] Reconcile current documentation navigation and distinguish the historical register from the current generated inventory.
 
-**Acceptance evidence:** The register matches all 152 current lessons and all 393 current associations; every association has an evidence-backed disposition or a clearly assigned owner decision.
+**Acceptance evidence:** The current register matches all 152 lessons and all 393 associations; every association ultimately has a human-reviewed rationale and disposition or a clearly assigned owner decision.
 
-**Status:** Not started
+**Status:** Generated for v1.0.13; substantive evidence review and dispositions remain open.
 
 ### CURR-P1-07 — Review all mapping associations
 
@@ -437,18 +437,19 @@ The following are candidates for review, not approved new identifiers:
 
 **Status:** Not started
 
-### CURR-P2-05 — Bring audit documents up to date
+### CURR-P2-05 — Reconcile curriculum documentation
 
-- [ ] Reconcile the historical mapping register against the active curriculum-v1.0.13 release; retain the report as a dated snapshot and keep live status in this tracker.
-- [ ] Reconcile the counts in the lesson-quality, coverage, mapping and authoring-pilot reports.
-- [ ] Distinguish historical findings from current source facts.
-- [ ] Link this tracker from the relevant curriculum documentation / implementation tracker.
-- [ ] Update this tracker after each merged batch with PR number, changed lesson IDs, validation result and reviewer evidence.
+- [x] Retain the old mapping register as a dated historical snapshot and create a source-aligned v1.0.13 mapping inventory.
+- [x] Distinguish historical findings and release-specific counts from current source facts in the documentation index.
+- [x] Add an index that points to the canonical tracker, active release manifest, current lesson datasets, skill catalogue, assessment profiles and generated mapping inventory.
+- [ ] Reconcile remaining historical reports where a current-facing statement could still be mistaken for live status.
+- [ ] Link the index and tracker from the relevant curriculum documentation / implementation entry points.
+- [x] Update this tracker after merged batches with PR number, changed lesson IDs, validation result and reviewer evidence where available.
 - [ ] Close tasks only after their acceptance criteria are met.
 
-**Acceptance evidence:** No active curriculum tracker presents stale release IDs or historical counts as current facts.
+**Acceptance evidence:** No active curriculum tracker presents stale release IDs or historical counts as current facts; dated reports remain clearly labelled as historical evidence.
 
-**Status:** Not started
+**Status:** In progress — index and current register added; remaining cross-document review and navigation links pending.
 
 ---
 
@@ -540,6 +541,8 @@ The curriculum audit can be closed only when:
 ---
 
 ## 14. Fresh repository and evidence audit — 8 December 2026
+
+> **Historical snapshot — 8 December 2026.** The release IDs, counts and findings in this section describe the earlier source baseline and are retained as audit history. They are not current status. Use the executive summary above and the v1.0.13 source audit in Section 16 for current facts.
 
 **Audit type:** Read-only source-data review and independent evidence review  
 **Source baseline:** `main` at `43399c1d85f0fe351fab36692b6858ebb971c4d1`  
@@ -762,3 +765,20 @@ The 68 lessons without matches in these scanned fields are not thereby certified
 - Do not infer prerequisite mastery from week order.
 - Do not describe the curriculum audit as complete until all closure criteria above have evidence and qualified musical review is recorded.
 - Recheck the post-merge GuitarLab CI run before starting a curriculum content release that depends on this baseline.
+
+
+---
+
+## 17. Documentation reconciliation — 9 December 2026
+
+**Baseline:** `curriculum-v1.0.13`, source commit `6ac2ae4f89e7678e8fa10814028cf23df2d06360`.
+**Scope:** Documentation only. No lesson JSON, skill catalogue, assessment profile, mapping source data, learner evidence, migration, runtime or production configuration changed.
+
+- Added `docs/CURRICULUM_DOCUMENTATION_INDEX.md` to identify authoritative current sources and clearly classify dated reports.
+- Added `docs/CURRICULUM_V1_0_13_LESSON_SKILL_MAPPING_REGISTER.md`, generated from all 152 current lessons and all 393 associations. It includes task evidence cues and marks every association pending human review; it does not claim mapping approval.
+- Marked the 3 December curriculum audit report as historical.
+- Updated this tracker to reference the index and generated register, corrected CURR-P1-06 and CURR-P2-05 status, and explicitly marked the 8 December source audit as historical.
+- Existing M7.2 reports already carrying historical-snapshot banners remain unchanged; their old counts are preserved as dated evidence rather than silently rewritten.
+- PR #294 post-merge GuitarLab CI passed in run [#48287794444](https://github.com/leenusdarnal/guitarlab/actions/runs/48287794444). The current PR's required CI must pass on its latest head before merge.
+
+**Review limitation:** This reconciliation improves document authority and traceability; it does not complete the 393 mapping decisions, 38 Year 1 second-pass lessons, 46 Year 2 authoring gaps, prerequisite decisions, progression review or qualified instructor sign-off.
