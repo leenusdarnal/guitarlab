@@ -526,7 +526,11 @@
   {/snippet}
 
   <div class="lesson-layout">
-    <article class="lesson-content" data-presentation={lessonPresentation} data-presentation-ready={presentationLoading ? 'false' : 'true'}>
+    <article
+      class="lesson-content"
+      data-presentation={lessonPresentation}
+      data-presentation-ready={presentationLoading ? 'false' : 'true'}
+    >
       {#each getLessonPresentationSectionSequence(lessonPresentation) as section (section)}
         {@render renderLessonSection(section)}
       {/each}
