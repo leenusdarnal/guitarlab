@@ -1,6 +1,6 @@
 {
   "id": "year-1-core",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "title": "Year 1 - Foundations to independent playing",
   "description": "The complete 52-week first-year route from the curated master guitar course. Weekly BPM values are starting reference points, not deadlines or mandatory pass marks. Use the checkpoint to decide when to advance.",
   "year": 1,
@@ -480,9 +480,9 @@
       "id": "y1-w45",
       "week": 45,
       "phaseId": "intermediate-bridge",
-      "title": "Sight-read across strings",
-      "focus": "Read pitch and rhythm together",
-      "checkpoint": "Read a short melody on strings 1-4 with rests and repeated notes.",
+      "title": "Sight-read a melody in TAB",
+      "focus": "Read string, fret and rhythm together from guitar tablature",
+      "checkpoint": "Sight-read a two-bar melody on strings 1–4 in 4/4, including a repeated note and a full quarter-note rest, while maintaining the pulse.",
       "practiceExercise": "Four-string sight-reading phrase",
       "startingTempoBpm": 58
     },
