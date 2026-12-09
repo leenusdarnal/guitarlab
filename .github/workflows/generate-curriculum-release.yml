@@ -1,0 +1,45 @@
+name: Generate curriculum release migration
+
+on:
+  push:
+    branches:
+      - curriculum/fix-year2-intervals-lesson
+
+permissions:
+  contents: write
+
+concurrency:
+  group: guitarlab-curriculum-release-generation
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version-file: .nvmrc
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Generate immutable curriculum release migration
+        run: npm run db:generate && npm run db:finalize
+
+      - name: Commit generated migration artifacts
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add drizzle/migrations
+          if git diff --cached --quiet; then
+            echo "No migration artifacts were generated."
+            exit 1
+          fi
+          git commit -m "chore(curriculum): generate release 1.0.8 migration"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
