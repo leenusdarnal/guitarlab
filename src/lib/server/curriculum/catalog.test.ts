@@ -94,7 +94,7 @@ describe('versioned authored curriculum catalogue', () => {
     const result = findCurriculumLesson('y3-jazz-harmony-w01-lesson');
     expect(result?.route.id).toBe('jazz-harmony');
     expect(result?.week.id).toBe('y3-jazz-harmony-w01');
-    expect(result?.route.contentVersion).toBe('1.0.8');
+    expect(result?.route.contentVersion).toBe('1.0.9');
     expect(result?.lesson.route).toBe('jazz-harmony');
   });
 
