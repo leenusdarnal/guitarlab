@@ -4,6 +4,7 @@ import test from 'node:test';
 import {
   formatRouteTransferReport,
   normalizeResourceTiming,
+  normalizeWebVitals,
   summarizeRequests
 } from './route-transfer-report.mjs';
 
@@ -141,4 +142,16 @@ test('formats the measurement environment and its limitations', () => {
   assert.match(markdown, /Transfer bytes use the same-origin Resource Timing/);
   assert.match(markdown, /not a production-edge transfer measurement/);
   assert.match(markdown, /\|\/learn\|mobile\|200\|12\|3000\|3200\|0\|/);
+});
+
+
+test('normalizes LCP and CLS while preserving unavailable measurements', () => {
+  assert.deepEqual(
+    normalizeWebVitals({ lcpMs: 1234.56, cls: 0.12345 }),
+    { lcpMs: 1234.6, cls: 0.123 }
+  );
+  assert.deepEqual(
+    normalizeWebVitals({ lcpMs: Number.NaN, cls: -1 }),
+    { lcpMs: null, cls: null }
+  );
 });
