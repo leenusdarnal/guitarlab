@@ -2,6 +2,7 @@ import adapter from '@sveltejs/adapter-cloudflare';
 import tailwindcss from '@tailwindcss/vite';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { defineConfig } from 'vitest/config';
+import { createChunkModuleReportPlugin } from './scripts/build-chunk-module-report.mjs';
 
 export default defineConfig({
   plugins: [
@@ -38,7 +39,8 @@ export default defineConfig({
           'worker-src': ['self', 'blob:']
         }
       }
-    })
+    }),
+    createChunkModuleReportPlugin()
   ],
   build: {
     // Used by the production asset baseline to resolve static route-entry imports.

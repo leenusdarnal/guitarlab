@@ -185,6 +185,15 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
+      - name: Preserve bundle module attribution report
+        if: ${{ !cancelled() && steps.production-build.outcome == 'success' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: guitarlab-bundle-modules-${{ github.sha }}
+          path: .svelte-kit/build-chunk-module-report.json
+          if-no-files-found: error
+          retention-days: 30
+
       - name: Validate Cloudflare production deployment configuration
         if: ${{ !cancelled() && steps.production-build.outcome == 'success' }}
         run: npm run deploy:production:dry-run
