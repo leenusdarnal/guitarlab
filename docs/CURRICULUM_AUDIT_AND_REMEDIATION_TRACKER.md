@@ -1,23 +1,23 @@
 # GuitarLab Curriculum Audit & Remediation Tracker
 
-**Status:** In progress — active merged release `curriculum-v1.0.16` is complete; this PR proposes `curriculum-v1.0.17` for Year 3 route-readiness metadata. Year 1 second-pass authoring, Year 3 instructor sign-off, mapping dispositions, prerequisite decisions, skill progression and qualified musical review remain open.  
+**Status:** In progress — active merged release `curriculum-v1.0.17` adds Year 3 route-readiness foundations. This PR proposes `curriculum-v1.0.18` with formative midpoint and capstone checkpoints for all four Year 3 routes. Year 1 second-pass authoring, mapping dispositions, deliberate prerequisite decisions, skill progression and qualified musical review remain open.  
 **Audit date:** 2026-12-10  
 **Baseline branch:** `main`  
-**Audit baseline commit:** `7c963dba968091b5c2ef9403ff43273d18ce06ba` (PR #303 merge)  
-**Active merged curriculum release:** `curriculum-v1.0.16`  
-**Proposed release:** `curriculum-v1.0.17` on `curriculum/year-3-route-readiness`  
-**Latest main baseline:** PR #303 merged at `7c963dba968091b5c2ef9403ff43273d18ce06ba`; exact-merge-SHA GuitarLab CI [#48373677122](https://github.com/leenusdarnal/guitarlab/actions/runs/48373677122) and browser acceptance [#48373677217](https://github.com/leenusdarnal/guitarlab/actions/runs/48373677217) passed.  
+**Audit baseline commit:** `0321e747bc22167e6afd7024eb0cff6eb7de3f59` (PR #304 merge)  
+**Active merged curriculum release:** `curriculum-v1.0.17`  
+**Proposed release:** `curriculum-v1.0.18` on `curriculum/year-3-progression-checkpoints`  
+**Latest main baseline:** PR #304 merged at `0321e747bc22167e6afd7024eb0cff6eb7de3f59`; exact-merge-SHA GuitarLab CI [#48379772485](https://github.com/leenusdarnal/guitarlab/actions/runs/48379772485) and curriculum validation [#48379772973](https://github.com/leenusdarnal/guitarlab/actions/runs/48379772973) passed.  
 **Scope:** 152 authored lessons across Year 1, Year 2 and four optional Year 3 specialisations
 
 ## Latest release work — 10 December 2026
 
-- PR [#303](https://github.com/leenusdarnal/guitarlab/pull/303) merged the full Year 2 52-week authoring release `curriculum-v1.0.16` at `7c963dba968091b5c2ef9403ff43273d18ce06ba`.
-- The release contains 52 Year 2 lessons and 208 Year 2 exercises; the repository-wide inventory remains 152 lessons, 608 exercises, 35 stable skill IDs and 393 lesson-to-skill associations.
-- PR [#304](https://github.com/leenusdarnal/guitarlab/pull/304) adds route-specific Year 3 readiness foundations, optional enrichment and fresh formative diagnostics. Because the route outline and authored lesson library are part of the immutable curriculum content hash, the changes must publish a new release rather than reusing v1.0.16.
-- This PR now proposes `curriculum-v1.0.17`, parented to `curriculum-v1.0.16`, with additive migration generation left to the existing CI finalizer. No existing migration, release row or learner history is rewritten.
-- PR #304 CI initially exposed two independent issues: the missing v1.0.17 release manifest and an unkeyed Svelte diagnostic task loop. Both are corrected in the latest PR commits; exact-head CI is required before merge.
+- PR [#303](https://github.com/leenusdarnal/guitarlab/pull/303) merged the complete Year 2 52-week authoring release `curriculum-v1.0.16`.
+- PR [#304](https://github.com/leenusdarnal/guitarlab/pull/304) merged Year 3 route-readiness foundations as `curriculum-v1.0.17`, including essential foundations, optional enrichment and formative diagnostics for all four specialist routes.
+- Exact post-merge main SHA for PR #304: `0321e747bc22167e6afd7024eb0cff6eb7de3f59`. GuitarLab CI [#48379772485](https://github.com/leenusdarnal/guitarlab/actions/runs/48379772485) and curriculum validation [#48379772973](https://github.com/leenusdarnal/guitarlab/actions/runs/48379772973) both passed.
+- This PR proposes `curriculum-v1.0.18`, parented to v1.0.17, with two route-specific formative checkpoints per Year 3 specialisation: a week-6 midpoint review and a week-12 capstone. Checkpoints assess musical application, delayed recall or reflection where appropriate, and task-specific evidence; they are not pass/fail gates.
+- The Year 3 outline version advances to `1.3.0`; the lesson-library source version is aligned. Existing route, week, lesson, exercise and skill IDs and mappings are preserved. CI's release finalizer remains responsible for the additive migration snapshot; no existing release row or learner history is rewritten.
 - The v1.0.16 mapping register contains 152 lessons, 35 skill IDs and 393 associations. All associations remain pending evidence-based human review.
-- Year 2 authoring is complete in PR #303; qualified guitar-instructor review of musical examples, playability, ergonomics and accessibility remains open.
+- Year 2 authoring is complete; qualified guitar-instructor review of musical examples, playability, ergonomics and accessibility remains open.
 
 > This file remains the sole live curriculum checklist. A structurally valid lesson, clean generic-template scan or green CI run does not alone prove musical accuracy, pedagogical effectiveness, approved mappings or learner mastery.
 
@@ -854,3 +854,20 @@ The repository documentation inventory contains 84 Markdown documents under `doc
 - Existing lesson, exercise and skill identifiers and outline checkpoint text are preserved. The release is additive as `curriculum-v1.0.16`; migration `0016_curriculum_release_1_0_16.sql` seeds 152 lessons and 35 skills under the new release ID without rewriting learner history.
 - The v1.0.16 mapping register contains 152 lessons, 35 skill IDs and 393 associations. All associations remain pending evidence-based human review; no mapping approval is inferred from authoring or generation.
 - **Open acceptance:** PR-head curriculum validation, full CI, rendered curriculum browser acceptance and independent guitar-instructor review. Automated checks do not substitute for musical/pedagogical sign-off.
+
+
+## 19. Year 3 route progression checkpoints — proposed v1.0.18 (10 December 2026)
+
+**Baseline:** merged `curriculum-v1.0.17` at `0321e747bc22167e6afd7024eb0cff6eb7de3f59`; exact-SHA GuitarLab CI and curriculum validation passed.
+
+**Scope:** add eight route-specific checkpoints to `content/curriculum/year-3-specialisations.json`: one formative midpoint review at week 6 and one formative capstone at week 12 for each of Rock & Blues, Fingerstyle & Acoustic, Jazz & Harmony, and All-Round Musician.
+
+**Design constraints:**
+- Checkpoints are evidence prompts and reflection opportunities, not pass/fail exams, route gates or automatic mastery decisions.
+- Each task is tied to the route's actual musical outcomes; criteria focus on sound, pulse, control, musical coherence and explanation where relevant.
+- The midpoint reviews identify a next practice target; the capstone requires a coherent musical application and reflection.
+- Existing route, week, lesson, exercise and skill IDs and all lesson-to-skill mappings remain unchanged.
+- The Year 3 outline version is `1.3.0`; the lesson-library source version is aligned to it. Release `curriculum-v1.0.18` is parented to v1.0.17.
+- The existing release finalizer must generate the additive migration snapshot. Prior immutable releases and learner evidence must not be rewritten.
+
+**Acceptance required:** exact-head curriculum validation, GuitarLab CI, route/lesson inventory parity, checkpoint route/week coverage (8 total), stable-ID/mapping comparison, migration snapshot/fingerprint consistency, and post-merge exact-SHA CI. Qualified instructor review remains separate and is not claimed by automated checks.
