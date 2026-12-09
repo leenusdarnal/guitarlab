@@ -443,14 +443,13 @@ The following are candidates for review, not approved new identifiers:
 - [x] Retain the old mapping register as a dated historical snapshot and create a source-aligned v1.0.13 mapping inventory.
 - [x] Distinguish historical findings and release-specific counts from current source facts in the documentation index.
 - [x] Add an index that points to the canonical tracker, active release manifest, current lesson datasets, skill catalogue, assessment profiles and generated mapping inventory.
-- [ ] Reconcile remaining historical reports where a current-facing statement could still be mistaken for live status.
-- [ ] Link the index and tracker from the relevant curriculum documentation / implementation entry points.
+- [x] Reconcile historical curriculum reports that could be mistaken for live status: the 20 M7.2 snapshot reports and the 3 December audit report carry explicit historical-snapshot banners; the retained M7.2 integrity-plan filename is an authority pointer to the live tracker.
+- [x] Link the index and tracker from the repository documentation README and the curriculum overview.
 - [x] Update this tracker after merged batches with PR number, changed lesson IDs, validation result and reviewer evidence where available.
-- [ ] Close tasks only after their acceptance criteria are met.
 
-**Acceptance evidence:** No active curriculum tracker presents stale release IDs or historical counts as current facts; dated reports remain clearly labelled as historical evidence.
+**Acceptance evidence:** The active curriculum tracker and source index identify the current release and canonical sources; dated reports are explicitly historical; entry points direct maintainers to one live tracker. Future documentation changes must preserve these rules.
 
-**Status:** In progress — current index, mapping inventory and canonical entry-point links reconciled in PR #295; remaining work is the bounded content-authoring and evidence-review scope tracked above, not further parallel documentation checklists.
+**Status:** Done — PR #295 reconciled the current authority map, historical report classification and canonical entry-point links. This documentation task does not close any curriculum authoring, mapping, progression, assessment or instructor-review task.
 
 ---
 
