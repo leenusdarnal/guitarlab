@@ -1,11 +1,11 @@
 # GuitarLab Curriculum Audit & Remediation Tracker
 
-**Status:** In progress — curriculum-v1.0.14 is the latest merged release; curriculum-v1.0.15 is a proposed corrective release on the current authoring branch; second-pass authoring, mapping, progression and instructor review remain open  
+**Status:** In progress — curriculum-v1.0.15 is the latest merged release; curriculum-v1.0.16 is the proposed complete Year 2 authoring release on the current authoring branch; second-pass authoring, mapping, progression and instructor review remain open  
 **Audit date:** 2026-12-09  
 **Baseline branch:** `main`  
-**Audit baseline commit:** `4bddaa043fc37aac3e5533e227ee34dafbb57fe9`  
-**Active merged curriculum release:** `curriculum-v1.0.14`  
-**Proposed release:** `curriculum-v1.0.15` on `curriculum/v1-0-15-week3-demo-correction`  
+**Audit baseline commit:** `0657b1c803fb54a4394c79143a12f2c3bdbf74b2`  
+**Active merged curriculum release:** `curriculum-v1.0.15`  
+**Proposed release:** `curriculum-v1.0.16` on `curriculum/year-2-complete-52-week-authoring`  
 **Latest main baseline:** PR #301 merged at `4bddaa043fc37aac3e5533e227ee34dafbb57fe9`; PR-head GuitarLab CI [run #48363387238](https://github.com/leenusdarnal/guitarlab/actions/runs/48363387238) and curriculum validation [run #48363387677](https://github.com/leenusdarnal/guitarlab/actions/runs/48363387677) passed. Post-merge curriculum validation [run #48365299045](https://github.com/leenusdarnal/guitarlab/actions/runs/48365299045) passed; post-merge GuitarLab CI [run #48365298951](https://github.com/leenusdarnal/guitarlab/actions/runs/48365298951) is still running.  
 **Scope:** 152 authored lessons across Year 1, Year 2 and four optional Year 3 specialisations
 
@@ -17,7 +17,7 @@
 
 > Working source of truth for closing the curriculum audit. Check tasks only when the change is merged and its acceptance evidence is recorded. A structurally valid lesson is not automatically a pedagogically complete lesson.
 
-**Documentation navigation:** [Curriculum Documentation Index](CURRICULUM_DOCUMENTATION_INDEX.md) identifies authoritative current sources and historical reports. [Curriculum v1.0.15 proposed Lesson-to-Skill Mapping Register](CURRICULUM_V1_0_15_LESSON_SKILL_MAPPING_REGISTER.md) is the generated inventory for the active release; all associations remain pending evidence-based human review. [CURRICULUM_SUPPLEMENTARY_RESOURCE_REGISTER.md](CURRICULUM_SUPPLEMENTARY_RESOURCE_REGISTER.md) records external resources and optional alignment. None of these replaces this tracker or approves mappings.
+**Documentation navigation:** [Curriculum Documentation Index](CURRICULUM_DOCUMENTATION_INDEX.md) identifies authoritative current sources and historical reports. [Curriculum v1.0.16 proposed Lesson-to-Skill Mapping Register](CURRICULUM_V1_0_16_LESSON_SKILL_MAPPING_REGISTER.md) is the generated inventory for the active release; all associations remain pending evidence-based human review. [CURRICULUM_SUPPLEMENTARY_RESOURCE_REGISTER.md](CURRICULUM_SUPPLEMENTARY_RESOURCE_REGISTER.md) records external resources and optional alignment. None of these replaces this tracker or approves mappings.
 
 ---
 
@@ -834,3 +834,13 @@ The repository documentation inventory contains 84 Markdown documents under `doc
 - Preserve the distinction between automated validation, qualified musical review and owner decisions.
 
 **Status:** PR #295's initial documentation reconciliation is merged; this follow-up reconciliation is proposed in PR #296 and is not complete until that PR merges with passing CI. The post-merge main CI for PR #295 failed on the exact SHA; the browser-acceptance reload timeout is tracked in [Issue #297](https://github.com/leenusdarnal/guitarlab/issues/297) and remains open for root-cause resolution. Content remediation remains the next curriculum implementation work, beginning with CURR-P1-04.
+
+
+## Complete Year 2 authoring — proposed v1.0.16 (9 December 2026)
+
+- Main baseline verified at `0657b1c803fb54a4394c79143a12f2c3bdbf74b2`; post-merge full GuitarLab CI [#48368214418](https://github.com/leenusdarnal/guitarlab/actions/runs/48368214418) and curriculum validation [#48368214610](https://github.com/leenusdarnal/guitarlab/actions/runs/48368214610) passed before the authoring branch was created.
+- One branch and one intended PR: `curriculum/year-2-complete-52-week-authoring`. Scope is the complete 52-week Year 2 route, not a Weeks 7–10 sub-batch.
+- Weeks 1–6 retain their prior authored material; Weeks 7–52 now have week-specific objectives, conceptual explanations, demonstration steps, drills, musical applications, measurable criteria, common-error corrections, accessible alternatives and retrieval prompts. The two guided-demonstration blocks in Weeks 1–2 were aligned with their canonical step arrays; a full 52-week parity check passed.
+- Existing lesson, exercise and skill identifiers and outline checkpoint text are preserved. The release is additive as `curriculum-v1.0.16`; migration `0016_curriculum_release_1_0_16.sql` seeds 152 lessons and 35 skills under the new release ID without rewriting learner history.
+- The v1.0.16 mapping register contains 152 lessons, 35 skill IDs and 393 associations. All associations remain pending evidence-based human review; no mapping approval is inferred from authoring or generation.
+- **Open acceptance:** PR-head curriculum validation, full CI, rendered curriculum browser acceptance and independent guitar-instructor review. Automated checks do not substitute for musical/pedagogical sign-off.
