@@ -2,7 +2,7 @@
 
 **Source release:** `curriculum-v1.0.14`  
 **Parent release:** `curriculum-v1.0.13`  
-**Source commit:** `c58f0eed4aebc277eb544600aab1f7a929702805`  
+**Source commit:** `9d443f4abba74b5cfbd778cce7cb72d9998fee0d`  
 **Generated:** 2026-12-09  
 **Scope:** 152 lessons, 35 skill identifiers, 393 lesson-to-skill associations.
 
@@ -512,7 +512,7 @@ For each association, reviewers should record one of: **Keep**, **Remove**, **Cl
 ### Year 2 Week 3 — CAGED and advanced fretboard map
 
 - **Lesson:** `y2-w03-lesson`
-- **Evidence cues:** **Focus:** Map the five CAGED C-major forms, identify each root and connect octave landmarks across two fretboard positions. · **Objective:** Explain how the C, A, G, E and D open-chord families provide five overlapping ways to locate the same C-major chord across the neck. · **Key idea:** CAGED maps five connected major-chord shape families named for the open C, A, G, E and D forms. The shapes overlap rather than forming five unrelated boxes. Useful C roots are A string fret 3, low E fret 8, D string fret 10, G string fret 5, B string fret 1 and high e fret 8. Natural notes on low E through fret 12: E(open), F(1), G(3), A(5), B(7), C(8), D(10), E(12). On A: A(open), B(2), C(3), D(5), E(7), F(8), G(10), A(12). · **Worked example:** Natural notes on low E through fret 12: E(open), F(1), G(3), A(5), B(7), C(8), D(10), E(12). On A: A(open), B(2), C(3), D(5), E(7), F(8), G(10), A(12). · **Checkpoint:** Trace C, A, G, E and D shapes and name natural-note landmarks through fret 12
+- **Evidence cues:** **Focus:** Map the five CAGED C-major forms, identify each root and connect octave landmarks across two fretboard positions. · **Objective:** Explain how the C, A, G, E and D open-chord families provide five overlapping ways to locate the same C-major chord across the neck. · **Key idea:** CAGED maps five connected major-chord shape families named for the open C, A, G, E and D forms. The shapes overlap rather than forming five unrelated boxes. Useful C roots are A string fret 3, low E fret 8, D string fret 10, G string fret 5, B string fret 1 and high e fret 8. Natural-note landmarks across all six strings: Standard tuning, open to fret 12: low E = E(0), F(1), G(3), A(5), B(7), C(8), D(10), E(12); A = A(0), B(2), C(3), D(5), E(7), F(8), G(10), A(12); D = D(0), E(2), F(3), G(5), A(7), B(9), C(10), D(12); G = G(0), A(2), B(4), C(5), D(7), E(9), F(10), G(12); B = B(0), C(1), D(3), E(5), F(6), G(8), A(10), B(12); high e repeats the low E pattern. · **Worked example:** Standard tuning, open to fret 12: low E = E(0), F(1), G(3), A(5), B(7), C(8), D(10), E(12); A = A(0), B(2), C(3), D(5), E(7), F(8), G(10), A(12); D = D(0), E(2), F(3), G(5), A(7), B(9), C(10), D(12); G = G(0), A(2), B(4), C(5), D(7), E(9), F(10), G(12); B = B(0), C(1), D(3), E(5), F(6), G(8), A(10), B(12); high e repeats the low E pattern. · **Checkpoint:** Trace C, A, G, E and D shapes and name natural-note landmarks through fret 12
 - **Associations:**
 
   - `fretboard.string-map` — String and fretboard mapping — **Pending evidence review**. Reviewer evidence / disposition: not yet recorded.
