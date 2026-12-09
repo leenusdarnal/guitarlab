@@ -9,7 +9,7 @@ This index defines which document owns each kind of decision or status. Its purp
 | Product requirements and learner behaviour | [Product specification](PRODUCT_SPEC.md) | Product promise, learner journey, learning model, privacy and first-release behaviour |
 | Product milestone delivery | [Implementation roadmap](ROADMAP.md) | M0–M9 milestone scope and milestone-level state; not task-level engineering evidence |
 | Engineering quality and release gates | [Engineering Quality & Release Tracker](ENGINEERING_QUALITY_TRACKER.md) | Current engineering, offline/privacy, UX, accessibility, performance, CI, security, deployment and release-gate status |
-| Curriculum remediation | [Curriculum Audit & Remediation Tracker](CURRICULUM_AUDIT_AND_REMEDIATION_TRACKER.md) | Current curriculum authoring, mapping, assessment, taxonomy and progression work |
+| Curriculum remediation | [Curriculum Audit & Remediation Tracker](CURRICULUM_AUDIT_AND_REMEDIATION_TRACKER.md) | Current curriculum authoring, mapping, assessment, taxonomy and progression work |\n| Curriculum documentation authority | [Curriculum Documentation Index](CURRICULUM_DOCUMENTATION_INDEX.md) | Current curriculum source files, generated mapping inventory, supporting references and historical audit snapshots |
 | Machine-readable curriculum release | `content/curriculum/release.json` and versioned lesson/catalogue files | Active curriculum release, lesson records, stable identifiers and skill definitions |
 | System architecture | [Architecture decision](ARCHITECTURE.md) | Runtime, trust boundaries, data ownership, persistence, sync and technology decisions |
 | Curriculum Control Panel | [Control Panel architecture](CURRICULUM_CONTROL_PANEL_ARCHITECTURE.md) | In-app CMS module, editorial workflow, revisioning, roles, review and publishing boundaries |
@@ -30,7 +30,7 @@ This index defines which document owns each kind of decision or status. Its purp
 
 These preserve technical detail, research, decisions or dated audit evidence. Their statuses, counts and checklists describe the named snapshot or work batch only; they must not be used as current project status.
 
-- [Curriculum overview](CURRICULUM.md), [content model](CURRICULUM_CONTENT_MODEL.md) and [curriculum research](CURRICULUM_RESEARCH.md).
+- [Curriculum overview](CURRICULUM.md), [documentation index](CURRICULUM_DOCUMENTATION_INDEX.md), [content model](CURRICULUM_CONTENT_MODEL.md), [curriculum research](CURRICULUM_RESEARCH.md) and [9 December documentation reconciliation](CURRICULUM_DOCUMENTATION_RECONCILIATION_2026-12-09.md).
 - [Pre-implementation readiness](PRE_IMPLEMENTATION_READINESS.md), [M1 implementation report](M1_IMPLEMENTATION_STATUS.md), [research integration plan](RESEARCH_INTEGRATION_PLAN.md) and [interval training progression report](INTERVAL_TRAINING_PROGRESSION.md).
 - [Audio architecture audit](AUDIO_ARCHITECTURE_AUDIT.md), [synthetic pitch benchmarks](AUDIO_PITCH_BENCHMARKS.md), [real-recording evaluation protocol](AUDIO_REAL_RECORDING_EVALUATION.md) and [content provenance audit](CONTENT_PROVENANCE_AUDIT.md).
 - [Production client asset baseline](PRODUCTION_ASSET_BASELINE.md) is a dated build-output snapshot; actual browser transfers and Core Web Vitals remain separate measurements.
