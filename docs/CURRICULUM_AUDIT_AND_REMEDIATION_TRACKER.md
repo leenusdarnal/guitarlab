@@ -1707,3 +1707,13 @@ The repository documentation inventory contains 84 Markdown documents under `doc
 - The deterministic release migration, matching snapshot and journal entry are committed as `0018_curriculum_release_1_0_18`. The existing v1.0.17 migration and learner evidence remain unchanged.
 - Existing route, week, lesson, exercise and skill IDs and lesson-to-skill mappings are preserved. No prerequisites, mastery decisions or route gates are introduced.
 - **Acceptance pending:** exact-head curriculum validation, full GuitarLab CI, migration finalizer no-diff check, inventory/stable-ID parity and post-merge exact-SHA CI. Qualified guitar-instructor review remains separate.
+
+
+## Year 3 mapping triage and Year 4 skill-gap decisions — 10 December 2026
+
+- Added `docs/YEAR_3_MAPPING_EVIDENCE_TRIAGE.md` with three focused review candidates: All-Round Musician Week 1 listening journal → `arrangement.song-form`; Fingerstyle & Acoustic Week 10 open-D pedal → `ear.intervals`; and Fingerstyle & Acoustic Week 12 capstone → `harmony.open-chords`.
+- These are evidence questions, not automatic mapping removals. No lesson, mapping, stable ID, assessment profile, prerequisite, migration or learner record changed. Qualified instructor / curriculum-owner dispositions remain pending.
+- Added `docs/YEAR_4_SKILL_GAP_DECISION_REGISTER.md` comparing the proposed Year 4 outcomes with all 35 stable catalogue definitions. It identifies partial coverage for harmonic improvisation, composition / motif development and guitar orchestration, and material gaps in production workflow and ensemble communication / live-set planning.
+- Candidate Year 4 concepts are not approved IDs. No catalogue, assessment, lesson, route or migration changes were made. The 52-week Year 4 blueprint remains proposal-only pending outcome and taxonomy approval.
+- PR #308 documentation reconciliation is merged at `6e478a222058548a175af3054c7cc8f9ba9f0dfd`; its exact PR-head GuitarLab CI run [#48387156546](https://github.com/leenusdarnal/guitarlab/actions/runs/48387156546) passed. The preceding Year 3 v1.0.18 merge-SHA GuitarLab CI [#48386500549](https://github.com/leenusdarnal/guitarlab/actions/runs/48386500549) and curriculum validation [#48386500304](https://github.com/leenusdarnal/guitarlab/actions/runs/48386500304) both passed.
+- This documentation batch is advisory and does not close the full 393-association mapping review or author / publish Year 4.
