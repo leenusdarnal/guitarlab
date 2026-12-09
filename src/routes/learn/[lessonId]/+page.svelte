@@ -26,6 +26,8 @@
   const curriculumReleaseId = 'curriculum-v1';
   let lessonPresentation = $state<LessonPresentation>('balanced');
   let presentationLoading = $state(true);
+  let presentationLoadState = $state<'loading' | 'loaded' | 'failed'>('loading');
+  let presentationLoadError = $state('');
   const presentationLabel = $derived(
     lessonPresentationOptions.find((option) => option.value === lessonPresentation)?.label ??
       'Balanced mix'
@@ -37,10 +39,18 @@
       .then((profile) => {
         if (active) {
           lessonPresentation = resolveLessonPresentation(profile.preferences.lessonPresentation);
+          presentationLoadState = 'loaded';
+          presentationLoadError = '';
         }
       })
-      .catch(() => {
-        // Balanced presentation is the safe fallback when local profile storage cannot be read.
+      .catch((error: unknown) => {
+        if (active) {
+          // Keep the balanced fallback, but expose the failed read to acceptance
+          // tests so a storage error cannot masquerade as a successful default.
+          presentationLoadState = 'failed';
+          presentationLoadError =
+            error instanceof Error ? error.message : String(error);
+        }
       })
       .finally(() => {
         if (active) presentationLoading = false;
@@ -530,6 +540,8 @@
       class="lesson-content"
       data-presentation={lessonPresentation}
       data-presentation-ready={presentationLoading ? 'false' : 'true'}
+      data-presentation-load-state={presentationLoadState}
+      data-presentation-load-error={presentationLoadError || undefined}
     >
       {#each getLessonPresentationSectionSequence(lessonPresentation) as section (section)}
         {@render renderLessonSection(section)}
