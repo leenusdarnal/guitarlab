@@ -97,7 +97,7 @@ The following reports preserve dated findings, methods, implementation decisions
 
 ## Current Year 3 checkpoint release — merged
 
-The active `curriculum-v1.0.18` release merged in PR #307 and adds eight formative midpoint/capstone checkpoints across the four optional Year 3 routes. PR #305 merged the Year 3 skill-progression audit, prerequisite decision register and proposed Year 4 blueprint. PR #307 exact-head curriculum validation and GuitarLab CI passed; exact merge-SHA curriculum validation passed and merge-SHA GuitarLab CI is pending.
+The active `curriculum-v1.0.18` release merged in PR #307 and adds eight formative midpoint/capstone checkpoints across the four optional Year 3 routes. PR #305 merged the Year 3 skill-progression audit, prerequisite decision register and proposed Year 4 blueprint. PR #307 exact-head curriculum validation and GuitarLab CI passed; both exact merge-SHA curriculum validation and GuitarLab CI passed. PR #308 then reconciled this documentation on main at `6e478a222058548a175af3054c7cc8f9ba9f0dfd`; its exact-head GuitarLab CI passed.
 
 
 ## Year 3 progression and Year 4 planning artifacts
