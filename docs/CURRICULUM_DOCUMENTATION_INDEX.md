@@ -61,6 +61,7 @@ The following reports preserve dated findings, methods, implementation decisions
 
 - [Year 3 specialist skill progression audit](YEAR_3_SKILL_PROGRESSION_AUDIT.md) — full 35-skill / 393-association inventory, with explicit limits on what mapping counts prove.
 - [Year 3 prerequisite decision register](YEAR_3_PREREQUISITE_DECISION_REGISTER.md) — all 48 specialist lessons and non-approved candidate refresher references; no new gates.
+- [Year 3 implementation completion report](YEAR_3_IMPLEMENTATION_COMPLETION_REPORT.md) — 48-lesson / 172-association structural inventory, completed implementation and remaining human review gates.
 - [Year 4 Advanced Guitarist blueprint](YEAR_4_ADVANCED_CURRICULUM_BLUEPRINT.md) — proposed 52-week, six-phase advanced curriculum; not yet an active learner route.
 
 ### Current focused review registers
