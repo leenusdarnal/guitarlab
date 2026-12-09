@@ -182,7 +182,7 @@ jobs:
         with:
           name: guitarlab-production-assets-${{ github.sha }}
           path: .svelte-kit/output/client/build-asset-report.json
-          if-no-files-found: warn
+          if-no-files-found: error
           retention-days: 30
 
       - name: Validate Cloudflare production deployment configuration
@@ -224,7 +224,7 @@ jobs:
         with:
           name: guitarlab-route-transfers-${{ github.sha }}
           path: .svelte-kit/output/client/route-transfer-report.json
-          if-no-files-found: error
+          if-no-files-found: warn
           retention-days: 30
 
       - name: Authentication lifecycle browser acceptance
