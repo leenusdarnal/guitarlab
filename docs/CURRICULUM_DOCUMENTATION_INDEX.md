@@ -63,6 +63,11 @@ The following reports preserve dated findings, methods, implementation decisions
 - [Year 3 prerequisite decision register](YEAR_3_PREREQUISITE_DECISION_REGISTER.md) — all 48 specialist lessons and non-approved candidate refresher references; no new gates.
 - [Year 4 Advanced Guitarist blueprint](YEAR_4_ADVANCED_CURRICULUM_BLUEPRINT.md) — proposed 52-week, six-phase advanced curriculum; not yet an active learner route.
 
+### Current focused review registers
+
+- [Year 3 mapping evidence triage](YEAR_3_MAPPING_EVIDENCE_TRIAGE.md) — three evidence-based mapping concerns for instructor / curriculum-owner disposition; no source mappings changed.
+- [Year 4 skill-gap decision register](YEAR_4_SKILL_GAP_DECISION_REGISTER.md) — compares five proposed advanced outcomes with the 35-ID catalogue; no new IDs or learner-facing Year 4 content approved.
+
 ## Rules for future updates
 
 1. Update the live tracker whenever audit scope, priority, status or acceptance evidence changes.
