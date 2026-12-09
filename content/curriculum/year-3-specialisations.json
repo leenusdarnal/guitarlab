@@ -1,6 +1,6 @@
 {
   "id": "year-3-specialisations",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "year": 3,
   "description": "Optional 12-week routes from the existing master course. These are outlines for choosing a direction after Year 2, not part of the initial release.",
   "paths": [
@@ -123,7 +123,36 @@
           ],
           "interpretation": "Use the check to choose a comfortable starting tempo and identify a useful refresher. Pentatonic vocabulary and lead techniques are taught within this route."
         }
-      }
+      },
+      "progressionCheckpoints": [
+        {
+          "id": "y3-rock-blues-midpoint",
+          "week": 6,
+          "title": "Lead tone and control review",
+          "performanceTask": "Play a short blues-based phrase that combines a steady pulse, a controlled bend or legato figure, and a clear ending. Repeat it after a short pause without relying on the written sequence.",
+          "evidenceToNotice": [
+            "Bend target pitch and release are controlled where a bend is used.",
+            "Notes start cleanly and unwanted strings are muted.",
+            "The phrase keeps its pulse and leaves intentional space."
+          ],
+          "reflectionPrompt": "Which note or transition is least controlled, and what one adjustment will you test next?",
+          "assessmentUse": "formative_review_only"
+        },
+        {
+          "id": "y3-rock-blues-capstone",
+          "week": 12,
+          "title": "Rock and blues performance arrangement",
+          "performanceTask": "Prepare and perform an original short arrangement with a recognisable riff, a contrasting lead phrase, and a deliberate ending; include a chord-tone landing or a clearly resolved target note.",
+          "evidenceToNotice": [
+            "Riff and lead phrase are rhythmically coherent.",
+            "Pitch, articulation and muting remain controlled at the chosen tempo.",
+            "The arrangement has contrast, space and a clear ending.",
+            "A second take or later recall shows what remained stable and what changed."
+          ],
+          "reflectionPrompt": "What musical choice makes the arrangement sound intentional, and what would you revise after listening back?",
+          "assessmentUse": "formative_review_only"
+        }
+      ]
     },
     {
       "id": "fingerstyle-acoustic",
@@ -249,7 +278,37 @@
           ],
           "interpretation": "The route begins with right-hand independence and arpeggio consistency. Prior fingerstyle experience is helpful but is not required."
         }
-      }
+      },
+      "progressionCheckpoints": [
+        {
+          "id": "y3-fingerstyle-acoustic-midpoint",
+          "week": 6,
+          "title": "Fingerstyle independence and tone review",
+          "performanceTask": "Play a short repeating pattern with a steady thumb bass and independent treble notes, then apply the pattern to a simple chord change.",
+          "evidenceToNotice": [
+            "Thumb pulse continues while fingers play the upper notes.",
+            "String attacks are even enough for the intended pattern.",
+            "Chord changes do not interrupt the pulse unnecessarily.",
+            "Hand position remains comfortable and relaxed."
+          ],
+          "reflectionPrompt": "Where does the thumb or a finger lose independence, and which two-note or bass-plus-treble fragment will you isolate?",
+          "assessmentUse": "formative_review_only"
+        },
+        {
+          "id": "y3-fingerstyle-acoustic-capstone",
+          "week": 12,
+          "title": "Acoustic arrangement capstone",
+          "performanceTask": "Arrange and perform a short melody with a supporting bass or arpeggio pattern, at least one deliberate texture or dynamic change, and a resolved ending.",
+          "evidenceToNotice": [
+            "Melody remains audible above the accompaniment.",
+            "Bass movement supports the harmony and pulse.",
+            "Texture and dynamics shape the musical arc.",
+            "The arrangement can be recalled after a pause without depending on a step-by-step prompt."
+          ],
+          "reflectionPrompt": "Which arrangement choice best supports the melody, and what would you simplify to make the performance more reliable?",
+          "assessmentUse": "formative_review_only"
+        }
+      ]
     },
     {
       "id": "jazz-harmony",
@@ -380,7 +439,37 @@
           ],
           "interpretation": "Triads, seventh chords, guide tones and swing are developed in the route. The check identifies useful refreshers; it is not an audition or entry exam."
         }
-      }
+      },
+      "progressionCheckpoints": [
+        {
+          "id": "y3-jazz-harmony-midpoint",
+          "week": 6,
+          "title": "Jazz comping and guide-tone review",
+          "performanceTask": "Comp a short progression using the route's chord grips, keep a counted swing or straight pulse as specified, and connect at least two chords with a small guide-tone movement.",
+          "evidenceToNotice": [
+            "Chord changes land in the intended bars.",
+            "Pulse and subdivision remain consistent with the chosen feel.",
+            "At least one shared tone or small voice movement is audible or explained.",
+            "Voicings are clear and physically comfortable."
+          ],
+          "reflectionPrompt": "Which chord change sounds or feels least connected, and which voice could move less?",
+          "assessmentUse": "formative_review_only"
+        },
+        {
+          "id": "y3-jazz-harmony-capstone",
+          "week": 12,
+          "title": "Jazz tune and reharmonisation capstone",
+          "performanceTask": "Prepare a short tune-based performance with a clear form, comping, a melodic or chord-tone solo passage, and one explained reharmonisation choice.",
+          "evidenceToNotice": [
+            "Form and harmonic rhythm remain clear.",
+            "Comping supports rather than obscures the pulse and melody.",
+            "Solo notes relate to the underlying chord tones or intended colour.",
+            "The reharmonisation has an audible or explainable musical purpose."
+          ],
+          "reflectionPrompt": "Which harmonic or rhythmic choice most changes the character of the tune, and how would you explain it to another player?",
+          "assessmentUse": "formative_review_only"
+        }
+      ]
     },
     {
       "id": "all-round-musician",
@@ -511,7 +600,37 @@
           ],
           "interpretation": "This route combines several musicianship areas. The check helps select a first focus; learners can begin with whichever area is least familiar."
         }
-      }
+      },
+      "progressionCheckpoints": [
+        {
+          "id": "y3-all-round-musician-midpoint",
+          "week": 6,
+          "title": "Integrated musicianship review",
+          "performanceTask": "Complete a short sequence that includes listening or interval comparison, reading a short original notation/TAB example, and applying a harmonic idea in a transposed phrase.",
+          "evidenceToNotice": [
+            "Listening response is described accurately without claiming automated measurement.",
+            "Written instructions are translated into the intended notes and rhythm.",
+            "The transposed phrase preserves its intended interval or harmonic relationship.",
+            "The learner can explain one uncertainty and how they checked it."
+          ],
+          "reflectionPrompt": "Which musicianship area currently needs the most deliberate practice, and what evidence led you to that choice?",
+          "assessmentUse": "formative_review_only"
+        },
+        {
+          "id": "y3-all-round-musician-capstone",
+          "week": 12,
+          "title": "Independent musicianship portfolio",
+          "performanceTask": "Present a short original or learner-selected piece/arrangement with a brief listening note, a documented structural or harmonic choice, and a reflection on recording or ensemble preparation.",
+          "evidenceToNotice": [
+            "The performance has a coherent form and intentional musical choices.",
+            "Listening notes distinguish observation from assumption.",
+            "The learner can explain one arrangement, harmony or transposition decision.",
+            "A later review identifies a specific improvement rather than relying only on elapsed practice time."
+          ],
+          "reflectionPrompt": "What can another musician learn from your explanation of this piece, and what would you change in a second version?",
+          "assessmentUse": "formative_review_only"
+        }
+      ]
     }
   ]
 }
