@@ -317,9 +317,7 @@ async function captureInteractionInp(browser, path, profile) {
             await page.waitForFunction(() => document.querySelector('#practice-planner-details')?.open === true);
             if (await planner.evaluate((node) => node.open)) await summary.click();
           } else {
-            const learn = page.getByRole('link', { name: 'Learn', exact: true }).first();
-            await learn.click();
-            await page.waitForURL('**/learn');
+            throw new Error('Practice planner disclosure is not present on this route.');
           }
         }
       },
