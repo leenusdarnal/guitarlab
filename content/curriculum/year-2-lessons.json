@@ -512,7 +512,7 @@
       "prerequisites": [],
       "priorTopicsToRefresh": [],
       "explanation": {
-        "keyIdea": "CAGED maps five connected major-chord shape families named for the open C, A, G, E and D forms. The shapes overlap rather than forming five unrelated boxes. Useful C roots are A string fret 3, low E fret 8, D string fret 10, G string fret 5, B string fret 1 and high e fret 8. Natural notes on low E through fret 12: E(open), F(1), G(3), A(5), B(7), C(8), D(10), E(12). On A: A(open), B(2), C(3), D(5), E(7), F(8), G(10), A(12).",
+        "keyIdea": "CAGED maps five connected major-chord shape families named for the open C, A, G, E and D forms. The shapes overlap rather than forming five unrelated boxes. Useful C roots are A string fret 3, low E fret 8, D string fret 10, G string fret 5, B string fret 1 and high e fret 8. Natural-note landmarks across all six strings: Standard tuning, open to fret 12: low E = E(0), F(1), G(3), A(5), B(7), C(8), D(10), E(12); A = A(0), B(2), C(3), D(5), E(7), F(8), G(10), A(12); D = D(0), E(2), F(3), G(5), A(7), B(9), C(10), D(12); G = G(0), A(2), B(4), C(5), D(7), E(9), F(10), G(12); B = B(0), C(1), D(3), E(5), F(6), G(8), A(10), B(12); high e repeats the low E pattern.",
         "plainLanguage": "Identify the root C before changing shape. A shape name describes the open-chord family; the root identifies where the chord sits. Do not slide a shape without checking its root and sounding strings.",
         "workedExample": "C major references: C form x32010; A-family x35553; G-family 875558; E form 8-10-10-9-8-8; D-family xx10-12-13-12. Full grips are optional; identify the C root in each."
       },
@@ -524,7 +524,7 @@
           "Find C at low E fret 8 and form E-family C major 8-10-10-9-8-8; pick strings separately.",
           "Compare A-family x35553 and E-family forms; name the C root in both.",
           "Locate C at D fret 10, G fret 5, B fret 1 and high e fret 8; use a matching octave or shared-root landmark to connect regions.",
-          "Map the natural notes on the two anchor strings: low E = E(0), F(1), G(3), A(5), B(7), C(8), D(10), E(12); A = A(0), B(2), C(3), D(5), E(7), F(8), G(10), A(12). Say each note while moving up the string.",
+          "Map the natural notes on all six strings through fret 12 using the standard-tuning reference: Standard tuning, open to fret 12: low E = E(0), F(1), G(3), A(5), B(7), C(8), D(10), E(12); A = A(0), B(2), C(3), D(5), E(7), F(8), G(10), A(12); D = D(0), E(2), F(3), G(5), A(7), B(9), C(10), D(12); G = G(0), A(2), B(4), C(5), D(7), E(9), F(10), G(12); B = B(0), C(1), D(3), E(5), F(6), G(8), A(10), B(12); high e repeats the low E pattern. Say each note while moving up each string; use the repeated low-E/high-e pattern as a check.",
           "Trace C, A, G, E and D families in order, saying the root's string and fret at each change.",
           "Repeat from another C root at a relaxed pulse; use partial voicings if a full grip is uncomfortable."
         ]
@@ -597,7 +597,7 @@
             "Move to E-family C form 8-10-10-9-8-8; pick strings separately and use a partial voicing if needed.",
             "Locate C at low E fret 8, A fret 3, D fret 10, G fret 5, B fret 1 and high e fret 8.",
             "Connect two neighbouring forms using a shared C root or octave; repeat without a chart.",
-            "Recite the natural-note sequence on low E and A through fret 12 using the explicit fret map in the worked example."
+            "Recite the natural-note sequence on all six strings through fret 12 using the explicit standard-tuning map in the worked example."
           ],
           "successCriterion": "Trace two connected forms, name each root and use a correct C location or octave landmark to move between them.",
           "evidenceType": "observed_or_self_checked"
@@ -645,7 +645,7 @@
         },
         {
           "dimension": "fretboard-landmarks",
-          "criterion": "State the natural-note sequence on low E and A through fret 12 correctly, name at least two C-root locations and use an octave or shared-root landmark to connect positions."
+          "criterion": "State the natural-note sequence on all six strings through fret 12 correctly, name at least two C-root locations and use an octave or shared-root landmark to connect positions."
         },
         {
           "dimension": "sound-and-time",
@@ -720,7 +720,7 @@
         {
           "kind": "fretboard-reference",
           "label": "Natural-note anchors through fret 12",
-          "content": "Natural notes on low E through fret 12: E(open), F(1), G(3), A(5), B(7), C(8), D(10), E(12). On A: A(open), B(2), C(3), D(5), E(7), F(8), G(10), A(12)."
+          "content": "Standard tuning, open to fret 12: low E = E(0), F(1), G(3), A(5), B(7), C(8), D(10), E(12); A = A(0), B(2), C(3), D(5), E(7), F(8), G(10), A(12); D = D(0), E(2), F(3), G(5), A(7), B(9), C(10), D(12); G = G(0), A(2), B(4), C(5), D(7), E(9), F(10), G(12); B = B(0), C(1), D(3), E(5), F(6), G(8), A(10), B(12); high e repeats the low E pattern."
         },
         {
           "kind": "fretboard-reference",
