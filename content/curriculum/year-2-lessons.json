@@ -8099,7 +8099,7 @@
         "tempoGuidance": "The outline tempo of 66 BPM is a reference only. Begin slower if needed; increase only after accuracy and comfort remain steady.",
         "masteryBoundary": "Lesson completion, time spent and video viewing do not equal mastery. Record evidence separately and require more than one successful demonstration over time for a stable skill."
       },
-      "checkpoint": "Play and sing a unison, major third, perfect fifth and octave from C and G",
+      "checkpoint": "Play and sing unison, thirds, fifths and octaves",
       "skillIds": [
         "ear.intervals"
       ],
