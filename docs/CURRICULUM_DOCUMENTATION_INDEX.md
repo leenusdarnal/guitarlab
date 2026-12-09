@@ -91,4 +91,13 @@ The following reports preserve dated findings, methods, implementation decisions
 
 ## Current Year 2 authoring release — merged
 
-The active `curriculum-v1.0.16` release merged in PR #303 and covers all 52 Year 2 weeks. Weeks 1–6 retain their previously authored content; Weeks 7–52 have week-specific learning tasks and evidence. The generated [v1.0.16 Lesson-to-Skill Mapping Register](CURRICULUM_V1_0_16_LESSON_SKILL_MAPPING_REGISTER.md) preserves the 393 existing associations as pending human review. PR #304 proposes `curriculum-v1.0.17` for Year 3 route-readiness metadata; it remains unmerged until exact-head CI and review pass.
+The active `curriculum-v1.0.17` release merged in PR #304 and adds Year 3 route-readiness foundations. PR #305 subsequently merged the Year 3 skill-progression audit, prerequisite decision register and proposed Year 4 blueprint. PR #307 proposes `curriculum-v1.0.18` for eight formative checkpoints across the four optional Year 3 routes; it remains unmerged pending exact-head validation and full CI.
+
+
+## Year 3 progression and Year 4 planning artifacts
+
+- [Year 3 Skill Progression Audit](YEAR_3_SKILL_PROGRESSION_AUDIT.md) — source-derived inventory of stable skills, lesson exposure and mapping counts; human review remains required.
+- [Year 3 Prerequisite Decision Register](YEAR_3_PREREQUISITE_DECISION_REGISTER.md) — 48 lesson-level dependency decisions; candidate matches do not create prerequisites or learner gates.
+- [Year 4 Advanced Curriculum Blueprint](YEAR_4_ADVANCED_CURRICULUM_BLUEPRINT.md) — proposed 52-week advanced route, not an active learner curriculum.
+- [PR #305](https://github.com/leenusdarnal/guitarlab/pull/305) merged these audit and planning artifacts.
+- [PR #307](https://github.com/leenusdarnal/guitarlab/pull/307) proposes the Year 3 formative midpoint and capstone checkpoints as release v1.0.18.
