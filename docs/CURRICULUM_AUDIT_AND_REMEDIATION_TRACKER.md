@@ -3,8 +3,9 @@
 **Status:** In progress — curriculum-v1.0.13 is the active merged release; second-pass authoring, mapping, progression and instructor review remain open  
 **Audit date:** 2026-12-09  
 **Baseline branch:** `main`  
-**Audit baseline commit:** `6ac2ae4f89e7678e8fa10814028cf23df2d06360`  
+**Audit baseline commit:** `06d3a1b12cfd83d0ef49ef6204846e7d2e8a7886`  
 **Active curriculum release:** `curriculum-v1.0.13`  
+**Latest documentation merge:** [PR #295](https://github.com/leenusdarnal/guitarlab/pull/295), merged at `06d3a1b12cfd83d0ef49ef6204846e7d2e8a7886`. Post-merge main CI [run #48296152028](https://github.com/leenusdarnal/guitarlab/actions/runs/48296152028) failed on this exact SHA: Node.js 26 compatibility passed, but the application/curriculum job timed out in the lesson browser-acceptance reload check at `scripts/curriculum-browser-acceptance.mjs:296`. This baseline is not CI-verified; the browser-test failure needs root-cause resolution.  
 **Scope:** 152 authored lessons across Year 1, Year 2 and four optional Year 3 specialisations
 
 > Working source of truth for closing the curriculum audit. Check tasks only when the change is merged and its acceptance evidence is recorded. A structurally valid lesson is not automatically a pedagogically complete lesson.
@@ -442,14 +443,13 @@ The following are candidates for review, not approved new identifiers:
 - [x] Retain the old mapping register as a dated historical snapshot and create a source-aligned v1.0.13 mapping inventory.
 - [x] Distinguish historical findings and release-specific counts from current source facts in the documentation index.
 - [x] Add an index that points to the canonical tracker, active release manifest, current lesson datasets, skill catalogue, assessment profiles and generated mapping inventory.
-- [ ] Reconcile remaining historical reports where a current-facing statement could still be mistaken for live status.
-- [ ] Link the index and tracker from the relevant curriculum documentation / implementation entry points.
+- [ ] Reconcile historical curriculum reports that could be mistaken for live status: the 20 M7.2 snapshot reports and the 3 December audit report carry explicit historical-snapshot banners; the retained M7.2 integrity-plan filename is an authority pointer to the live tracker. Verified on this PR branch; check only after merge and CI.
+- [ ] Link the index and tracker from the repository documentation README and the curriculum overview. Implemented on this PR branch; check only after merge and CI.
 - [x] Update this tracker after merged batches with PR number, changed lesson IDs, validation result and reviewer evidence where available.
-- [ ] Close tasks only after their acceptance criteria are met.
 
-**Acceptance evidence:** No active curriculum tracker presents stale release IDs or historical counts as current facts; dated reports remain clearly labelled as historical evidence.
+**Acceptance evidence:** The active curriculum tracker and source index identify the current release and canonical sources; dated reports are explicitly historical; entry points direct maintainers to one live tracker. Future documentation changes must preserve these rules.
 
-**Status:** In progress — index and current register added; remaining cross-document review and navigation links pending.
+**Status:** In progress — PR #295 established the initial index and mapping inventory; follow-up PR #296 completes the historical-banner sweep, entry-point links and post-merge evidence reconciliation. Mark Done only after PR #296 merges and its required CI passes. This documentation task does not close any curriculum authoring, mapping, progression, assessment or instructor-review task.
 
 ---
 
@@ -494,6 +494,7 @@ Append one entry for every implementation batch. Keep entries chronological; do 
 
 | Date | PR / commit | Scope / lesson IDs | Validation | Reviewer | Status / notes |
 |---|---|---|---|---|---|
+| 2026-12-09 | [PR #295](https://github.com/leenusdarnal/guitarlab/pull/295) / documentation reconciliation | Canonical curriculum tracker, source-of-truth index, generated v1.0.13 mapping inventory, docs navigation and engineering baseline | PR merged; post-merge main CI [#48296152028](https://github.com/leenusdarnal/guitarlab/actions/runs/48296152028) failed on exact merge SHA `06d3a1b12cfd83d0ef49ef6204846e7d2e8a7886` (Node.js 26 passed; application/curriculum browser acceptance timed out at line 296 during reload) | Documentation review complete for the scoped entry points; qualified musical review remains outstanding | Reconciled live status and historical-document boundaries; no curriculum JSON, mappings, assessment profiles, learner data, migrations, runtime or production settings changed. CI result remains pending. |
 | 2026-12-09 | PR #294 / merged release v1.0.13 | All 52 Year 1 lessons; 38 previously generic lessons rewritten | Curriculum validation passed; post-merge GuitarLab CI run [#48287794444](https://github.com/leenusdarnal/guitarlab/actions/runs/48287794444) completed successfully with all three jobs passing | Qualified guitar-instructor review pending | Core task-specific rewrite merged. Follow-up audit found residual generic subfields in 38 lessons; second-pass work tracked under CURR-P1-04. |
 | 2026-11-18 | Audit baseline | 152 lessons / 391 mappings | Source metrics inspected | Pending | Tracker created; no curriculum data changed by the audit |
 | 2026-12-09 | PR #286 / merged release v1.0.8 | P0: y2-w35 interval lesson | Curriculum validation and required GuitarLab CI passed | Guitar-instructor review pending | Replaced chord-voicing content with interval hearing/singing, semitone examples and transfer practice; stable IDs and learner history preserved |
@@ -771,7 +772,7 @@ The 68 lessons without matches in these scanned fields are not thereby certified
 
 ## 17. Documentation reconciliation — 9 December 2026
 
-**Baseline:** `curriculum-v1.0.13`, source commit `6ac2ae4f89e7678e8fa10814028cf23df2d06360`.
+**Baseline at the time of PR #295:** `curriculum-v1.0.13`, source commit `6ac2ae4f89e7678e8fa10814028cf23df2d06360`. The current documentation merge baseline is recorded in Section 18.
 **Scope:** Documentation only. No lesson JSON, skill catalogue, assessment profile, mapping source data, learner evidence, migration, runtime or production configuration changed.
 
 - Added `docs/CURRICULUM_DOCUMENTATION_INDEX.md` to identify authoritative current sources and clearly classify dated reports.
@@ -779,6 +780,32 @@ The 68 lessons without matches in these scanned fields are not thereby certified
 - Marked the 3 December curriculum audit report as historical.
 - Updated this tracker to reference the index and generated register, corrected CURR-P1-06 and CURR-P2-05 status, and explicitly marked the 8 December source audit as historical.
 - Existing M7.2 reports already carrying historical-snapshot banners remain unchanged; their old counts are preserved as dated evidence rather than silently rewritten.
-- PR #294 post-merge GuitarLab CI passed in run [#48287794444](https://github.com/leenusdarnal/guitarlab/actions/runs/48287794444). The current PR's required CI must pass on its latest head before merge.
+- PR #294 post-merge GuitarLab CI passed in run [#48287794444](https://github.com/leenusdarnal/guitarlab/actions/runs/48287794444). PR #295 subsequently merged the documentation reconciliation; its post-merge main CI [#48296152028](https://github.com/leenusdarnal/guitarlab/actions/runs/48296152028) failed on exact merge SHA `06d3a1b12cfd83d0ef49ef6204846e7d2e8a7886`: Node.js 26 compatibility passed, while application/curriculum browser acceptance timed out at line 296 during reload. Resolve the browser-test failure and verify a later exact-SHA main run before calling this baseline CI-verified.
 
 **Review limitation:** This reconciliation improves document authority and traceability; it does not complete the 393 mapping decisions, 38 Year 1 second-pass lessons, 46 Year 2 authoring gaps, prerequisite decisions, progression review or qualified instructor sign-off.
+
+
+## 18. Post-PR #295 tracker reconciliation — 9 December 2026
+
+**Current source baseline:** `main` at `06d3a1b12cfd83d0ef49ef6204846e7d2e8a7886`; active curriculum remains `curriculum-v1.0.13`. [PR #295](https://github.com/leenusdarnal/guitarlab/pull/295) is merged. Post-merge GuitarLab CI [run #48296152028](https://github.com/leenusdarnal/guitarlab/actions/runs/48296152028) failed on this exact SHA: Node.js 26 compatibility passed; the application/curriculum job timed out in `scripts/curriculum-browser-acceptance.mjs:296` during lesson reload verification. The baseline is not CI-verified; a root-cause fix and successful rerun are required.
+
+### Reconciled decisions and ownership
+
+- The curriculum audit tracker remains the sole live curriculum work queue. The engineering-quality tracker remains the sole engineering/release-quality queue. The roadmap remains milestone-level; the superseded execution and implementation trackers remain navigation pointers only.
+- The curriculum documentation index is the authority map for active source files, generated inventories, current design references and dated historical reports. Historical M7.2 registers and the 3 December audit report are not rewritten to resemble current release data.
+- The current source facts remain those of `curriculum-v1.0.13`: 152 lessons, 608 exercises, 35 skill IDs, 393 lesson-to-skill associations, zero unknown skill references, 44 lessons with 87 prior-topic refresh records, and 35 draft assessment profiles. These counts are inventories, not pedagogical approval.
+- CURR-P1-04 remains open for 38 Year 1 lessons with residual generic fields. CURR-P1-05 remains open for 46 Year 2 lessons. CURR-P1-06/P1-07 remain open for human evidence review and dispositions across all 393 associations. CURR-P1-08/P1-09 remain open for deliberate prerequisite and 35-skill progression/retention/transfer decisions. CURR-P2-01 remains open for review of all 35 draft assessment profiles.
+- No prerequisite, mapping, assessment or instructor approval was inferred from lesson order, keyword similarity, schema validity or automated CI.
+
+### Documentation sweep scope and limits
+
+The repository documentation inventory contains 84 Markdown documents under `docs/` at this baseline. The reconciliation checked the live navigation/authority files, the curriculum overview, the canonical curriculum and engineering trackers, the current mapping index, and the dated 3 December audit report. The index classifies supporting design/research references separately from historical M7.2 and dated audit snapshots. This was a targeted authority and stale-status reconciliation, not a claim that every sentence in all 84 documents received a line-by-line pedagogical or technical review.
+
+### Release and safety guardrails
+
+- Documentation-only scope: no curriculum source JSON, stable IDs, mappings, prerequisites, assessment profiles, migrations, learner records, application runtime or deployment configuration changed.
+- Do not mark CURR-P1-04/05/07/08/09 or instructor review complete until their own acceptance evidence is recorded.
+- Do not deploy based solely on a green CI run. Production source SHA, smoke tests, database migration state and rollback rehearsal remain separate QA-04 evidence.
+- Preserve the distinction between automated validation, qualified musical review and owner decisions.
+
+**Status:** PR #295's initial documentation reconciliation is merged; this follow-up reconciliation is proposed in PR #296 and is not complete until that PR merges with passing CI. The post-merge main CI for PR #295 failed on the exact SHA; the browser-acceptance reload timeout is tracked in [Issue #297](https://github.com/leenusdarnal/guitarlab/issues/297) and remains open for root-cause resolution. Content remediation remains the next curriculum implementation work, beginning with CURR-P1-04.

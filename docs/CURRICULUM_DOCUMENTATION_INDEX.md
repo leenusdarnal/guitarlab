@@ -2,7 +2,7 @@
 
 **Reconciled:** 2026-12-09  
 **Active curriculum release:** `curriculum-v1.0.13`  
-**Source baseline:** `main` commit `6ac2ae4f89e7678e8fa10814028cf23df2d06360`
+**Source baseline:** `main` commit `06d3a1b12cfd83d0ef49ef6204846e7d2e8a7886` (PR #295 merged 9 December 2026; post-merge CI [#48296152028](https://github.com/leenusdarnal/guitarlab/actions/runs/48296152028) failed on this exact SHA in lesson browser acceptance; see the reconciliation record)
 
 This index prevents dated audit reports and implementation notes from being mistaken for current status. It does not replace the curriculum JSON, immutable release manifest or review evidence.
 
@@ -19,8 +19,6 @@ This index prevents dated audit reports and implementation notes from being mist
 
 ## Supporting documents
 
-The following reports preserve dated findings, methods, implementation decisions or design constraints. Their historical counts, checkboxes, release identifiers and status statements must not be treated as current. Consult the live tracker for current progress.
-
 The following current design and product documents describe enduring contracts or implementation guidance; they are not curriculum-audit progress trackers:
 
 | Document | Role |
@@ -32,6 +30,7 @@ The following current design and product documents describe enduring contracts o
 | [Skill state rules](SKILL_STATE_RULES.md) | Learner-facing skill-state evidence rules |
 | [Curriculum control panel architecture](CURRICULUM_CONTROL_PANEL_ARCHITECTURE.md) | CMS and curriculum operations architecture |
 | [Curriculum supplementary resource register](CURRICULUM_SUPPLEMENTARY_RESOURCE_REGISTER.md) | External resource provenance and optional alignment |
+| [Curriculum documentation reconciliation (9 Dec 2026)](CURRICULUM_DOCUMENTATION_RECONCILIATION_2026-12-09.md) | Scope, authority decisions, stale-status treatment and explicit limits of the documentation sweep |
 
 The following reports preserve dated findings, methods, implementation decisions or design constraints. Their historical counts, checkboxes, release identifiers and status statements must not be treated as current. Consult the live tracker for current progress.
 
@@ -65,6 +64,8 @@ The following reports preserve dated findings, methods, implementation decisions
 4. Distinguish generated inventory from human review. A listed association is not evidence that the mapping is correct.
 5. When a new immutable curriculum release is published, update this index and tracker in the same documentation PR as the release evidence.
 6. Preserve stable IDs, learner evidence and immutable release semantics. Do not infer prerequisites or mastery from week order.
+7. Update the source baseline only from the actual merged main SHA; record post-merge CI as pending until its exact-SHA run concludes.
+8. A dated historical report may retain old counts and release IDs, but its historical status must be explicit and its current replacement must be linked here.
 
 ## Reconciled source counts
 

@@ -2,6 +2,8 @@
 
 ## Curriculum promise
 
+**Current curriculum audit and documentation:** Use the [Curriculum Audit & Remediation Tracker](CURRICULUM_AUDIT_AND_REMEDIATION_TRACKER.md) for live remediation status and the [Curriculum Documentation Index](CURRICULUM_DOCUMENTATION_INDEX.md) for current source authority and historical report navigation. The active machine-readable release is `curriculum-v1.0.13`; the overview below describes curriculum structure, not audit completion.
+
 GuitarLab provides a complete, self-contained learning route from first contact with the guitar through intermediate musicianship and optional advanced specialisation. The curriculum contains **152 authored lessons**: 52 in Year 1, 52 in Year 2 and 48 across four optional Year 3 routes. Every weekly curriculum card has a corresponding authored lesson with an explanation, guided demonstration, focused exercises, musical application, success criteria, corrections, accessible alternatives and retrieval prompts.
 
 The route is progress-based rather than calendar-bound. A numbered week is an ordering aid: it may take one session or several. Advance when the checkpoint is reliable, not because seven days have passed.
