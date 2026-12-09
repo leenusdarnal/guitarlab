@@ -1,9 +1,9 @@
 # Curriculum documentation index and source-of-truth rules
 
-**Reconciled:** 2026-12-09  
-**Active merged curriculum release:** `curriculum-v1.0.16`  
-**Proposed release:** `curriculum-v1.0.17` on `curriculum/year-3-route-readiness` (PR #304); Year 2 v1.0.16 is merged in PR #303  
-**Source baseline:** `main` commit `7c963dba968091b5c2ef9403ff43273d18ce06ba` (PR #303 merged 9 December 2026; exact-merge-SHA GuitarLab CI [#48373677122](https://github.com/leenusdarnal/guitarlab/actions/runs/48373677122) and browser acceptance [#48373677217](https://github.com/leenusdarnal/guitarlab/actions/runs/48373677217) passed)
+**Reconciled:** 2026-12-10  
+**Active merged curriculum release:** `curriculum-v1.0.17`  
+**Proposed release:** `curriculum-v1.0.18` on `curriculum/year-3-progression-checkpoints`; Year 2 v1.0.16 and Year 3 route-readiness v1.0.17 are merged  
+**Source baseline:** `main` commit `0321e747bc22167e6afd7024eb0cff6eb7de3f59` (PR #304 merged 10 December 2026; exact-SHA GuitarLab CI [#48379772485](https://github.com/leenusdarnal/guitarlab/actions/runs/48379772485) and curriculum validation [#48379772973](https://github.com/leenusdarnal/guitarlab/actions/runs/48379772973) passed)
 
 This index prevents dated audit reports and implementation notes from being mistaken for current status. It does not replace the curriculum JSON, immutable release manifest or review evidence.
 
@@ -16,7 +16,7 @@ This index prevents dated audit reports and implementation notes from being mist
 | Skill catalogue | `content/curriculum/skill-catalog.json` | Source of the 35 stable skill IDs and definitions |
 | Assessment profiles | `content/curriculum/skill-assessment-profiles.json` | Source of profile status; all 35 remain draft |
 | Current audit status and priorities | [Curriculum Audit & Remediation Tracker](CURRICULUM_AUDIT_AND_REMEDIATION_TRACKER.md) | Sole live checklist, status and priority source |
-| Proposed v1.0.16 mapping inventory | [Curriculum v1.0.16 Lesson-to-Skill Mapping Register](CURRICULUM_V1_0_16_LESSON_SKILL_MAPPING_REGISTER.md) | Current source-aligned inventory; all 393 associations are pending evidence review, not approved decisions |
+| Current v1.0.16 mapping inventory | [Curriculum v1.0.16 Lesson-to-Skill Mapping Register](CURRICULUM_V1_0_16_LESSON_SKILL_MAPPING_REGISTER.md) | Current source-aligned inventory; all 393 associations are pending evidence review, not approved decisions |
 
 ## Supporting documents
 
@@ -85,4 +85,4 @@ The following reports preserve dated findings, methods, implementation decisions
 
 ## Current Year 2 authoring release — merged
 
-The active `curriculum-v1.0.16` release merged in PR #303 and covers all 52 Year 2 weeks. Weeks 1–6 retain their previously authored content; Weeks 7–52 have week-specific learning tasks and evidence. The generated [v1.0.16 Lesson-to-Skill Mapping Register](CURRICULUM_V1_0_16_LESSON_SKILL_MAPPING_REGISTER.md) preserves the 393 existing associations as pending human review. PR #304 proposes `curriculum-v1.0.17` for Year 3 route-readiness metadata; it remains unmerged until exact-head CI and review pass.
+The active `curriculum-v1.0.16` release merged in PR #303 and covers all 52 Year 2 weeks. Weeks 1–6 retain their previously authored content; Weeks 7–52 have week-specific learning tasks and evidence. The generated [v1.0.16 Lesson-to-Skill Mapping Register](CURRICULUM_V1_0_16_LESSON_SKILL_MAPPING_REGISTER.md) preserves the 393 existing associations as pending human review. PR #304 merged `curriculum-v1.0.17` for Year 3 route-readiness metadata. PR #305 proposes `curriculum-v1.0.18` with formative midpoint and capstone checkpoints across all four routes; exact-head CI and release finalization are required before merge.
