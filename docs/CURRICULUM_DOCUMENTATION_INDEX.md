@@ -29,7 +29,8 @@ The following current design and product documents describe enduring contracts o
 | [Instructor curriculum review program](INSTRUCTOR_CURRICULUM_REVIEW_PROGRAM.md) | Instructor review workflow and access design |
 | [Skill state rules](SKILL_STATE_RULES.md) | Learner-facing skill-state evidence rules |
 | [Curriculum control panel architecture](CURRICULUM_CONTROL_PANEL_ARCHITECTURE.md) | CMS and curriculum operations architecture |
-| [Curriculum supplementary resource register](CURRICULUM_SUPPLEMENTARY_RESOURCE_REGISTER.md) | External resource provenance and optional alignment |\n| [Curriculum documentation reconciliation (9 Dec 2026)](CURRICULUM_DOCUMENTATION_RECONCILIATION_2026-12-09.md) | Scope, authority decisions, stale-status treatment and explicit limits of the documentation sweep |
+| [Curriculum supplementary resource register](CURRICULUM_SUPPLEMENTARY_RESOURCE_REGISTER.md) | External resource provenance and optional alignment |
+| [Curriculum documentation reconciliation (9 Dec 2026)](CURRICULUM_DOCUMENTATION_RECONCILIATION_2026-12-09.md) | Scope, authority decisions, stale-status treatment and explicit limits of the documentation sweep |
 
 The following reports preserve dated findings, methods, implementation decisions or design constraints. Their historical counts, checkboxes, release identifiers and status statements must not be treated as current. Consult the live tracker for current progress.
 
@@ -62,7 +63,9 @@ The following reports preserve dated findings, methods, implementation decisions
 3. Keep historical reports immutable as historical evidence. If a new analysis is needed, create a dated report and link it here.
 4. Distinguish generated inventory from human review. A listed association is not evidence that the mapping is correct.
 5. When a new immutable curriculum release is published, update this index and tracker in the same documentation PR as the release evidence.
-6. Preserve stable IDs, learner evidence and immutable release semantics. Do not infer prerequisites or mastery from week order.\n7. Update the source baseline only from the actual merged main SHA; record post-merge CI as pending until its exact-SHA run concludes.\n8. A dated historical report may retain old counts and release IDs, but its historical status must be explicit and its current replacement must be linked here.
+6. Preserve stable IDs, learner evidence and immutable release semantics. Do not infer prerequisites or mastery from week order.
+7. Update the source baseline only from the actual merged main SHA; record post-merge CI as pending until its exact-SHA run concludes.
+8. A dated historical report may retain old counts and release IDs, but its historical status must be explicit and its current replacement must be linked here.
 
 ## Reconciled source counts
 
