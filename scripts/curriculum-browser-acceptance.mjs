@@ -243,21 +243,24 @@ try {
     // Svelte flushes. Wait for the complete section set on the current article,
     // then take one synchronous DOM snapshot so a replaced article cannot yield
     // an empty evaluateAll result between two locator operations.
-    await page.waitForFunction(
-      (value) => {
-        const article = document.querySelector(
-          `.lesson-content[data-presentation="${value}"]`
-        );
-        return article?.querySelectorAll('.content-section').length === 11;
-      },
-      presentation.value
-    );
-    const orderedSections = await lessonContent.evaluate((article) =>
-      Array.from(article.querySelectorAll('.content-section'), (section) => ({
-        id: section.id,
-        visible: section.getClientRects().length > 0
-      }))
-    );
+    const orderedSections = await page
+      .waitForFunction(
+        (value) => {
+          const article = document.querySelector(
+            `.lesson-content[data-presentation="${value}"]`
+          );
+          const sections = article?.querySelectorAll('.content-section');
+          if (!sections || sections.length !== 11) return false;
+          // Return the snapshot from the same browser task that observes the
+          // complete article; a second locator query can race a Svelte update.
+          return Array.from(sections, (section) => ({
+            id: section.id,
+            visible: section.getClientRects().length > 0
+          }));
+        },
+        presentation.value
+      )
+      .then((handle) => handle.jsonValue());
     assert.equal(
       orderedSections.length,
       11,
@@ -274,18 +277,19 @@ try {
     );
     await page.reload({ waitUntil: 'domcontentloaded' });
     await lessonContent.waitFor();
-    await page.waitForFunction(
-      (value) => {
-        const article = document.querySelector(
-          `.lesson-content[data-presentation="${value}"]`
-        );
-        return article?.querySelectorAll('.content-section').length === 11;
-      },
-      presentation.value
-    );
-    const reloadedSections = await lessonContent.evaluate((article) =>
-      Array.from(article.querySelectorAll('.content-section'), (section) => section.id)
-    );
+    const reloadedSections = await page
+      .waitForFunction(
+        (value) => {
+          const article = document.querySelector(
+            `.lesson-content[data-presentation="${value}"]`
+          );
+          const sections = article?.querySelectorAll('.content-section');
+          if (!sections || sections.length !== 11) return false;
+          return Array.from(sections, (section) => section.id);
+        },
+        presentation.value
+      )
+      .then((handle) => handle.jsonValue());
     assert.equal(reloadedSections.length, 11);
     assert.equal(
       reloadedSections[0],
