@@ -236,7 +236,7 @@
         "tempoGuidance": "The outline tempo of 50 BPM is a reference only. Begin slower if needed; increase only after accuracy and comfort remain steady.",
         "masteryBoundary": "Lesson completion, time spent and video viewing do not equal mastery. Record evidence separately and require more than one successful demonstration over time for a stable skill."
       },
-      "checkpoint": "Set up the guitar comfortably; identify strings 1–6; tune strings 6 to 1 to E2–A2–D3–G3–B3–E4; then play four steady quarter notes on each open string from 6 to 1.",
+      "checkpoint": "Support the guitar comfortably; identify strings 1–6; tune strings 6 to 1 to E2–A2–D3–G3–B3–E4; play four even quarter notes on each string.",
       "skillIds": [
         "instrument.tuning",
         "instrument.posture"
