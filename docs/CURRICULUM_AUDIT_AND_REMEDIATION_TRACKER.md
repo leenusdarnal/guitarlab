@@ -1,6 +1,6 @@
 # GuitarLab Curriculum Audit & Remediation Tracker
 
-**Status:** In progress — curriculum-v1.0.13 is the active merged release; second-pass authoring, mapping, progression and instructor review remain open  
+**Status:** In progress — curriculum-v1.0.13 is the latest merged release; curriculum-v1.0.14 is the proposed release on the current authoring branch; second-pass authoring, mapping, progression and instructor review remain open  
 **Audit date:** 2026-12-09  
 **Baseline branch:** `main`  
 **Audit baseline commit:** `06d3a1b12cfd83d0ef49ef6204846e7d2e8a7886`  
@@ -306,6 +306,24 @@ The exact lesson IDs and source records remain in the three authored lesson JSON
 **Status:** Not started
 
 ---
+
+
+### CURR-P1-10 — Year 2 Weeks 3–6 task-specific authoring
+
+**Batch scope:** Weeks 3, 5 and 6 require substantive rewrites; Week 4 is retained because its objectives, demonstration and checkpoint are already specific.
+
+- [x] Week 3 — task-specific CAGED map, C-major reference voicings, root locations and octave/shared-root navigation.
+- [x] Week 5 — 1–b3–5 minor-triad formula, root position and first inversion with explicit G–B–high-e voicings for Am, Dm and Em.
+- [x] Week 6 — evidence-based review of natural-note locations, octave links and triad spelling; time secondary and mastery unclaimed.
+- [x] Preserve lesson, week, exercise and existing skill identifiers; align authored checkpoints with the outline.
+- [x] Preserve Week 4 without rewriting its authored lesson.
+- [x] Prepare immutable release `curriculum-v1.0.14` and additive seed migration; prior release rows and learner evidence remain unchanged.
+- [ ] Run curriculum validation, application tests, browser acceptance, formatting, lint, type-check and production build on the final PR head.
+- [ ] Verify exact-head CI and post-merge main CI; obtain qualified guitar-instructor review of chord spellings, voicings and fretboard examples.
+
+**Acceptance evidence:** Pending PR and CI. Migration adds v1.0.14 lookup metadata only; it does not update or delete v1.0.13 rows or learner history.
+
+**Status:** In progress — authoring and release candidate prepared; automated validation pending.
 
 ## 7. P1 — Define a real learning progression
 
