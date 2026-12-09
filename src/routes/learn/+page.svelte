@@ -227,6 +227,33 @@
           </div>
           <h3>{route.title}</h3>
           <p>{route.goal}</p>
+          {#if route.entryReadiness}
+            <section class="route-readiness" aria-label={'Readiness guidance for ' + route.title}>
+              <h4>Before you begin</h4>
+              <p>Useful foundations, not entry tests. You can start this route at any time.</p>
+              <ul>
+                {#each route.entryReadiness.essentialFoundations as item (item.skillId)}
+                  <li><strong>{item.label}:</strong> {item.evidence}</li>
+                {/each}
+              </ul>
+              <details>
+                <summary>Optional experience and a fresh readiness check</summary>
+                <h5>Helpful experience</h5>
+                <ul>
+                  {#each route.entryReadiness.recommendedEnrichment as item (item.skillId)}
+                    <li><strong>{item.label}:</strong> {item.evidence}</li>
+                  {/each}
+                </ul>
+                <h5>{route.entryReadiness.diagnostic.title}</h5>
+                <ol>
+                  {#each route.entryReadiness.diagnostic.tasks as task}
+                    <li>{task}</li>
+                  {/each}
+                </ol>
+                <p>{route.entryReadiness.diagnostic.interpretation} This is a fresh self-check; it does not use previous learner history or block access.</p>
+              </details>
+            </section>
+          {/if}
           <div class="route-card-footer">
             <span>{route.phases.length} {route.phases.length === 1 ? 'stage' : 'stages'} · {route.contentVersion} content</span>
             <a href={resolve('/learn/[lessonId]', { lessonId: route.weeks[0].lessonId })}>Open first lesson <Icon name="arrow-right" size={14} /></a>
@@ -299,6 +326,14 @@
   .route-kind{text-transform:uppercase;letter-spacing:.5px;font-weight:750}
   .route-card h3{font:500 21px/1.25 Georgia,serif;margin:13px 0 7px}
   .route-card p{min-height:48px;margin:0;color:var(--muted);font-size:14px;line-height:1.55}
+  .route-readiness{margin:16px 0;padding:14px;border:1px solid var(--border);border-radius:12px;background:var(--bg)}
+  .route-readiness h4{margin:0 0 6px;font-size:14px}
+  .route-readiness h5{margin:12px 0 5px;font-size:13px}
+  .route-readiness p,.route-readiness li{font-size:12px;line-height:1.55;color:var(--muted)}
+  .route-readiness ul,.route-readiness ol{margin:7px 0;padding-left:20px}
+  .route-readiness li+li{margin-top:5px}
+  .route-readiness strong{color:var(--text)}
+  .route-readiness summary{margin-top:10px;font-size:12px;font-weight:750;color:var(--primary);cursor:pointer}
   .route-card-footer{padding-top:14px;margin-top:15px;border-top:1px solid var(--border)}
   .route-card-footer>span{font-size:11px;color:var(--muted)}
   .route-card-footer a{font-size:13px;font-weight:800;color:var(--primary);white-space:normal;overflow-wrap:anywhere}
