@@ -1,5 +1,11 @@
 import { spawnSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
 const database='guitarlab-curriculum-cms-local';
+const releaseManifest=JSON.parse(readFileSync(new URL('../content/curriculum/release.json',import.meta.url),'utf8'));
+const [releaseMajor,releaseMinor,releasePatch]=releaseManifest.version.split('.').map(Number);
+const baseReleaseId=releaseManifest.id;
+const candidateVersion=`${releaseMajor}.${releaseMinor}.${releasePatch+1}`;
+const candidateReleaseId=`curriculum-v${candidateVersion}`;
 const suffix=Date.now().toString();
 const draft='cms-draft-'+suffix, revision='cms-revision-'+suffix, audit='cms-audit-'+suffix;
 function query(sql) {
@@ -33,12 +39,12 @@ expectFailure("DELETE FROM curriculum_cms_workflow_events WHERE id='workflow-"+s
 query("INSERT INTO curriculum_cms_audit_events (id,actor_user_id,actor_email_snapshot,action,target_type,target_id,metadata_json,created_at) VALUES ('"+audit+"','admin','admin@example.com','fixture','draft','"+draft+"','{}',13)");
 expectFailure("UPDATE curriculum_cms_audit_events SET action='tampered' WHERE id='"+audit+"'",'CMS audit events are not append-only.');
 expectFailure("DELETE FROM curriculum_cms_audit_events WHERE id='"+audit+"'",'CMS audit events can be deleted.');
-query("INSERT INTO curriculum_cms_release_candidates (id,base_release_id,candidate_release_id,candidate_version,content_sha256,source_revision_ids_json,bundle_gzip,actor_user_id,actor_email_snapshot,created_at) VALUES ('candidate-"+suffix+"','curriculum-v1.0.7','curriculum-v1.0.8','1.0.8','"+"b".repeat(64)+"','[]',X'1F8B','admin','admin@example.com',20)");
+query("INSERT INTO curriculum_cms_release_candidates (id,base_release_id,candidate_release_id,candidate_version,content_sha256,source_revision_ids_json,bundle_gzip,actor_user_id,actor_email_snapshot,created_at) VALUES ('candidate-"+suffix+"','"+baseReleaseId+"','"+candidateReleaseId+"','"+candidateVersion+"','"+"b".repeat(64)+"','[]',X'1F8B','admin','admin@example.com',20)");
 expectFailure("UPDATE curriculum_cms_release_candidates SET candidate_version='tampered' WHERE id='candidate-"+suffix+"'",'CMS release candidates are not immutable.');
 expectFailure("DELETE FROM curriculum_cms_release_candidates WHERE id='candidate-"+suffix+"'",'CMS release candidates can be deleted.');
 expectFailure("INSERT INTO curriculum_cms_role_events (id,target_user_id,target_email_snapshot,role,action,actor_user_id,actor_email_snapshot,reason,created_at) VALUES ('bad-role','u','u@example.com','owner','grant','admin','admin@example.com','invalid',1)",'CMS accepted an unknown role.');
 const publication='publication-'+suffix;
-query("INSERT INTO curriculum_cms_release_candidates (id,base_release_id,candidate_release_id,candidate_version,content_sha256,source_revision_ids_json,bundle_gzip,actor_user_id,actor_email_snapshot,created_at) VALUES ('"+publication+"','curriculum-v1.0.7','curriculum-v1.0.8','1.0.8','"+"c".repeat(64)+"','[]',X'1F8B','admin','admin@example.com',30)");
+query("INSERT INTO curriculum_cms_release_candidates (id,base_release_id,candidate_release_id,candidate_version,content_sha256,source_revision_ids_json,bundle_gzip,actor_user_id,actor_email_snapshot,created_at) VALUES ('"+publication+"','"+baseReleaseId+"','"+candidateReleaseId+"','"+candidateVersion+"','"+"c".repeat(64)+"','[]',X'1F8B','admin','admin@example.com',30)");
 query("INSERT INTO curriculum_cms_publications (candidate_id,status,branch_name,lease_token,lease_expires_at,actor_user_id,actor_email_snapshot,created_at,updated_at) VALUES ('"+publication+"','preparing','curriculum/cms-"+publication+"','lease-1',9999999999999,'admin','admin@example.com',31,31)");
 query("UPDATE curriculum_cms_publications SET status='pr_open',lease_token=NULL,lease_expires_at=NULL,base_commit_sha='abc',commit_sha='def',pull_request_number=1,pull_request_url='https://github.com/leenusdarnal/guitarlab/pull/1',updated_at=32 WHERE candidate_id='"+publication+"'");
 const publicationState=query("SELECT status FROM curriculum_cms_publications WHERE candidate_id='"+publication+"'");
