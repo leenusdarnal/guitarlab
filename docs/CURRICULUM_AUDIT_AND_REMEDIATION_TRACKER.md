@@ -1781,6 +1781,7 @@ The repository documentation inventory contains 84 Markdown documents under `doc
 - [x] Translate the seven proposed graduate outcomes into outcome-specific, observable capstone evidence proposals.
 - [x] Compare outcome evidence with current 35-skill catalogue definitions and five candidate gap concepts without minting IDs.
 - [x] Define owner disposition fields, cross-cutting assessment/accessibility/provenance constraints and approval gates.
+- [x] Add a gate-by-gate reviewer acceptance rubric and reusable decision-record template; keep all decisions pending until qualified review.
 - [ ] Obtain qualified instructor / curriculum-owner dispositions for all seven outcomes and six taxonomy/portfolio decisions.
 - [ ] Reconcile Year 3 mapping, prerequisite and assessment review dependencies before approving Year 4 assumptions.
 - [ ] Only after G1–G4 approval, create any required skill definitions/profiles and author the approved Year 4 scope.
