@@ -2,7 +2,7 @@
 
 **Status:** Active — canonical engineering-quality tracker  
 **Last reconciled:** 9 December 2026  
-**Audit baseline:** `main` at `06d3a1b12cfd83d0ef49ef6204846e7d2e8a7886` (PR #295 merged 9 December 2026. Post-merge GuitarLab CI [run #48296152028](https://github.com/leenusdarnal/guitarlab/actions/runs/48296152028) is running on this exact SHA at the time of reconciliation; do not mark this baseline CI-verified until it concludes successfully. This is the source baseline, not the deployed production SHA. Latest confirmed production deployment evidence remains separately recorded under QA-04.)  
+**Audit baseline:** `main` at `06d3a1b12cfd83d0ef49ef6204846e7d2e8a7886` (PR #295 merged 9 December 2026. Post-merge GuitarLab CI [run #48296152028](https://github.com/leenusdarnal/guitarlab/actions/runs/48296152028) failed on this exact SHA: Node.js 26 compatibility passed, but the application/curriculum job timed out in `scripts/curriculum-browser-acceptance.mjs:296` during lesson reload verification. Do not mark this baseline CI-verified until the root cause is fixed and a later exact-SHA run passes. This is the source baseline, not the deployed production SHA. Latest confirmed production deployment evidence remains separately recorded under QA-04.)  
 **Scope:** Architecture, UX, accessibility, performance, offline/PWA, privacy, security, authentication and release acceptance.
 
 > **Single source of truth:** This document owns the live status, priority, evidence and next actions for the engineering-quality work listed below. Do not maintain parallel checklists for these same tasks in the legacy UX, optimization, implementation, execution-priority or real-device tracker files.
@@ -72,7 +72,7 @@ Priority: **P0** = privacy/security boundary requiring immediate correction; **P
 #### 1.3.2 Current main reconciliation — PR #295 — 9 December 2026
 
 - [PR #295](https://github.com/leenusdarnal/guitarlab/pull/295) merged the documentation reconciliation as `06d3a1b12cfd83d0ef49ef6204846e7d2e8a7886`. The active curriculum release remains `curriculum-v1.0.13`; PR #295 did not change lesson JSON, mappings, assessment profiles, learner data, migrations, runtime or production configuration.
-- Post-merge GuitarLab CI [run #48296152028](https://github.com/leenusdarnal/guitarlab/actions/runs/48296152028) is running on the exact merge SHA. Record its final conclusion only after the workflow completes; PR merge status alone is not a CI pass.
+- Post-merge GuitarLab CI [run #48296152028](https://github.com/leenusdarnal/guitarlab/actions/runs/48296152028) failed on the exact merge SHA: Node.js 26 compatibility passed, but the application/curriculum job timed out in the lesson reload check at `scripts/curriculum-browser-acceptance.mjs:296`. PR merge status is not a CI pass; root-cause resolution and a successful exact-SHA rerun remain required.
 - The canonical curriculum tracker owns the 38 Year 1 second-pass lessons, 46 Year 2 authoring gaps, 393 mapping dispositions, prerequisite/progression decisions and instructor-review evidence. This engineering tracker must not duplicate those task checklists.
 - The current `main` SHA is `06d3a1b12cfd83d0ef49ef6204846e7d2e8a7886`; QA-04 production deployment evidence remains behind that source baseline until a guarded deployment and its production smoke tests are actually verified.
 
