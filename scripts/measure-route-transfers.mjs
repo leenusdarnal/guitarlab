@@ -308,6 +308,22 @@ async function captureInteractionInp(browser, path, profile) {
         }
       },
       {
+        name: 'learner-planner-toggle',
+        run: async () => {
+          const planner = page.locator('#practice-planner-details');
+          if (await planner.count()) {
+            const summary = planner.locator('summary');
+            if (!(await planner.evaluate((node) => node.open))) await summary.click();
+            await page.waitForFunction(() => document.querySelector('#practice-planner-details')?.open === true);
+            if (await planner.evaluate((node) => node.open)) await summary.click();
+          } else {
+            const learn = page.getByRole('link', { name: 'Learn', exact: true }).first();
+            await learn.click();
+            await page.waitForURL('**/learn');
+          }
+        }
+      },
+      {
         name: 'primary-route-navigation',
         run: async () => {
           const practice = page.getByRole('link', { name: 'Practice', exact: true }).first();
