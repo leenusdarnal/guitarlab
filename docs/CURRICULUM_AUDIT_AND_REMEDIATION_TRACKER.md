@@ -1,6 +1,6 @@
 # GuitarLab Curriculum Audit & Remediation Tracker
 
-**Status:** In progress — curriculum-v1.0.8 is the active merged release; remaining P0/P1/P2 audit work stays open  
+**Status:** In progress — curriculum-v1.0.10 is the active merged release; remaining P0/P1/P2 audit work stays open  
 **Audit date:** 2026-12-09  
 **Baseline branch:** `main`  
 **Audit baseline commit:** `89df652c85c43fecbb8e12ab6a98ed0f9d825957`  
@@ -21,10 +21,10 @@
 |---|---:|
 | Authored lessons | 152 (52 Year 1, 52 Year 2, 48 Year 3+) |
 | Authored exercises | 608 |
-| Task-specific lesson authoring | 49 / 152 (32.2%); 103 remain generic |
-| Year 1 task-specific lessons | 11 / 52; 41 remain |
+| Task-specific lesson authoring | 66 / 152 (43.4%); 86 remain generic |
+| Year 1 task-specific lessons | 12 / 52; 40 remain |
 | Year 2 task-specific lessons | 6 / 52; 46 remain |
-| Year 3+ task-specific lessons | 32 / 48; 16 remain |
+| Year 3+ task-specific lessons | 48 / 48; 0 remain |
 | Skill catalogue | 35 stable identifiers |
 | Lesson-to-skill associations | 390 |
 | Draft assessment profiles | 35; none approved for automated grading |
@@ -35,9 +35,9 @@
 |---|---:|---:|
 | Rock & Blues | 12 / 12 | 0 |
 | Fingerstyle & Acoustic | 12 / 12 | 0 |
-| Jazz & Harmony | 8 / 12 | 4 |
-| All-Round Musician | 0 / 12 | 12 |
-| **Total** | **32 / 48** | **16** |
+| Jazz & Harmony | 12 / 12 | 0 |
+| All-Round Musician | 12 / 12 | 0 |
+| **Total** | **48 / 48** | **0** |
 
 **Current blockers:** The `instrument.fretting` assessment profile remains draft and needs curriculum-owner / guitar-instructor review. All 390 lesson-to-skill associations still need a recorded evidence-based disposition. The prerequisite model, skill progression/retention audit and broader instructor review also remain open. A schema validator pass confirms structural integrity only; it does not prove musical accuracy or instructional quality.
 
@@ -173,7 +173,7 @@ All Year 3 lessons must meet the same instructional contract. Keep the four rout
 
 **Acceptance evidence:** Four distinct, self-contained lessons with playable original examples, task-specific criteria and defensible skill mappings.
 
-**Status:** Not started
+**Status:** Done in PR #288 (merged); qualified guitar-instructor review remains open
 
 ### CURR-P1-02 — All-Round Musician Weeks 1–12
 
@@ -197,7 +197,7 @@ All Year 3 lessons must meet the same instructional contract. Keep the four rout
 
 **Acceptance evidence:** 12 complete lessons with distinct objectives, original examples, clear learner actions, specific evidence criteria and route-level capstone alignment.
 
-**Status:** Not started
+**Status:** Done in PR #288 (merged); qualified guitar-instructor review remains open
 
 ### CURR-P1-03 — Year 3 route entry requirements
 
@@ -215,7 +215,7 @@ All Year 3 lessons must meet the same instructional contract. Keep the four rout
 
 ## 5. P1 — Complete Year 1 and Year 2 lesson authoring
 
-### CURR-P1-04 — Year 1 task-specific authoring (41 remaining)
+### CURR-P1-04 — Year 1 task-specific authoring (40 remaining)
 
 - [ ] Process lessons in stable week order, in small reviewable batches.
 - [ ] Replace generic objective 2 and objective 3 with distinct, observable tasks and transfer outcomes.
@@ -228,13 +228,13 @@ All Year 3 lessons must meet the same instructional contract. Keep the four rout
 - [ ] Keep optional staff notation genuinely optional where the route says it is optional.
 - [ ] Complete a musical accuracy review of chord names, fingerings, TAB, rhythms and scale examples.
 
-**Current candidate:** 12 of 52 are task-specific; 40 remain. Year 1 Week 45 is now task-specific after the TAB sight-reading correction.
+**Current candidate:** 12 of 52 are task-specific; 40 remain. Week 45 was corrected in PR #289 (merged).
 
 **Acceptance evidence:** Every remaining lesson meets the authoring standard in Section 9 and is checked against its weekly outline.
 
 **Status:** Not started
 
-### CURR-P1-05 — Year 2 task-specific authoring (47 remaining)
+### CURR-P1-05 — Year 2 task-specific authoring (46 remaining)
 
 - [ ] Process lessons in stable week order, in small reviewable batches.
 - [ ] Replace generic objective 2 and objective 3 with specific performance, understanding and transfer outcomes.
@@ -245,7 +245,7 @@ All Year 3 lessons must meet the same instructional contract. Keep the four rout
 - [ ] Ensure Year 2 develops and revisits Year 1 foundations rather than only increasing topic difficulty.
 - [ ] Complete a musical accuracy and accessibility review.
 
-**Current candidate:** 5 of 52 are task-specific; 47 remain.
+**Current candidate:** 6 of 52 are task-specific; 46 remain. Weeks 1, 2 and 35 have task-specific corrections.
 
 **Acceptance evidence:** Every remaining lesson is self-contained, level-appropriate, task-specific and aligned to its outline checkpoint.
 
@@ -256,9 +256,9 @@ All Year 3 lessons must meet the same instructional contract. Keep the four rout
 
 ### Lesson-level checkbox appendix
 
-Use these stable IDs to track the 92 in-scope Year 1 / Year 2 lessons individually. Four are already task-specific (two priority corrections plus the two completed pilot lessons); 88 remain in the generic-authoring pool. These records are included in the route-level totals above, not additional work. Check a row only after the lesson meets the authoring standard and its review evidence is recorded.
+Use these stable IDs to track the 92 in-scope Year 1 / Year 2 lessons individually. Six are already task-specific (three Year 1 and three Year 2); 86 remain in the generic-authoring pool. These records are included in the route-level totals above, not additional work. Check a row only after the lesson meets the authoring standard and its review evidence is recorded.
 
-#### Year 1 — 43 in-scope lessons (2 task-specific; 41 remain)
+#### Year 1 — 43 in-scope lessons (3 task-specific; 40 remain)
 
 Complete all remaining records below. CURR-001 and CURR-002 are priority corrections within this list.
 
@@ -308,7 +308,7 @@ Complete all remaining records below. CURR-001 and CURR-002 are priority correct
 | [ ] | 51 | `y1-w51-lesson` | Mock performance and transcription |
 | [ ] | 52 | `y1-w52-lesson` | Year-end playing test |
 
-#### Year 2 — 49 in-scope lessons (2 task-specific; 47 remain)
+#### Year 2 — 49 in-scope lessons (3 task-specific; 46 remain)
 
 CURR-003 and CURR-004 are priority corrections within this list.
 
@@ -346,7 +346,7 @@ CURR-003 and CURR-004 are priority corrections within this list.
 | [ ] | 32 | `y2-w32-lesson` | Learn by ear: melody |
 | [ ] | 33 | `y2-w33-lesson` | Chord melody II |
 | [ ] | 34 | `y2-w34-lesson` | Quarter review: repertoire |
-| [ ] | 35 | `y2-w35-lesson` | Music theory: intervals |
+| [x] | 35 | `y2-w35-lesson` | Music theory: intervals |
 | [ ] | 36 | `y2-w36-lesson` | Build seventh chords |
 | [ ] | 37 | `y2-w37-lesson` | Chord extensions |
 | [ ] | 38 | `y2-w38-lesson` | Chord substitution |
