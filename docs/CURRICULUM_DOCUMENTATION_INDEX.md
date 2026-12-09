@@ -1,0 +1,67 @@
+# Curriculum documentation index and source-of-truth rules
+
+**Reconciled:** 2026-12-09  
+**Active curriculum release:** `curriculum-v1.0.13`  
+**Source baseline:** `main` commit `6ac2ae4f89e7678e8fa10814028cf23df2d06360`
+
+This index prevents dated audit reports and implementation notes from being mistaken for current status. It does not replace the curriculum JSON, immutable release manifest or review evidence.
+
+## Authoritative current sources
+
+| Purpose | Source | Authority |
+|---|---|---|
+| Active immutable release | `content/curriculum/release.json` | Source of active release ID and compatibility |
+| Lesson content | `content/curriculum/year-1-lessons.json`, `year-2-lessons.json`, `year-3-specialisation-lessons.json` | Source of lesson fields, stable IDs and current skill mappings |
+| Skill catalogue | `content/curriculum/skill-catalog.json` | Source of the 35 stable skill IDs and definitions |
+| Assessment profiles | `content/curriculum/skill-assessment-profiles.json` | Source of profile status; all 35 remain draft |
+| Current audit status and priorities | [Curriculum Audit & Remediation Tracker](CURRICULUM_AUDIT_AND_REMEDIATION_TRACKER.md) | Sole live checklist, status and priority source |
+| Generated v1.0.13 mapping inventory | [Curriculum v1.0.13 Lesson-to-Skill Mapping Register](CURRICULUM_V1_0_13_LESSON_SKILL_MAPPING_REGISTER.md) | Current source-aligned inventory; all 393 associations are pending evidence review, not approved decisions |
+
+## Supporting documents
+
+The following reports preserve dated findings, methods, implementation decisions or design constraints. Their historical counts, checkboxes, release identifiers and status statements must not be treated as current. Consult the live tracker for current progress.
+
+| Document | Role |
+|---|---|
+| [Curriculum audit report (3 Dec 2026)](CURRICULUM_AUDIT_REPORT_2026-12-03.md) | Historical dataset and quality baseline |
+| [M7.2 lesson content quality audit](M7_2_LESSON_CONTENT_QUALITY_AUDIT.md) | Historical content-quality scan |
+| [M7.2 authoring pilot](M7_2_CURRICULUM_AUTHORING_PILOT.md) | Historical authoring pilot and decisions |
+| [M7.2 curriculum integrity plan](M7_2_CURRICULUM_INTEGRITY_PLAN.md) | Validation and integrity approach |
+| [M7.2 evidence-based curriculum review](M7_2_EVIDENCE_BASED_CURRICULUM_REVIEW.md) | Evidence and assessment principles |
+| [M7.2 lesson-skill mapping register](M7_2_LESSON_SKILL_MAPPING_REGISTER.md) | Historical mapping snapshot; superseded for current inventory by the v1.0.13 register |
+| [M7.2 mapping decisions, batch 1](M7_2_MAPPING_DECISIONS_BATCH_1.md) | Historical approved/considered decisions for its named release |
+| [M7.2 mapping lexical screen](M7_2_MAPPING_LEXICAL_SCREEN.md) | Historical advisory lexical screen; not a mapping verdict |
+| [M7.2 flagged mapping review](M7_2_FLAGGED_MAPPING_REVIEW.md) | Historical focused review and owner decisions |
+| [M7.2 open-chord mapping review](M7_2_OPEN_CHORD_MAPPING_REVIEW.md) | Historical skill-specific review |
+| [M7.2 priority skill mapping review](M7_2_PRIORITY_SKILL_MAPPING_REVIEW.md) | Historical high-risk mapping triage |
+| [M7.2 progress and coverage audit](M7_2_PROGRESS_AND_COVERAGE_AUDIT.md) | Historical progression and coverage snapshot |
+| [M7.2 skill catalogue audit](M7_2_SKILL_CATALOG_AUDIT.md) | Historical catalogue audit |
+| [M7.2 skill definition audit](M7_2_SKILL_DEFINITION_AUDIT.md) | Historical skill-definition review |
+| [Year 3 Fingerstyle & Acoustic route](M7_2_Y3_FINGERSTYLE_ACOUSTIC_FULL_ROUTE_AUTHORING.md) | Historical route authoring record |
+| [Year 3 Jazz & Harmony batch 1](M7_2_Y3_JAZZ_HARMONY_AUTHORING_BATCH_1.md) | Historical route authoring record |
+| [Year 3 Jazz & Harmony batch 2](M7_2_Y3_JAZZ_HARMONY_AUTHORING_BATCH_2.md) | Historical route authoring record |
+| [Year 3 Rock & Blues pilot](M7_2_Y3_ROCK_BLUES_AUTHORING_PILOT.md) | Historical route authoring record |
+| [Year 3 Rock & Blues full route](M7_2_Y3_ROCK_BLUES_FULL_ROUTE_AUTHORING.md) | Historical route authoring record |
+
+## Rules for future updates
+
+1. Update the live tracker whenever audit scope, priority, status or acceptance evidence changes.
+2. Generate mapping inventories from the active release; never hand-edit totals independently of the source JSON.
+3. Keep historical reports immutable as historical evidence. If a new analysis is needed, create a dated report and link it here.
+4. Distinguish generated inventory from human review. A listed association is not evidence that the mapping is correct.
+5. When a new immutable curriculum release is published, update this index and tracker in the same documentation PR as the release evidence.
+6. Preserve stable IDs, learner evidence and immutable release semantics. Do not infer prerequisites or mastery from week order.
+
+## Reconciled source counts
+
+| Measure | curriculum-v1.0.13 |
+|---|---:|
+| Lessons | 152 (52 Year 1, 52 Year 2, 48 Year 3+) |
+| Exercises | 608 |
+| Stable skill IDs | 35 |
+| Lesson-to-skill associations | 393 |
+| Unknown skill references | 0 |
+| Formal lesson prerequisites | 0 |
+| Lessons with prior-topic refresh | 44 |
+| Prior-topic refresh records | 87 |
+| Assessment profiles | 35, all draft |
