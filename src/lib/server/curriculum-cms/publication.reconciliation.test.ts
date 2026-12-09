@@ -108,7 +108,7 @@ class ReconciliationDatabase {
 async function makeFixture(options: {
   compareStatus?: string;
   alteredPath?: string;
-  invalidPull?: 'not-merged' | 'wrong-commit' | 'wrong-base';
+  invalidPull?: 'not-merged' | 'wrong-commit' | 'wrong-base' | 'wrong-number' | 'wrong-branch' | 'wrong-candidate' | 'wrong-fingerprint' | 'wrong-merge-sha' | 'missing-merged-at';
   failAtomicBatch?: boolean;
 } = {}) {
   const files = Object.fromEntries(filePaths.map((path, index) => [
@@ -155,16 +155,20 @@ async function makeFixture(options: {
   database.failAtomicBatch = options.failAtomicBatch ?? false;
 
   const pull = {
-    number: pullRequestNumber,
+    number: options.invalidPull === 'wrong-number' ? pullRequestNumber + 1 : pullRequestNumber,
     html_url: publicationRow.pullRequestUrl,
-    state: options.invalidPull === 'not-merged' ? 'closed' : 'closed',
+    state: 'closed',
     merged: options.invalidPull === 'not-merged' ? false : true,
-    merged_at: options.invalidPull === 'not-merged' ? null : '2026-12-08T18:35:40Z',
-    merge_commit_sha: mergeCommit,
+    merged_at: options.invalidPull === 'not-merged' || options.invalidPull === 'missing-merged-at' ? null : '2026-12-08T18:35:40Z',
+    merge_commit_sha: options.invalidPull === 'wrong-merge-sha' ? 'f'.repeat(40) : mergeCommit,
     draft: false,
-    body: 'Candidate: `' + candidateId + '`\nCandidate SHA-256: `' + contentSha256 + '`',
+    body: options.invalidPull === 'wrong-candidate'
+      ? 'Candidate: `different-candidate`\nCandidate SHA-256: `' + contentSha256 + '`'
+      : options.invalidPull === 'wrong-fingerprint'
+        ? 'Candidate: `' + candidateId + '`\nCandidate SHA-256: `' + 'e'.repeat(64) + '`'
+        : 'Candidate: `' + candidateId + '`\nCandidate SHA-256: `' + contentSha256 + '`',
     head: {
-      ref: branchName,
+      ref: options.invalidPull === 'wrong-branch' ? 'curriculum/other-candidate' : branchName,
       sha: options.invalidPull === 'wrong-commit' ? 'e'.repeat(40) : candidateCommit
     },
     base: { ref: options.invalidPull === 'wrong-base' ? 'release' : 'main' }
@@ -227,12 +231,14 @@ describe('GitHub merge reconciliation service', () => {
     expect(fixture.requests.filter((url) => url.includes('/contents/'))).toHaveLength(8);
   });
 
-  it('rejects a merged commit that is not an ancestor of current main', async () => {
-    const fixture = await makeFixture({ compareStatus: 'behind' });
-    await expect(reconcileCurriculumCmsGitHubPublication(fixture.input))
-      .rejects.toThrow(/not an ancestor/i);
-    expect(fixture.database.batchCalls).toBe(0);
-  });
+  it.each(['behind', 'diverged', 'unknown'] as const)(
+    'rejects a merge commit that is not proven to be an ancestor of current main (%s)', async (compareStatus) => {
+      const fixture = await makeFixture({ compareStatus });
+      await expect(reconcileCurriculumCmsGitHubPublication(fixture.input))
+        .rejects.toThrow(/not an ancestor/i);
+      expect(fixture.database.batchCalls).toBe(0);
+    }
+  );
 
   it('rejects any canonical file mismatch at the merge commit', async () => {
     const fixture = await makeFixture({ alteredPath: filePaths[3] });
@@ -244,7 +250,13 @@ describe('GitHub merge reconciliation service', () => {
   it.each([
     ['unmerged PR', 'not-merged'],
     ['different candidate commit', 'wrong-commit'],
-    ['wrong base branch', 'wrong-base']
+    ['wrong base branch', 'wrong-base'],
+    ['wrong pull request number', 'wrong-number'],
+    ['wrong candidate branch', 'wrong-branch'],
+    ['wrong candidate marker', 'wrong-candidate'],
+    ['wrong candidate fingerprint', 'wrong-fingerprint'],
+    ['wrong merge commit SHA', 'wrong-merge-sha'],
+    ['missing merge timestamp', 'missing-merged-at']
   ] as const)('rejects PR identity mismatch: %s', async (_label, invalidPull) => {
     const fixture = await makeFixture({ invalidPull });
     await expect(reconcileCurriculumCmsGitHubPublication(fixture.input)).rejects.toThrow();
