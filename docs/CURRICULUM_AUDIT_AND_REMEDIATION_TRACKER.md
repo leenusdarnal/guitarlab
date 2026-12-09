@@ -1,10 +1,10 @@
 # GuitarLab Curriculum Audit & Remediation Tracker
 
-**Status:** In progress — curriculum-v1.0.7 is the active merged release; remaining P1/P2 audit work stays open  
-**Audit date:** 2026-12-08  
+**Status:** In progress — curriculum-v1.0.8 is the active merged release; remaining P0/P1/P2 audit work stays open  
+**Audit date:** 2026-12-09  
 **Baseline branch:** `main`  
-**Audit baseline commit:** `43399c1d85f0fe351fab36692b6858ebb971c4d1`  
-**Active curriculum release:** `curriculum-v1.0.7`  
+**Audit baseline commit:** `89df652c85c43fecbb8e12ab6a98ed0f9d825957`  
+**Active curriculum release:** `curriculum-v1.0.8`  
 **Scope:** 152 authored lessons across Year 1, Year 2 and four optional Year 3 specialisations
 
 > Working source of truth for closing the curriculum audit. Check tasks only when the change is merged and its acceptance evidence is recorded. A structurally valid lesson is not automatically a pedagogically complete lesson.
@@ -15,15 +15,15 @@
 
 ## 1. Current executive status
 
-**Overall assessment:** The curriculum architecture, authored content breadth and stable data model are established, but detailed lesson authoring, mapping decisions, progression review and human musical review remain incomplete. The figures below describe the active merged release `curriculum-v1.0.7` only.
+**Overall assessment:** The curriculum architecture, authored content breadth and stable data model are established, but detailed lesson authoring, mapping decisions, progression review and human musical review remain incomplete. The figures below describe the active merged release `curriculum-v1.0.8` only.
 
 | Measure | Current release |
 |---|---:|
 | Authored lessons | 152 (52 Year 1, 52 Year 2, 48 Year 3+) |
 | Authored exercises | 608 |
-| Task-specific lesson authoring | 48 / 152 (31.6%); 104 remain generic |
+| Task-specific lesson authoring | 49 / 152 (32.2%); 103 remain generic |
 | Year 1 task-specific lessons | 11 / 52; 41 remain |
-| Year 2 task-specific lessons | 5 / 52; 47 remain |
+| Year 2 task-specific lessons | 6 / 52; 46 remain |
 | Year 3+ task-specific lessons | 32 / 48; 16 remain |
 | Skill catalogue | 35 stable identifiers |
 | Lesson-to-skill associations | 390 |
@@ -136,6 +136,22 @@ These are the first remediation items. Inspect the full lesson before changing i
 **Acceptance evidence:** Octave-location teaching, assessment and skill mapping agree; the learner demonstrates the relationship rather than only memorising a shape.
 
 **Status:** Ready for curriculum-owner / guitar-instructor review (v1.0.7)
+
+
+### CURR-P0-05 — Year 2 Week 35: Interval recognition
+
+**Finding:** The lesson title/focus introduced intervals, but its explanation and focused practice taught chord construction/voicing instead. This was a concept mismatch: the learner could complete the written exercise without learning to hear, sing or locate the stated interval relationships.
+
+- [x] Replace the unrelated chord-voicing explanation with an accurate definition of interval distance in semitones.
+- [x] Teach unison, major third, perfect fifth and octave with original single-string fretboard examples from C.
+- [x] Add a transfer example from G so learners practise interval distance rather than memorising one fretboard location.
+- [x] Align listening, singing/humming, focused practice, musical application and retrieval with the interval outcomes.
+- [x] Preserve lesson, week, exercise and skill identifiers; keep the checkpoint identical to the outline.
+- [x] Publish the correction as immutable release `curriculum-v1.0.8`, with a corresponding seed migration and no rewriting of earlier learner evidence.
+
+**Acceptance evidence:** PR #286 merged as `89df652c85c43fecbb8e12ab6a98ed0f9d825957`; curriculum validation and required GuitarLab CI passed. The lesson now practises unison (0), major third (4), perfect fifth (7) and octave (12 semitones) from C and G.
+
+**Status:** Done in release v1.0.8; guitar-instructor review remains open.
 
 ---
 
@@ -350,11 +366,11 @@ CURR-003 and CURR-004 are priority corrections within this list.
 
 ## 6. P1 — Complete the lesson-to-skill mapping audit
 
-### CURR-P1-06 — Rebaseline the mapping register to v1.0.7
+### CURR-P1-06 — Rebaseline the mapping register to v1.0.8
 
 **Original finding (resolved in v1.0.7):** `docs/M7_2_LESSON_SKILL_MAPPING_REGISTER.md` still identifies v1.0.2 as its source baseline, while the active curriculum release is v1.0.7. Its stated disposition summary does not amount to a complete review of all current lesson mappings.
 
-- [ ] Regenerate the 152-row register from the current v1.0.7 lesson sources.
+- [ ] Regenerate the 152-row register from the current v1.0.8 lesson sources.
 - [ ] Include every current skill association, with one review decision per association.
 - [ ] Capture the evidence source: objective, teaching passage, exercise, worked example or checkpoint.
 - [ ] Use explicit dispositions: keep, remove, clarify, or owner decision.
@@ -517,7 +533,7 @@ The following are candidates for review, not approved new identifiers:
 
 ### CURR-P2-05 — Bring audit documents up to date
 
-- [ ] Update the mapping register source baseline from v1.0.2 to the active reviewed release v1.0.7.
+- [ ] Update the mapping register source baseline from v1.0.2 to the active reviewed release v1.0.8.
 - [ ] Reconcile the counts in the lesson-quality, coverage, mapping and authoring-pilot reports.
 - [ ] Distinguish historical findings from current source facts.
 - [ ] Link this tracker from the relevant curriculum documentation / implementation tracker.
@@ -572,6 +588,7 @@ Append one entry for every implementation batch. Keep entries chronological; do 
 | Date | PR / commit | Scope / lesson IDs | Validation | Reviewer | Status / notes |
 |---|---|---|---|---|---|
 | 2026-11-18 | Audit baseline | 152 lessons / 391 mappings | Source metrics inspected | Pending | Tracker created; no curriculum data changed by the audit |
+| 2026-12-09 | PR #286 / merged release v1.0.8 | P0: y2-w35 interval lesson | Curriculum validation and required GuitarLab CI passed | Guitar-instructor review pending | Replaced chord-voicing content with interval hearing/singing, semitone examples and transfer practice; stable IDs and learner history preserved |
 | 2026-11-18 | PR #180 / merged release v1.0.7 | P0: y1-w02, y1-w20, y2-w01, y2-w02; add `instrument.fretting`; octave mapping correction | Curriculum validation [#44287911106](https://github.com/leenusdarnal/guitarlab/actions/runs/44287911106) and required PR CI [#44287911608](https://github.com/leenusdarnal/guitarlab/actions/runs/44287911608) passed | Curriculum-owner / guitar-instructor review pending | Four P0 corrections merged in v1.0.7; stable lesson/week IDs preserved; manual content review remains open |
 
 ### Decision log
@@ -672,7 +689,7 @@ Further current-source measures:
 - The three most repeated criteria appear in 108, 104 and 104 lessons respectively. The general comfort/safety criterion is useful, but repeated generic criteria cannot independently verify a specific skill.
 - Task-specific authoring has improved the curriculum, but the remaining generic objectives and criteria still weaken learner clarity, skill evidence and adaptive recommendations.
 
-**Priority:** Complete the 88 remaining Year 1/Year 2 lessons and the 16 remaining specialist lessons in small reviewed batches. Keep the existing lesson and week IDs stable.
+**Priority:** Complete the 87 remaining Year 1/Year 2 lessons and the 16 remaining specialist lessons in small reviewed batches. Keep the existing lesson and week IDs stable.
 
 ### 14.4 Progression, pathways and strand coverage
 
