@@ -5,7 +5,7 @@
 **Baseline branch:** `main`  
 **Audit baseline commit:** `06d3a1b12cfd83d0ef49ef6204846e7d2e8a7886`  
 **Active curriculum release:** `curriculum-v1.0.13`  
-**Latest documentation merge:** [PR #295](https://github.com/leenusdarnal/guitarlab/pull/295), merged at `06d3a1b12cfd83d0ef49ef6204846e7d2e8a7886`. Post-merge main CI [run #48296152028](https://github.com/leenusdarnal/guitarlab/actions/runs/48296152028) is still running; do not treat this baseline as CI-verified until it completes successfully.  
+**Latest documentation merge:** [PR #295](https://github.com/leenusdarnal/guitarlab/pull/295), merged at `06d3a1b12cfd83d0ef49ef6204846e7d2e8a7886`. Post-merge main CI [run #48296152028](https://github.com/leenusdarnal/guitarlab/actions/runs/48296152028) failed on this exact SHA: Node.js 26 compatibility passed, but the application/curriculum job timed out in the lesson browser-acceptance reload check at `scripts/curriculum-browser-acceptance.mjs:296`. This baseline is not CI-verified; the browser-test failure needs root-cause resolution.  
 **Scope:** 152 authored lessons across Year 1, Year 2 and four optional Year 3 specialisations
 
 > Working source of truth for closing the curriculum audit. Check tasks only when the change is merged and its acceptance evidence is recorded. A structurally valid lesson is not automatically a pedagogically complete lesson.
@@ -494,7 +494,7 @@ Append one entry for every implementation batch. Keep entries chronological; do 
 
 | Date | PR / commit | Scope / lesson IDs | Validation | Reviewer | Status / notes |
 |---|---|---|---|---|---|
-| 2026-12-09 | [PR #295](https://github.com/leenusdarnal/guitarlab/pull/295) / documentation reconciliation | Canonical curriculum tracker, source-of-truth index, generated v1.0.13 mapping inventory, docs navigation and engineering baseline | PR merged; post-merge main CI [#48296152028](https://github.com/leenusdarnal/guitarlab/actions/runs/48296152028) is running on exact merge SHA `06d3a1b12cfd83d0ef49ef6204846e7d2e8a7886` | Documentation review complete for the scoped entry points; qualified musical review remains outstanding | Reconciled live status and historical-document boundaries; no curriculum JSON, mappings, assessment profiles, learner data, migrations, runtime or production settings changed. CI result remains pending. |
+| 2026-12-09 | [PR #295](https://github.com/leenusdarnal/guitarlab/pull/295) / documentation reconciliation | Canonical curriculum tracker, source-of-truth index, generated v1.0.13 mapping inventory, docs navigation and engineering baseline | PR merged; post-merge main CI [#48296152028](https://github.com/leenusdarnal/guitarlab/actions/runs/48296152028) failed on exact merge SHA `06d3a1b12cfd83d0ef49ef6204846e7d2e8a7886` (Node.js 26 passed; application/curriculum browser acceptance timed out at line 296 during reload) | Documentation review complete for the scoped entry points; qualified musical review remains outstanding | Reconciled live status and historical-document boundaries; no curriculum JSON, mappings, assessment profiles, learner data, migrations, runtime or production settings changed. CI result remains pending. |
 | 2026-12-09 | PR #294 / merged release v1.0.13 | All 52 Year 1 lessons; 38 previously generic lessons rewritten | Curriculum validation passed; post-merge GuitarLab CI run [#48287794444](https://github.com/leenusdarnal/guitarlab/actions/runs/48287794444) completed successfully with all three jobs passing | Qualified guitar-instructor review pending | Core task-specific rewrite merged. Follow-up audit found residual generic subfields in 38 lessons; second-pass work tracked under CURR-P1-04. |
 | 2026-11-18 | Audit baseline | 152 lessons / 391 mappings | Source metrics inspected | Pending | Tracker created; no curriculum data changed by the audit |
 | 2026-12-09 | PR #286 / merged release v1.0.8 | P0: y2-w35 interval lesson | Curriculum validation and required GuitarLab CI passed | Guitar-instructor review pending | Replaced chord-voicing content with interval hearing/singing, semitone examples and transfer practice; stable IDs and learner history preserved |
@@ -780,14 +780,14 @@ The 68 lessons without matches in these scanned fields are not thereby certified
 - Marked the 3 December curriculum audit report as historical.
 - Updated this tracker to reference the index and generated register, corrected CURR-P1-06 and CURR-P2-05 status, and explicitly marked the 8 December source audit as historical.
 - Existing M7.2 reports already carrying historical-snapshot banners remain unchanged; their old counts are preserved as dated evidence rather than silently rewritten.
-- PR #294 post-merge GuitarLab CI passed in run [#48287794444](https://github.com/leenusdarnal/guitarlab/actions/runs/48287794444). PR #295 subsequently merged the documentation reconciliation; its post-merge main CI [#48296152028](https://github.com/leenusdarnal/guitarlab/actions/runs/48296152028) is running on exact merge SHA `06d3a1b12cfd83d0ef49ef6204846e7d2e8a7886` and must pass before the documentation baseline is marked CI-verified.
+- PR #294 post-merge GuitarLab CI passed in run [#48287794444](https://github.com/leenusdarnal/guitarlab/actions/runs/48287794444). PR #295 subsequently merged the documentation reconciliation; its post-merge main CI [#48296152028](https://github.com/leenusdarnal/guitarlab/actions/runs/48296152028) failed on exact merge SHA `06d3a1b12cfd83d0ef49ef6204846e7d2e8a7886`: Node.js 26 compatibility passed, while application/curriculum browser acceptance timed out at line 296 during reload. Resolve the browser-test failure and verify a later exact-SHA main run before calling this baseline CI-verified.
 
 **Review limitation:** This reconciliation improves document authority and traceability; it does not complete the 393 mapping decisions, 38 Year 1 second-pass lessons, 46 Year 2 authoring gaps, prerequisite decisions, progression review or qualified instructor sign-off.
 
 
 ## 18. Post-PR #295 tracker reconciliation — 9 December 2026
 
-**Current source baseline:** `main` at `06d3a1b12cfd83d0ef49ef6204846e7d2e8a7886`; active curriculum remains `curriculum-v1.0.13`. [PR #295](https://github.com/leenusdarnal/guitarlab/pull/295) is merged. Post-merge GuitarLab CI [run #48296152028](https://github.com/leenusdarnal/guitarlab/actions/runs/48296152028) was observed running on this exact SHA during this reconciliation; its final result must be checked before recording the baseline as CI-verified.
+**Current source baseline:** `main` at `06d3a1b12cfd83d0ef49ef6204846e7d2e8a7886`; active curriculum remains `curriculum-v1.0.13`. [PR #295](https://github.com/leenusdarnal/guitarlab/pull/295) is merged. Post-merge GuitarLab CI [run #48296152028](https://github.com/leenusdarnal/guitarlab/actions/runs/48296152028) failed on this exact SHA: Node.js 26 compatibility passed; the application/curriculum job timed out in `scripts/curriculum-browser-acceptance.mjs:296` during lesson reload verification. The baseline is not CI-verified; a root-cause fix and successful rerun are required.
 
 ### Reconciled decisions and ownership
 
@@ -808,4 +808,4 @@ The repository documentation inventory contains 84 Markdown documents under `doc
 - Do not deploy based solely on a green CI run. Production source SHA, smoke tests, database migration state and rollback rehearsal remain separate QA-04 evidence.
 - Preserve the distinction between automated validation, qualified musical review and owner decisions.
 
-**Status:** Tracker and navigation reconciliation merged in PR #295; post-merge main CI pending verification at the time of this entry. Content remediation remains the next implementation work, beginning with CURR-P1-04.
+**Status:** Tracker and navigation reconciliation merged in PR #295; post-merge main CI failed on the exact SHA; the browser-acceptance reload timeout remains open for root-cause resolution. Content remediation remains the next implementation work, beginning with CURR-P1-04.
