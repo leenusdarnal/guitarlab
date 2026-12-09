@@ -76,7 +76,7 @@ Priority: **P0** = privacy/security boundary requiring immediate correction; **P
 | 8 | QA-03 — Complete physical-device storage/offline/backup acceptance | P1 | BLOCKED |
 | 9 | QA-01 / QA-02 — Complete real-audio and physical-browser validation | P1 | BLOCKED |
 | 10 | QA-04 — Reconcile exact production SHA and rollback evidence | P1 | PARTIAL — production SHA `8887636c29adf652ee54a86283956a5ea503f5fd` is verified by guarded run #45050317202, including successful auth DB migration and production smoke tests; rollback rehearsal remains open |
-| 11 | PERF-01 — Establish production bundle and Core Web Vitals baselines | P2 | PARTIAL — emitted assets/static route graphs, cold-cache transfer baseline and synthetic Playwright interaction-latency diagnostics (INP lab candidates) are captured on local Wrangler preview; production-edge validation and field Core Web Vitals remain open |
+| 11 | PERF-01 — Establish production bundle and Core Web Vitals baselines | P2 | PARTIAL — emitted assets/static route graphs, cold-cache transfer baseline and synthetic Playwright interaction-latency diagnostics (INP lab candidates) are being added to local Wrangler preview capture; production-edge validation and field Core Web Vitals remain open |
 | 12 | ARC-01 / ARC-02 — Split route components and consolidate shared UI patterns | P2 | OPEN |
 | 12 | CSS-01 — Inventory Tailwind version, configuration and styling usage | P2 | DONE — read-only |
 | 13 | CSS-02 — Review CSS ownership, hotspots and duplication candidates | P2 | DONE — automated review |
