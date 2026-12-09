@@ -274,9 +274,18 @@ try {
     );
     await page.reload({ waitUntil: 'domcontentloaded' });
     await lessonContent.waitFor();
-    const reloadedSections = await lessonContent
-      .locator('.content-section')
-      .evaluateAll((sections) => sections.map((section) => section.id));
+    await page.waitForFunction(
+      (value) => {
+        const article = document.querySelector(
+          `.lesson-content[data-presentation="${value}"]`
+        );
+        return article?.querySelectorAll('.content-section').length === 11;
+      },
+      presentation.value
+    );
+    const reloadedSections = await lessonContent.evaluate((article) =>
+      Array.from(article.querySelectorAll('.content-section'), (section) => section.id)
+    );
     assert.equal(reloadedSections.length, 11);
     assert.equal(
       reloadedSections[0],
