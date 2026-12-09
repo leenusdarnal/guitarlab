@@ -521,3 +521,271 @@ For each approved week, translate this draft into the repository's canonical les
 - The Year 3 mapping/prerequisite/profile decisions remain open and must be reconciled where they affect Year 4 assumptions.
 - CI can validate structure and application behaviour; it cannot approve musical content or owner decisions.
 - G1–G4 remain pending; G5–G7 cannot be marked complete by this draft specification.
+
+## Week-specific error checks and retrieval prompts
+
+The phase-level access and transfer notes above are common minimums. Use the following week-specific pairs when converting each brief into canonical lesson content. These are candidate teaching checks, not validated assessment thresholds.
+
+### Week 1
+- **Likely error:** Technique creep or forced reach obscures comfort.
+- **Correction / coaching response:** Reduce tempo/range and reset the instrument support before repeating.
+- **Retrieval prompt:** What physical or setup change made the phrase more repeatable?
+
+### Week 2
+- **Likely error:** Memorising shapes without naming tones weakens navigation.
+- **Correction / coaching response:** Stop on each target and name its scale degree/chord function before continuing.
+- **Retrieval prompt:** Name the root, third and fifth in a second position.
+
+### Week 3
+- **Likely error:** Picking motion becomes larger as string changes speed up.
+- **Correction / coaching response:** Return to a two-string cell and keep the pick path economical.
+- **Retrieval prompt:** Which string crossing caused the least even attack, and why?
+
+### Week 4
+- **Likely error:** Legato notes become uneven or disappear across strings.
+- **Correction / coaching response:** Practise the quieter transition alone and match note duration before joining the phrase.
+- **Retrieval prompt:** How did the phrase change when the same notes were picked?
+
+### Week 5
+- **Likely error:** Bend is judged by effort rather than target pitch.
+- **Correction / coaching response:** Sing or fret the target first, then compare the bend arrival and release.
+- **Retrieval prompt:** Can you identify the target pitch before bending?
+
+### Week 6
+- **Likely error:** Displacement accidentally changes the pulse or tempo.
+- **Correction / coaching response:** Keep counting/tapping the same pulse while moving only the motif entry.
+- **Retrieval prompt:** What stayed constant when the motif moved?
+
+### Week 7
+- **Likely error:** Dynamic contrast is produced by tension or harsh attack.
+- **Correction / coaching response:** Reduce force and shape volume through controlled touch and sustain.
+- **Retrieval prompt:** Which marked dynamic change was clearest without extra tension?
+
+### Week 8
+- **Likely error:** A single polished take is treated as proof of progress.
+- **Correction / coaching response:** Compare equivalent baseline and current samples and note recording differences.
+- **Retrieval prompt:** What evidence is comparable between the two review takes?
+
+### Week 9
+- **Likely error:** Arpeggio shapes are played without correct chord spelling.
+- **Correction / coaching response:** Spell the chord aloud and isolate each chord tone before connecting positions.
+- **Retrieval prompt:** Which chord tone did you target in the second string set?
+
+### Week 10
+- **Likely error:** Voicings move unnecessarily or obscure the guide tones.
+- **Correction / coaching response:** Retain common tones and move one voice at a time, then listen to the whole progression.
+- **Retrieval prompt:** Which voice moved the least, and how did that affect the change?
+
+### Week 11
+- **Likely error:** Extensions are added without identifying their role or clash.
+- **Correction / coaching response:** Name the added scale degree and test it against melody and bass.
+- **Retrieval prompt:** What audible difference did the extension create in context?
+
+### Week 12
+- **Likely error:** Secondary dominant is mistaken for a permanent key change.
+- **Correction / coaching response:** Identify the temporary target and follow the dominant's resolution.
+- **Retrieval prompt:** Which chord was temporarily tonicised?
+
+### Week 13
+- **Likely error:** Borrowed chord colour is described only by a scale label.
+- **Correction / coaching response:** Compare the changed chord tones against the parallel diatonic option.
+- **Retrieval prompt:** Which note created the strongest modal-interchange contrast?
+
+### Week 14
+- **Likely error:** Chord density masks the melody.
+- **Correction / coaching response:** Remove inner voices until the melody and bass are clear, then add one voice at a time.
+- **Retrieval prompt:** Which inner voice improved the melody without masking it?
+
+### Week 15
+- **Likely error:** Substitution changes an essential melody tone or weakens direction.
+- **Correction / coaching response:** Check melody/chord compatibility and voice-lead both options before choosing.
+- **Retrieval prompt:** What did the alternative harmony preserve and what did it change?
+
+### Week 16
+- **Likely error:** Transposition is treated as moving a shape without checking note names.
+- **Correction / coaching response:** Spell the target-key chords and verify melody notes after moving the voicing.
+- **Retrieval prompt:** Which voice-leading choice remained useful in the second key?
+
+### Week 17
+- **Likely error:** Licks run across changes without landing on harmony.
+- **Correction / coaching response:** Choose one target per chord and practise the arrival before adding approach notes.
+- **Retrieval prompt:** Which target tone marked the clearest harmonic change?
+
+### Week 18
+- **Likely error:** Variation changes every feature and loses motif identity.
+- **Correction / coaching response:** Change one parameter at a time and keep a recognisable contour or rhythm.
+- **Retrieval prompt:** Which feature stayed constant across the three variations?
+
+### Week 19
+- **Likely error:** Scale runs obscure the modal characteristic tone.
+- **Correction / coaching response:** Emphasise the characteristic note and resolve to the chosen tonal anchor.
+- **Retrieval prompt:** Which note made the mode recognisable in your phrase?
+
+### Week 20
+- **Likely error:** More notes are added instead of shaping space.
+- **Correction / coaching response:** Set a note limit and plan rests before playing the phrase.
+- **Retrieval prompt:** Where did silence create the strongest phrase punctuation?
+
+### Week 21
+- **Likely error:** Transcription guesses are left unverified.
+- **Correction / coaching response:** Mark uncertain pitches/rhythms and verify them separately in short chunks.
+- **Retrieval prompt:** Which part of the transcription remains uncertain and how would you verify it?
+
+### Week 22
+- **Likely error:** Question and answer phrases are unrelated or identical.
+- **Correction / coaching response:** Reuse one rhythmic/contour clue while changing register or ending.
+- **Retrieval prompt:** What connected the answer to the question while keeping contrast?
+
+### Week 23
+- **Likely error:** A solo peaks immediately and has no development.
+- **Correction / coaching response:** Plan a restrained opening and reserve the highest density/register for the intended peak.
+- **Retrieval prompt:** Where was the peak and what prepared the listener for it?
+
+### Week 24
+- **Likely error:** Two choruses differ only in note count or speed.
+- **Correction / coaching response:** Give each chorus a distinct rhythmic, melodic or register intention.
+- **Retrieval prompt:** What was the main expressive difference between the two choruses?
+
+### Week 25
+- **Likely error:** The brief uses vague adjectives with no musical implication.
+- **Correction / coaching response:** Translate mood/style words into tempo, texture, register, harmony or form choices.
+- **Retrieval prompt:** Which brief constraint most clearly shaped the musical result?
+
+### Week 26
+- **Likely error:** Theme expansion becomes repetition without direction.
+- **Correction / coaching response:** Create phrase balance and a cadence while preserving the motif's identity.
+- **Retrieval prompt:** What makes the eight-bar theme feel complete?
+
+### Week 27
+- **Likely error:** Sections contrast but transitions feel abrupt or unclear.
+- **Correction / coaching response:** Compose a transition cue or shared motif that prepares the next section.
+- **Retrieval prompt:** What musical clue signals the move into the contrasting section?
+
+### Week 28
+- **Likely error:** Parts compete in the same register and rhythmic space.
+- **Correction / coaching response:** Assign roles and separate register or rhythm before adding ornament.
+- **Retrieval prompt:** Can each part's role be heard when both are played together?
+
+### Week 29
+- **Likely error:** Counter-line doubles the melody or masks it.
+- **Correction / coaching response:** Reduce rhythmic density and test contrary or oblique motion.
+- **Retrieval prompt:** Which motion type gave the counter-line independence?
+
+### Week 30
+- **Likely error:** Bass passing notes weaken the harmonic pulse.
+- **Correction / coaching response:** Return to roots on strong harmonic points and add approaches only between them.
+- **Retrieval prompt:** Which bass note most clearly confirmed the chord change?
+
+### Week 31
+- **Likely error:** Transposed parts contain silent octave or notation errors.
+- **Correction / coaching response:** Check each part's note names, range and playable register after transposition.
+- **Retrieval prompt:** Which part needed the largest register adjustment in the new key?
+
+### Week 32
+- **Likely error:** Chart relies on verbal explanation not written cues.
+- **Correction / coaching response:** Run a chart-only rehearsal and revise ambiguous repeats, endings and section labels.
+- **Retrieval prompt:** Where did a reader interpret the chart differently than intended?
+
+### Week 33
+- **Likely error:** Session plan assumes unavailable studio hardware/software.
+- **Correction / coaching response:** Create a one-device or acoustic fallback and preserve track-role documentation.
+- **Retrieval prompt:** What is the minimum viable setup that still captures the intended evidence?
+
+### Week 34
+- **Likely error:** Click practice prioritises mechanical alignment over musical phrasing.
+- **Correction / coaching response:** Mark the intended tempo change and compare feel while keeping the pulse legible.
+- **Retrieval prompt:** Where did the tempo map change and how was the transition signalled?
+
+### Week 35
+- **Likely error:** Comping edits hide discontinuity or alter the phrase meaning.
+- **Correction / coaching response:** A/B source and edit, document boundaries and retain the more coherent musical take.
+- **Retrieval prompt:** What musical trade-off justified the selected take/edit?
+
+### Week 36
+- **Likely error:** Overdub masks the first part or duplicates its role.
+- **Correction / coaching response:** Mute/solo parts and revise register, rhythm or dynamics to clarify the role.
+- **Retrieval prompt:** What did the second layer contribute that the first did not?
+
+### Week 37
+- **Likely error:** Editing removes expressive timing along with an error.
+- **Correction / coaching response:** Make one minimal edit and compare the unedited source before accepting it.
+- **Retrieval prompt:** Which timing detail was intentional and therefore retained?
+
+### Week 38
+- **Likely error:** Effects obscure articulation or make settings irreproducible.
+- **Correction / coaching response:** Compare dry and processed signals, then document only the settings needed for the role.
+- **Retrieval prompt:** Which effect choice improved the part and what did it risk?
+
+### Week 39
+- **Likely error:** Listening notes use vague judgments or unsupported measurements.
+- **Correction / coaching response:** Describe the audible location and separate observation from interpretation.
+- **Retrieval prompt:** Which issue is directly audible and which is your interpretation?
+
+### Week 40
+- **Likely error:** A polished mix is mistaken for proof of strong performance.
+- **Correction / coaching response:** Review the raw takes, track map and revision notes alongside the mix.
+- **Retrieval prompt:** What performance issue would remain if the mix were bypassed?
+
+### Week 41
+- **Likely error:** Roles/cues are assumed rather than agreed.
+- **Correction / coaching response:** State each role and rehearse count-in, transitions and ending before full run.
+- **Retrieval prompt:** Which cue prevented an uncertain entry or ending?
+
+### Week 42
+- **Likely error:** Rehearsal repeats the whole piece without isolating the risk.
+- **Correction / coaching response:** Time-box the problem transition, then test it in a full uninterrupted run.
+- **Retrieval prompt:** Which focused repetition improved the next complete run?
+
+### Week 43
+- **Likely error:** Visual/audible cues are inconsistent or inaccessible to a member.
+- **Correction / coaching response:** Agree redundant cue forms and confirm each member can perceive them.
+- **Retrieval prompt:** Which cue was most reliable for everyone involved?
+
+### Week 44
+- **Likely error:** A missed entry causes a full stop or concealment.
+- **Correction / coaching response:** Use an agreed form landmark and practise rejoining transparently.
+- **Retrieval prompt:** What landmark enabled recovery after the interruption?
+
+### Week 45
+- **Likely error:** Soundcheck skips safe cable/power/volume checks.
+- **Correction / coaching response:** Follow the setup order and choose a low-risk fallback before increasing level.
+- **Retrieval prompt:** What was checked before signal level was raised?
+
+### Week 46
+- **Likely error:** Setlist energy rises without considering setup and transition time.
+- **Correction / coaching response:** Test changeovers and place contrast where it supports the audience arc.
+- **Retrieval prompt:** Which transition most affected the set's pacing?
+
+### Week 47
+- **Likely error:** Recording is treated as a complete account of live performance.
+- **Correction / coaching response:** Compare observation notes with recording limits and identify missing context.
+- **Retrieval prompt:** What could the observer see that the recording did not capture?
+
+### Week 48
+- **Likely error:** Portfolio item lacks date, context, permission or a defensible claim.
+- **Correction / coaching response:** Add provenance/caption details and narrow the claim to what the evidence supports.
+- **Retrieval prompt:** What claim does this artefact support, and what can it not establish?
+
+### Week 49
+- **Likely error:** Composition is combined before individual parts are playable.
+- **Correction / coaching response:** Slow-read each part independently and resolve register/rhythm conflicts first.
+- **Retrieval prompt:** Which part required revision before the combined run?
+
+### Week 50
+- **Likely error:** Production changes are undocumented or source rights are unclear.
+- **Correction / coaching response:** Keep a revision log and record provenance/permissions before sharing.
+- **Retrieval prompt:** Can another person trace the final version back to its sources and edits?
+
+### Week 51
+- **Likely error:** Live run depends on hidden prompts or an untested ending.
+- **Correction / coaching response:** Rehearse count-in, transitions, ending and recovery cue in sequence.
+- **Retrieval prompt:** Which contingency was tested and what happened?
+
+### Week 52
+- **Likely error:** Reflection reports progress without comparable evidence.
+- **Correction / coaching response:** Compare Week 1 and final samples with the same criteria and state limitations.
+- **Retrieval prompt:** Which goal has direct evidence of change, and which still needs evidence?
+
+## Canonical schema reconciliation
+
+The repository's `content/curriculum/lesson.schema.json` requires more than a weekly brief: stable lesson/curriculum/week identifiers, route, duration, objectives, prerequisites, explanation, demonstration steps, at least four lesson blocks, at least three exercises with instructions and evidence types, musical-application source policy, success criteria, common-mistake pairs, accessible alternative, retrieval prompts, review suggestion, 10/20/40-minute practice options, instructor notes, checkpoint, approved skill IDs and worked examples. Year 3 authoring convention uses four exercises and five lesson success criteria. This draft specification intentionally does not fabricate Year 4 IDs, route IDs, prerequisite decisions or canonical records. After G1–G4, each approved week must be converted against the live schema and validated; this document alone does not satisfy canonical lesson-schema acceptance.
