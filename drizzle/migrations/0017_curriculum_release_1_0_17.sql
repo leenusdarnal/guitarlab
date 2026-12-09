@@ -1,5 +1,5 @@
 -- GUITARLAB_CURRICULUM_RELEASE: curriculum-v1.0.17|1.0.17
--- GUITARLAB_CURRICULUM_SEED: 617294c84886c9f2b03f15d08c4ccef753c52a7cd4aee08d61ef7b8cb2f0b131
+-- GUITARLAB_CURRICULUM_SEED: ace9a618247348dbf53cd8daa950992e4a05c11c5a0de06ae1a1f22b1302970e
 -- Immutable content release: existing release rows and learner evidence are preserved.
 INSERT INTO curriculum_releases (id, version, schema_version, content_hash, published_at, status) VALUES ('curriculum-v1.0.17', '1.0.17', 1, '617294c84886c9f2b03f15d08c4ccef753c52a7cd4aee08d61ef7b8cb2f0b131', 1796860800000, 'published') ON CONFLICT(id) DO NOTHING;
 INSERT INTO skills (id, category, display_name) VALUES ('arrangement.song-form', 'arrangement', 'Song Form') ON CONFLICT(id) DO NOTHING;
