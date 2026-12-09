@@ -1,7 +1,7 @@
 # Curriculum v1.0.16 — Lesson-to-skill Mapping Register
 
 **Source release:** `curriculum-v1.0.16`  
-**Parent release:** `curriculum-v1.0.16`  
+**Parent release:** `curriculum-v1.0.15`  
 **Source commit:** `2170dd4ff53bf5ba33b82c83bf37b05f138f7182`  
 **Generated:** 2026-12-09  
 **Scope:** 152 lessons, 35 skill identifiers, 393 lesson-to-skill associations. Year 2 contains 52 week-specific authored lessons; existing skill associations are preserved and remain pending evidence-based human review.
