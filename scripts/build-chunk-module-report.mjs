@@ -9,7 +9,7 @@ function normalizeModuleId(id, projectRoot) {
   if (!isAbsolute(id)) return normalizedId;
 
   const relativeId = relative(projectRoot, id);
-  if (relativeId === '..' || relativeId.startsWith(\`..\${sep}\`)) {
+  if (relativeId === '..' || relativeId.startsWith('..' + sep)) {
     return normalizedId;
   }
 
@@ -66,7 +66,7 @@ export function createChunkModuleReportPlugin({
 
       const report = createChunkModuleReport(bundle, projectRoot);
       await mkdir(dirname(reportPath), { recursive: true });
-      await writeFile(reportPath, \`\${JSON.stringify(report, null, 2)}\n\`, 'utf8');
+      await writeFile(reportPath, JSON.stringify(report, null, 2) + '\n', 'utf8');
     }
   };
 }
