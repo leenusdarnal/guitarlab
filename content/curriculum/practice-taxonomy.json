@@ -307,11 +307,11 @@
     {
       "lessonId": "y1-w45-lesson",
       "exerciseId": "y1-w45-lesson-music",
-      "topicIds": [],
+      "topicIds": ["notation.tab-reading"],
       "techniqueIds": [],
       "stringNumbers": [1, 2, 3, 4],
       "fretPositionIds": [],
-      "sourceEvidence": "Demonstrate this week's checkpoint: Read a short melody on strings 1-4 with rests and repeated notes."
+      "sourceEvidence": "Count in and perform both bars from the written TAB and rhythm rows without using the note-name sequence as a prompt."
     },
     {
       "lessonId": "y2-w01-lesson",
