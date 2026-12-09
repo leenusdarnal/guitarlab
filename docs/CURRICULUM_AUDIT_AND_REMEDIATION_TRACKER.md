@@ -3,10 +3,10 @@
 **Status:** In progress — active merged release `curriculum-v1.0.18` includes Year 3 route-readiness metadata and eight formative midpoint/capstone checkpoints. PR #305 merged the Year 3 skill-progression audit, prerequisite decision register and proposed Year 4 blueprint. Year 1 second-pass authoring, mapping dispositions, prerequisite decisions and qualified musical review remain open.  
 **Audit date:** 2026-12-10  
 **Baseline branch:** `main`  
-**Audit baseline commit:** `6e478a222058548a175af3054c7cc8f9ba9f0dfd` (PR #308 documentation reconciliation merge)  
+**Audit baseline commit:** `81607168bed2d399ee0d607085042d4092c824b5` (PR #312 assessment-profile evidence audit merge)  
 **Active merged curriculum release:** `curriculum-v1.0.18`  
 **Latest completed release:** PR #307 merged as `curriculum-v1.0.18`; PR #305 merged documentation-only audit artifacts  
-**Latest main baseline:** PR #308 merged at `6e478a222058548a175af3054c7cc8f9ba9f0dfd`. PR #307's exact merge-SHA curriculum validation [#48386500304](https://github.com/leenusdarnal/guitarlab/actions/runs/48386500304) and GuitarLab CI [#48386500549](https://github.com/leenusdarnal/guitarlab/actions/runs/48386500549) both passed. PR #308 exact-head GuitarLab CI [#48387156546](https://github.com/leenusdarnal/guitarlab/actions/runs/48387156546) passed.  
+**Latest main baseline:** PR #312 merged at `81607168bed2d399ee0d607085042d4092c824b5`; exact-merge-SHA GuitarLab CI run [#48399833805](https://github.com/leenusdarnal/guitarlab/actions/runs/48399833805) is pending post-merge verification at this reconciliation.  
 **Scope:** 152 authored lessons across Year 1, Year 2 and four optional Year 3 specialisations
 
 ## Latest release work — 10 December 2026
@@ -1774,3 +1774,17 @@ The repository documentation inventory contains 84 Markdown documents under `doc
 **Findings:** All 35 profiles have three criteria, two or three evidence types, distinct retention and transfer probes, and `automatedDecisionStatus: not_approved`. Thirty-one require human review; four set `humanReviewRequired: false` (`ear.intervals`, `fretboard.natural-notes`, `fretboard.octaves`, `fretboard.string-map`) and require governance clarification. All 35 remain draft.
 
 **Guardrails:** No profile, catalogue definition, lesson, mapping, prerequisite, route, migration, learner record or release changed. No mastery threshold or automated decision was introduced. Any approved canonical change requires qualified review and a new additive immutable release with validation and preservation tests.
+
+
+### CURR-P1-14 — Year 4 graduate outcome and evidence review
+
+- [x] Translate the seven proposed graduate outcomes into outcome-specific, observable capstone evidence proposals.
+- [x] Compare outcome evidence with current 35-skill catalogue definitions and five candidate gap concepts without minting IDs.
+- [x] Define owner disposition fields, cross-cutting assessment/accessibility/provenance constraints and approval gates.
+- [ ] Obtain qualified instructor / curriculum-owner dispositions for all seven outcomes and six taxonomy/portfolio decisions.
+- [ ] Reconcile Year 3 mapping, prerequisite and assessment review dependencies before approving Year 4 assumptions.
+- [ ] Only after G1–G4 approval, create any required skill definitions/profiles and author the approved Year 4 scope.
+
+**Evidence:** `docs/YEAR_4_GRADUATE_OUTCOME_EVIDENCE_REVIEW.md`. This is a decision framework, not approval or authoring. Year 4 remains proposal-only.
+
+**Status:** Evidence framework authored; all outcome and taxonomy decisions remain pending human review.
