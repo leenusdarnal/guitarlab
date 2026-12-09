@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "version": "1.0.3",
+  "version": "1.0.4",
   "id": "guitarlab-year-2-authored-lessons",
   "title": "Year 2 — Intermediate musicianship",
   "sourceCurriculumId": "year-2-intermediate",
-  "sourceCurriculumVersion": "1.1.1",
+  "sourceCurriculumVersion": "1.1.2",
   "description": "Task-specific authored lessons for the complete 52-week Year 2 route. Weeks 1–6 retain their previously authored content; Weeks 7–52 receive week-specific objectives, explanations, demonstrations, exercises, musical applications, criteria, corrections, accessibility alternatives and retrieval prompts.",
   "authoringStandard": "GuitarLab lesson-content contract v1",
   "lessons": [
@@ -9987,7 +9987,7 @@
       "prerequisites": [],
       "priorTopicsToRefresh": [],
       "explanation": {
-        "keyIdea": "A basic bossa texture separates low bass notes from short chord responses. The bass provides a stable pulse; chord attacks are lighter and placed deliberately. Count the two-bar pattern before adding speed or syncopation.",
+        "keyIdea": "This original two-bar bossa-inspired cell separates bass and chord roles in 4/4. Bar 1: bass A on beat 1, light Am chord on 2&, bass E on 3, light Am chord on 4&. Bar 2: bass D on beat 1, light Dm chord on 2&, bass A on 3, light Dm chord on 4&. Keep the bass pulse even and chord attacks quiet; the written cell is an exercise pattern, not the only bossa pattern.",
         "plainLanguage": "This lesson turns “Play a repeating bass/chord pattern” into a repeatable task. Work from the stated note/chord/rhythm references, check the sound before increasing speed, and use the checkpoint as observable evidence rather than a deadline.",
         "workedExample": "Two-bar harmonic loop: Am for bar 1, Dm for bar 2; bass roots A then D."
       },
@@ -9995,10 +9995,10 @@
         "kind": "guided-demonstration",
         "referenceSuggestion": "Use the written chord/note/rhythm references and a slow live demonstration. If an external reference is used, verify its tuning, fingering and musical context; the authored steps below are the task specification.",
         "steps": [
-          "Identify the bass roots A and D and choose comfortable bass-string locations.",
-          "Count the two-bar rhythm aloud, marking bass attacks and chord responses separately.",
-          "Play the bass notes alone through Am–Dm, then add light chord stabs on the written subdivisions.",
-          "Repeat the two-bar cycle without changing the bass volume or rushing the chord responses."
+          "Count 1 & 2 & 3 & 4 & through two bars before playing.",
+          "Bar 1 over Am: play bass A on beat 1, a quiet Am chord on 2&, bass E on beat 3, and a quiet Am chord on 4&.",
+          "Bar 2 over Dm: play bass D on beat 1, a quiet Dm chord on 2&, bass A on beat 3, and a quiet Dm chord on 4&.",
+          "Repeat the two-bar cell four times. Keep bass notes even, chord stabs softer, and the bar change aligned to beat 1."
         ]
       },
       "lessonBlocks": [
@@ -10019,17 +10019,17 @@
           "type": "guided-demonstration",
           "title": "Demonstrate bossa nova foundation",
           "content": [
-            "Identify the bass roots A and D and choose comfortable bass-string locations.",
-            "Count the two-bar rhythm aloud, marking bass attacks and chord responses separately.",
-            "Play the bass notes alone through Am–Dm, then add light chord stabs on the written subdivisions.",
-            "Repeat the two-bar cycle without changing the bass volume or rushing the chord responses."
+            "Count 1 & 2 & 3 & 4 & through two bars before playing.",
+            "Bar 1 over Am: play bass A on beat 1, a quiet Am chord on 2&, bass E on beat 3, and a quiet Am chord on 4&.",
+            "Bar 2 over Dm: play bass D on beat 1, a quiet Dm chord on 2&, bass A on beat 3, and a quiet Dm chord on 4&.",
+            "Repeat the two-bar cell four times. Keep bass notes even, chord stabs softer, and the bar change aligned to beat 1."
           ]
         },
         {
           "id": "y2-w42-lesson-apply",
           "type": "musical-application",
           "title": "Apply play a repeating bass/chord pattern",
-          "content": "Perform a four-cycle two-bar bossa pattern over Am–Dm with a clear count-in and consistent dynamics."
+          "content": "Repeat the two-bar Am–Dm cell four times: bass on beats 1 and 3, quiet chord stabs on 2& and 4&."
         },
         {
           "id": "y2-w42-lesson-reflect",
@@ -10063,12 +10063,12 @@
           "type": "focused-practice",
           "durationMinutes": 10,
           "instructions": [
-            "Identify the bass roots A and D and choose comfortable bass-string locations.",
-            "Count the two-bar rhythm aloud, marking bass attacks and chord responses separately.",
-            "Loop one bar of Am and one bar of Dm. First play bass only, then add the chord attacks at the planned positions.",
-            "Repeat in short sets. Stop to isolate one error, then retry at the same or slower tempo; increase speed only after clear, relaxed repetitions."
+            "Count 1 & 2 & 3 & 4 & through two bars before playing.",
+            "Bar 1 over Am: play bass A on beat 1, a quiet Am chord on 2&, bass E on beat 3, and a quiet Am chord on 4&.",
+            "Bar 2 over Dm: play bass D on beat 1, a quiet Dm chord on 2&, bass A on beat 3, and a quiet Dm chord on 4&.",
+            "Loop the two bars four times, keeping the bass pulse stable while chord attacks remain quieter."
           ],
-          "successCriterion": "Completes the two-bar Am–Dm pattern, keeps bass attacks even, places chord responses accurately and uses a lighter chord dynamic.",
+          "successCriterion": "Plays the stated two-bar Am–Dm bass/chord cell four times with bass A/E then D/A on beats 1 and 3, chord stabs on 2& and 4&, and stable timing.",
           "evidenceType": "observed_or_self_checked"
         },
         {
@@ -10102,18 +10102,18 @@
         }
       ],
       "musicalApplication": {
-        "prompt": "Perform a four-cycle two-bar bossa pattern over Am–Dm with a clear count-in and consistent dynamics.",
+        "prompt": "Repeat the two-bar Am–Dm cell four times: bass on beats 1 and 3, quiet chord stabs on 2& and 4&.",
         "instructions": [
-          "Count in before playing and keep the stated meter/subdivision or form.",
-          "Prioritise the specific sound, note, chord, voice or transition named in the task.",
-          "Complete the musical example with a clear ending; review the recording or self-check against the criterion."
+          "Count 1 & 2 & 3 & 4 & across both bars.",
+          "Keep bass A/E in bar 1 and D/A in bar 2 on beats 1 and 3; play the chord stabs softly on 2& and 4&.",
+          "Repeat four cycles without rushing the offbeat chord attacks."
         ],
         "sourcePolicy": "Use original GuitarLab examples, learner-created material or properly licensed/public-domain repertoire; link to commercial song tabs rather than copying them."
       },
       "successCriteria": [
         {
           "dimension": "accuracy",
-          "criterion": "Completes the two-bar Am–Dm pattern, keeps bass attacks even, places chord responses accurately and uses a lighter chord dynamic."
+          "criterion": "Plays the stated two-bar Am–Dm bass/chord cell four times with bass A/E then D/A on beats 1 and 3, chord stabs on 2& and 4&, and stable timing."
         },
         {
           "dimension": "sound-and-time",
@@ -10199,7 +10199,7 @@
         {
           "kind": "task-reference",
           "label": "Core musical reference",
-          "content": "Two-bar harmonic loop: Am for bar 1, Dm for bar 2; bass roots A then D."
+          "content": "Bar 1 Am: bass A on 1, quiet Am chord on 2&, bass E on 3, quiet Am chord on 4&. Bar 2 Dm: bass D on 1, quiet Dm chord on 2&, bass A on 3, quiet Dm chord on 4&."
         },
         {
           "kind": "task-reference",
@@ -10231,7 +10231,7 @@
       "prerequisites": [],
       "priorTopicsToRefresh": [],
       "explanation": {
-        "keyIdea": "A melody, comp and solo have different roles. The melody states the theme, comp supports the harmony, and the solo develops a small idea. Chord tones at changes create clarity; rests make the phrasing conversational.",
+        "keyIdea": "Use a clear eight-bar ii–V–I setting in C: Dm7 for bars 1–2, G7 for bars 3–4, and Cmaj7 for bars 5–8. The melody states a short theme, comping uses sparse chord attacks, and the solo response develops a motif while targeting chord tones at each harmonic change.",
         "plainLanguage": "This lesson turns “Play melody, comp and short solo over a form” into a repeatable task. Work from the stated note/chord/rhythm references, check the sound before increasing speed, and use the checkpoint as observable evidence rather than a deadline.",
         "workedExample": "Eight-bar form: melody for bars 1–4, sparse comp for bars 5–6, short chord-tone response for bars 7–8."
       },
@@ -10239,10 +10239,10 @@
         "kind": "guided-demonstration",
         "referenceSuggestion": "Use the written chord/note/rhythm references and a slow live demonstration. If an external reference is used, verify its tuning, fingering and musical context; the authored steps below are the task specification.",
         "steps": [
-          "Choose an eight-bar jazz progression and mark the chord changes and melody notes.",
-          "Play the melody once with clear phrasing and rests; do not comp simultaneously yet.",
-          "Play sparse chord voicings under the form, then create a short response using chord tones at each change.",
-          "Perform melody, comp and response as separate sections with count-ins and consistent form."
+          "Write the eight-bar form: Dm7 | Dm7 | G7 | G7 | Cmaj7 | Cmaj7 | Cmaj7 | Cmaj7.",
+          "Play a four-note melody over the form and leave a rest at the end of each two-bar phrase.",
+          "Comp the same form with light chord attacks, then create a short response using F/C over Dm7, B/F over G7 and E/B over Cmaj7 as guide-tone targets.",
+          "Perform melody, comp and response as separate sections, each with a count-in and the same eight-bar form."
         ]
       },
       "lessonBlocks": [
@@ -10263,17 +10263,17 @@
           "type": "guided-demonstration",
           "title": "Demonstrate jazz melody phrasing",
           "content": [
-            "Choose an eight-bar jazz progression and mark the chord changes and melody notes.",
-            "Play the melody once with clear phrasing and rests; do not comp simultaneously yet.",
-            "Play sparse chord voicings under the form, then create a short response using chord tones at each change.",
-            "Perform melody, comp and response as separate sections with count-ins and consistent form."
+            "Write the eight-bar form: Dm7 | Dm7 | G7 | G7 | Cmaj7 | Cmaj7 | Cmaj7 | Cmaj7.",
+            "Play a four-note melody over the form and leave a rest at the end of each two-bar phrase.",
+            "Comp the same form with light chord attacks, then create a short response using F/C over Dm7, B/F over G7 and E/B over Cmaj7 as guide-tone targets.",
+            "Perform melody, comp and response as separate sections, each with a count-in and the same eight-bar form."
           ]
         },
         {
           "id": "y2-w43-lesson-apply",
           "type": "musical-application",
           "title": "Apply play melody, comp and short solo over a form",
-          "content": "Record an eight-bar arrangement with melody, sparse comp and a short solo response, making each role distinct."
+          "content": "Perform an eight-bar Dm7–G7–Cmaj7 arrangement with a melody, sparse comp and a short guide-tone-aware response."
         },
         {
           "id": "y2-w43-lesson-reflect",
@@ -10307,12 +10307,12 @@
           "type": "focused-practice",
           "durationMinutes": 10,
           "instructions": [
-            "Choose an eight-bar jazz progression and mark the chord changes and melody notes.",
-            "Play the melody once with clear phrasing and rests; do not comp simultaneously yet.",
-            "Use one two-bar phrase and create a response that ends on a chord tone; leave at least one beat of space between ideas.",
-            "Repeat in short sets. Stop to isolate one error, then retry at the same or slower tempo; increase speed only after clear, relaxed repetitions."
+            "Write the eight-bar form: Dm7 | Dm7 | G7 | G7 | Cmaj7 | Cmaj7 | Cmaj7 | Cmaj7.",
+            "Play a four-note melody over the form and leave a rest at the end of each two-bar phrase.",
+            "Comp the same form with light chord attacks, then create a short response using F/C over Dm7, B/F over G7 and E/B over Cmaj7 as guide-tone targets.",
+            "Loop bars 2–3 and 4–5 to rehearse the chord changes before playing the full eight bars."
           ],
-          "successCriterion": "Maintains the eight-bar form, separates melody/comp/solo roles, leaves intentional space and uses chord tones at harmonic changes.",
+          "successCriterion": "Maintains the stated eight-bar Dm7–G7–Cmaj7 form, distinguishes melody/comp/response roles, leaves space and targets chord tones at each change.",
           "evidenceType": "observed_or_self_checked"
         },
         {
@@ -10346,18 +10346,18 @@
         }
       ],
       "musicalApplication": {
-        "prompt": "Record an eight-bar arrangement with melody, sparse comp and a short solo response, making each role distinct.",
+        "prompt": "Perform an eight-bar Dm7–G7–Cmaj7 arrangement with a melody, sparse comp and a short guide-tone-aware response.",
         "instructions": [
-          "Count in before playing and keep the stated meter/subdivision or form.",
-          "Prioritise the specific sound, note, chord, voice or transition named in the task.",
-          "Complete the musical example with a clear ending; review the recording or self-check against the criterion."
+          "Count the eight bars and announce the Dm7, G7 and Cmaj7 sections.",
+          "Play the melody, then comp lightly, then add a short response using the third or seventh of the current chord.",
+          "Leave rests between ideas and keep the same form through all roles."
         ],
         "sourcePolicy": "Use original GuitarLab examples, learner-created material or properly licensed/public-domain repertoire; link to commercial song tabs rather than copying them."
       },
       "successCriteria": [
         {
           "dimension": "accuracy",
-          "criterion": "Maintains the eight-bar form, separates melody/comp/solo roles, leaves intentional space and uses chord tones at harmonic changes."
+          "criterion": "Maintains the stated eight-bar Dm7–G7–Cmaj7 form, distinguishes melody/comp/response roles, leaves space and targets chord tones at each change."
         },
         {
           "dimension": "sound-and-time",
@@ -10442,7 +10442,7 @@
         {
           "kind": "task-reference",
           "label": "Core musical reference",
-          "content": "Eight-bar form: melody for bars 1–4, sparse comp for bars 5–6, short chord-tone response for bars 7–8."
+          "content": "Eight-bar form: Dm7 | Dm7 | G7 | G7 | Cmaj7 | Cmaj7 | Cmaj7 | Cmaj7. Guide-tone targets: F/C, B/F, E/B."
         },
         {
           "kind": "task-reference",
@@ -10474,7 +10474,7 @@
       "prerequisites": [],
       "priorTopicsToRefresh": [],
       "explanation": {
-        "keyIdea": "Jazz blues expands the basic blues with additional dominant seventh chords and often a turnaround. The form must be counted accurately; lead phrases should acknowledge the chord changes rather than using one scale indiscriminately.",
+        "keyIdea": "Use this explicit 12-bar F jazz-blues chart: F7 | Bb7 | F7 | Cm7 F7 | Bb7 | Bdim7 | F7 D7 | Gm7 C7 | Am7 | D7 | Gm7 | C7. Bars with two chords split the bar into two beats per chord. First play roots or guide tones and count all 12 bars; then add sparse seventh-chord comping and a short lead phrase that responds to the changes.",
         "plainLanguage": "This lesson turns “Combine 12-bar form and seventh chords” into a repeatable task. Work from the stated note/chord/rhythm references, check the sound before increasing speed, and use the checkpoint as observable evidence rather than a deadline.",
         "workedExample": "Write the exact F jazz-blues chord chart used for the exercise before playing; do not infer unspecified substitutions."
       },
@@ -10482,10 +10482,10 @@
         "kind": "guided-demonstration",
         "referenceSuggestion": "Use the written chord/note/rhythm references and a slow live demonstration. If an external reference is used, verify its tuning, fingering and musical context; the authored steps below are the task specification.",
         "steps": [
-          "Write the chosen F jazz-blues 12-bar chart and label every chord change before playing.",
-          "Play the roots or guide tones through the form, counting bars aloud.",
-          "Add a simple comp pattern with dominant seventh chords and keep the pulse steady.",
-          "Play a short lead chorus using F blues/pentatonic vocabulary while targeting chord tones at the changes."
+          "Write and speak the 12-bar chart: F7 | Bb7 | F7 | Cm7 F7 | Bb7 | Bdim7 | F7 D7 | Gm7 C7 | Am7 | D7 | Gm7 | C7.",
+          "Play the root on beat 1 of each bar; in two-chord bars, change to the second root on beat 3.",
+          "Add the third and seventh of each chord as guide tones, checking the two-chord bars at beats 1 and 3.",
+          "Comp the complete form with a steady pulse, then play one short lead motif per two-bar phrase and resolve at the bar-12 C7 before returning to F7."
         ]
       },
       "lessonBlocks": [
@@ -10506,17 +10506,17 @@
           "type": "guided-demonstration",
           "title": "Demonstrate jazz blues",
           "content": [
-            "Write the chosen F jazz-blues 12-bar chart and label every chord change before playing.",
-            "Play the roots or guide tones through the form, counting bars aloud.",
-            "Add a simple comp pattern with dominant seventh chords and keep the pulse steady.",
-            "Play a short lead chorus using F blues/pentatonic vocabulary while targeting chord tones at the changes."
+            "Write and speak the 12-bar chart: F7 | Bb7 | F7 | Cm7 F7 | Bb7 | Bdim7 | F7 D7 | Gm7 C7 | Am7 | D7 | Gm7 | C7.",
+            "Play the root on beat 1 of each bar; in two-chord bars, change to the second root on beat 3.",
+            "Add the third and seventh of each chord as guide tones, checking the two-chord bars at beats 1 and 3.",
+            "Comp the complete form with a steady pulse, then play one short lead motif per two-bar phrase and resolve at the bar-12 C7 before returning to F7."
           ]
         },
         {
           "id": "y2-w44-lesson-apply",
           "type": "musical-application",
           "title": "Apply combine 12-bar form and seventh chords",
-          "content": "Record one F jazz-blues chorus with clear comping and a second short lead chorus over the same form."
+          "content": "Play one 12-bar F jazz-blues chorus using the written chart, then a second chorus with short guide-tone-aware lead phrases."
         },
         {
           "id": "y2-w44-lesson-reflect",
@@ -10550,12 +10550,12 @@
           "type": "focused-practice",
           "durationMinutes": 10,
           "instructions": [
-            "Write the chosen F jazz-blues 12-bar chart and label every chord change before playing.",
-            "Play the roots or guide tones through the form, counting bars aloud.",
-            "Loop each two-bar change and say the chord name before the downbeat; then join the changes into the full 12 bars.",
-            "Repeat in short sets. Stop to isolate one error, then retry at the same or slower tempo; increase speed only after clear, relaxed repetitions."
+            "Write and speak the 12-bar chart: F7 | Bb7 | F7 | Cm7 F7 | Bb7 | Bdim7 | F7 D7 | Gm7 C7 | Am7 | D7 | Gm7 | C7.",
+            "Play the root on beat 1 of each bar; in two-chord bars, change to the second root on beat 3.",
+            "Add the third and seventh of each chord as guide tones, checking the two-chord bars at beats 1 and 3.",
+            "Loop bars 3–5, 6–8 and 9–12, then join all 12 bars without stopping."
           ],
-          "successCriterion": "Maintains the chosen 12-bar F jazz-blues form, lands chord changes on time and makes lead phrases respond to at least two harmonic changes.",
+          "successCriterion": "Performs the explicit 12-bar F jazz-blues chart with correct one- and two-chord bar changes, maintains pulse and makes lead phrases acknowledge at least two chord changes.",
           "evidenceType": "observed_or_self_checked"
         },
         {
@@ -10589,18 +10589,18 @@
         }
       ],
       "musicalApplication": {
-        "prompt": "Record one F jazz-blues chorus with clear comping and a second short lead chorus over the same form.",
+        "prompt": "Play one 12-bar F jazz-blues chorus using the written chart, then a second chorus with short guide-tone-aware lead phrases.",
         "instructions": [
-          "Count in before playing and keep the stated meter/subdivision or form.",
-          "Prioritise the specific sound, note, chord, voice or transition named in the task.",
-          "Complete the musical example with a clear ending; review the recording or self-check against the criterion."
+          "Count all 12 bars and change to the second chord on beat 3 in split bars.",
+          "Play roots/guide tones first, then use a short lead phrase at each change.",
+          "Resolve bar 12 C7 to F7 when looping, or stop intentionally after the final chorus."
         ],
         "sourcePolicy": "Use original GuitarLab examples, learner-created material or properly licensed/public-domain repertoire; link to commercial song tabs rather than copying them."
       },
       "successCriteria": [
         {
           "dimension": "accuracy",
-          "criterion": "Maintains the chosen 12-bar F jazz-blues form, lands chord changes on time and makes lead phrases respond to at least two harmonic changes."
+          "criterion": "Performs the explicit 12-bar F jazz-blues chart with correct one- and two-chord bar changes, maintains pulse and makes lead phrases acknowledge at least two chord changes."
         },
         {
           "dimension": "sound-and-time",
@@ -10685,7 +10685,7 @@
         {
           "kind": "task-reference",
           "label": "Core musical reference",
-          "content": "Write the exact F jazz-blues chord chart used for the exercise before playing; do not infer unspecified substitutions."
+          "content": "F jazz blues: F7 | Bb7 | F7 | Cm7 F7 | Bb7 | Bdim7 | F7 D7 | Gm7 C7 | Am7 | D7 | Gm7 | C7. In bars with two chords, change at beat 3; all other bars hold one chord for four beats."
         },
         {
           "kind": "task-reference",
