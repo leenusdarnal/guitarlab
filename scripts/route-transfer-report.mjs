@@ -97,3 +97,15 @@ export function formatRouteTransferReport(report) {
 
   return lines.join('\n');
 }
+
+
+export function normalizeWebVitals(metrics = {}) {
+  const lcpMs = Number.isFinite(metrics.lcpMs) && metrics.lcpMs >= 0
+    ? roundMilliseconds(metrics.lcpMs)
+    : null;
+  const cls = Number.isFinite(metrics.cls) && metrics.cls >= 0
+    ? Math.round(metrics.cls * 1000) / 1000
+    : null;
+
+  return { lcpMs, cls };
+}
