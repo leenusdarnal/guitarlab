@@ -246,10 +246,13 @@ try {
       .waitFor();
     const initialState = await lessonContent.evaluate((article) => ({
       presentation: article.getAttribute('data-presentation'),
-      sections: Array.from(article.querySelectorAll('.content-section'), (section) => ({
-        id: section.id,
-        visible: section.getClientRects().length > 0
-      }))
+      sections: Array.from(
+        article.querySelectorAll('.content-section'),
+        (section) => ({
+          id: section.id,
+          visible: section.getClientRects().length > 0
+        })
+      )
     }));
     assert.equal(
       initialState.presentation,
