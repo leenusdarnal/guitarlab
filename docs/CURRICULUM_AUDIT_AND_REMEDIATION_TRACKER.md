@@ -214,15 +214,19 @@ All Year 3 lessons must meet the same instructional contract. Keep the four rout
 
 ### CURR-P1-03 — Year 3 route entry requirements
 
-- [ ] Define route-specific recommended entry skills for Rock & Blues, Fingerstyle & Acoustic, Jazz & Harmony and All-Round Musician.
-- [ ] Distinguish essential foundations from optional enrichment.
-- [ ] Add route readiness guidance to the route outline / route selection experience.
-- [ ] Provide a fresh placement / diagnostic option without importing prior learner history.
-- [ ] Allow a learner to attempt a route while making any missing prerequisites visible; do not introduce blanket calendar locks.
+- [x] Define route-specific recommended entry skills for Rock & Blues, Fingerstyle & Acoustic, Jazz & Harmony and All-Round Musician.
+- [x] Distinguish shared essential foundations from optional enrichment skills using existing stable skill IDs.
+- [x] Add route readiness guidance to the route outline and public route selection experience.
+- [x] Provide a fresh route-specific placement / diagnostic option that does not import prior learner history.
+- [x] Allow a learner to attempt any route while making useful refreshers visible; no calendar locks or mastery gates are introduced.
+- [ ] Validate the source, rendered route selection, accessibility and CI on the final PR head.
+- [ ] Obtain qualified guitar-instructor / curriculum-owner review of the route entry guidance and diagnostic examples.
 
-**Acceptance evidence:** A learner can understand what each route expects and why it is recommended, with no hidden progression assumptions.
+**Implementation note:** The readiness checks are formative orientation, not pass/fail tests. Essential foundations describe useful starting capabilities; enrichment is explicitly optional. Route lessons remain accessible even when a learner cannot yet demonstrate an item. No prior progress, recording, assessment attempt or inferred mastery is read.
 
-**Status:** Not started
+**Acceptance evidence:** Each route exposes understandable foundations, optional enrichment and a practical fresh diagnostic; stable route/week/lesson/skill identifiers remain unchanged; no access lock is introduced.
+
+**Status:** In progress — source and route-selection implementation prepared; automated validation and human review pending.
 
 ---
 
