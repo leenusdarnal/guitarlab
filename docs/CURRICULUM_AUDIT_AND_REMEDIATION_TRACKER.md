@@ -493,7 +493,7 @@ Append one entry for every implementation batch. Keep entries chronological; do 
 
 | Date | PR / commit | Scope / lesson IDs | Validation | Reviewer | Status / notes |
 |---|---|---|---|---|---|
-| 2026-12-09 | PR #294 / merged release v1.0.13 | All 52 Year 1 lessons; 38 previously generic lessons rewritten | Curriculum validation passed; post-merge GuitarLab CI run #48287794444 was still in progress at the last check | Qualified guitar-instructor review pending | Core task-specific rewrite merged. Follow-up audit found residual generic subfields in 38 lessons; second-pass work tracked under CURR-P1-04. |
+| 2026-12-09 | PR #294 / merged release v1.0.13 | All 52 Year 1 lessons; 38 previously generic lessons rewritten | Curriculum validation passed; post-merge GuitarLab CI run [#48287794444](https://github.com/leenusdarnal/guitarlab/actions/runs/48287794444) completed successfully with all three jobs passing | Qualified guitar-instructor review pending | Core task-specific rewrite merged. Follow-up audit found residual generic subfields in 38 lessons; second-pass work tracked under CURR-P1-04. |
 | 2026-11-18 | Audit baseline | 152 lessons / 391 mappings | Source metrics inspected | Pending | Tracker created; no curriculum data changed by the audit |
 | 2026-12-09 | PR #286 / merged release v1.0.8 | P0: y2-w35 interval lesson | Curriculum validation and required GuitarLab CI passed | Guitar-instructor review pending | Replaced chord-voicing content with interval hearing/singing, semitone examples and transfer practice; stable IDs and learner history preserved |
 | 2026-12-03 | PR #244 / draft, superseded | Jazz & Harmony W9–12; All-Round Musician W1–12 | Draft PR; its own description records curriculum validation pending final CI rerun and migration-fingerprint validation | Qualified guitar-instructor review remains outstanding | Historical candidate for the same 16 lessons later completed and merged through PR #288 / release v1.0.9. PR #244 remains open/draft and is not a separate completion or release; do not count its lessons twice |
@@ -712,7 +712,7 @@ Research and benchmark review covered:
 **Source baseline:** `main` at `6ac2ae4f89e7678e8fa10814028cf23df2d06360`.
 **Active curriculum release:** `curriculum-v1.0.13`.
 **Merged change:** [PR #294](https://github.com/leenusdarnal/guitarlab/pull/294).
-**Post-merge validation:** curriculum validation [run #48287794538](https://github.com/leenusdarnal/guitarlab/actions/runs/48287794538) passed. GuitarLab CI [run #48287794444](https://github.com/leenusdarnal/guitarlab/actions/runs/48287794444) passed Node.js 26 compatibility; the application/curriculum job was still running at the last check. Do not mark post-merge CI green until it completes successfully.
+**Post-merge validation:** curriculum validation [run #48287794538](https://github.com/leenusdarnal/guitarlab/actions/runs/48287794538) passed. GuitarLab CI [run #48287794444](https://github.com/leenusdarnal/guitarlab/actions/runs/48287794444) completed successfully on exact merge SHA `6ac2ae4f89e7678e8fa10814028cf23df2d06360`; application/curriculum validation, Node.js 26 compatibility and required legacy status all passed.
 
 ### 16.1 Structural reconciliation
 
