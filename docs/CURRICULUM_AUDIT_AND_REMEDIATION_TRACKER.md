@@ -1783,6 +1783,7 @@ The repository documentation inventory contains 84 Markdown documents under `doc
 - [x] Define owner disposition fields, cross-cutting assessment/accessibility/provenance constraints and approval gates.
 - [x] Add a gate-by-gate reviewer acceptance rubric and reusable decision-record template; keep all decisions pending until qualified review.
 - [x] Draft task-specific briefs for all 52 proposed weeks, with learner outcomes, worked-example focus, progressive practice, evidence checks, retrieval/transfer and access/safety guidance.
+- [x] Add 52 week-specific likely-error / coaching-response / retrieval-prompt sets and reconcile the draft's limits against the live canonical lesson schema.
 - [x] Reconcile the documentation index and tracker so the draft package is discoverable and its proposal-only status is explicit.
 - [ ] Obtain qualified instructor / curriculum-owner dispositions for all seven outcomes and six taxonomy/portfolio decisions.
 - [ ] Reconcile Year 3 mapping, prerequisite and assessment review dependencies before approving Year 4 assumptions.
