@@ -21,6 +21,20 @@ This index prevents dated audit reports and implementation notes from being mist
 
 The following reports preserve dated findings, methods, implementation decisions or design constraints. Their historical counts, checkboxes, release identifiers and status statements must not be treated as current. Consult the live tracker for current progress.
 
+The following current design and product documents describe enduring contracts or implementation guidance; they are not curriculum-audit progress trackers:
+
+| Document | Role |
+|---|---|
+| [Curriculum content model](CURRICULUM_CONTENT_MODEL.md) | Current data/privacy model and lesson contract |
+| [Curriculum reader acceptance](CURRICULUM_READER_ACCEPTANCE.md) | Learner-facing reader acceptance criteria |
+| [Curriculum research](CURRICULUM_RESEARCH.md) | Research and authoring principles |
+| [Instructor curriculum review program](INSTRUCTOR_CURRICULUM_REVIEW_PROGRAM.md) | Instructor review workflow and access design |
+| [Skill state rules](SKILL_STATE_RULES.md) | Learner-facing skill-state evidence rules |
+| [Curriculum control panel architecture](CURRICULUM_CONTROL_PANEL_ARCHITECTURE.md) | CMS and curriculum operations architecture |
+| [Curriculum supplementary resource register](CURRICULUM_SUPPLEMENTARY_RESOURCE_REGISTER.md) | External resource provenance and optional alignment |
+
+The following reports preserve dated findings, methods, implementation decisions or design constraints. Their historical counts, checkboxes, release identifiers and status statements must not be treated as current. Consult the live tracker for current progress.
+
 | Document | Role |
 |---|---|
 | [Curriculum audit report (3 Dec 2026)](CURRICULUM_AUDIT_REPORT_2026-12-03.md) | Historical dataset and quality baseline |
