@@ -275,21 +275,53 @@ try {
       orderedSections.every((section) => section.visible),
       `${presentation.label} must not hide authored lesson content`
     );
+    console.log(
+      `Checking lesson presentation reload persistence: ${presentation.value}`
+    );
     await page.reload({ waitUntil: 'domcontentloaded' });
-    await lessonContent.waitFor();
-    const reloadedSections = await page
-      .waitForFunction(
-        (value) => {
-          const article = document.querySelector(
-            `.lesson-content[data-presentation="${value}"]`
-          );
-          const sections = article?.querySelectorAll('.content-section');
-          if (!sections || sections.length !== 11) return false;
-          return Array.from(sections, (section) => section.id);
-        },
-        presentation.value
-      )
-      .then((handle) => handle.jsonValue());
+    let reloadedSections;
+    try {
+      await lessonContent.waitFor();
+      reloadedSections = await page
+        .waitForFunction(
+          (value) => {
+            const article = document.querySelector(
+              `.lesson-content[data-presentation="${value}"]`
+            );
+            const sections = article?.querySelectorAll('.content-section');
+            if (!sections || sections.length !== 11) return false;
+            return Array.from(sections, (section) => section.id);
+          },
+          presentation.value
+        )
+        .then((handle) => handle.jsonValue());
+    } catch (error) {
+      const reloadState = await page.evaluate((expectedPresentation) => {
+        const articles = Array.from(
+          document.querySelectorAll('.lesson-content')
+        );
+        return {
+          expectedPresentation,
+          readyState: document.readyState,
+          pathname: window.location.pathname,
+          articles: articles.map((article) => {
+            const sections = Array.from(
+              article.querySelectorAll('.content-section')
+            );
+            return {
+              presentation: article.getAttribute('data-presentation'),
+              sectionCount: sections.length,
+              sectionIds: sections.map((section) => section.id)
+            };
+          })
+        };
+      }, presentation.value);
+      throw new Error(
+        `Lesson presentation reload failed for ${presentation.value}. ` +
+          `Observed DOM: ${JSON.stringify(reloadState)}. ` +
+          `Original wait failure: ${error instanceof Error ? error.message : String(error)}`
+      );
+    }
     assert.equal(reloadedSections.length, 11);
     assert.equal(
       reloadedSections[0],
