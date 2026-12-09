@@ -239,20 +239,25 @@ try {
       `.lesson-content[data-presentation="${presentation.value}"]`
     );
     await lessonContent.waitFor();
-    // The presentation attribute can become observable as the profile is hydrated
-    // just before Svelte finishes reconciling the keyed section snippet list.
-    // Wait for the final authored section before reading the DOM snapshot.
-    await lessonContent.locator('.content-section').nth(10).waitFor({
-      state: 'attached'
-    });
-    const orderedSections = await lessonContent
-      .locator('.content-section')
-      .evaluateAll((sections) =>
-        sections.map((section) => ({
-          id: section.id,
-          visible: section.getClientRects().length > 0
-        }))
-      );
+    // Profile hydration updates the presentation and keyed snippets in separate
+    // Svelte flushes. Wait for the complete section set on the current article,
+    // then take one synchronous DOM snapshot so a replaced article cannot yield
+    // an empty evaluateAll result between two locator operations.
+    await page.waitForFunction(
+      (value) => {
+        const article = document.querySelector(
+          `.lesson-content[data-presentation="${value}"]`
+        );
+        return article?.querySelectorAll('.content-section').length === 11;
+      },
+      presentation.value
+    );
+    const orderedSections = await lessonContent.evaluate((article) =>
+      Array.from(article.querySelectorAll('.content-section'), (section) => ({
+        id: section.id,
+        visible: section.getClientRects().length > 0
+      }))
+    );
     assert.equal(
       orderedSections.length,
       11,
