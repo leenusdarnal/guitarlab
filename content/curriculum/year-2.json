@@ -1,6 +1,6 @@
 {
   "id": "year-2-intermediate",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "title": "Year 2 - Structured intermediate development",
   "description": "The 52-week continuation of the curated master course. This route deepens fretboard fluency, chord vocabulary, style, ear skills, arranging and performance readiness.",
   "year": 2,
@@ -138,7 +138,7 @@
       "title": "Power-chord accuracy",
       "focus": "Root-6 and root-5 power chords",
       "checkpoint": "Name roots while changing power chords",
-      "practiceExercise": "E5-G5-A5, tight eighth notes",
+      "practiceExercise": "Play a four-bar original rock loop: E5 for two bars, G5 for one bar and A5 for one bar. Use continuous eighth notes, then repeat with C5–D5 on the A-string root shape.",
       "startingTempoBpm": 82
     },
     {
@@ -148,7 +148,7 @@
       "title": "Palm-muted groove",
       "focus": "Switch between open and palm-muted notes",
       "checkpoint": "Control muting with the heel of the picking hand",
-      "practiceExercise": "E5 riff: open bar, muted bar",
+      "practiceExercise": "Record an eight-bar texture study: open E5 in odd-numbered bars and palm-muted E5 in even-numbered bars. Keep the same count-in and note pattern throughout.",
       "startingTempoBpm": 80
     },
     {
@@ -158,7 +158,7 @@
       "title": "Barre chord refresh",
       "focus": "E-shape major and minor forms",
       "checkpoint": "Move F, G and A barres with short relaxed holds",
-      "practiceExercise": "F-G-A movable barre cycle",
+      "practiceExercise": "Play an original four-bar progression F–G–Am–G, one chord per bar. Use short holds and release left-hand pressure between changes without losing the beat.",
       "startingTempoBpm": 52
     },
     {
@@ -168,7 +168,7 @@
       "title": "A-shape barre chords",
       "focus": "Five-string movable shapes and muting",
       "checkpoint": "Play Bm, C#m and Dm as movable shapes",
-      "practiceExercise": "Bm-C#m-Dm with clean fifth-string roots",
+      "practiceExercise": "Play Bm–C#m–Dm–C#m as four one-bar chords. Record the loop and listen specifically for low-E rumble and clear fifth-string roots.",
       "startingTempoBpm": 50
     },
     {
@@ -178,7 +178,7 @@
       "title": "Quarter review: rhythm guitar",
       "focus": "Combine power chords, barres and muting",
       "checkpoint": "Record 16 bars with clear starts and stops",
-      "practiceExercise": "Rock rhythm study with two textures",
+      "practiceExercise": "Record one uninterrupted 16-bar original rock study with a count-in, at least one power-chord section, one barre-chord section, an open/muted contrast and a planned ending.",
       "startingTempoBpm": 82
     },
     {
@@ -188,7 +188,7 @@
       "title": "Major scale position 1",
       "focus": "C major/G major scale and root awareness",
       "checkpoint": "Play one position evenly in two keys",
-      "practiceExercise": "G major one-octave fragment",
+      "practiceExercise": "Create a two-bar ascending and descending scale phrase in G, then repeat it in C with the same rhythm and a clear tonic ending.",
       "startingTempoBpm": 68
     },
     {
@@ -198,7 +198,7 @@
       "title": "Scale sequences",
       "focus": "Thirds and four-note sequences",
       "checkpoint": "Practise a scale in thirds without changing pulse",
-      "practiceExercise": "G major in thirds, one octave",
+      "practiceExercise": "Record one ascending scale, one thirds sequence and one four-note sequence at the same tempo; compare whether the pulse stays even.",
       "startingTempoBpm": 62
     },
     {
@@ -208,7 +208,7 @@
       "title": "Position changes",
       "focus": "Link positions by a shared note",
       "checkpoint": "Shift between two scale patterns with a target note",
-      "practiceExercise": "G major position bridge",
+      "practiceExercise": "Create a two-bar G major line that starts in the lower position, shifts at the shared note and ends on a higher G. Repeat descending.",
       "startingTempoBpm": 60
     },
     {
@@ -218,7 +218,7 @@
       "title": "Major scale phrase-making",
       "focus": "Build melody with chord tones",
       "checkpoint": "Play scale notes then end phrases on chord tones",
-      "practiceExercise": "G major 4-bar question and answer",
+      "practiceExercise": "Record a four-bar question-and-answer phrase in G major with a rest between phrases and a final chord-tone landing.",
       "startingTempoBpm": 72
     },
     {
@@ -228,7 +228,7 @@
       "title": "Quarter review: melody",
       "focus": "Assess scale accuracy, phrasing and timing",
       "checkpoint": "Record one scale, one phrase and one chord-tone landing",
-      "practiceExercise": "G major phrase with a clear ending",
+      "practiceExercise": "Submit one short recording containing the scale, the four-bar phrase and the chord-tone landing, each announced before playing.",
       "startingTempoBpm": 70
     },
     {
@@ -238,7 +238,7 @@
       "title": "Blues shuffle 1",
       "focus": "Swing subdivision and shuffle feel",
       "checkpoint": "Keep swung eighths even through 12 bars",
-      "practiceExercise": "A shuffle: two-beat riff per chord",
+      "practiceExercise": "Play one complete 12-bar A shuffle with a count-in and a clear bar-12 turnaround or ending.",
       "startingTempoBpm": 72
     },
     {
@@ -248,7 +248,7 @@
       "title": "Blues shuffle 2",
       "focus": "Open seventh chords and chord changes",
       "checkpoint": "Play A7-D7-E7 in 12-bar form",
-      "practiceExercise": "12-bar blues with two strums per bar",
+      "practiceExercise": "Perform one full 12-bar A blues using A7, D7 and E7, two strums per bar and a clear final bar.",
       "startingTempoBpm": 76
     },
     {
@@ -258,7 +258,7 @@
       "title": "Blues lead vocabulary",
       "focus": "Mix minor pentatonic with chord tones",
       "checkpoint": "Create two motifs over A blues",
-      "practiceExercise": "A minor pentatonic motif with rests",
+      "practiceExercise": "Record two different one- or two-bar motifs over an A blues loop; identify the final note of each phrase.",
       "startingTempoBpm": 72
     },
     {
@@ -268,7 +268,7 @@
       "title": "Bends and vibrato",
       "focus": "Bend to target pitch and control vibrato",
       "checkpoint": "Match a comfortable bend to a fretted target pitch, then add controlled vibrato without forcing the hand",
-      "practiceExercise": "Two-note bend-and-release phrase",
+      "practiceExercise": "Play a two-note bend-and-release phrase with a pause between attempts, then repeat with gentle vibrato on the held target.",
       "startingTempoBpm": 60
     },
     {
@@ -278,7 +278,7 @@
       "title": "Blues turnaround",
       "focus": "Connect bar 12 to the next chorus",
       "checkpoint": "Play a turnaround with correct form timing",
-      "practiceExercise": "A turnaround over bars 11-12",
+      "practiceExercise": "Play one 12-bar A blues and use the turnaround to connect into a second chorus; on the final chorus, replace the loop with a clear ending.",
       "startingTempoBpm": 74
     },
     {
@@ -288,7 +288,7 @@
       "title": "Quarter review: blues",
       "focus": "Play a complete blues form and lead chorus",
       "checkpoint": "Record 12-bar rhythm and 12-bar solo",
-      "practiceExercise": "A blues performance with a clear start and ending",
+      "practiceExercise": "Submit one recording with two complete choruses: 12-bar rhythm and 12-bar lead, including a clear beginning and ending.",
       "startingTempoBpm": 78
     },
     {
@@ -298,7 +298,7 @@
       "title": "Fingerstyle bass independence",
       "focus": "Keep bass steady while treble notes vary",
       "checkpoint": "Repeat a Travis-style pattern slowly",
-      "practiceExercise": "Alternating bass over C and G",
+      "practiceExercise": "Perform an eight-bar C–G loop with alternating bass and a simple treble pattern; record to check that the thumb does not speed up.",
       "startingTempoBpm": 58
     },
     {
@@ -308,7 +308,7 @@
       "title": "Fingerstyle pattern changes",
       "focus": "Shift from arpeggio to syncopated pattern",
       "checkpoint": "Keep thumb steady across chord changes",
-      "practiceExercise": "C-Am-F-G fingerstyle loop",
+      "practiceExercise": "Play an eight-bar C–Am–F–G loop: first pass with even arpeggios, second pass with the syncopated treble pattern.",
       "startingTempoBpm": 58
     },
     {
@@ -318,7 +318,7 @@
       "title": "Fingerstyle melody balance",
       "focus": "Bring out top melody over accompaniment",
       "checkpoint": "Play melody notes louder without rushing bass",
-      "practiceExercise": "Four-bar melody on a bass pattern",
+      "practiceExercise": "Perform the four-bar melody over the alternating bass pattern twice; make the second pass slightly more expressive without changing tempo.",
       "startingTempoBpm": 56
     },
     {
@@ -328,7 +328,7 @@
       "title": "Percussive and muted accents",
       "focus": "Add light percussive texture safely",
       "checkpoint": "Integrate one muted accent per bar",
-      "practiceExercise": "Acoustic groove with rest and accent",
+      "practiceExercise": "Record an eight-bar acoustic groove with exactly one light muted accent per bar and a clear ending.",
       "startingTempoBpm": 62
     },
     {
@@ -338,7 +338,7 @@
       "title": "Arrange a folk piece",
       "focus": "Create intro, verse and ending from one progression",
       "checkpoint": "Arrange two sections using fingerstyle and strumming",
-      "practiceExercise": "A/B acoustic arrangement sketch",
+      "practiceExercise": "Record an original A/B acoustic arrangement with an intro, two contrasting sections and a planned ending.",
       "startingTempoBpm": 66
     },
     {
@@ -348,7 +348,7 @@
       "title": "Quarter review: acoustic",
       "focus": "Record an acoustic piece with stable dynamics",
       "checkpoint": "Compare rhythm-only and fingerstyle takes",
-      "practiceExercise": "One verse: strummed then fingerpicked",
+      "practiceExercise": "Submit two recordings of the same acoustic section: strummed and fingerpicked, with matching tempo and form.",
       "startingTempoBpm": 66
     },
     {
@@ -358,7 +358,7 @@
       "title": "Song form and sections",
       "focus": "Hear verse, chorus, bridge and turnarounds",
       "checkpoint": "Map the form of one song before learning it",
-      "practiceExercise": "Form map + 8-bar original loop",
+      "practiceExercise": "Submit a simple form map for one song and play an original eight-bar A/B loop with a clear transition.",
       "startingTempoBpm": 72
     },
     {
@@ -368,7 +368,7 @@
       "title": "Learn by ear: rhythm",
       "focus": "Hear and transcribe strumming accents, attacks and rests",
       "checkpoint": "Write or speak a four-bar rhythm after listening, preserving its beat grouping, accents and rests.",
-      "practiceExercise": "Clap and reproduce an 8-beat groove",
+      "practiceExercise": "Create a four-bar rhythm map and perform it by clapping, muted strumming or a single chord; preserve the accents and rests.",
       "startingTempoBpm": 68
     },
     {
@@ -378,7 +378,7 @@
       "title": "Learn by ear: bass",
       "focus": "Find the root movement under a progression",
       "checkpoint": "Identify roots before adding chord names",
-      "practiceExercise": "Four-root bass line in G",
+      "practiceExercise": "Perform a four-bar G-key bass line with one root per bar, then play the full progression and check the root sequence.",
       "startingTempoBpm": 62
     },
     {
@@ -388,7 +388,7 @@
       "title": "Learn by ear: melody",
       "focus": "Transcribe a 5-8 note phrase",
       "checkpoint": "Sing, locate and verify each note by ear",
-      "practiceExercise": "Five-note call-and-response",
+      "practiceExercise": "Perform the complete five-to-eight-note phrase from memory, then show the written note or TAB record and one correction made after checking.",
       "startingTempoBpm": 60
     },
     {
@@ -398,7 +398,7 @@
       "title": "Chord melody II",
       "focus": "Add inner voices to a short melody",
       "checkpoint": "Keep the top voice connected through chord changes",
-      "practiceExercise": "Three-chord melody with nearest voicings",
+      "practiceExercise": "Perform a three-chord melody with connected top notes and restrained inner voices; record a melody-only and a chord-melody version.",
       "startingTempoBpm": 56
     },
     {
@@ -408,7 +408,7 @@
       "title": "Quarter review: repertoire",
       "focus": "Learn a complete piece from map to performance",
       "checkpoint": "Record form, transitions and ending",
-      "practiceExercise": "Personal song: one uninterrupted take",
+      "practiceExercise": "Submit a form map and one uninterrupted performance recording of the selected piece, with count-in and planned ending.",
       "startingTempoBpm": 70
     },
     {
@@ -418,7 +418,7 @@
       "title": "Music theory: intervals",
       "focus": "Identify intervals by sound and fretboard distance",
       "checkpoint": "Play and sing unison, thirds, fifths and octaves",
-      "practiceExercise": "Interval call-and-response in C",
+      "practiceExercise": "Create a short call-and-response in C using the four target intervals, then repeat from a different starting note.",
       "startingTempoBpm": 66
     },
     {
@@ -428,7 +428,7 @@
       "title": "Build seventh chords",
       "focus": "Construct maj7, m7 and dominant 7 from formulas",
       "checkpoint": "Name chord tones before finding a shape",
-      "practiceExercise": "Dm7-G7-Cmaj7",
+      "practiceExercise": "Perform a four-bar ii–V–I in C using Dm7–G7–Cmaj7, one chord per bar, and name the chord tones during the count-in.",
       "startingTempoBpm": 58
     },
     {
@@ -438,7 +438,7 @@
       "title": "Chord extensions",
       "focus": "Add 9ths and suspended tones tastefully",
       "checkpoint": "Compare basic triad and extended version",
-      "practiceExercise": "C-Cadd9-Am7-G",
+      "practiceExercise": "Play C–Cadd9–Am7–G as a four-bar progression; hold the added tone long enough to hear its colour.",
       "startingTempoBpm": 62
     },
     {
@@ -448,7 +448,7 @@
       "title": "Chord substitution",
       "focus": "Try one substitution and explain its function",
       "checkpoint": "Keep melody common tones where possible",
-      "practiceExercise": "C-Am-F-G then C-Am-Dm-G",
+      "practiceExercise": "Perform both four-chord progressions with the same rhythm and melody note where practical; explain one difference in sound or function.",
       "startingTempoBpm": 60
     },
     {
@@ -458,7 +458,7 @@
       "title": "Quarter review: harmony",
       "focus": "Create a progression, analyse and perform it",
       "checkpoint": "Label Roman numerals and play in two keys",
-      "practiceExercise": "I-vi-IV-V in C and G",
+      "practiceExercise": "Submit two four-bar performances, one in C and one in G, with Roman numerals written above each chord.",
       "startingTempoBpm": 66
     },
     {
@@ -468,7 +468,7 @@
       "title": "Jazz swing comping",
       "focus": "Use a relaxed swing feel and sparse voicings",
       "checkpoint": "Keep 2 and 4 in the body while comping",
-      "practiceExercise": "Dm7-G7-Cmaj7 with swing comping",
+      "practiceExercise": "Play a short ii–V–I comping study with sparse chord attacks, clear changes and an audible swing pulse.",
       "startingTempoBpm": 74
     },
     {
@@ -478,7 +478,7 @@
       "title": "Jazz ii-V-I voice leading",
       "focus": "Resolve guide tones with small movements",
       "checkpoint": "Track the third and seventh through the sequence",
-      "practiceExercise": "Two guide-tone notes per chord",
+      "practiceExercise": "Perform Dm7–G7–Cmaj7 as a two-voice guide-tone line over a simple bass or metronome, then explain the common tones and semitone resolutions.",
       "startingTempoBpm": 62
     },
     {
@@ -488,7 +488,7 @@
       "title": "Bossa nova foundation",
       "focus": "Play a repeating bass/chord pattern",
       "checkpoint": "Keep bass pulse stable and chord attacks quiet",
-      "practiceExercise": "Two-bar Bossa pattern over Am-Dm",
+      "practiceExercise": "Repeat the two-bar Am–Dm cell four times: bass on beats 1 and 3, quiet chord stabs on 2& and 4&.",
       "startingTempoBpm": 72
     },
     {
@@ -498,7 +498,7 @@
       "title": "Jazz melody phrasing",
       "focus": "Play melody, comp and short solo over a form",
       "checkpoint": "Leave space and use chord tones at changes",
-      "practiceExercise": "Eight-bar jazz melody and response",
+      "practiceExercise": "Perform an eight-bar Dm7–G7–Cmaj7 arrangement with a melody, sparse comp and a short guide-tone-aware response.",
       "startingTempoBpm": 62
     },
     {
@@ -508,7 +508,7 @@
       "title": "Jazz blues",
       "focus": "Combine 12-bar form and seventh chords",
       "checkpoint": "Keep chord changes clear through a jazz blues",
-      "practiceExercise": "F jazz blues: roots and guide tones",
+      "practiceExercise": "Play one 12-bar F jazz-blues chorus using the written chart, then a second chorus with short guide-tone-aware lead phrases.",
       "startingTempoBpm": 60
     },
     {
@@ -518,7 +518,7 @@
       "title": "Quarter review: jazz",
       "focus": "Record a short melody-comp-solo arrangement",
       "checkpoint": "Keep form without written prompts",
-      "practiceExercise": "One chorus: melody, comp, solo",
+      "practiceExercise": "Submit one uninterrupted chorus containing melody, comp and solo, with clear role changes and ending.",
       "startingTempoBpm": 66
     },
     {
@@ -528,7 +528,7 @@
       "title": "Practice architecture",
       "focus": "Build a weekly practice menu by priority",
       "checkpoint": "Use maintenance, growth and repertoire slots",
-      "practiceExercise": "Three 5-minute blocks with a timer",
+      "practiceExercise": "Submit a seven-day practice menu with priorities, session lengths, outcomes and one review point.",
       "startingTempoBpm": 70
     },
     {
@@ -538,7 +538,7 @@
       "title": "Transcribe a phrase",
       "focus": "Copy articulation, rhythm and pitch from a reference",
       "checkpoint": "Transcribe 4-8 notes, including rhythm",
-      "practiceExercise": "Phrase transcription plus original variation",
+      "practiceExercise": "Submit the transcription and perform both the source phrase and one original variation with matching pulse.",
       "startingTempoBpm": 62
     },
     {
@@ -548,7 +548,7 @@
       "title": "Write a solo chorus",
       "focus": "Use motifs, space and chord tones over progression",
       "checkpoint": "Plan opening, development and ending",
-      "practiceExercise": "12-bar solo with 3 motifs",
+      "practiceExercise": "Record one 12-bar solo chorus with three related motifs, at least two intentional rests and a planned final resolution.",
       "startingTempoBpm": 74
     },
     {
@@ -558,7 +558,7 @@
       "title": "Arrangement, dynamics and style comparison",
       "focus": "Create contrast without losing the pulse",
       "checkpoint": "Record the same 8-bar progression in two styles with different dynamics",
-      "practiceExercise": "One progression: acoustic strum versus rock groove",
+      "practiceExercise": "Submit two recordings of the same eight-bar progression in contrasting styles and a short written comparison.",
       "startingTempoBpm": 70
     },
     {
@@ -568,7 +568,7 @@
       "title": "Recording craft",
       "focus": "Record, review and recover through a one-take performance",
       "checkpoint": "Record a 60-second repertoire excerpt from count-in to ending, then review tuning, unwanted noise, timing and dynamic balance and identify one recovery point.",
-      "practiceExercise": "Record a 60-second repertoire excerpt",
+      "practiceExercise": "Submit the 60-second take and a short review note covering tuning, unwanted noise, timing, dynamic balance and recovery point.",
       "startingTempoBpm": 70
     },
     {
@@ -578,7 +578,7 @@
       "title": "Rehearsal, stamina and a 3-piece set",
       "focus": "Prepare a short set with reliable transitions",
       "checkpoint": "Perform three short pieces in sequence with count-ins, planned endings and recovery points",
-      "practiceExercise": "Three-piece set: acoustic, rhythm-guitar and lead/blues excerpts",
+      "practiceExercise": "Record the three-piece set as one continuous performance, including count-ins, planned endings and any necessary recovery.",
       "startingTempoBpm": 72
     },
     {
@@ -588,7 +588,7 @@
       "title": "Year 2 mock exam and next-path plan",
       "focus": "Assess repertoire, fretboard, harmony and performance readiness",
       "checkpoint": "Record prepared repertoire, reading or TAB, a progression and a short improvised phrase; choose a Year 3+ path",
-      "practiceExercise": "Year 2 capstone: prepared piece + progression + 8-bar lead",
+      "practiceExercise": "Submit a mock-exam recording or set of clips, the TAB/reading response, progression names and a short written next-path rationale.",
       "startingTempoBpm": 72
     }
   ],
