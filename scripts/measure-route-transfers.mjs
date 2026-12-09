@@ -301,24 +301,25 @@ async function captureInteractionInp(browser, path, profile) {
       {
         name: 'theme-preference-change',
         run: async () => {
+          if (profile.width <= 760) await page.locator('.mobile-nav-trigger').click();
           const appearance = page.getByRole('combobox', { name: 'Appearance' }).first();
+          if (!(await appearance.count())) throw new Error('Appearance control is not available in this viewport.');
           await appearance.selectOption('dark');
           await page.waitForTimeout(50);
           await appearance.selectOption('system');
+          if (profile.width <= 760) await page.locator('.mobile-nav-trigger').click();
         }
       },
       {
         name: 'learner-planner-toggle',
         run: async () => {
+          if (path !== '/') return 'not-applicable';
           const planner = page.locator('#practice-planner-details');
-          if (await planner.count()) {
-            const summary = planner.locator('summary');
-            if (!(await planner.evaluate((node) => node.open))) await summary.click();
-            await page.waitForFunction(() => document.querySelector('#practice-planner-details')?.open === true);
-            if (await planner.evaluate((node) => node.open)) await summary.click();
-          } else {
-            throw new Error('Practice planner disclosure is not present on this route.');
-          }
+          if (!(await planner.count())) throw new Error('Practice planner disclosure is expected on the dashboard but was not found.');
+          const summary = planner.locator('summary');
+          if (!(await planner.evaluate((node) => node.open))) await summary.click();
+          await page.waitForFunction(() => document.querySelector('#practice-planner-details')?.open === true);
+          if (await planner.evaluate((node) => node.open)) await summary.click();
         }
       },
       {
@@ -335,10 +336,12 @@ async function captureInteractionInp(browser, path, profile) {
     const completed = [];
     for (const scenario of scenarios) {
       try {
-        await scenario.run();
-        completed.push({ name: scenario.name, ok: true });
+        const result = await scenario.run();
+        completed.push(result === 'not-applicable'
+          ? { name: scenario.name, status: 'skipped', reason: 'not present on this route' }
+          : { name: scenario.name, status: 'passed' });
       } catch (error) {
-        completed.push({ name: scenario.name, ok: false, error: String(error) });
+        completed.push({ name: scenario.name, status: 'failed', error: String(error) });
       }
       await page.waitForTimeout(150);
     }
@@ -375,16 +378,17 @@ async function captureInteractionInp(browser, path, profile) {
     const interactions = [...grouped.values()].map((value) => ({
       ...value, latencyMs: Math.round(value.latencyMs * 10) / 10
     }));
-    const successful = completed.filter((item) => item.ok).length;
+    const successful = completed.filter((item) => item.status === 'passed').length;
+    const failed = completed.filter((item) => item.status === 'failed').length;
 
     return {
       path, profile: profile.name, interactionScenarios: completed,
       eventTimingSupported: snapshot.supported, observerError: snapshot.observerError,
       interactionCount: interactions.length,
-      inpMs: interactions.length ? Math.max(...interactions.map((item) => item.latencyMs)) : null,
+      inpMs: failed === 0 && interactions.length ? Math.max(...interactions.map((item) => item.latencyMs)) : null,
       interactions,
       captureStatus: !snapshot.supported ? 'unsupported' :
-        successful === 0 ? 'no-interactions' : interactions.length === 0 ? 'no-event-timing-entries' : 'captured'
+        failed > 0 ? 'failed' : successful === 0 ? 'no-interactions' : interactions.length === 0 ? 'no-event-timing-entries' : 'captured'
     };
   } finally {
     await context.close();
@@ -452,6 +456,13 @@ try {
   console.log(
     `\nJSON browser route-transfer and INP report: ${relative(process.cwd(), reportPath)}`
   );
+  const failedCaptures = measuredInp.filter((result) => result.captureStatus === 'failed');
+  assert.equal(
+    failedCaptures.length,
+    0,
+    `Synthetic interaction scenarios failed: ${failedCaptures.map((result) => `${result.profile} ${result.path}`).join(', ')}. See the route-transfer report for diagnostics.`
+  );
+
 } finally {
   await browser?.close();
   await stopPreviewServer();
