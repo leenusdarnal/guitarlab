@@ -2,7 +2,7 @@
 
 **Reconciled:** 2026-12-09  
 **Active curriculum release:** `curriculum-v1.0.13`  
-**Source baseline:** `main` commit `06d3a1b12cfd83d0ef49ef6204846e7d2e8a7886` (PR #295 merged 9 December 2026; post-merge CI [#48296152028](https://github.com/leenusdarnal/guitarlab/actions/runs/48296152028) was still running when this index was reconciled)
+**Source baseline:** `main` commit `06d3a1b12cfd83d0ef49ef6204846e7d2e8a7886` (PR #295 merged 9 December 2026; post-merge CI [#48296152028](https://github.com/leenusdarnal/guitarlab/actions/runs/48296152028) failed on this exact SHA in lesson browser acceptance; see the reconciliation record)
 
 This index prevents dated audit reports and implementation notes from being mistaken for current status. It does not replace the curriculum JSON, immutable release manifest or review evidence.
 
