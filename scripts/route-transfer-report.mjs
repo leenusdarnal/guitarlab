@@ -100,11 +100,13 @@ export function formatRouteTransferReport(report) {
 
   if (report.inp?.routes?.length) {
     lines.push('', '## Synthetic interaction latency (INP lab candidates)', '');
-    lines.push('| Route | Profile | Event Timing | Capture | Interactions | Max observed latency (ms) | Successful scenarios |');
+    lines.push('| Route | Profile | Event Timing | Capture | Interactions | Max observed latency (ms) | Passed / skipped / failed |');
     lines.push('|---|---|---:|---|---:|---:|---:|');
     for (const route of report.inp.routes) {
-      const successful = route.interactionScenarios.filter((scenario) => scenario.ok).length;
-      lines.push(`|${route.path}|${route.profile}|${route.eventTimingSupported ? 'yes' : 'no'}|${route.captureStatus}|${route.interactionCount}|${route.inpMs ?? 'n/a'}|${successful}/${route.interactionScenarios.length}|`);
+      const passed = route.interactionScenarios.filter((scenario) => scenario.status === 'passed').length;
+      const skipped = route.interactionScenarios.filter((scenario) => scenario.status === 'skipped').length;
+      const failed = route.interactionScenarios.filter((scenario) => scenario.status === 'failed').length;
+      lines.push(`|${route.path}|${route.profile}|${route.eventTimingSupported ? 'yes' : 'no'}|${route.captureStatus}|${route.interactionCount}|${route.inpMs ?? 'n/a'}|${passed}/${skipped}/${failed}|`);
     }
   }
 
