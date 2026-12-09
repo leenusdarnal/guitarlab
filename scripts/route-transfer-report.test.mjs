@@ -167,12 +167,12 @@ test('formats synthetic interaction latency as a lab diagnostic, not field INP',
     routes: [],
     inp: { routes: [{
       path: '/', profile: 'mobile', eventTimingSupported: true,
-      captureStatus: 'captured', interactionCount: 2, inpMs: 86.4,
+      captureStatus: 'failed', interactionCount: 2, inpMs: null,
       interactionScenarios: [{ status: 'passed' }, { status: 'skipped' }, { status: 'failed' }]
     }] }
   });
   assert.match(markdown, /Synthetic interaction latency/);
-  assert.match(markdown, /86.4/);
+  assert.match(markdown, /n\/a/);
   assert.match(markdown, /not field INP/);
   assert.match(markdown, /captured/);
   assert.match(markdown, /Passed \/ skipped \/ failed/);
