@@ -546,7 +546,15 @@
           "id": "y2-w03-lesson-demo",
           "type": "guided-demonstration",
           "title": "See and try it slowly",
-          "content": null
+          "content": [
+            "Play C form x32010 and identify C on A-string fret 3.",
+            "Find C at low E fret 8 and form E-family C major 8-10-10-9-8-8; pick strings separately.",
+            "Compare A-family x35553 and E-family forms; name the C root in both.",
+            "Locate C at D fret 10, G fret 5, B fret 1 and high e fret 8; use a matching octave or shared-root landmark to connect regions.",
+            "Map the natural notes on the two anchor strings: low E = E(0), F(1), G(3), A(5), B(7), C(8), D(10), E(12); A = A(0), B(2), C(3), D(5), E(7), F(8), G(10), A(12). Say each note while moving up the string.",
+            "Trace C, A, G, E and D families in order, saying the root's string and fret at each change.",
+            "Repeat from another C root at a relaxed pulse; use partial voicings if a full grip is uncomfortable."
+          ]
         },
         {
           "id": "y2-w03-lesson-apply",
@@ -1016,7 +1024,15 @@
           "id": "y2-w05-lesson-demo",
           "type": "guided-demonstration",
           "title": "See and try it slowly",
-          "content": null
+          "content": [
+            "Play open G, B and high-e separately; read shapes G to B to high e.",
+            "Am 2-1-0 gives A-C-E; A is lowest, so root position.",
+            "Am 5-5-5 gives C-E-A; C is lowest, so first inversion.",
+            "Dm: 7-6-5 = D-F-A; 10-10-10 = F-A-D.",
+            "Em: 9-8-7 = E-G-B; 12-12-12 = G-B-E.",
+            "Play Am–Dm–Em in root position, then first inversion, keeping four beats per chord.",
+            "Name root, minor third and fifth without looking."
+          ]
         },
         {
           "id": "y2-w05-lesson-apply",
@@ -1244,7 +1260,13 @@
           "id": "y2-w06-lesson-demo",
           "type": "guided-demonstration",
           "title": "See and try it slowly",
-          "content": null
+          "content": [
+            "Note-finding: name E, F, G and A on low E and A, B, C and D on A through fret 5; then locate C at A fret 3 and low E fret 8.",
+            "Octaves: play C at low E fret 8 and D fret 10, then C at A fret 3 and G fret 5; name both notes and explain the octave relationship.",
+            "Triads: spell C major C-E-G and A minor A-C-E; pick each tone and name root, third and fifth.",
+            "Inversions: play Am 2-1-0 and 5-5-5 on G–B–high-e; identify A as bass in root position and C in first inversion.",
+            "Mark each task demonstrated, needs another attempt or not yet secure. Record one strength and one next target; do not infer mastery."
+          ]
         },
         {
           "id": "y2-w06-lesson-apply",
