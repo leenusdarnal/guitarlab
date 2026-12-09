@@ -66,6 +66,8 @@ The following reports preserve dated findings, methods, implementation decisions
 
 ### Current focused review registers
 
+- [Year 3 mapping evidence workbook](YEAR_3_MAPPING_EVIDENCE_WORKBOOK.md) — source-derived objectives, exercise criteria and checkpoints alongside all 172 Year 3 lesson-to-skill associations; all dispositions remain pending instructor review.
+
 - [Year 3 mapping evidence triage](YEAR_3_MAPPING_EVIDENCE_TRIAGE.md) — three evidence-based mapping concerns for instructor / curriculum-owner disposition; no source mappings changed.
 - [Year 4 skill-gap decision register](YEAR_4_SKILL_GAP_DECISION_REGISTER.md) — compares five proposed advanced outcomes with the 35-ID catalogue; no new IDs or learner-facing Year 4 content approved.
 

@@ -1733,3 +1733,18 @@ The repository documentation inventory contains 84 Markdown documents under `doc
 - Candidate Year 4 concepts are not approved IDs. No catalogue, assessment, lesson, route or migration changes were made. The 52-week Year 4 blueprint remains proposal-only pending outcome and taxonomy approval.
 - PR #308 documentation reconciliation is merged at `6e478a222058548a175af3054c7cc8f9ba9f0dfd`; its exact PR-head GuitarLab CI run [#48387156546](https://github.com/leenusdarnal/guitarlab/actions/runs/48387156546) passed. The preceding Year 3 v1.0.18 merge-SHA GuitarLab CI [#48386500549](https://github.com/leenusdarnal/guitarlab/actions/runs/48386500549) and curriculum validation [#48386500304](https://github.com/leenusdarnal/guitarlab/actions/runs/48386500304) both passed.
 - This documentation batch is advisory and does not close the full 393-association mapping review or author / publish Year 4.
+
+
+## CURR-P1-11 — Year 3 mapping evidence workbook
+
+**Status:** Evidence workbook authored; qualified instructor / curriculum-owner dispositions remain open.  
+**Baseline:** `curriculum-v1.0.18`; Year 3 lesson source v1.0.9; skill catalogue v1.0.1.  
+**Scope:** 48 lessons and 172 lesson-to-skill associations across Rock & Blues (54), Fingerstyle & Acoustic (58), Jazz & Harmony (32) and All-Round Musician (28).
+
+**Implementation:** Added `docs/YEAR_3_MAPPING_EVIDENCE_WORKBOOK.md`. It places each lesson's stable skill IDs and catalogue definitions beside all three objectives, four exercise success criteria, five lesson success criteria, musical-application prompt and checkpoint. The workbook is source-derived and preserves the existing mapping data.
+
+**Acceptance evidence:** 48 unique lessons; 172 associations; all 172 references resolve to the 35-ID catalogue; no source JSON, stable ID, mapping, assessment profile, prerequisite, migration or learner record changed.
+
+**Review still required:** Each association needs an independent construct-fit disposition and exact evidence rationale from a qualified instructor, with curriculum-owner confirmation where a mapping or skill definition is changed. The workbook does not auto-approve mappings or establish mastery.
+
+**Release boundary:** Any approved content or mapping correction must be made in canonical source files and published as a new additive immutable curriculum release with generated inventory, migration and tests. Do not rewrite v1.0.18.
