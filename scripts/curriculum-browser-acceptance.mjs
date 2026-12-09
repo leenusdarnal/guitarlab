@@ -222,6 +222,12 @@ try {
   ];
   for (const presentation of presentationCases) {
     await page.goto(origin + '/onboarding', { waitUntil: 'domcontentloaded' });
+    // Do not interact with preferences until the existing profile has hydrated;
+    // otherwise the asynchronous read can overwrite the newly selected value.
+    await page.waitForFunction(() => {
+      const button = document.querySelector('.form-actions button');
+      return button instanceof HTMLButtonElement && !button.disabled;
+    });
     await page
       .getByRole('radio', { name: new RegExp(presentation.label) })
       .check();
