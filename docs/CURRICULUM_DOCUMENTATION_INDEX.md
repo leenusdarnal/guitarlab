@@ -1,8 +1,9 @@
 # Curriculum documentation index and source-of-truth rules
 
 **Reconciled:** 2026-12-09  
-**Active curriculum release:** `curriculum-v1.0.14`  
-**Source baseline:** `main` commit `06d3a1b12cfd83d0ef49ef6204846e7d2e8a7886` (PR #295 merged 9 December 2026; post-merge CI [#48296152028](https://github.com/leenusdarnal/guitarlab/actions/runs/48296152028) failed on this exact SHA in lesson browser acceptance; see the reconciliation record)
+**Active merged curriculum release:** `curriculum-v1.0.13`  
+**Proposed release:** `curriculum-v1.0.14` on `curriculum/year2-weeks-3-6-actionable`  
+**Source baseline:** `main` commit `3a7ef55e65fb39aba321507ead3a51b160b8ee53` (PR #300 merged 9 December 2026; post-merge GuitarLab CI [#48359191223](https://github.com/leenusdarnal/guitarlab/actions/runs/48359191223) passed on this exact SHA)
 
 This index prevents dated audit reports and implementation notes from being mistaken for current status. It does not replace the curriculum JSON, immutable release manifest or review evidence.
 
@@ -15,7 +16,7 @@ This index prevents dated audit reports and implementation notes from being mist
 | Skill catalogue | `content/curriculum/skill-catalog.json` | Source of the 35 stable skill IDs and definitions |
 | Assessment profiles | `content/curriculum/skill-assessment-profiles.json` | Source of profile status; all 35 remain draft |
 | Current audit status and priorities | [Curriculum Audit & Remediation Tracker](CURRICULUM_AUDIT_AND_REMEDIATION_TRACKER.md) | Sole live checklist, status and priority source |
-| Generated v1.0.13 mapping inventory | [Curriculum v1.0.13 Lesson-to-Skill Mapping Register](CURRICULUM_V1_0_14_LESSON_SKILL_MAPPING_REGISTER.md) | Current source-aligned inventory; all 393 associations are pending evidence review, not approved decisions |
+| Proposed v1.0.14 mapping inventory | [Curriculum v1.0.14 Lesson-to-Skill Mapping Register](CURRICULUM_V1_0_14_LESSON_SKILL_MAPPING_REGISTER.md) | Current source-aligned inventory; all 393 associations are pending evidence review, not approved decisions |
 
 ## Supporting documents
 
