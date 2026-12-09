@@ -1,5 +1,7 @@
 # GuitarLab Curriculum Audit — 3 December 2026
 
+> **Historical snapshot — 3 December 2026.** This report records the source data, release ID, counts and findings available on its audit date. It is not the live status tracker. The active curriculum release and current remediation status are maintained in [the Curriculum Audit & Remediation Tracker](CURRICULUM_AUDIT_AND_REMEDIATION_TRACKER.md); see the [Curriculum Documentation Index](CURRICULUM_DOCUMENTATION_INDEX.md) for the current source-of-truth map.
+
 **Status:** Read-only source and evidence audit; instructor validation remains outstanding  
 **Repository:** `leenusdarnal/guitarlab`  
 **Main baseline:** `43399c1d85f0fe351fab36692b6858ebb971c4d1`  
