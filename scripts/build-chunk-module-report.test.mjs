@@ -77,12 +77,12 @@ test('preserves virtual and external module identifiers', () => {
       imports: [],
       dynamicImports: [],
       modules: {
-        '\\0virtual:generated': { renderedLength: 12, originalLength: 12 },
+        '\0virtual:generated': { renderedLength: 12, originalLength: 12 },
         '/outside/shared.js': { renderedLength: 8, originalLength: 8 }
       }
     }
   }, '/workspace/guitarlab');
 
-  assert.equal(report.chunks[0].modules[0].id, '\\0virtual:generated');
+  assert.equal(report.chunks[0].modules[0].id, '\0virtual:generated');
   assert.equal(report.chunks[0].modules[1].id, '/outside/shared.js');
 });
