@@ -37,6 +37,7 @@ export type CurriculumRoute = {
   tier: 'Year 1' | 'Year 2' | 'Year 3+ specialisation';
   description: string;
   goal: string;
+  entryReadiness?: (typeof year3Outline.paths)[number]['entryReadiness'];
   contentVersion: string;
   outlineVersion: string;
   phases: CurriculumPhase[];
@@ -176,6 +177,7 @@ function buildSpecialisationRoutes(): RouteRecord[] {
       tier: 'Year 3+ specialisation',
       description: path.goal,
       goal: path.goal,
+      entryReadiness: path.entryReadiness,
       contentVersion: year3Content.version,
       outlineVersion: year3Outline.version,
       phases: [phase],

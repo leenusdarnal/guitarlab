@@ -1,6 +1,6 @@
 {
   "id": "year-3-specialisations",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "year": 3,
   "description": "Optional 12-week routes from the existing master course. These are outlines for choosing a direction after Year 2, not part of the initial release.",
   "paths": [
@@ -83,7 +83,47 @@
           "week": 12,
           "title": "Path capstone"
         }
-      ]
+      ],
+      "entryReadiness": {
+        "essentialFoundations": [
+          {
+            "skillId": "instrument.tuning",
+            "label": "Tune and check standard tuning",
+            "evidence": "Tune all six open strings with a tuner, then recheck them in order."
+          },
+          {
+            "skillId": "rhythm.pulse",
+            "label": "Keep a steady pulse",
+            "evidence": "Play a simple repeated note or riff for eight bars without losing the counted beat."
+          },
+          {
+            "skillId": "instrument.fretting",
+            "label": "Fret clear single notes",
+            "evidence": "Play a short single-note phrase with clear attacks and relaxed, controlled fretting."
+          }
+        ],
+        "recommendedEnrichment": [
+          {
+            "skillId": "lead.pentatonic",
+            "label": "Know one pentatonic position",
+            "evidence": "Name or play the five notes in one minor pentatonic position; the route also teaches position connections."
+          },
+          {
+            "skillId": "technique.alternate-picking",
+            "label": "Use alternate picking",
+            "evidence": "Play a slow down-up sequence evenly across one or two strings."
+          }
+        ],
+        "diagnostic": {
+          "title": "Lead-playing readiness check",
+          "tasks": [
+            "Tune the guitar and play an eight-beat pulse on a muted string.",
+            "Play a short single-note phrase on one string with clear notes.",
+            "If familiar, play one minor pentatonic position and identify its root note."
+          ],
+          "interpretation": "Use the check to choose a comfortable starting tempo and identify a useful refresher. Pentatonic vocabulary and lead techniques are taught within this route."
+        }
+      }
     },
     {
       "id": "fingerstyle-acoustic",
@@ -164,7 +204,52 @@
           "week": 12,
           "title": "Path capstone"
         }
-      ]
+      ],
+      "entryReadiness": {
+        "essentialFoundations": [
+          {
+            "skillId": "instrument.tuning",
+            "label": "Tune and check standard tuning",
+            "evidence": "Tune all six open strings and confirm the notes on a second pass."
+          },
+          {
+            "skillId": "rhythm.pulse",
+            "label": "Keep a steady pulse",
+            "evidence": "Count four even beats repeatedly while playing or resting."
+          },
+          {
+            "skillId": "instrument.fretting",
+            "label": "Fret clear notes comfortably",
+            "evidence": "Play a simple fretted melody slowly without sustained excess pressure or avoidable strain."
+          }
+        ],
+        "recommendedEnrichment": [
+          {
+            "skillId": "fingerstyle.patterns",
+            "label": "Try a basic fingerstyle pattern",
+            "evidence": "Play a simple thumb-and-finger pattern on open strings, even if slowly."
+          },
+          {
+            "skillId": "harmony.open-chords",
+            "label": "Know a few open chords",
+            "evidence": "Form two familiar open chords and check that their intended strings ring."
+          },
+          {
+            "skillId": "harmony.transitions",
+            "label": "Change between chord shapes",
+            "evidence": "Move between two familiar chord shapes while keeping a relaxed pulse."
+          }
+        ],
+        "diagnostic": {
+          "title": "Fingerstyle and acoustic readiness check",
+          "tasks": [
+            "Tune the guitar and count four steady beats.",
+            "Play open strings with the thumb, then add one finger on a higher string.",
+            "Change between two familiar chord shapes if comfortable; note which movement needs a slower starting tempo."
+          ],
+          "interpretation": "The route begins with right-hand independence and arpeggio consistency. Prior fingerstyle experience is helpful but is not required."
+        }
+      }
     },
     {
       "id": "jazz-harmony",
@@ -245,7 +330,57 @@
           "week": 12,
           "title": "Path capstone"
         }
-      ]
+      ],
+      "entryReadiness": {
+        "essentialFoundations": [
+          {
+            "skillId": "instrument.tuning",
+            "label": "Tune and check standard tuning",
+            "evidence": "Tune the open strings and verify them after the first pass."
+          },
+          {
+            "skillId": "rhythm.pulse",
+            "label": "Keep a steady pulse",
+            "evidence": "Count and play four even beats per bar through a short progression."
+          },
+          {
+            "skillId": "instrument.fretting",
+            "label": "Form clear chord and note shapes",
+            "evidence": "Play a familiar chord or short fretted phrase with clear notes and comfortable hand position."
+          }
+        ],
+        "recommendedEnrichment": [
+          {
+            "skillId": "harmony.triads",
+            "label": "Recognise basic triads",
+            "evidence": "Name or play the root, third and fifth of a familiar major or minor triad."
+          },
+          {
+            "skillId": "harmony.seventh-chords",
+            "label": "Have some seventh-chord familiarity",
+            "evidence": "Recognise a seventh-chord symbol or compare a seventh chord with a triad."
+          },
+          {
+            "skillId": "rhythm.subdivision",
+            "label": "Count subdivisions",
+            "evidence": "Count two or four subdivisions evenly within each beat."
+          },
+          {
+            "skillId": "harmony.voice-leading",
+            "label": "Notice shared chord tones",
+            "evidence": "Identify one note that can remain or move by a small interval between two chord shapes."
+          }
+        ],
+        "diagnostic": {
+          "title": "Jazz harmony readiness check",
+          "tasks": [
+            "Play a familiar chord progression for four bars while counting the pulse.",
+            "Name the root of each chord if known.",
+            "Try counting a swung pair of subdivisions and identify any chord shape that feels unfamiliar."
+          ],
+          "interpretation": "Triads, seventh chords, guide tones and swing are developed in the route. The check identifies useful refreshers; it is not an audition or entry exam."
+        }
+      }
     },
     {
       "id": "all-round-musician",
@@ -326,7 +461,57 @@
           "week": 12,
           "title": "Path capstone"
         }
-      ]
+      ],
+      "entryReadiness": {
+        "essentialFoundations": [
+          {
+            "skillId": "instrument.tuning",
+            "label": "Tune and check standard tuning",
+            "evidence": "Tune the guitar and identify the six open-string notes."
+          },
+          {
+            "skillId": "rhythm.pulse",
+            "label": "Keep a steady pulse",
+            "evidence": "Maintain a counted pulse while playing a simple pattern and while resting."
+          },
+          {
+            "skillId": "instrument.fretting",
+            "label": "Play a clear short phrase",
+            "evidence": "Perform a short fretted phrase with clear notes and a comfortable setup."
+          }
+        ],
+        "recommendedEnrichment": [
+          {
+            "skillId": "notation.tab",
+            "label": "Read basic guitar TAB",
+            "evidence": "Read a short original TAB line and locate its string and fret instructions."
+          },
+          {
+            "skillId": "ear.intervals",
+            "label": "Compare two pitches",
+            "evidence": "Listen to or play two notes and describe whether the second is higher, lower or the same."
+          },
+          {
+            "skillId": "harmony.transitions",
+            "label": "Change between familiar chords",
+            "evidence": "Play a two-chord progression while keeping the pulse."
+          },
+          {
+            "skillId": "arrangement.song-form",
+            "label": "Recognise simple song sections",
+            "evidence": "Identify a repeated section and a contrasting section in a short original example."
+          }
+        ],
+        "diagnostic": {
+          "title": "All-round musicianship readiness check",
+          "tasks": [
+            "Tune the guitar and play a short phrase to a counted pulse.",
+            "Read a two-bar original TAB example or describe its string-and-fret instructions.",
+            "Listen to two pitches and compare them; then identify a repeated and contrasting musical section in a short example."
+          ],
+          "interpretation": "This route combines several musicianship areas. The check helps select a first focus; learners can begin with whichever area is least familiar."
+        }
+      }
     }
   ]
 }
