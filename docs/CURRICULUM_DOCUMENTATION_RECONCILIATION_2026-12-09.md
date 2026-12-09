@@ -64,7 +64,7 @@ The current authoring scan identifies 38 Year 1 lessons with residual generic su
 ## Validation record
 
 - PR #295 merged to `main` as `06d3a1b12cfd83d0ef49ef6204846e7d2e8a7886`.
-- Post-merge main CI [#48296152028](https://github.com/leenusdarnal/guitarlab/actions/runs/48296152028) failed on this exact SHA. The failing application/curriculum check timed out in the lesson browser-acceptance reload verification at `scripts/curriculum-browser-acceptance.mjs:296`; Node.js 26 compatibility passed. Do not treat the baseline as CI-verified until the root cause is fixed and a later run passes.
+- Post-merge main CI [#48296152028](https://github.com/leenusdarnal/guitarlab/actions/runs/48296152028) failed on this exact SHA. The failing application/curriculum check timed out in the lesson browser-acceptance reload verification at `scripts/curriculum-browser-acceptance.mjs:296`; Node.js 26 compatibility passed. Root-cause investigation is tracked in [Issue #297](https://github.com/leenusdarnal/guitarlab/issues/297). Do not treat the baseline as CI-verified until the root cause is fixed and a later run passes.
 - No curriculum data validator is claimed for this docs-only change beyond the repository CI workflow.
 
 **Status:** Documentation authority and navigation reconciliation committed in PR #295; post-merge CI failed; the browser-acceptance reload timeout must be fixed before treating the baseline as green. The next curriculum implementation batch remains CURR-P1-04, not another curriculum documentation rewrite.
