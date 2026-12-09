@@ -72,7 +72,7 @@ The following reports preserve dated findings, methods, implementation decisions
 
 - [Year 3 mapping evidence triage](YEAR_3_MAPPING_EVIDENCE_TRIAGE.md) — three evidence-based mapping concerns for instructor / curriculum-owner disposition; no source mappings changed.
 - [Year 4 skill-gap decision register](YEAR_4_SKILL_GAP_DECISION_REGISTER.md) — compares five proposed advanced outcomes with the 35-ID catalogue; no new IDs or learner-facing Year 4 content approved.
-- [Year 4 graduate outcome and evidence review](YEAR_4_GRADUATE_OUTCOME_EVIDENCE_REVIEW.md) — translates seven proposed outcomes into observable evidence proposals and owner decisions; all remain pending.
+- [Year 4 graduate outcome and evidence review](YEAR_4_GRADUATE_OUTCOME_EVIDENCE_REVIEW.md) — translates seven proposed outcomes into observable evidence proposals and owner decisions; all remain pending.\n- [Year 4 52-week lesson draft specification](YEAR_4_52_WEEK_LESSON_DRAFT_SPECIFICATION.md) — task-specific draft briefs for all 52 proposed weeks, including outcomes, worked examples, progressive practice, evidence checks, retrieval/transfer and access/safety notes; not canonical lessons or an active route.
 
 ## Rules for future updates
 
