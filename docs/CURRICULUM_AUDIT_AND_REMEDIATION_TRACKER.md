@@ -228,7 +228,7 @@ All Year 3 lessons must meet the same instructional contract. Keep the four rout
 - [ ] Keep optional staff notation genuinely optional where the route says it is optional.
 - [ ] Complete a musical accuracy review of chord names, fingerings, TAB, rhythms and scale examples.
 
-**Current candidate:** 11 of 52 are task-specific; 41 remain.
+**Current candidate:** 12 of 52 are task-specific; 40 remain. Year 1 Week 45 is now task-specific after the TAB sight-reading correction.
 
 **Acceptance evidence:** Every remaining lesson meets the authoring standard in Section 9 and is checked against its weekly outline.
 
@@ -299,7 +299,7 @@ Complete all remaining records below. CURR-001 and CURR-002 are priority correct
 | [ ] | 42 | `y1-w42-lesson` | The ii-V-I connection |
 | [ ] | 43 | `y1-w43-lesson` | Comping styles |
 | [ ] | 44 | `y1-w44-lesson` | Quarter 3 review |
-| [ ] | 45 | `y1-w45-lesson` | Sight-read across strings |
+| [x] | 45 | `y1-w45-lesson` | Sight-read a melody in TAB |
 | [ ] | 46 | `y1-w46-lesson` | Move between positions |
 | [ ] | 47 | `y1-w47-lesson` | Chord melody basics |
 | [ ] | 48 | `y1-w48-lesson` | Compose a complete study |
@@ -708,7 +708,7 @@ The learning framework says ear, singing and audiation recur every week from Yea
 
 **Reading and notation**
 
-Year 1 includes optional staff-reading content and a later reading checkpoint. However, the skill catalogue currently has `notation.tab`, not a distinct staff-reading skill. Year 1 Week 45 is titled “Sight-read across strings”, while its worked example and exercise instructions teach string/fret translation using TAB. Clarify whether the intended outcome is TAB sight-reading or standard-notation sight-reading; align the title, task and skill mapping. This is a candidate for the existing `notation.staff` taxonomy decision, not approval to create a new ID.
+Year 1 includes optional staff-reading content and a later reading checkpoint. However, the skill catalogue currently has `notation.tab`, not a distinct staff-reading skill. Year 1 Week 45 is now explicitly a TAB sight-reading lesson: the title, original two-bar task, string/fret instructions and existing `notation.tab` mapping agree. The example supplies a separate 4/4 count-and-rhythm row because TAB alone does not reliably encode note duration. Standard staff reading remains optional enrichment; no `notation.staff` skill ID was invented or added.
 
 **Repertoire**
 

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "outlineVersion": "1.1.1",
-  "contentVersion": "1.0.2",
+  "outlineVersion": "1.1.2",
+  "contentVersion": "1.0.3",
   "phases": [
     {
       "id": "beginner-base",
@@ -417,8 +417,8 @@
     {
       "id": "y1-w45-lesson",
       "week": 45,
-      "title": "Sight-read across strings",
-      "focus": "Read pitch and rhythm together",
+      "title": "Sight-read a melody in TAB",
+      "focus": "Read string, fret and rhythm together from guitar tablature",
       "estimatedMinutes": 30,
       "skillIds": ["notation.tab"]
     },
