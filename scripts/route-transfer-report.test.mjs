@@ -132,7 +132,8 @@ test('formats the measurement environment and its limitations', () => {
         requestCount: 12,
         encodedBodyBytes: 3000,
         transferBytes: 3200,
-        unmeasuredTransferCount: 0
+        unmeasuredTransferCount: 0,
+        webVitals: { lcpMs: 1234.5, cls: 0.02 }
       }
     ]
   });
@@ -141,6 +142,7 @@ test('formats the measurement environment and its limitations', () => {
   assert.match(markdown, /local Wrangler Worker preview/);
   assert.match(markdown, /Transfer bytes use the same-origin Resource Timing/);
   assert.match(markdown, /not a production-edge transfer measurement/);
+  assert.match(markdown, /INP is not measured/);
   assert.match(markdown, /\|\/learn\|mobile\|200\|12\|3000\|3200\|0\|/);
 });
 
