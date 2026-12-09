@@ -2,7 +2,7 @@
 
 **Source release:** `curriculum-v1.0.14`  
 **Parent release:** `curriculum-v1.0.13`  
-**Source commit:** `dacb6d61cb9a984d9430ac5b26c976b011d2de7f`  
+**Source commit:** `c58f0eed4aebc277eb544600aab1f7a929702805`  
 **Generated:** 2026-12-09  
 **Scope:** 152 lessons, 35 skill identifiers, 393 lesson-to-skill associations.
 
