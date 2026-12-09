@@ -589,6 +589,7 @@ Append one entry for every implementation batch. Keep entries chronological; do 
 |---|---|---|---|---|---|
 | 2026-11-18 | Audit baseline | 152 lessons / 391 mappings | Source metrics inspected | Pending | Tracker created; no curriculum data changed by the audit |
 | 2026-12-09 | PR #286 / merged release v1.0.8 | P0: y2-w35 interval lesson | Curriculum validation and required GuitarLab CI passed | Guitar-instructor review pending | Replaced chord-voicing content with interval hearing/singing, semitone examples and transfer practice; stable IDs and learner history preserved |
+| 2026-12-03 | PR #244 / draft, superseded | Jazz & Harmony W9–12; All-Round Musician W1–12 | Draft PR; its own description records curriculum validation pending final CI rerun and migration-fingerprint validation | Qualified guitar-instructor review remains outstanding | Historical candidate for the same 16 lessons later completed and merged through PR #288 / release v1.0.9. PR #244 remains open/draft and is not a separate completion or release; do not count its lessons twice |
 | 2026-12-09 | PR #288 / merged release v1.0.9 | Jazz & Harmony W9–12; All-Round Musician W1–12 | Curriculum validation and required GuitarLab CI passed | Qualified guitar-instructor review pending | Completed task-specific specialist-route authoring; preserved stable IDs and learner history |
 | 2026-12-09 | PR #289 / merged release v1.0.10 | Year 1 W45 TAB sight-reading | Curriculum validation and required GuitarLab CI passed | Qualified guitar-instructor review pending | Clarified TAB sight-reading with an original two-bar phrase, repeated note and full-beat rest; taxonomy evidence aligned; stable IDs preserved |
 | 2026-11-18 | PR #180 / merged release v1.0.7 | P0: y1-w02, y1-w20, y2-w01, y2-w02; add `instrument.fretting`; octave mapping correction | Curriculum validation [#44287911106](https://github.com/leenusdarnal/guitarlab/actions/runs/44287911106) and required PR CI [#44287911608](https://github.com/leenusdarnal/guitarlab/actions/runs/44287911608) passed | Curriculum-owner / guitar-instructor review pending | Four P0 corrections merged in v1.0.7; stable lesson/week IDs preserved; manual content review remains open |
@@ -598,6 +599,7 @@ Append one entry for every implementation batch. Keep entries chronological; do 
 | Date | Decision | Rationale / evidence | Approved by | Related task / PR |
 |---|---|---|---|---|
 | 2026-11-18 | Add `instrument.fretting` and correct P0 mappings | Week 2 clean-fretting outcome lacked a direct skill ID; content model already anticipated the instrument skill | Pending curriculum-owner review | PR #180 / curriculum-v1.0.7 |
+| 2026-12-09 | Treat PR #244 as superseded historical evidence, not separate curriculum completion | PR #244 and merged PR #288 cover the same Jazz & Harmony W9–12 and All-Round Musician W1–12 scope; #288 is the authoritative merged release record | Reconciliation entry; instructor review still pending | PR #244 → PR #288 / curriculum-v1.0.9 |
 |  |  |  |  |  |
 
 ### Blockers and deferred items
