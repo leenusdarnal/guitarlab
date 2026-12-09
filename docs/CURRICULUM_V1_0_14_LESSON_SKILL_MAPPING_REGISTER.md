@@ -2,7 +2,7 @@
 
 **Source release:** `curriculum-v1.0.14`  
 **Parent release:** `curriculum-v1.0.13`  
-**Source commit:** `6ac2ae4f89e7678e8fa10814028cf23df2d06360`  
+**Source commit:** `dacb6d61cb9a984d9430ac5b26c976b011d2de7f`  
 **Generated:** 2026-12-09  
 **Scope:** 152 lessons, 35 skill identifiers, 393 lesson-to-skill associations.
 
@@ -512,7 +512,7 @@ For each association, reviewers should record one of: **Keep**, **Remove**, **Cl
 ### Year 2 Week 3 — CAGED and advanced fretboard map
 
 - **Lesson:** `y2-w03-lesson`
-- **Evidence cues:** **Focus:** Connect open shapes, movable regions and octave landmarks · **Objective:** Explain or demonstrate the main idea: connect open shapes, movable regions and octave landmarks. · **Key idea:** The fretboard is a repeating pitch map. Each adjacent fret is one semitone. The natural-note sequence repeats A–G; B–C and E–F are adjacent semitones. Octave shapes connect the same note name in different positions. · **Worked example:** CAGED map with root notes and octave links across two positions · **Checkpoint:** Trace C, A, G, E and D shapes and name natural-note landmarks through fret 12
+- **Evidence cues:** **Focus:** Map the five CAGED C-major forms, identify each root and connect octave landmarks across two fretboard positions. · **Objective:** Explain how the C, A, G, E and D open-chord families provide five overlapping ways to locate the same C-major chord across the neck. · **Key idea:** CAGED maps five connected major-chord shape families named for the open C, A, G, E and D forms. The shapes overlap rather than forming five unrelated boxes. Useful C roots are A string fret 3, low E fret 8, D string fret 10, G string fret 5, B string fret 1 and high e fret 8. Natural notes on low E through fret 12: E(open), F(1), G(3), A(5), B(7), C(8), D(10), E(12). On A: A(open), B(2), C(3), D(5), E(7), F(8), G(10), A(12). · **Worked example:** Natural notes on low E through fret 12: E(open), F(1), G(3), A(5), B(7), C(8), D(10), E(12). On A: A(open), B(2), C(3), D(5), E(7), F(8), G(10), A(12). · **Checkpoint:** Trace C, A, G, E and D shapes and name natural-note landmarks through fret 12
 - **Associations:**
 
   - `fretboard.string-map` — String and fretboard mapping — **Pending evidence review**. Reviewer evidence / disposition: not yet recorded.
@@ -529,7 +529,7 @@ For each association, reviewers should record one of: **Keep**, **Remove**, **Cl
 ### Year 2 Week 5 — Minor triad inversions
 
 - **Lesson:** `y2-w05-lesson`
-- **Evidence cues:** **Focus:** Minor colour across the neck · **Objective:** Explain or demonstrate the main idea: minor colour across the neck. · **Key idea:** A chord is a group of notes heard together. Its name describes the root and quality; a guitar shape is one way to arrange those notes. Check the intended strings individually before adding rhythm, and listen for how the  · **Worked example:** Am-Dm-Em inversion chain · **Checkpoint:** Move Am, Dm and Em triads between close positions
+- **Evidence cues:** **Focus:** Build minor triads on G–B–high-e, identify root position and first inversion, and connect Am, Dm and Em. · **Objective:** Explain the minor-triad formula root, minor third and perfect fifth (1–b3–5), and identify the lowest chord tone in each inversion. · **Key idea:** A minor triad contains root (1), minor third (b3) and perfect fifth (5). Root position places the root lowest; first inversion places the minor third lowest; second inversion places the fifth lowest. Rearranging notes does not change the chord identity. · **Worked example:** Am 2-1-0 = A-C-E; 5-5-5 = C-E-A. Dm 7-6-5 = D-F-A; 10-10-10 = F-A-D. Em 9-8-7 = E-G-B; 12-12-12 = G-B-E. · **Checkpoint:** Move Am, Dm and Em triads between close positions
 - **Associations:**
 
   - `harmony.open-chords` — Open chord shapes — **Pending evidence review**. Reviewer evidence / disposition: not yet recorded.
@@ -538,7 +538,7 @@ For each association, reviewers should record one of: **Keep**, **Remove**, **Cl
 ### Year 2 Week 6 — Quarter review: fretboard
 
 - **Lesson:** `y2-w06-lesson`
-- **Evidence cues:** **Focus:** Test roots, octave links and triads · **Objective:** Explain or demonstrate the main idea: test roots, octave links and triads. · **Key idea:** A performance is a complete musical journey, not a collection of perfect fragments. Preparation includes a clear count-in, reliable transitions, an intentional ending and a recovery plan if a note is missed. · **Worked example:** Record a 60-second fretboard demonstration · **Checkpoint:** Demonstrate accurate note-finding, octave links and triad recall; record time as a secondary measure
+- **Evidence cues:** **Focus:** Review natural-note locations, octave links and triad spelling through short independent demonstrations with specific feedback. · **Objective:** Recall natural notes on low E and A through fret 5 and locate C at two additional positions. · **Key idea:** This review checks finding named notes, using octave shapes to relocate pitches, and spelling/playing triads. A correct answer includes the note or chord name and fretboard evidence; speed is secondary to accuracy, explanation and relaxed control. · **Worked example:** Low E: E(open), F(1), G(3), A(5). A: A(open), B(2), C(3), D(5). Octave pairs: low E fret 8 to D fret 10; A fret 3 to G fret 5; D fret 5 to B fret 8. · **Checkpoint:** Demonstrate accurate note-finding, octave links and triad recall; record time as a secondary measure
 - **Associations:**
 
   - `repertoire.song-learning` — Song learning and repertoire — **Pending evidence review**. Reviewer evidence / disposition: not yet recorded.
