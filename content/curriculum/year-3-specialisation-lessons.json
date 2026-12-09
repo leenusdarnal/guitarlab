@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "version": "1.0.7",
+  "version": "1.0.8",
   "id": "guitarlab-year-3-specialisation-lessons",
   "title": "Year 3+ — Specialisation lesson library",
   "sourceCurriculumId": "year-3-specialisations",
-  "sourceCurriculumVersion": "1.1.0",
+  "sourceCurriculumVersion": "1.2.0",
   "description": "Fully authored lesson content for all four optional 12-week specialist routes. Learners select a route by interest and readiness; paths are not a calendar-time requirement.",
   "authoringStandard": "GuitarLab lesson-content contract v1",
   "paths": [
