@@ -2,7 +2,7 @@
 
 **Status:** Proposed architecture; not yet an active learner route or published curriculum release.
 **Design basis:** Continue from Year 1 foundations, Year 2 intermediate musicianship and Year 3 specialist pathways. Year 4 consolidates advanced artistry and independent musicianship rather than repeating Year 3 topics at a higher tempo.
-**Target length:** 52 weeks, one authored lesson per week, six progressive phases and four portfolio checkpoints.
+**Target length:** 52 weeks, one authored lesson per week, six progressive phases with a checkpoint at each phase boundary.
 **Compatibility:** Preserve all Year 1–3 week, lesson and skill IDs. New skill IDs and assessment profiles are proposals only; do not add them to the active catalogue until reviewed.
 
 ## Graduate outcomes
@@ -79,12 +79,12 @@ By the end of Year 4, a learner should be able to:
 | 45 | Stage setup and soundcheck | Prepare a practical setup and soundcheck sequence with a backup plan for one likely failure. |
 | 46 | Setlist pacing and audience arc | Sequence three contrasting pieces with purposeful transitions and a coherent energy arc. |
 | 47 | Live performance capture and review | Record a run-through and annotate specific strengths, risks and next revisions. |
-| 48 | Portfolio checkpoint and revision plan | Choose evidence for technique, harmony, improvisation, composition and performance; identify gaps. |
+| 48 | Portfolio checkpoint and documentation | Choose evidence for technique, harmony, improvisation, composition and performance; document the gaps and revision plan. |
 | 49 | Final composition: structure and parts | Complete the final composition with a documented form, chord plan and playable guitar parts. |
 | 50 | Final arrangement and studio production | Produce a reviewed studio version with a track list, revision notes and source/licensing record. |
 | 51 | Final live or ensemble performance | Perform the final work with a prepared count-in, transitions, ending and recovery plan. |
-| 52 | Portfolio documentation | Assemble charts, recordings, drafts and concise notes showing decisions and revisions. |
-| 53 | Reflective review and next-stage plan | Compare final evidence with the Week 1 baseline and write a realistic six-month learning plan. |
+| 52 | Reflective review and next-stage plan | Compare final evidence with the Week 1 baseline and write a realistic six-month learning plan. |
+
 
 ## Skill taxonomy decisions needed before authoring
 
