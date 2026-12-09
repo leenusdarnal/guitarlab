@@ -3,13 +3,13 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { dirname, isAbsolute, relative, resolve, sep } from 'node:path';
 
 function normalizeModuleId(id, projectRoot) {
-  if (id.startsWith('\\0')) return id;
+  if (id.startsWith('\0')) return id;
 
-  const normalizedId = id.replaceAll('\\\\', '/');
+  const normalizedId = id.replaceAll('\\', '/');
   if (!isAbsolute(id)) return normalizedId;
 
   const relativeId = relative(projectRoot, id);
-  if (relativeId === '..' || relativeId.startsWith(`..${sep}`)) {
+  if (relativeId === '..' || relativeId.startsWith(\`..\${sep}\`)) {
     return normalizedId;
   }
 
@@ -66,7 +66,7 @@ export function createChunkModuleReportPlugin({
 
       const report = createChunkModuleReport(bundle, projectRoot);
       await mkdir(dirname(reportPath), { recursive: true });
-      await writeFile(reportPath, `${JSON.stringify(report, null, 2)}\\n`, 'utf8');
+      await writeFile(reportPath, \`\${JSON.stringify(report, null, 2)}\n\`, 'utf8');
     }
   };
 }
