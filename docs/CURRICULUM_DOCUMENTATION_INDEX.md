@@ -3,7 +3,7 @@
 **Reconciled:** 2026-12-10  
 **Active merged curriculum release:** `curriculum-v1.0.18`  
 **Latest release:** PR #307 merged `curriculum-v1.0.18` (Year 3 formative progression checkpoints); PR #304 introduced Year 3 route readiness  
-**Source baseline:** `main` commit `07421ce3dfe33c493ae6550298f9da9afa44089b` (PR #311 merged 10 December 2026; exact-merge-SHA GuitarLab CI run [#48398066229](https://github.com/leenusdarnal/guitarlab/actions/runs/48398066229) is the post-merge verification run).
+**Source baseline:** `main` commit `81607168bed2d399ee0d607085042d4092c824b5` (PR #312 merged 10 December 2026; exact-merge-SHA GuitarLab CI run [#48399833805](https://github.com/leenusdarnal/guitarlab/actions/runs/48399833805) is pending post-merge verification).
 
 This index prevents dated audit reports and implementation notes from being mistaken for current status. It does not replace the curriculum JSON, immutable release manifest or review evidence.
 
@@ -72,6 +72,7 @@ The following reports preserve dated findings, methods, implementation decisions
 
 - [Year 3 mapping evidence triage](YEAR_3_MAPPING_EVIDENCE_TRIAGE.md) — three evidence-based mapping concerns for instructor / curriculum-owner disposition; no source mappings changed.
 - [Year 4 skill-gap decision register](YEAR_4_SKILL_GAP_DECISION_REGISTER.md) — compares five proposed advanced outcomes with the 35-ID catalogue; no new IDs or learner-facing Year 4 content approved.
+- [Year 4 graduate outcome and evidence review](YEAR_4_GRADUATE_OUTCOME_EVIDENCE_REVIEW.md) — translates seven proposed outcomes into observable evidence proposals and owner decisions; all remain pending.\n- [Year 4 52-week lesson draft specification](YEAR_4_52_WEEK_LESSON_DRAFT_SPECIFICATION.md) — task-specific draft briefs for all 52 proposed weeks, including outcomes, worked examples, progressive practice, evidence checks, week-specific error/correction/retrieval checks and access/safety notes; reconciled against the canonical lesson schema but not canonical lessons or an active route.
 
 ## Rules for future updates
 
