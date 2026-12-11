@@ -1,7 +1,7 @@
 # GuitarLab Engineering Quality & Release Tracker
 
 **Status:** Active — canonical engineering-quality tracker  
-**Last reconciled:** 9 December 2026  
+**Last reconciled:** 11 December 2026  
 **Audit baseline:** `main` at `0657b1c803fb54a4394c79143a12f2c3bdbf74b2` (PR #302 merged 9 December 2026; post-merge full GuitarLab CI [run #48368214418](https://github.com/leenusdarnal/guitarlab/actions/runs/48368214418) and curriculum validation [run #48368214610](https://github.com/leenusdarnal/guitarlab/actions/runs/48368214610) passed on the exact main SHA. This is the source baseline, not the deployed production SHA. Latest confirmed production deployment evidence remains separately recorded under QA-04.)  
 **Scope:** Architecture, UX, accessibility, performance, offline/PWA, privacy, security, authentication and release acceptance.
 
@@ -98,9 +98,10 @@ Priority: **P0** = privacy/security boundary requiring immediate correction; **P
 | 15 | CSS-04 — Implement approved, incremental CSS improvements | P2 | DONE — approved implementation tranche delivered in PRs #196–#198; no further route migration is justified without a new evidence-backed duplication or maintenance case |
 | 16 | CSS-05 — Verify visual, accessibility and build regressions | P2 | IN PROGRESS — current merged CSS baseline and full automated CI/browser checks recorded; screenshot comparison and explicit manual visual acceptance remain open |
 | 17 | OFF-04 — Physical-device offline acceptance (future follow-up) | P2 | DEFERRED — outside the current implementation sequence |
-| 18 | CMS-01 — Curriculum Control Panel architecture and repository reconciliation | P1 | IN PROGRESS — same-app/same-Worker CMS, immutable drafts/revisions, canonical validation, six-role authorization, reviewer assignment/decisions, guarded release proposals and exact post-merge verification are merged. PR #269 identity-validation hardening is merged; PR #270 service-level reconciliation tests are now present on `main` via test-only PR #271. PR #271 final-head CI passed; exact-main CI run #48222523000 is the post-merge gate and must pass before recording DONE — automated. Remaining separately gated work: GitHub App installation/credentials, production `CURRICULUM_CMS_DB` provisioning/binding/remote migration, and authorized production deployment. No second Worker or auth database is permitted.
+| 18 | CMS-01 — Curriculum Control Panel implementation and activation | P1 | PARTIAL — the in-app CMS shell, immutable draft/revision model, six-role authorization, revision-scoped reviewer assignment/decisions, candidate validation, guarded GitHub draft-PR proposal and exact post-merge reconciliation code are merged in PRs #259–#271. The formerly cited exact-main CI run #48222523000 was cancelled, so it cannot be used as successful post-merge verification. The current PR #316 baseline does pass exact-main CI #48732646873 and curriculum validation #48732647088, but re-run or verify the full CMS test suite on the latest main baseline before closing this item. Production GitHub App credentials, CURRICULUM_CMS_DB production provisioning/binding/remote migration and authorized production deployment remain separately gated. No second Worker or auth database is permitted. |
 | 20 | IR-01 — Complete instructor-facing curriculum review workspace | P1 | PARTIAL — PRs #250–#255 deliver the protected read-only queue, isolated append-only review storage foundation, revision fingerprint/rubric domain, authenticated review APIs and reviewer-owned history privacy endpoint. The lesson page still presents a read-only rubric preview; full rubric submission, overall decision controls, API-backed coverage/history and browser/accessibility acceptance remain open. Keep this separate from CMS editorial review. See [Instructor Curriculum Review Program](INSTRUCTOR_CURRICULUM_REVIEW_PROGRAM.md). Production INSTRUCTOR_REVIEW_DB provisioning/binding, remote migration and deployment remain separately gated. |
-| 19 | CI-12 — Diagnose lesson-presentation reload acceptance timeout | P1 | OPEN — post-merge main CI run [#48296152028](https://github.com/leenusdarnal/guitarlab/actions/runs/48296152028) failed at `scripts/curriculum-browser-acceptance.mjs:296` during lesson section-order verification after reload. Node.js 26 compatibility passed. Root cause is not yet established; see [Issue #297](https://github.com/leenusdarnal/guitarlab/issues/297). |
+| 21 | UX-10 — Correct homepage Start learning contrast and verify responsive visual/accessibility acceptance | P1 | OPEN — live Product Design audit on 11 December 2026 found green text on a green background on the homepage Start learning link (target `/learn/y1-w01-lesson`), making the label effectively unreadable. Seven routes loaded and 390px mobile layouts had no horizontal overflow; keyboard, screen-reader, measured contrast, zoom and physical-device acceptance remain unverified. Preserve the existing Modern Music Studio tokens; fix the semantic foreground/background pairing, then add regression coverage and complete manual acceptance. | Product Design live audit, run `6225373b-9a2d-4994-8f69-a5caa8dca8c4`; routes: `/`, `/learn`, `/practice`, `/skills`, `/tools`, `/repertoire`, `/onboarding` |
+| 19 | CI-12 — Diagnose lesson-presentation reload timeout | P1 | PARTIAL — the original 9 December timeout is tied to historical SHA `06d3a1b12cfd83d0ef49ef6204846e7d2e8a7886` (Issue #297). PRs #298–#300 added reload-state diagnostics, an explicit client hydration-ready/load-state signal, and onboarding hydration gating so storage failures or readiness races are identified instead of being reported as an opaque selector timeout. Their exact merge-SHA GuitarLab CI runs #48303833737, #48352444715 and #48359191223 passed. The current main SHA `5305226d7f9c8d31f8c303238f628793788a277b` also passes full CI #48732646873 and curriculum validation #48732647088. The GitHub issue remains open; confirm a current targeted reproduction and reconcile/close the issue before marking the task fully done. Do not describe the historical timeout as a current failing main CI run. |
 
 ---
 
@@ -537,3 +538,42 @@ When updating this tracker:
 - Exact-SHA post-merge GuitarLab CI [#48368214418](https://github.com/leenusdarnal/guitarlab/actions/runs/48368214418): passed.
 - Exact-SHA post-merge curriculum validation [#48368214610](https://github.com/leenusdarnal/guitarlab/actions/runs/48368214610): passed.
 - Proposed curriculum PR: complete Year 2 52-week authoring in one PR; automated and independent musical review remain release gates.
+
+
+## Current-main evidence reconciliation — PR #316 — 11 December 2026
+
+- Current verified main baseline: `5305226d7f9c8d31f8c303238f628793788a277b` (merge of PR #316).
+- PR #316 completed Year 1 second-pass authoring for the 38 previously identified lessons and added a curriculum regression validator. Exact PR-head GuitarLab CI [#48729492690](https://github.com/leenusdarnal/guitarlab/actions/runs/48729492690) and curriculum validation [#48729492451](https://github.com/leenusdarnal/guitarlab/actions/runs/48729492451) passed.
+- Exact merge-SHA main GuitarLab CI [#48732646873](https://github.com/leenusdarnal/guitarlab/actions/runs/48732646873) and curriculum validation [#48732647088](https://github.com/leenusdarnal/guitarlab/actions/runs/48732647088) passed.
+- The live curriculum source `content/curriculum/release.json` now declares `curriculum-v1.0.19`; the curriculum tracker/index must be reconciled to this exact source before their totals or release labels are used as current.
+- Human instructor approval, mappings/prerequisites evidence review and production deployment are not implied by these CI passes.
+- Issue #297 remains open as an issue record for the 9 December exact-SHA presentation reload failure. Recheck the issue and later exact-main evidence before closing it; do not silently convert a historical failure into a current failure or mark it resolved without a verified fix.
+
+## Roadmap traceability contract
+
+Every engineering item in this tracker should link to the product milestone or roadmap initiative it supports and to its governing architecture/specification. If multiple domains are affected, link both canonical trackers rather than duplicating task lists. `DONE — automated` requires merged implementation plus passing required CI on the exact merged/main SHA; `VERIFIED — manual` additionally requires dated evidence with device/browser/assistive-technology context where relevant. Production state is only updated from guarded deployment evidence for the exact source SHA.
+
+## Current verified main baseline — 11 December 2026
+
+- Main SHA: `5305226d7f9c8d31f8c303238f628793788a277b` (PR #316 merge).
+- Exact merge-SHA required workflows passed: GuitarLab CI [#48732646873](https://github.com/leenusdarnal/guitarlab/actions/runs/48732646873); Curriculum validation [#48732647088](https://github.com/leenusdarnal/guitarlab/actions/runs/48732647088).
+- PR #316 completes Year 1 second-pass authoring on 38 lessons. It is not instructor approval and not a production deployment.
+- Issue #297 remains open as an issue record for a historical failure at SHA `06d3a1b12cfd83d0ef49ef6204846e7d2e8a7886`. Reconcile its current relevance against later source and tests before closing; do not leave an outdated OPEN priority row unqualified or assert the old failure still reproduces without a current run.
+- CMS and instructor review remain separate workstreams. IR-01 tracks the missing dashboard integration. CMS production provisioning and INSTRUCTOR_REVIEW_DB production provisioning remain separately gated.
+
+
+### UX-10 — Homepage Start learning contrast (P1)
+
+**Finding (11 December 2026):** Product Design inspected the live application in a fresh session at desktop and 390 × 844 mobile viewports across Today, Learn, Practice, Skills, Tools, Repertoire and Onboarding. All seven routes loaded; no horizontal overflow was detected at 390px. The homepage “Start learning” link rendered green text on a green background and was effectively unreadable in the captured view. It links to `/learn/y1-w01-lesson`.
+
+**Required execution:**
+1. Inspect the actual component and computed semantic tokens for the link in default, hover, focus, active, light and dark themes.
+2. Correct the foreground/background pairing using the existing Modern Music Studio design tokens; do not introduce a competing palette or one-off hard-coded color.
+3. Add a focused automated regression assertion for the homepage CTA in the relevant theme states and retain the destination/navigation assertion.
+4. Verify keyboard focus visibility, zoom/reflow, measured text contrast against the applicable WCAG target, and screen-reader accessible name/role.
+5. Re-capture desktop and mobile screenshots for the same route and confirm the CTA remains legible in System, Light and Dark themes.
+6. Record exact commit, test run, viewport/theme coverage and manual outcomes before changing status. Automated checks alone do not establish VERIFIED — manual.
+
+**Scope boundary:** This is a targeted accessibility/visual defect. It does not authorize a broad redesign or replacement of the accepted cream/off-white, navy, emerald, serif-display and Inter-based visual direction. The other six routes are baseline observations, not certified accessible. The audit did not test keyboard, screen reader, contrast ratios, zoom, real devices or learner account flows.
+
+**Status:** OPEN — no implementation or acceptance is claimed yet.
