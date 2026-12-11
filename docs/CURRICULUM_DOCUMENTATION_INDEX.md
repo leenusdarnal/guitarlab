@@ -149,7 +149,7 @@ PR #316's merge commit `5305226d7f9c8d31f8c303238f628793788a277b` established th
 
 ## Active release update — curriculum-v1.0.19 (PR #316 merged 11 December 2026)
 
-The authoritative release manifest now points at `curriculum-v1.0.19` and the 38-lesson Year 1 second-pass authoring batch. Exact merge-SHA main CI and curriculum validation passed on `5305226d7f9c8d31f8c303238f628793788a277b`. The v1.0.18 checkpoint-release description remains historical. Mapping inventory counts and the source-aligned register must be regenerated against the active source files; the legacy v1.0.16 register is no longer the active-release register.
+The authoritative release manifest now points at `curriculum-v1.0.19` and the 38-lesson Year 1 second-pass authoring batch. Exact merge-SHA GuitarLab CI and curriculum validation passed on `5305226d7f9c8d31f8c303238f628793788a277b`. The v1.0.18 checkpoint-release description remains historical. Mapping inventory counts and the source-aligned register must be regenerated against the active source files; the legacy v1.0.16 register is no longer the active-release register.
 
 
 ## Current source-derived inventory — curriculum-v1.0.19 — 11 December 2026
