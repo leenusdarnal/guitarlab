@@ -11,6 +11,7 @@ This index defines which document owns each kind of decision or status. Its purp
 | Execution order and dependency gates | [Execution Order](EXECUTION_ORDER.md) | Required order, dependencies, stop conditions and acceptance gates; does not duplicate task status |
 | Engineering quality and release gates | [Engineering Quality & Release Tracker](ENGINEERING_QUALITY_TRACKER.md) | Current engineering, offline/privacy, UX, accessibility, performance, CI, security, deployment and release-gate status |
 | Curriculum remediation | [Curriculum Audit & Remediation Tracker](CURRICULUM_AUDIT_AND_REMEDIATION_TRACKER.md) | Current curriculum authoring, mapping, assessment, taxonomy and progression work |
+| Instructor curriculum review | [Instructor Curriculum Review Program](INSTRUCTOR_CURRICULUM_REVIEW_PROGRAM.md) | Canonical lesson review requirements and acceptance; live engineering status is tracked in the Engineering Quality tracker |
 | Curriculum documentation authority | [Curriculum Documentation Index](CURRICULUM_DOCUMENTATION_INDEX.md) | Current curriculum source files, generated mapping inventory, supporting references and historical audit snapshots |
 | Machine-readable curriculum release | `content/curriculum/release.json` and versioned lesson/catalogue files | Active curriculum release, lesson records, stable identifiers and skill definitions |
 | System architecture | [Architecture decision](ARCHITECTURE.md) | Runtime, trust boundaries, data ownership, persistence, sync and technology decisions |
