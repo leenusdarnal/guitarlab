@@ -3,7 +3,7 @@
 **Audit date:** 11 December 2026  
 **Canonical product under review:** [GuitarLab learner app](https://guitarlab.leenusdarnal.workers.dev/)  
 **Reference supplied for comparison:** [Guitar Lab public learning site](https://guitar-lab.app/en/?utm_source=chatgpt.com)  
-**Canonical source baseline at follow-up:** `main` at `d15651b85cda394f3cf681561279c1b3428624db` (PR #321 merge); exact-main GuitarLab CI [#48758839870](https://github.com/leenusdarnal/guitarlab/actions/runs/48758839870) passed all three jobs. The UX-10 implementation is in PR #320 (`fdb181c9e0659bd8352e1241be062287e638db8b`), whose exact-head CI [#48752921751](https://github.com/leenusdarnal/guitarlab/actions/runs/48752921751) and exact post-merge main CI [#48756038484](https://github.com/leenusdarnal/guitarlab/actions/runs/48756038484) both passed all three jobs. PR #321 reconciles its evidence and changes documentation only.  
+**Canonical source baseline at follow-up:** `main` at `0dee321992e45906c65224c281c2b2ba8bb39080` (PR #322 merge); exact-main GuitarLab CI [#48766357800](https://github.com/leenusdarnal/guitarlab/actions/runs/48766357800) passed all three jobs. Guarded production deployment [#48774242927](https://github.com/leenusdarnal/guitarlab/actions/runs/48774242927) deployed this exact SHA successfully and retained artifact `guitarlab-production-deployment-0dee321992e45906c65224c281c2b2ba8bb39080` (ID `16518450191`). Live browser QA verified homepage desktop/mobile rendering, CTA contrast 6.48:1 light / 8.82:1 dark, no mobile overflow and four requested routes.  
 **Record type:** combined UX / responsive / copy audit and reference-pattern transfer. Recommendations are not implementation or qualified curriculum approval.
 
 ## 1. Audit scope
@@ -54,7 +54,7 @@ This makes the same learning and skill destinations sound like different product
 
 On the canonical Workers homepage, the primary lesson action's text and background were both observed as `rgb(23, 107, 75)`. Equal foreground and background colours produce 1:1 contrast in that state, so the button appears blank to sighted users even though its accessible text remains present. The link destination is the Week 1 lesson.
 
-**Implemented source fix (PR #320):** the root cause was a higher-specificity `.target-footer a` selector overriding `.target-action`'s semantic foreground. The generic footer-link rule now excludes `.target-action`, preserving the existing `--primary` / `--primary-ink` pairing and lesson destination. Exact PR-head CI [#48752921751](https://github.com/leenusdarnal/guitarlab/actions/runs/48752921751) passed all three jobs. The added browser regression measures computed contrast and requires at least 4.5:1 in light and dark themes at 320px and 1440px. **Still pending:** production deployment and live recheck; focus/hover/active/disabled state review, keyboard, screen-reader, 200% zoom and physical-device acceptance. This is a source-level correction, not a claim of full WCAG conformance.
+**Implemented source fix (PR #320):** the root cause was a higher-specificity `.target-footer a` selector overriding `.target-action`'s semantic foreground. The generic footer-link rule now excludes `.target-action`, preserving the existing `--primary` / `--primary-ink` pairing and lesson destination. Exact PR-head CI [#48752921751](https://github.com/leenusdarnal/guitarlab/actions/runs/48752921751) passed all three jobs. The added browser regression measures computed contrast and requires at least 4.5:1 in light and dark themes at 320px and 1440px. **Production and live recheck completed:** guarded deployment succeeded for exact main SHA `0dee321992e45906c65224c281c2b2ba8bb39080`; live CTA contrast measured 6.48:1 light and 8.82:1 dark, and `/learn`, `/practice`, `/tools/tuner` and `/settings/data` rendered successfully. The clean browser session had no saved progress (0/52 lessons complete), so the CTA label was “Start learning”; the “Continue lesson” state was not forced. **Still pending:** focus/hover/active/disabled state review, keyboard-only operation, screen-reader, 200% zoom and physical-device acceptance. This is not a claim of full WCAG conformance.
 
 ### P2 — Navigation labels vary between desktop and mobile
 
@@ -129,3 +129,16 @@ The existing execution-order sequence keeps the P1 UX-10 fix first. UX-11–UX-1
 This is a production browser and content review, not a complete WCAG audit or controlled usability study. The copy checks read text only. The review did not complete keyboard-only navigation, screen-reader testing, 200% zoom, high-contrast mode, physical iOS/Android device acceptance, audio/microphone behaviour, or a measured contrast inventory for every theme and state. The identical CTA foreground/background colour is a directly observed defect; all other accessibility conclusions remain risks or follow-up checks, not certifications.
 
 No UI code, curriculum content, lesson IDs, skill IDs, assessment profiles, prerequisites, learner data, production configuration or deployment was changed for this audit.
+
+
+## 9. Post-deployment production verification — 11 December 2026
+
+Guarded deployment workflow [#48774242927](https://github.com/leenusdarnal/guitarlab/actions/runs/48774242927) completed successfully for exact `main` SHA `0dee321992e45906c65224c281c2b2ba8bb39080`. It verified the exact-main CI gate, built and validated the production Worker, applied pending production auth DB migrations, deployed the Worker, passed route/security-header smoke tests and preserved artifact `guitarlab-production-deployment-0dee321992e45906c65224c281c2b2ba8bb39080` (artifact ID `16518450191`, retained and unexpired at verification).
+
+Live browser QA against the canonical Workers domain on 11 December 2026:
+- Homepage rendered at desktop 1512×770 and mobile 390×844; no horizontal overflow was observed at the mobile viewport.
+- Primary lesson CTA computed contrast was **6.48:1** in Light and **8.82:1** in Dark, exceeding the 4.5:1 normal-text WCAG AA threshold in the tested state.
+- `/learn`, `/practice`, `/tools/tuner` and `/settings/data` each rendered their main content without a visible application-error phrase.
+- The clean session had 0/52 lessons complete and displayed “Start learning”; no learner progress or settings were modified to manufacture a “Continue lesson” state.
+
+This was a live browser smoke/contrast check, not a complete accessibility audit, backend/console monitoring exercise or physical-device test. Keyboard-only navigation, screen-reader output, 200% zoom, detailed focus/hover/active/disabled states and physical iOS/Android acceptance remain unverified. No WCAG conformance certification is claimed.
