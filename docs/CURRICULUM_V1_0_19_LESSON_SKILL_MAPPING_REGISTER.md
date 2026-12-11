@@ -4,7 +4,8 @@
 **Parent release:** `curriculum-v1.0.18`
 **Source commit snapshot:** `5408b1af6670a0582aad69fa3067dd726bb1636a` (main after PR #325; exact-main CI run #48831748111 passed all three required jobs).
 **Generated:** 2026-12-11
-**Scope:** 152 lessons, 35 stable skill identifiers; association count calculated from source lesson records.
+**Scope:** 152 lessons, 35 stable skill identifiers and 393 lesson-to-skill associations.
+**Source versions:** release `1.0.19`; Year 1 lessons `1.0.5`; Year 2 lessons `1.0.4`; Year 3 specialist lessons `1.0.9`; skill catalogue `1.0.1`.
 
 ## Source file fingerprints
 
