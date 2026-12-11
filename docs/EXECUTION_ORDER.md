@@ -54,12 +54,12 @@ The completed scope reconciled the IR-01 row, introduced this execution-order au
 
 **Canonical task:** UX-10 in [Engineering Quality Tracker](ENGINEERING_QUALITY_TRACKER.md).
 
-1. Inspect the homepage “Start learning” component, its semantic foreground/background tokens and its rendering in System, Light and Dark themes.
-2. Correct the green-on-green text contrast using the existing Modern Music Studio design direction. Do not create a second palette or introduce arbitrary hard-coded styling.
-3. Add a targeted regression test for text visibility/semantic token pairing and preserve the link destination `/learn/y1-w01-lesson`.
-4. Verify focus indication, keyboard operation, accessible name/role, zoom/reflow and measured contrast against the applicable WCAG requirement.
-5. Re-capture the same desktop and mobile route/theme combinations and compare the result to the Product Design audit.
-6. Record automated and manual evidence separately. Do not mark the task complete based only on a screenshot or CI.
+1. Inspect the homepage “Start learning” component, its semantic foreground/background tokens and its rendering in System, Light and Dark themes. **DONE — source inspected; root cause recorded in PR #320.**
+2. Correct the green-on-green text contrast using the existing Modern Music Studio design direction. Do not create a second palette or introduce arbitrary hard-coded styling. **DONE — merged in PR #320 (`fdb181c9e0659bd8352e1241be062287e638db8b`).**
+3. Add a targeted regression test for text visibility/semantic token pairing and preserve the link destination `/learn/y1-w01-lesson`. **DONE — automated contrast regression added for light/dark themes at 320px/1440px; PR-head CI #48752921751 passed.**
+4. Verify focus indication, keyboard operation, accessible name/role, zoom/reflow and measured contrast against the applicable WCAG requirement. **OPEN — automated threshold covers computed normal text contrast; full focus, keyboard, screen-reader and 200% zoom acceptance still required.**
+5. Re-capture the same desktop and mobile route/theme combinations and compare the result to the Product Design audit. **OPEN — production deployment is separately gated and the live post-deploy comparison has not been performed.**
+6. Record automated and manual evidence separately. Do not mark the task complete based only on a screenshot or CI. **IN PROGRESS — PR-head evidence recorded; exact-main CI and production/manual evidence remain outstanding.**
 
 **Fresh production scope (11 December 2026):** the canonical Workers domain rendered the guest learner app; 17 route entries were checked at HTTP 200. Desktop was inspected at 1536px. At approximately 390 × 844, Today, Learn, Week 1, Practice Studio and Tools showed no horizontal page overflow; however, the Week 1 section tabs are horizontally clipped/scrollable without a clear overflow cue. The primary CTA's text and background were both observed as `rgb(23, 107, 75)` in the rendered state. This establishes a 1:1 foreground/background contrast for that state, not a complete multi-theme contrast audit. Keyboard, screen-reader, 200% zoom, full theme-state contrast and physical-device acceptance remain unverified. See [Learner Experience Audit](LEARNER_EXPERIENCE_AUDIT_2026-12-11.md).
 
@@ -153,5 +153,6 @@ Every implementation PR must include:
 ## 5. Change log
 
 - **2026-12-11:** Initial execution order established after the PR #318 tracker conflict and Product Design live audit. UX-10 records the homepage Start learning contrast defect; the seven-route mobile observation is explicitly limited and does not claim full accessibility acceptance.
+- **2026-12-11:** UX-10 source correction merged in [PR #320](https://github.com/leenusdarnal/guitarlab/pull/320) at `fdb181c9e0659bd8352e1241be062287e638db8b`; exact PR-head CI [#48752921751](https://github.com/leenusdarnal/guitarlab/actions/runs/48752921751) passed all three jobs. Exact-main CI [#48756038484](https://github.com/leenusdarnal/guitarlab/actions/runs/48756038484) was pending at documentation preparation time. The production deployment workflow is manual-dispatch only and requires explicit `deploy_production=true`; no deployment is claimed. Stage 1 remains partial pending exact-main CI, authorized production deployment/live verification and manual accessibility acceptance.
 
 - **2026-12-11:** PR #318 merged at `6c2cb820f9f727eb71c25ab8458ae41d508f30fc`; exact-main CI #48742333573 passed all three jobs. Fresh canonical Workers-domain verification reconfirmed UX-10 and added separately scoped P2 follow-ups UX-11–UX-14; see [Learner Experience Audit](LEARNER_EXPERIENCE_AUDIT_2026-12-11.md). The public `guitar-lab.app` site is treated as a learning-pattern reference, not as the canonical web app or a source of features to copy wholesale.
