@@ -59,7 +59,7 @@
 - **Human review:** green schema validation, stable IDs, source-level generic-template checks and CI are engineering evidence only; they do not establish musical correctness, playability, safe technique, sound pedagogy, accessibility or copyright suitability.
 
 
-**Baseline:** `main` SHA `5305226d7f9c8d31f8c303238f628793788a277b`; active release `curriculum-v1.0.19`; exact merge-SHA main GuitarLab CI [#48732646873](https://github.com/leenusdarnal/guitarlab/actions/runs/48732646873) and curriculum validation [#48732647088](https://github.com/leenusdarnal/guitarlab/actions/runs/48732647088) passed.
+**Curriculum-content source baseline:** PR #316 merge SHA `5305226d7f9c8d31f8c303238f628793788a277b`; active release `curriculum-v1.0.19`; exact merge-SHA GuitarLab CI [#48732646873](https://github.com/leenusdarnal/guitarlab/actions/runs/48732646873) and curriculum validation [#48732647088](https://github.com/leenusdarnal/guitarlab/actions/runs/48732647088) passed. Current repository main is PR #317 merge SHA `9c4eee4666e5524bee6bb73e47fd22c801913d22`; exact-main GuitarLab CI [#48734823272](https://github.com/leenusdarnal/guitarlab/actions/runs/48734823272) passed.
 
 ---
 
@@ -904,7 +904,7 @@ The repository documentation inventory contains 84 Markdown documents under `doc
 
 ## Year 1 second-pass authoring — PR #316 merged (11 December 2026)
 
-- PR [#316](https://github.com/leenusdarnal/guitarlab/pull/316) merged as `curriculum-v1.0.19` at main SHA `5305226d7f9c8d31f8c303238f628793788a277b`.
+- PR [#316](https://github.com/leenusdarnal/guitarlab/pull/316) merged as `curriculum-v1.0.19` at curriculum-content source SHA `5305226d7f9c8d31f8c303238f628793788a277b`.
 - The 38 affected lessons received task-specific transfer objectives, success criteria, exercise checks, retrieval prompts, listening cues and mistake/correction guidance. The 14 unaffected lessons were retained.
 - Stable Year 1 lesson IDs (52), exercise IDs (208), skill IDs (35), existing mappings and outline checkpoint text were preserved; Year 1 content version is now 1.0.5.
 - Exact PR-head GuitarLab CI [#48729492690](https://github.com/leenusdarnal/guitarlab/actions/runs/48729492690), PR-head curriculum validation [#48729492451](https://github.com/leenusdarnal/guitarlab/actions/runs/48729492451), exact merge-SHA main GuitarLab CI [#48732646873](https://github.com/leenusdarnal/guitarlab/actions/runs/48732646873) and exact merge-SHA curriculum validation [#48732647088](https://github.com/leenusdarnal/guitarlab/actions/runs/48732647088) passed.
@@ -1862,16 +1862,17 @@ PR #307 added the eight route-specific formative checkpoints across the four opt
 
 ## Post-PR #316 active-release reconciliation — 11 December 2026
 
-- PR [#316](https://github.com/leenusdarnal/guitarlab/pull/316) merged as main SHA `5305226d7f9c8d31f8c303238f628793788a277b` and completed the Year 1 second-pass task-specific authoring remediation across 38 lessons. The 52 lesson IDs, 208 Year 1 exercise IDs, 35 skill IDs and lesson-to-skill associations were preserved by the PR scope.
+- PR [#316](https://github.com/leenusdarnal/guitarlab/pull/316) established curriculum-content source SHA `5305226d7f9c8d31f8c303238f628793788a277b` and completed the Year 1 second-pass task-specific authoring remediation across 38 lessons. The 52 lesson IDs, 208 Year 1 exercise IDs, 35 skill IDs and lesson-to-skill associations were preserved by the PR scope.
 - Exact PR-head GuitarLab CI [#48729492690](https://github.com/leenusdarnal/guitarlab/actions/runs/48729492690), PR-head curriculum validation [#48729492451](https://github.com/leenusdarnal/guitarlab/actions/runs/48729492451), merge-SHA main GuitarLab CI [#48732646873](https://github.com/leenusdarnal/guitarlab/actions/runs/48732646873), and merge-SHA main curriculum validation [#48732647088](https://github.com/leenusdarnal/guitarlab/actions/runs/48732647088) passed.
 - The authoritative `content/curriculum/release.json` now identifies `curriculum-v1.0.19` as active, parented to v1.0.18, with `publishedAt` 11 December 2026. This replaces prior index/tracker text that described v1.0.19 as proposed and v1.0.18 as active. Update current release counts only from the actual curriculum files, not from these historical statements.
 - The Year 1 authoring batch is engineering-validated, not independently instructor-approved. Qualified musical accuracy, playability, ergonomic safety, accessibility, pedagogy and reference/rights review remain human gates according to the review programme.
 - Preserve the Year 3 mapping/prerequisite evidence workbooks and Year 4 graduate-outcome proposal as separate evidence artifacts. Do not promote proposed Year 4 sequencing, prerequisites, skill definitions or assessment profiles to canonical learner content without the documented owner and qualified-review gates.
 - The full Year 3 specialist route set and all 152 lessons remain the current catalogue shape unless machine-readable source files establish a changed count; regenerate any inventory/register from those sources.
 
-### Current baseline — PR #316 merged, 11 December 2026
+### Curriculum-content baseline — PR #316 merged, 11 December 2026
 
-- **Main SHA:** `5305226d7f9c8d31f8c303238f628793788a277b`.
+- **Curriculum-content source SHA:** `5305226d7f9c8d31f8c303238f628793788a277b`.
+- **Current main SHA:** `9c4eee4666e5524bee6bb73e47fd22c801913d22` (PR #317 merge); exact-main GuitarLab CI [#48734823272](https://github.com/leenusdarnal/guitarlab/actions/runs/48734823272) passed.
 - **Active curriculum release:** `curriculum-v1.0.19`, as declared by `content/curriculum/release.json` and confirmed by the exact merge commit for PR #316.
 - PR [#316](https://github.com/leenusdarnal/guitarlab/pull/316) completed the Year 1 second-pass authoring batch for the 38 audited lessons. Exact PR-head GuitarLab CI [#48729492690](https://github.com/leenusdarnal/guitarlab/actions/runs/48729492690) and curriculum validation [#48729492451](https://github.com/leenusdarnal/guitarlab/actions/runs/48729492451) passed. Exact merge-SHA main GuitarLab CI [#48732646873](https://github.com/leenusdarnal/guitarlab/actions/runs/48732646873) and curriculum validation [#48732647088](https://github.com/leenusdarnal/guitarlab/actions/runs/48732647088) passed.
 - PR #316 preserves the 52 Year 1 lesson IDs, 208 exercise IDs, 35 stable skill IDs, the existing lesson-to-skill associations and outline checkpoint text. It increments the Year 1 lesson content version to `1.0.5` and adds `validate-year1-second-pass.mjs` to the curriculum validation script.
