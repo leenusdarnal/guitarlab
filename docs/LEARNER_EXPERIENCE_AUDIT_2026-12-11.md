@@ -3,7 +3,7 @@
 **Audit date:** 11 December 2026  
 **Canonical product under review:** [GuitarLab learner app](https://guitarlab.leenusdarnal.workers.dev/)  
 **Reference supplied for comparison:** [Guitar Lab public learning site](https://guitar-lab.app/en/?utm_source=chatgpt.com)  
-**Canonical source baseline:** `main` at `6c2cb820f9f727eb71c25ab8458ae41d508f30fc` (PR #318 merge); exact-main GuitarLab CI run [#48742333573](https://github.com/leenusdarnal/guitarlab/actions/runs/48742333573) passed.  
+**Canonical source baseline at follow-up:** `main` at `fdb181c9e0659bd8352e1241be062287e638db8b` (PR #320 merge); exact PR-head CI [#48752921751](https://github.com/leenusdarnal/guitarlab/actions/runs/48752921751) passed all three jobs. Exact-main GuitarLab CI [#48756038484](https://github.com/leenusdarnal/guitarlab/actions/runs/48756038484) was pending when this follow-up was prepared. PR #319 merged the original audit at `a684d53317680d4b91f5008f03fe74b1c1128b53`.  
 **Record type:** combined UX / responsive / copy audit and reference-pattern transfer. Recommendations are not implementation or qualified curriculum approval.
 
 ## 1. Audit scope
@@ -54,7 +54,7 @@ This makes the same learning and skill destinations sound like different product
 
 On the canonical Workers homepage, the primary lesson action's text and background were both observed as `rgb(23, 107, 75)`. Equal foreground and background colours produce 1:1 contrast in that state, so the button appears blank to sighted users even though its accessible text remains present. The link destination is the Week 1 lesson.
 
-**Fix:** pair the existing primary surface token with its semantic foreground token (`--primary` with `--primary-ink`) and check normal, hover, focus, active, disabled and all supported themes. Do not create a new green or hard-code a local exception. Preserve the existing lesson destination.
+**Implemented source fix (PR #320):** the root cause was a higher-specificity `.target-footer a` selector overriding `.target-action`'s semantic foreground. The generic footer-link rule now excludes `.target-action`, preserving the existing `--primary` / `--primary-ink` pairing and lesson destination. Exact PR-head CI [#48752921751](https://github.com/leenusdarnal/guitarlab/actions/runs/48752921751) passed all three jobs. The added browser regression measures computed contrast and requires at least 4.5:1 in light and dark themes at 320px and 1440px. **Still pending:** exact post-merge main CI [#48756038484](https://github.com/leenusdarnal/guitarlab/actions/runs/48756038484) was running at this update; production deployment and live recheck; focus/hover/active/disabled state review, keyboard, screen-reader, 200% zoom and physical-device acceptance. This is a source-level correction, not a claim of full WCAG conformance.
 
 ### P2 — Navigation labels vary between desktop and mobile
 
