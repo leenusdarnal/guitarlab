@@ -2,7 +2,7 @@
 
 **Status:** Active execution-control document  
 **Established:** 11 December 2026  
-**Current source baseline:** `main` SHA `9c4eee4666e5524bee6bb73e47fd22c801913d22` (PR #317 merge); active curriculum release `curriculum-v1.0.19`. Update it only from a subsequently verified merge SHA.  
+**Current source baseline:** `main` SHA `6c2cb820f9f727eb71c25ab8458ae41d508f30fc` (PR #318 merge); exact-main GuitarLab CI [#48742333573](https://github.com/leenusdarnal/guitarlab/actions/runs/48742333573) passed all three jobs. Active curriculum release `curriculum-v1.0.19`. Update it only from a subsequently verified merge SHA.  
 **Purpose:** Preserve one dependency-aware delivery sequence from the current repository state through completion of the tracked work, preventing parallel implementation, skipped prerequisites, duplicate task lists or premature release claims.
 
 > **Authority rule:** This document owns execution order and dependency gates only. The [Engineering Quality & Release Tracker](ENGINEERING_QUALITY_TRACKER.md) owns engineering task status and evidence. The [Curriculum Audit & Remediation Tracker](CURRICULUM_AUDIT_AND_REMEDIATION_TRACKER.md) owns curriculum task status. [ROADMAP.md](ROADMAP.md) owns product milestone scope. Product/design specifications own intended behaviour and visual direction. GitHub issues, pull requests and exact-SHA checks own implementation and CI state. Never copy task status here as a second mutable checklist; link to the canonical task instead.
@@ -42,20 +42,13 @@ Before a docs PR is merged, re-run the issue inventory and verify that (a) every
 
 ## 2. Ordered execution path
 
-### Stage 0 — Restore a trustworthy documentation baseline
+### Stage 0 — Restore a trustworthy documentation baseline (completed 11 December 2026)
 
-**Gate:** PR #318 must be reconciled against the current mainline after PR #317 merged. The original tracker conflict was resolved in the PR branch; GitHub currently reports the PR as mergeable. The pre-issue-audit PR head `9d2017011612f97c6aa5433385ff294dfe33a521` passed GuitarLab CI run [#48737300810](https://github.com/leenusdarnal/guitarlab/actions/runs/48737300810), and current main `9c4eee4666e5524bee6bb73e47fd22c801913d22` passed GuitarLab CI run [#48734823272](https://github.com/leenusdarnal/guitarlab/actions/runs/48734823272). These runs do not certify commits added by this issue-reconciliation pass; the final changed head must receive fresh required checks. Do not merge while any conflict remains.
+**Completion evidence:** PR [#318](https://github.com/leenusdarnal/guitarlab/pull/318) merged at `6c2cb820f9f727eb71c25ab8458ae41d508f30fc`. The pre-merge conflict with PR #317 was resolved, the reconciled documentation set merged, and exact-merge-SHA main GuitarLab CI [run #48742333573](https://github.com/leenusdarnal/guitarlab/actions/runs/48742333573) passed all three jobs: Node.js 26 compatibility, application/curriculum validation and the required legacy status. The earlier PR #318 final-head checks and issue crosswalk are preserved in the merged PR description.
 
-1. Reconcile the tracker with the merged IR-01 instructor-review row from PR #317; preserve both the current curriculum/engineering updates and the IR-01 scope boundary.
-2. Add this execution-order authority and link it from the documentation index/readme.
-3. Incorporate the live Product Design finding as UX-10 in the canonical Engineering Quality Tracker.
-4. Reconcile all six open GitHub issues against canonical tracker rows: #297 → CI-12, #176 → SEC-02, #18 → QA-06, #89 → QA-01/QA-02, and #9/#10 → QA-03. Update issue descriptions where implementation evidence changed their remaining scope; do not close issues with outstanding manual/production gates.
-5. Reconcile closed Issue #69 with the M7 roadmap so delivered tagging/exposure work is not left unchecked; preserve genuinely separate unfinished M7 work.
-6. Review the complete PR diff for stale baselines, contradictory active/historical labels, duplicate task lists, unverified status claims and unintended non-documentation changes. Distinguish current main, curriculum-content source and production-deployment SHAs.
-7. Recheck GitHub mergeability and changed files; run the required PR checks on the final head. If the branch remains conflicted, stop and resolve the precise remaining file(s) before proceeding.
-8. Merge only after the final head is conflict-free, all required checks pass, review is complete and the merge uses the exact verified head SHA. Then verify CI on the exact merge SHA.
+The completed scope reconciled the IR-01 row, introduced this execution-order authority, recorded UX-10, mapped the six open GitHub issues to canonical tracker tasks, reconciled closed Issue #69 and separated current main, curriculum-content and production-deployment evidence. No runtime or curriculum source change was included.
 
-**Completion evidence:** merged PR URL, final PR head SHA, exact-head required check run IDs, merge SHA, exact-main check run IDs, a clean conflict-free PR state, and the open/closed issue crosswalk with issue bodies reconciled to canonical task evidence.
+**Gate:** complete. Subsequent documentation edits must update the baseline only after their own verified merge SHA and exact-main checks.
 
 ### Stage 1 — Address the live learner-facing P1 design defect
 
@@ -68,7 +61,9 @@ Before a docs PR is merged, re-run the issue inventory and verify that (a) every
 5. Re-capture the same desktop and mobile route/theme combinations and compare the result to the Product Design audit.
 6. Record automated and manual evidence separately. Do not mark the task complete based only on a screenshot or CI.
 
-**Scope note:** The 11 December Product Design audit loaded Today, Learn, Practice, Skills, Tools, Repertoire and Onboarding. At 390 × 844, all seven had 390px document width and no horizontal overflow. This is a limited responsive visual observation, not a WCAG audit. Keyboard, screen-reader, measured contrast, zoom and physical-device tests were not performed. Do not infer accessibility success for the other six routes.
+**Fresh production scope (11 December 2026):** the canonical Workers domain rendered the guest learner app; 17 route entries were checked at HTTP 200. Desktop was inspected at 1536px. At approximately 390 × 844, Today, Learn, Week 1, Practice Studio and Tools showed no horizontal page overflow; however, the Week 1 section tabs are horizontally clipped/scrollable without a clear overflow cue. The primary CTA's text and background were both observed as `rgb(23, 107, 75)` in the rendered state. This establishes a 1:1 foreground/background contrast for that state, not a complete multi-theme contrast audit. Keyboard, screen-reader, 200% zoom, full theme-state contrast and physical-device acceptance remain unverified. See [Learner Experience Audit](LEARNER_EXPERIENCE_AUDIT_2026-12-11.md).
+
+**Follow-up boundary:** UX-11 through UX-14 are separately tracked P2 improvements. They must not be bundled into the targeted UX-10 contrast fix. Schedule them after the active P1 curriculum and release-gate sequence unless a newly verified blocker changes the priority order.
 
 ### Stage 2 — Complete the current curriculum source inventory
 
@@ -124,6 +119,7 @@ Before a docs PR is merged, re-run the issue inventory and verify that (a) every
 3. Continue all open P0/P1 engineering-quality and privacy/security gates in the canonical tracker. Do not allow feature velocity to bypass them.
 4. Complete required automated, manual, accessibility, physical-device, privacy/security and operational evidence for the relevant release scope.
 5. Keep production deployment, smoke testing, provenance and rollback readiness distinct from source merge and CI.
+6. After the active P1 sequence, select UX-11 through UX-14 one at a time when their dependencies and acceptance contracts are ready; preserve the approved Modern Music Studio design system and the canonical Year/Week curriculum.
 
 **Final gate:** M9 may be marked complete only when every blocking item and owner sign-off in the canonical Engineering Quality Tracker is satisfied and the exact deployed source SHA is evidenced.
 
@@ -157,3 +153,5 @@ Every implementation PR must include:
 ## 5. Change log
 
 - **2026-12-11:** Initial execution order established after the PR #318 tracker conflict and Product Design live audit. UX-10 records the homepage Start learning contrast defect; the seven-route mobile observation is explicitly limited and does not claim full accessibility acceptance.
+
+- **2026-12-11:** PR #318 merged at `6c2cb820f9f727eb71c25ab8458ae41d508f30fc`; exact-main CI #48742333573 passed all three jobs. Fresh canonical Workers-domain verification reconfirmed UX-10 and added separately scoped P2 follow-ups UX-11–UX-14; see [Learner Experience Audit](LEARNER_EXPERIENCE_AUDIT_2026-12-11.md). The public `guitar-lab.app` site is treated as a learning-pattern reference, not as the canonical web app or a source of features to copy wholesale.
