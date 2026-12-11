@@ -9,6 +9,17 @@
 
 ## 1. Non-negotiable execution protocol
 
+1. **Select one next task only.** It must be the first unblocked item in the ordered sequence below. Do not start a later item while an earlier dependency or release gate is unresolved.
+2. **Read governing sources before changing code or content.** At minimum inspect the relevant roadmap milestone, product/specification contract, architecture/design authority, canonical tracker row and linked issue/PR history.
+3. **Write a bounded implementation contract before editing.** State the task ID, user-visible outcome, files/surfaces in scope, stable IDs/data boundaries, dependencies, explicit exclusions, automated tests and manual acceptance.
+4. **Preserve invariants.** Do not change curriculum IDs, learner evidence, release semantics, privacy boundaries, schemas, migrations, production bindings or deployment configuration unless the task explicitly authorizes that scope and includes the required review.
+5. **Implement the root cause.** Do not weaken acceptance tests, hide failures, alter unrelated behaviour or use broad visual redesign to mask a focused defect.
+6. **Verify the exact PR head.** Run the relevant formatter, lint, type, unit, build, browser, accessibility and curriculum checks required by repository policy. A prior commit's green run does not certify a later head.
+7. **Resolve conflicts before interpreting checks.** A GitHub required check shown as waiting for conflict resolution is not a passing or failing test; first resolve the conflict and then obtain fresh checks on the resulting head.
+8. **After merge, verify the exact merge SHA on main.** Record the run IDs and conclusions. A successful PR-head check does not replace post-merge verification.
+9. **Keep deployment separate.** Merge and CI success do not mean production is deployed. Only guarded deployment evidence and production smoke checks establish deployment.
+10. **Close the canonical tracker item only when every stated acceptance gate is satisfied.** Human musical, accessibility, privacy, physical-device and production gates remain open until evidence is recorded by the appropriate reviewer.
+
 ### 1.1 GitHub issue and tracker reconciliation
 
 GitHub issues remain the durable work and discussion records; the two canonical trackers remain the only task-status authorities. Every open issue must resolve to a canonical task or an explicitly documented owner decision. Do not create a duplicate task checklist in the roadmap or execution-order document.
@@ -28,17 +39,6 @@ GitHub issues remain the durable work and discussion records; the two canonical 
 
 Before a docs PR is merged, re-run the issue inventory and verify that (a) every open issue has a canonical mapping, (b) issue descriptions do not claim superseded failures as current, (c) closed issues are not still represented as open roadmap work, and (d) no issue is closed merely because its implementation PR merged when manual or production acceptance remains outstanding. Historical issue text and evidence must remain traceable.
 
-
-1. **Select one next task only.** It must be the first unblocked item in the ordered sequence below. Do not start a later item while an earlier dependency or release gate is unresolved.
-2. **Read governing sources before changing code or content.** At minimum inspect the relevant roadmap milestone, product/specification contract, architecture/design authority, canonical tracker row and linked issue/PR history.
-3. **Write a bounded implementation contract before editing.** State the task ID, user-visible outcome, files/surfaces in scope, stable IDs/data boundaries, dependencies, explicit exclusions, automated tests and manual acceptance.
-4. **Preserve invariants.** Do not change curriculum IDs, learner evidence, release semantics, privacy boundaries, schemas, migrations, production bindings or deployment configuration unless the task explicitly authorizes that scope and includes the required review.
-5. **Implement the root cause.** Do not weaken acceptance tests, hide failures, alter unrelated behaviour or use broad visual redesign to mask a focused defect.
-6. **Verify the exact PR head.** Run the relevant formatter, lint, type, unit, build, browser, accessibility and curriculum checks required by repository policy. A prior commit's green run does not certify a later head.
-7. **Resolve conflicts before interpreting checks.** A GitHub required check shown as waiting for conflict resolution is not a passing or failing test; first resolve the conflict and then obtain fresh checks on the resulting head.
-8. **After merge, verify the exact merge SHA on main.** Record the run IDs and conclusions. A successful PR-head check does not replace post-merge verification.
-9. **Keep deployment separate.** Merge and CI success do not mean production is deployed. Only guarded deployment evidence and production smoke checks establish deployment.
-10. **Close the canonical tracker item only when every stated acceptance gate is satisfied.** Human musical, accessibility, privacy, physical-device and production gates remain open until evidence is recorded by the appropriate reviewer.
 
 ## 2. Ordered execution path
 
