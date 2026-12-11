@@ -319,7 +319,8 @@
   </header>
 
 
-  <nav class="lesson-outline" aria-label="Lesson sections" data-presentation={lessonPresentation}>
+  <p class="lesson-outline-hint" id="lesson-outline-hint">On a small screen, swipe or scroll sideways to see every lesson section.</p>
+  <nav class="lesson-outline" aria-label="Lesson sections" aria-describedby="lesson-outline-hint" tabindex="0" data-presentation={lessonPresentation}>
     <a href="#lesson-section-overview">Overview</a>
     <a href="#lesson-section-key-idea">Key idea</a>
     <a href="#lesson-section-demonstration">Demonstration</a>
@@ -681,7 +682,9 @@
   @media(max-width:700px){.checkpoint-check{align-items:flex-start;flex-direction:column}.checkpoint-actions{width:100%}.checkpoint-actions button{flex:1}}
   @media(max-width:600px){.lesson-page{padding:20px 16px 55px}.breadcrumbs{margin-bottom:23px}.lesson-header h1{font-size:39px}.content-section{padding:22px 0}.content-section h2{font-size:22px}.practice-options{grid-template-columns:1fr}.lesson-sidebar{grid-template-columns:1fr}.lesson-pagination{flex-wrap:wrap}.lesson-pagination>*{flex:1 1 30%}.lesson-pagination>*:last-child{text-align:right}}
 
-  .lesson-outline{position:sticky;top:66px;z-index:30;display:flex;gap:6px;overflow-x:auto;margin:0 0 17px;padding:9px;border:1px solid var(--border);border-radius:12px;background:color-mix(in srgb,var(--surface) 96%,transparent);backdrop-filter:blur(12px);scrollbar-width:thin}
+  .lesson-outline-hint{display:none}
+  .lesson-outline{position:sticky;top:66px;z-index:30;display:flex;gap:6px;overflow-x:auto;margin:0 0 17px;padding:9px;border:1px solid var(--border);border-radius:12px;background:color-mix(in srgb,var(--surface) 96%,transparent);backdrop-filter:blur(12px);scrollbar-width:thin;scroll-padding-inline:12px}
+  .lesson-outline:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
   .lesson-outline a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;flex:none;padding:8px 12px;border-radius:8px;color:var(--muted);font-size:13px;font-weight:750;white-space:nowrap}
   .lesson-outline a:hover,.lesson-outline a:focus-visible{background:var(--surface-raised);color:var(--primary)}
   .content-section{scroll-margin-top:126px}
@@ -694,7 +697,7 @@
   .sidebar-card p{font-size:12px}
   .sidebar-card>span:not(.eyebrow){font-size:12px}
   .glance-card strong{font:500 21px Georgia,serif;color:var(--primary)}
-  @media(max-width:760px){.lesson-outline{top:60px;margin-inline:-2px;padding:6px}.lesson-outline a{min-height:44px;padding:8px 10px;font-size:12px}.content-section,#lesson-progress{scroll-margin-top:116px}.lesson-tool-links a{flex:1 1 140px;justify-content:center}}
+  @media(max-width:760px){.lesson-outline-hint{display:block;margin:0 0 6px;color:var(--muted);font-size:12px;line-height:1.4}.lesson-outline{top:60px;margin-inline:-2px;padding:6px}.lesson-outline a{min-height:44px;padding:8px 10px;font-size:12px}.content-section,#lesson-progress{scroll-margin-top:116px}.lesson-tool-links a{flex:1 1 140px;justify-content:center}}
 
 
   /* Supporting lesson copy uses the shared readable type scale; metadata stays compact. */
