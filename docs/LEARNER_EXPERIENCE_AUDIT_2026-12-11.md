@@ -3,7 +3,7 @@
 **Audit date:** 11 December 2026  
 **Canonical product under review:** [GuitarLab learner app](https://guitarlab.leenusdarnal.workers.dev/)  
 **Reference supplied for comparison:** [Guitar Lab public learning site](https://guitar-lab.app/en/?utm_source=chatgpt.com)  
-**Canonical source baseline at follow-up:** `main` at `0dee321992e45906c65224c281c2b2ba8bb39080` (PR #322 merge); exact-main GuitarLab CI [#48766357800](https://github.com/leenusdarnal/guitarlab/actions/runs/48766357800) passed all three jobs. Guarded production deployment [#48774242927](https://github.com/leenusdarnal/guitarlab/actions/runs/48774242927) deployed this exact SHA successfully and retained artifact `guitarlab-production-deployment-0dee321992e45906c65224c281c2b2ba8bb39080` (ID `16518450191`). Live browser QA verified homepage desktop/mobile rendering, CTA contrast 6.48:1 light / 8.82:1 dark, no mobile overflow and four requested routes.  
+**Canonical source baseline at follow-up:** `main` at `b0f8ac5180c647cc39a8b92eb13d5f536da14fea` (PR #323 merge); exact-main GuitarLab CI [#48777987068](https://github.com/leenusdarnal/guitarlab/actions/runs/48777987068) passed all three jobs. Guarded production deployment [#48774242927](https://github.com/leenusdarnal/guitarlab/actions/runs/48774242927) deployed this exact SHA successfully and retained artifact `guitarlab-production-deployment-0dee321992e45906c65224c281c2b2ba8bb39080` (ID `16518450191`). Live browser QA verified homepage desktop/mobile rendering, CTA contrast 6.48:1 light / 8.82:1 dark, no mobile overflow and four requested routes.  
 **Record type:** combined UX / responsive / copy audit and reference-pattern transfer. Recommendations are not implementation or qualified curriculum approval.
 
 ## 1. Audit scope
@@ -31,7 +31,7 @@ The following canonical routes rendered with HTTP 200 in the fresh production br
 | Tools | `/tools`, `/tools/fretboard`, `/tools/chords`, `/tools/theory-recall`, `/tools/ear-training`, `/tools/note-recognition`, `/tools/metronome`, `/tools/tuner` |
 | Progress and learner data | `/skills`, `/repertoire`, `/onboarding`, `/settings/data`, `/login` |
 
-The review checked desktop at approximately 1536px and mobile at 390 × 844. No horizontal page overflow was observed on the homepage, Learn, Week 1, Practice Studio or Tools at the mobile width. The lesson's horizontal section tabs can be clipped/scrollable without an obvious indication that more sections are available. That needs a discoverability and keyboard/touch check; page-level no-overflow does not mean every inner control is fully usable.
+The original review checked desktop at approximately 1536px and responsive mobile at 390 × 844. The user subsequently supplied two phone screenshots and clarified their modes: screenshot one is the responsive mobile layout; screenshot two was captured in Brave's desktop-site mode and is the structural reference for the desktop workspace (left sidebar, workspace top bar, content canvas). Because it was captured on a phone with desktop-site mode enabled, it is not evidence of a true 1365px/1536px desktop viewport or a full desktop acceptance run. No horizontal page overflow was observed on the homepage, Learn, Week 1, Practice Studio or Tools at the original mobile width. The lesson's horizontal section tabs can be clipped/scrollable without an obvious indication that more sections are available. That needs a discoverability and keyboard/touch check; page-level no-overflow does not mean every inner control is fully usable.
 
 The app's main navigation currently differs by viewport:
 - Desktop: Today, Curriculum, Practice, Tools, Skills, Songs.
@@ -142,3 +142,12 @@ Live browser QA against the canonical Workers domain on 11 December 2026:
 - The clean session had 0/52 lessons complete and displayed “Start learning”; no learner progress or settings were modified to manufacture a “Continue lesson” state.
 
 This was a live browser smoke/contrast check, not a complete accessibility audit, backend/console monitoring exercise or physical-device test. Keyboard-only navigation, screen-reader output, 200% zoom, detailed focus/hover/active/disabled states and physical iOS/Android acceptance remain unverified. No WCAG conformance certification is claimed.
+
+
+## 10. User-supplied viewport-mode clarification — 11 December 2026
+
+The two screenshots supplied by the user are distinct acceptance references:
+- **Responsive mobile:** the first screenshot shows the mobile header, Account/More controls, stacked content and fixed five-item bottom navigation. Preserve this compact pattern.
+- **Desktop-site mode:** the second screenshot was taken on a phone with Brave's “desktop site” mode enabled. The user explicitly identifies it as the intended desktop workspace appearance. Use it as the structural reference for the desktop left sidebar, workspace/top context bar, account/theme controls and main content canvas. Do not treat the phone screenshot's pixel dimensions as a real desktop viewport measurement; capture and validate at actual desktop widths separately.
+
+UX-11 therefore means harmonising destination naming across the desktop sidebar and mobile bottom/More navigation while preserving their distinct information architecture. In particular, align `Curriculum` with `Learn` and `Skills` with `Progress` without changing route destinations. For the lesson section navigator, add an explicit mobile overflow cue and ensure the horizontal scroll region is keyboard-focusable and operable. No desktop sidebar replacement, forced mobile layout on desktop, or curriculum/learner-data change is intended.
