@@ -1,10 +1,10 @@
 # Curriculum documentation index and source-of-truth rules
 
 **Reconciled:** 2026-12-11  
-**Active merged curriculum release:** `curriculum-v1.0.18`  
+**Active merged curriculum release:** `curriculum-v1.0.19`  
 **Latest release:** PR #307 merged `curriculum-v1.0.18` (Year 3 formative progression checkpoints); PR #304 introduced Year 3 route readiness  
 **Latest planning/review update:** PR #313 merged the proposal-only Year 4 outcome/evidence framework and 52-week draft specification; PR #314 reconciled the tracker/index baseline after that merge  
-**Source baseline:** `main` commit `395f567d2baff5305403128b3d88a096ec228a46` (PR #315 merge, 11 December 2026). Year 1 second-pass release curriculum-v1.0.19 is proposed in the current remediation PR; the merged release remains curriculum-v1.0.18 until that PR passes CI and merges.
+**Source baseline:** `main` commit `5305226d7f9c8d31f8c303238f628793788a277b` (PR #316 merge, 11 December 2026). Active release `curriculum-v1.0.19` is declared in `content/curriculum/release.json`.
 
 This index prevents dated audit reports and implementation notes from being mistaken for current status. It does not replace the curriculum JSON, immutable release manifest or review evidence.
 
@@ -17,7 +17,11 @@ This index prevents dated audit reports and implementation notes from being mist
 | Skill catalogue | `content/curriculum/skill-catalog.json` | Source of the 35 stable skill IDs and definitions |
 | Assessment profiles | `content/curriculum/skill-assessment-profiles.json` | Source of profile status; all 35 remain draft |
 | Current audit status and priorities | [Curriculum Audit & Remediation Tracker](CURRICULUM_AUDIT_AND_REMEDIATION_TRACKER.md) | Sole live checklist, status and priority source |
-| Proposed v1.0.16 mapping inventory | [Curriculum v1.0.16 Lesson-to-Skill Mapping Register](CURRICULUM_V1_0_16_LESSON_SKILL_MAPPING_REGISTER.md) | Current source-aligned inventory; all 393 associations are pending evidence review, not approved decisions |
+| Historical v1.0.16 mapping inventory | [Curriculum v1.0.16 Lesson-to-Skill Mapping Register](CURRICULUM_V1_0_16_LESSON_SKILL_MAPPING_REGISTER.md) | Historical release snapshot only; all 393 associations were pending evidence review, not approved decisions |
+
+## Project execution sequence
+
+The repository-wide dependency and delivery order is maintained in [Execution Order](EXECUTION_ORDER.md). This is a sequencing authority only; current task status remains in the engineering and curriculum trackers.
 
 ## Supporting documents
 
@@ -104,7 +108,7 @@ The following reports preserve dated findings, methods, implementation decisions
 
 ## Current Year 3 checkpoint release — merged
 
-The active `curriculum-v1.0.18` release merged in PR #307 and adds eight formative midpoint/capstone checkpoints across the four optional Year 3 routes. PR #305 merged the Year 3 skill-progression audit, prerequisite decision register and proposed Year 4 blueprint. PR #307 exact-head curriculum validation and GuitarLab CI passed; both exact merge-SHA curriculum validation and GuitarLab CI passed. PR #308 then reconciled this documentation on main at `6e478a222058548a175af3054c7cc8f9ba9f0dfd`; its exact-head GuitarLab CI passed.
+The historical `curriculum-v1.0.18` release merged in PR #307 and added eight formative midpoint/capstone checkpoints across the four optional Year 3 routes. PR #305 merged the Year 3 skill-progression audit, prerequisite decision register and proposed Year 4 blueprint. PR #307 exact-head curriculum validation and GuitarLab CI passed; both exact merge-SHA curriculum validation and GuitarLab CI passed. PR #308 then reconciled this documentation on main at `6e478a222058548a175af3054c7cc8f9ba9f0dfd`; its exact-head GuitarLab CI passed.
 
 
 ## Year 3 progression and Year 4 planning artifacts
@@ -120,6 +124,38 @@ The active `curriculum-v1.0.18` release merged in PR #307 and adds eight formati
 
 PR [#314](https://github.com/leenusdarnal/guitarlab/pull/314) reconciled the tracker and this index to the PR #313 merge baseline. Its exact-head GuitarLab CI passed; the subsequent `main` workflow [#48717797172](https://github.com/leenusdarnal/guitarlab/actions/runs/48717797172) completed successfully on merge SHA `5180cb6bafb1bf107cdf81e4bdacdbc16b33dbb2`. The live tracker and index now identify this as the latest verified main baseline. No curriculum source, release, lesson, mapping, prerequisite, assessment profile, migration or learner record changed.
 
-## Year 1 second-pass authoring — proposed curriculum-v1.0.19
+## Year 1 second-pass authoring — merged curriculum-v1.0.19
 
-The proposed release remediates the 38 Year 1 lessons whose second-pass fields retained generic wording. It replaces their transfer objective, four lesson success criteria, recall/application/reflection exercise checks, three retrieval prompts, four mistake/correction pairs and listening cues with task-specific evidence. A regression validator is included in npm run curriculum:validate. The change preserves stable lesson/exercise/skill IDs and the v1.0.18 learner-history boundary. This entry describes a proposed PR, not a merged or instructor-approved release.
+The merged v1.0.19 release remediates the 38 Year 1 lessons whose second-pass fields retained generic wording. It replaces their transfer objective, four lesson success criteria, recall/application/reflection exercise checks, three retrieval prompts, four mistake/correction pairs and listening cues with task-specific evidence. A regression validator is included in npm run curriculum:validate. The change preserves stable lesson/exercise/skill IDs and the v1.0.18 learner-history boundary. This entry describes merged and engineering-validated authoring; independent instructor review is still open.
+
+
+## Active curriculum release reconciliation — PR #316 — 11 December 2026
+
+The repository mainline at `5305226d7f9c8d31f8c303238f628793788a277b` includes PR #316. The authoritative `content/curriculum/release.json` now declares `curriculum-v1.0.19` active, parented to `curriculum-v1.0.18`, and describes the 38-lesson Year 1 second-pass authoring batch. Its exact merge-SHA GuitarLab CI and curriculum validation passed (runs [#48732646873](https://github.com/leenusdarnal/guitarlab/actions/runs/48732646873) and [#48732647088](https://github.com/leenusdarnal/guitarlab/actions/runs/48732647088)). The previous section that labels v1.0.19 as proposed and v1.0.18 as active is historical and must not be treated as current status. Rebuild the mapping register and source counts against the active release rather than carrying forward v1.0.16/v1.0.18 counts without verification. Qualified instructor review is still required; automated validation is not musical approval.
+
+### Current source baseline — PR #316 merged, 11 December 2026
+
+- Current main SHA: `5305226d7f9c8d31f8c303238f628793788a277b`.
+- Active immutable curriculum release: `curriculum-v1.0.19` (machine-readable source: `content/curriculum/release.json`).
+- PR #316 completes the Year 1 second-pass authoring batch for 38 lessons and passes exact merge-SHA main GuitarLab CI [#48732646873](https://github.com/leenusdarnal/guitarlab/actions/runs/48732646873) and curriculum validation [#48732647088](https://github.com/leenusdarnal/guitarlab/actions/runs/48732647088).
+- The prior v1.0.13/v1.0.16 counts and the prior paragraph calling v1.0.19 proposed are historical evidence only. Regenerate all current counts and the lesson-to-skill mapping register from v1.0.19 before treating their totals as current.
+- PR #316 does not provide instructor approval. The 35 assessment profiles remain draft; the 393 mapping dispositions, Year 3 prerequisite sequence decisions and Year 4 G1–G4 gates remain pending qualified review.
+
+
+## Active release update — curriculum-v1.0.19 (PR #316 merged 11 December 2026)
+
+The authoritative release manifest now points at `curriculum-v1.0.19` and the 38-lesson Year 1 second-pass authoring batch. Exact merge-SHA main CI and curriculum validation passed on `5305226d7f9c8d31f8c303238f628793788a277b`. The v1.0.18 checkpoint-release description remains historical. Mapping inventory counts and the source-aligned register must be regenerated against the active source files; the legacy v1.0.16 register is no longer the active-release register.
+
+
+## Current source-derived inventory — curriculum-v1.0.19 — 11 December 2026
+
+| Measure | Current source value |
+|---|---:|
+| Year 1 lessons / exercises / associations | 52 / 208 / 101 |
+| Year 2 lessons / exercises / associations | 52 / 208 / 120 |
+| Year 3 specialist lessons / exercises / associations | 48 / 192 / 172 |
+| **Total lessons / exercises / associations** | **152 / 608 / 393** |
+| Stable skill identifiers | 35 |
+| Assessment profiles | 35 (all draft) |
+
+These counts are regenerated from the v1.0.19 source files. The v1.0.16 register remains historical; the current v1.0.19 mapping register must be generated from the new release and all 393 associations remain pending qualified review.
