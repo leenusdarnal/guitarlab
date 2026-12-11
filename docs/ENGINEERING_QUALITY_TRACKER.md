@@ -540,12 +540,12 @@ When updating this tracker:
 - Proposed curriculum PR: complete Year 2 52-week authoring in one PR; automated and independent musical review remain release gates.
 
 
-## Current-main evidence reconciliation — PR #316 — 11 December 2026
+## Historical curriculum-content baseline — PR #316 — 11 December 2026
 
-- Current verified main baseline: `5305226d7f9c8d31f8c303238f628793788a277b` (merge of PR #316).
+- PR #316 established the curriculum-content source baseline at `5305226d7f9c8d31f8c303238f628793788a277b`. PR #317 subsequently advanced current main to `9c4eee4666e5524bee6bb73e47fd22c801913d22`; see the current-main section below.
 - PR #316 completed Year 1 second-pass authoring for the 38 previously identified lessons and added a curriculum regression validator. Exact PR-head GuitarLab CI [#48729492690](https://github.com/leenusdarnal/guitarlab/actions/runs/48729492690) and curriculum validation [#48729492451](https://github.com/leenusdarnal/guitarlab/actions/runs/48729492451) passed.
 - Exact merge-SHA main GuitarLab CI [#48732646873](https://github.com/leenusdarnal/guitarlab/actions/runs/48732646873) and curriculum validation [#48732647088](https://github.com/leenusdarnal/guitarlab/actions/runs/48732647088) passed.
-- The live curriculum source `content/curriculum/release.json` now declares `curriculum-v1.0.19`; the curriculum tracker/index must be reconciled to this exact source before their totals or release labels are used as current.
+- The live curriculum source `content/curriculum/release.json` declares `curriculum-v1.0.19`. PR #318 reconciles the curriculum tracker and index to distinguish this content baseline from the later PR #317 mainline documentation merge. The v1.0.19 lesson-to-skill register remains to be generated from the active source.
 - Human instructor approval, mappings/prerequisites evidence review and production deployment are not implied by these CI passes.
 - Issue #297 remains open only for the final targeted persisted-presentation reload confirmation. The 9 December timeout is historical; PRs #298–#300 and later full-main CI are recorded as follow-up evidence. Do not describe the old failure as a current main CI failure.
 
