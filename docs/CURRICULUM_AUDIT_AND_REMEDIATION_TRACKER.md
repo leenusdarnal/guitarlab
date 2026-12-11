@@ -3,10 +3,10 @@
 **Status:** In progress — active merged release `curriculum-v1.0.18` includes Year 3 route-readiness metadata and eight formative midpoint/capstone checkpoints. PR #313 added the proposal-only Year 4 outcome/evidence framework and 52-week draft specification. Year 1 second-pass authoring, mapping dispositions, prerequisite decisions and qualified musical review remain open.  
 **Audit date:** 2026-12-11  
 **Baseline branch:** `main`  
-**Audit baseline commit:** `5180cb6bafb1bf107cdf81e4bdacdbc16b33dbb2` (PR #314 merge)  
+**Audit baseline commit:** `395f567d2baff5305403128b3d88a096ec228a46` (verified main baseline after PR #315)  
 **Active merged curriculum release:** `curriculum-v1.0.18`  
 **Latest completed release:** PR #307 merged as `curriculum-v1.0.18`; PRs #305, #312 and #313 added documentation-only audit and proposal artifacts  
-**Latest main baseline:** PR #314 merged at `5180cb6bafb1bf107cdf81e4bdacdbc16b33dbb2`; exact-merge-SHA GuitarLab CI run [#48717797172](https://github.com/leenusdarnal/guitarlab/actions/runs/48717797172) passed all three required jobs.  
+**Latest main baseline:** PR #315 merged at `395f567d2baff5305403128b3d88a096ec228a46`; post-merge GuitarLab CI run [#48720677377](https://github.com/leenusdarnal/guitarlab/actions/runs/48720677377) was running at the start of the Year 1 remediation branch.  
 **Scope:** 152 authored lessons across Year 1, Year 2 and four optional Year 3 specialisations
 
 ## Latest release work — 10 December 2026
@@ -251,23 +251,28 @@ All Year 3 lessons must meet the same instructional contract. Keep the four rout
 
 ### CURR-P1-04 — Year 1 second-pass authoring quality (38 residual lessons)
 
-PR #294 merged `curriculum-v1.0.13` and rewrote the 38 previously generic Year 1 lesson records. A strict follow-up source scan found that the changed records still share several generic subfields. The remaining work is not another rewrite of the whole Year 1 syllabus; it is to replace residual template text with criteria and evidence tied to each lesson's actual task.
+PR #294 completed the first task-specific authoring pass across all 52 Year 1 lessons. The follow-up audit then isolated 38 records whose third objective, four success criteria, three exercise success statements, three retrieval prompts and four mistake/correction pairs still reused generic language.
 
-- [x] Complete task-specific core lesson content across all 52 Year 1 weeks in PR #294.
-- [ ] Replace the repeated third learning objective in the 38 affected lessons with a distinct transfer / application outcome.
-- [ ] Replace four repeated generic success-criteria statements in each affected lesson with observable lesson-specific evidence.
-- [ ] Replace generic recall, musical-application and reflection exercise success statements with task-specific checks.
-- [ ] Replace repeated generic retrieval prompts with prompts that recall the actual note, rhythm, form, technique or musical decision.
-- [ ] Replace the four repeated common-mistake/correction pairs with likely errors and corrective actions for each lesson's actual task.
-- [ ] Recheck worked examples and musical applications for exact note, chord, string/fret, rhythm and form detail; do not infer missing musical data.
-- [ ] Preserve all stable lesson, week, exercise and skill IDs; keep the immutable release and learner history rules.
-- [ ] Run a regression scan so the exact generic templates cannot re-enter these lessons.
+**Proposed implementation:** immutable release curriculum-v1.0.19, based on main 395f567d2baff5305403128b3d88a096ec228a46.
 
-**Current source finding:** 38 / 52 lessons have residual generic fields. The scan finds 38 repeated third objectives, 152 generic success-criteria entries, 114 generic exercise success statements, 114 generic retrieval prompts and 152 generic mistake/correction entries. The other 14 Year 1 lessons have no matches for these exact templates.
+- [x] Replace the repeated third objective in all 38 affected lessons with a distinct transfer/application outcome.
+- [x] Replace four repeated generic success-criteria statements per lesson with 152 observable, task-specific criteria.
+- [x] Replace recall, musical-application and reflection exercise success statements with 114 task-specific checks; retain focused-practice checks.
+- [x] Replace the three generic retrieval prompts per lesson with 114 prompts tied to the actual chord, note, rhythm, form, technique or musical decision.
+- [x] Replace all four generic mistake/correction pairs in each affected lesson with 152 task-linked errors and corrective actions.
+- [x] Make listen-and-notice cues task-specific and align generic worked-example success suffixes to authored evidence.
+- [x] Preserve all 52 lesson IDs, 208 exercise IDs, 35 skill IDs, all mappings, outline checkpoints and learner-history boundaries.
+- [x] Add scripts/validate-year1-second-pass.mjs to npm run curriculum:validate to prevent the identified templates from returning.
+- [ ] Complete exact-head curriculum validation, format, lint, type, unit, build and browser acceptance in CI.
+- [ ] Verify generated 0019_curriculum_release_1_0_19 migration/snapshot/journal and confirm previous release rows remain unchanged.
+- [ ] Verify post-merge CI on the exact merge SHA.
+- [ ] Obtain qualified guitar-instructor review of musical examples, playability, ergonomics and accessibility.
 
-**Acceptance evidence:** Each affected lesson has task-specific objectives, observable criteria, exercise success checks, retrieval prompts and realistic corrective actions. Generic-template regression tests pass and the curriculum validator / required CI pass.
+**Source audit baseline:** 38 affected lessons were identified by exact repeated-template matches. The remediation targets those 38 records only; the other 14 Year 1 lessons are retained. The regression check covers the target week set, unique lesson/exercise IDs, and distinct task-specific objectives, criteria, retrieval prompts and correction entries.
 
-**Status:** In progress — PR #294 core authoring is merged; second-pass remediation remains open.
+**Release boundary:** this branch proposes curriculum-v1.0.19; until merged, the active published release remains curriculum-v1.0.18. Existing release rows and learner evidence remain unchanged.
+
+**Status:** Authoring and immutable migration candidate prepared; PR-head CI, merge-SHA CI and independent instructor review are pending.
 
 ### CURR-P1-05 — Year 2 task-specific authoring
 
