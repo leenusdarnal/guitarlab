@@ -3,10 +3,10 @@
 **Status:** In progress — active merged release `curriculum-v1.0.18` includes Year 3 route-readiness metadata and eight formative midpoint/capstone checkpoints. PR #313 added the proposal-only Year 4 outcome/evidence framework and 52-week draft specification. Year 1 second-pass authoring, mapping dispositions, prerequisite decisions and qualified musical review remain open.  
 **Audit date:** 2026-12-11  
 **Baseline branch:** `main`  
-**Audit baseline commit:** `8660f59f8dc407c9122e6d342a3f0691dbb9ef6e` (PR #313 merge)  
+**Audit baseline commit:** `5180cb6bafb1bf107cdf81e4bdacdbc16b33dbb2` (PR #314 merge)  
 **Active merged curriculum release:** `curriculum-v1.0.18`  
 **Latest completed release:** PR #307 merged as `curriculum-v1.0.18`; PRs #305, #312 and #313 added documentation-only audit and proposal artifacts  
-**Latest main baseline:** PR #313 merged at `8660f59f8dc407c9122e6d342a3f0691dbb9ef6e`; exact-merge-SHA GuitarLab CI run [#48471255560](https://github.com/leenusdarnal/guitarlab/actions/runs/48471255560) passed all required jobs.  
+**Latest main baseline:** PR #314 merged at `5180cb6bafb1bf107cdf81e4bdacdbc16b33dbb2`; exact-merge-SHA GuitarLab CI run [#48717797172](https://github.com/leenusdarnal/guitarlab/actions/runs/48717797172) passed all three required jobs.  
 **Scope:** 152 authored lessons across Year 1, Year 2 and four optional Year 3 specialisations
 
 ## Latest release work — 10 December 2026
@@ -1802,3 +1802,11 @@ The repository documentation inventory contains 84 Markdown documents under `doc
 - Added task-specific draft briefs for all 52 proposed Year 4 weeks, including weekly outcomes, worked-example focus, progressive practice, evidence checks, retrieval/transfer and access/safety guidance; added 52 likely-error, coaching-response and retrieval-prompt sets.
 - Exact PR-head GuitarLab CI [#48402171903](https://github.com/leenusdarnal/guitarlab/actions/runs/48402171903) passed on head `3de22e92ded00cf00eeb3ea65d940123b74f1e32`. Exact merge-SHA `main` GuitarLab CI [#48471255560](https://github.com/leenusdarnal/guitarlab/actions/runs/48471255560) passed on `8660f59f8dc407c9122e6d342a3f0691dbb9ef6e`.
 - Year 4 remains proposal-only. All seven outcome decisions and six taxonomy/portfolio dispositions remain pending qualified review; G1–G4 approval is required before canonical lesson authoring. No Year 4 skill IDs, canonical lessons, route, migration, release or learner records were created.
+
+
+## Documentation baseline reconciliation — 11 December 2026
+
+- PR [#314](https://github.com/leenusdarnal/guitarlab/pull/314) merged the documentation reconciliation at `5180cb6bafb1bf107cdf81e4bdacdbc16b33dbb2`.
+- Exact-merge-SHA GuitarLab CI [#48717797172](https://github.com/leenusdarnal/guitarlab/actions/runs/48717797172) completed successfully; Node.js 26 compatibility, application/curriculum validation and required legacy status all passed.
+- The audit/index baseline is now the verified PR #314 merge SHA. The active curriculum release remains `curriculum-v1.0.18`.
+- This update changes documentation status only. It does not close any human-review gate or change curriculum content, mappings, prerequisites, profiles, route metadata, migrations or learner records.
