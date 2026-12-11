@@ -151,3 +151,46 @@ PR #250 is the completed read-only stage only. It does not satisfy the persisten
 - [ ] PR #244 is represented as a 16-lesson candidate within the full 152-lesson review scope.
 - [ ] Keyboard, screen-reader, responsive and browser acceptance tests cover the dashboard.
 - [ ] No production deployment or remote migration is performed without separate authorization.
+
+
+## Implementation status and remaining delivery — 11 December 2026
+
+This section records the implementation boundary and the remaining work for the instructor-facing review workspace. The live engineering task state and verification evidence belong in [ENGINEERING_QUALITY_TRACKER.md](ENGINEERING_QUALITY_TRACKER.md) under **IR-01**; this programme document owns the functional requirements and acceptance contract.
+
+### Delivered foundations
+
+The following capabilities are present on the repository's mainline as delivered by the referenced merged pull requests:
+
+| Area | Delivered scope | Boundary |
+|---|---|---|
+| Protected read-only workspace | PR #250 adds the instructor queue, route/search filtering, lesson detail and the eight-dimension rubric preview for the canonical catalogue. | It does not submit rubric decisions or comments. |
+| Persistence foundation | PR #252 adds the isolated instructor-review D1 schema and append-only database constraints, with local/CI binding only. | No production D1 resource or production binding is provisioned. |
+| Review domain | PR #253 adds revision fingerprinting, rubric validation, server-only repository operations and review-history retrieval. | Domain/repository support is not itself an instructor-facing submission workflow. |
+| Authenticated review API | PR #254 adds revision-bound authenticated review read/write endpoints, server-derived reviewer identity and allowlist checks. | The dashboard has not yet integrated the full rubric submission and decision experience. |
+| Personal history control | PR #255 adds the authenticated endpoint and confirmation flow for deleting the current reviewer's own history, with a receipt record. | This does not permit deletion or mutation of append-only review events. |
+
+### Current user-facing gap
+
+The current instructor dashboard remains a read-only review preview. The lesson detail page renders authored lesson content and the eight rubric dimensions, but it does not yet expose the complete rubric form, actionable findings/comments, explicit overall decision controls, or a usable review-history view. Curriculum-wide reviewed/approved/remaining coverage must be derived from current revision-bound review records; hard-coded zero-reviewed counters are not acceptable as the completed experience.
+
+Do not describe the instructor review workspace as complete or instructor-verified until the remaining acceptance criteria below pass. The CMS /control editorial workflow is a separate system: its exact-draft-revision assignment and approve/reject/request-changes events in CURRICULUM_CMS_DB must not be conflated with canonical lesson rubric reviews in INSTRUCTOR_REVIEW_DB.
+
+### Remaining implementation sequence
+
+1. **Integrate the rubric form:** provide explicit `pass`, `needs_changes` and `not_applicable` outcomes for all eight dimensions; require a rationale for every not-applicable outcome; validate bounded evidence/comments and actionable findings.
+2. **Add overall decisions:** allow an authorized instructor to explicitly submit `approved`, `changes_requested` or `rejected` for the exact current lesson revision. Show the revision/release being reviewed before submission and confirm the saved result from the server response.
+3. **Connect live status and history:** derive lesson state, reviewer/timestamp, findings and history from the authenticated review API and current content fingerprint. Show stale decisions as stale, never as current approval. Replace placeholder coverage totals with catalogue-derived, API-backed metrics.
+4. **Complete queue filters:** support route, review state, reviewer and outstanding findings without exposing private review records to unauthorized users.
+5. **Harden and verify the experience:** add API/UI integration tests for unauthorized access, forged identity, missing database binding, stale fingerprints, malformed rubric payloads, append-only history, duplicate submissions, private/no-store headers and reviewer scope. Add browser acceptance for keyboard, screen-reader semantics, responsive layouts, error/retry and successful submission/history refresh.
+6. **Keep production activation separate:** local/CI migrations and tests may be implemented and verified, but production D1 provisioning, production binding, remote migration and deployment require separate explicit owner authorization.
+
+### Completion definition
+
+- [ ] Every one of the eight dimensions has a required explicit outcome and validated evidence/rationale rules.
+- [ ] An authorized instructor can submit an overall decision and actionable findings against the exact current lesson revision.
+- [ ] The server derives reviewer identity and authorization; client-supplied identity or role fields are ignored/rejected.
+- [ ] A changed lesson fingerprint makes the previous review visibly stale and cannot count toward current approval coverage.
+- [ ] Review history is visible to authorized instructors and remains append-only; self-history deletion follows the separately documented privacy workflow without mutating review events.
+- [ ] Queue filters and coverage metrics reflect current API-backed review records across the canonical catalogue.
+- [ ] Automated API, unit, Svelte/type, lint, browser and accessibility checks pass on the final PR head; manual instructor/browser acceptance is recorded separately.
+- [ ] No production database resource, binding, remote migration or deployment is changed without separate authorization.
