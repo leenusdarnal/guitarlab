@@ -102,8 +102,21 @@ try {
   page.on('pageerror', (error) => pageErrors.push(error.message));
 
   await page.goto(origin, { waitUntil: 'domcontentloaded' });
-  await page.getByRole('link', { name: 'Learn' }).first().click();
-  await page.getByRole('heading', { name: /Find your next/ }).waitFor();
+  const learnLink = page.getByRole('link', { name: 'Learn' }).first();
+  await learnLink.waitFor({ state: 'visible' });
+  assert.equal(
+    new URL(await learnLink.getAttribute('href'), origin).pathname,
+    '/learn',
+    'The Learn navigation destination should point to the lesson catalogue'
+  );
+  // Wait for the SPA route transition explicitly. A heading-only wait can time
+  // out without revealing whether the link failed to navigate or the catalogue
+  // failed to render, making CI failures unnecessarily ambiguous.
+  await Promise.all([
+    page.waitForURL((url) => url.pathname === '/learn'),
+    learnLink.click()
+  ]);
+  await page.locator('main.catalog h1').waitFor({ state: 'visible' });
   await page.getByRole('navigation', { name: 'Primary navigation' }).waitFor();
   await page.getByRole('searchbox', { name: 'Search lessons' }).waitFor();
 
