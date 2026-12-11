@@ -3,8 +3,8 @@
 **Reconciled:** 2026-12-11  
 **Active merged curriculum release:** `curriculum-v1.0.18`  
 **Latest release:** PR #307 merged `curriculum-v1.0.18` (Year 3 formative progression checkpoints); PR #304 introduced Year 3 route readiness  
-**Latest planning/review update:** PR #313 merged the proposal-only Year 4 outcome/evidence framework and 52-week draft specification  
-**Source baseline:** `main` commit `8660f59f8dc407c9122e6d342a3f0691dbb9ef6e` (PR #313 merge, 10 December 2026; exact-merge-SHA GuitarLab CI run [#48471255560](https://github.com/leenusdarnal/guitarlab/actions/runs/48471255560) passed).
+**Latest planning/review update:** PR #313 merged the proposal-only Year 4 outcome/evidence framework and 52-week draft specification; PR #314 reconciled the tracker/index baseline after that merge  
+**Source baseline:** `main` commit `5180cb6bafb1bf107cdf81e4bdacdbc16b33dbb2` (PR #314 merge, 11 December 2026; exact-merge-SHA GuitarLab CI run [#48717797172](https://github.com/leenusdarnal/guitarlab/actions/runs/48717797172) passed all three required jobs).
 
 This index prevents dated audit reports and implementation notes from being mistaken for current status. It does not replace the curriculum JSON, immutable release manifest or review evidence.
 
@@ -114,3 +114,8 @@ The active `curriculum-v1.0.18` release merged in PR #307 and adds eight formati
 - [Year 4 Advanced Curriculum Blueprint](YEAR_4_ADVANCED_CURRICULUM_BLUEPRINT.md) — proposed 52-week advanced route, not an active learner curriculum.
 - [PR #305](https://github.com/leenusdarnal/guitarlab/pull/305) merged these audit and planning artifacts.
 - [PR #307](https://github.com/leenusdarnal/guitarlab/pull/307) merged the Year 3 formative midpoint and capstone checkpoints as release v1.0.18.
+
+
+## Documentation baseline reconciliation — PR #314
+
+PR [#314](https://github.com/leenusdarnal/guitarlab/pull/314) reconciled the tracker and this index to the PR #313 merge baseline. Its exact-head GuitarLab CI passed; the subsequent `main` workflow [#48717797172](https://github.com/leenusdarnal/guitarlab/actions/runs/48717797172) completed successfully on merge SHA `5180cb6bafb1bf107cdf81e4bdacdbc16b33dbb2`. The live tracker and index now identify this as the latest verified main baseline. No curriculum source, release, lesson, mapping, prerequisite, assessment profile, migration or learner record changed.
