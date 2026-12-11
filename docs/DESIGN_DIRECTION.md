@@ -509,3 +509,19 @@ A design-system implementation is ready for review only when:
 |---|---|
 | 2026-11-15 | Replaced the broad hybrid direction with a detailed Modern Music Studio visual and interaction system, including theme tokens, typography, layout, navigation, component patterns, screen guidance, accessibility and migration acceptance. |
 | 2026-11-16 | Adopted the GuitarLab acoustic brand palette: emerald primary, teal supporting accent and champagne-gold decorative instrument detailing. Reconciled the semantic token table with `src/app.css`. |
+
+
+## Design governance and Product Design / Better Design reconciliation — 11 December 2026
+
+This document remains the visual/interaction authority. Product Design audits and Better Design guidance are quality aids; they do not silently replace this approved Modern Music Studio system or create new product scope.
+
+- Preserve the repository's semantic tokens, dark/light themes, graphite/warm-paper surfaces, emerald primary, teal supporting accent, champagne-gold instrument detail, Inter typography, existing spacing/radius tokens and accessible component behaviour. The extracted `src/app.css` token source is a single dark-theme token snapshot; it must not be used to conclude the application has no light theme. Read the full stylesheet and validate both supported themes before making theme changes.
+- Keep learner screens calm, focused and instrument-friendly. Do not add dashboard metrics, decorative cards, marketing flourishes or AI features unless the Product Specification and Roadmap require them.
+- The Today view answers the learner's immediate question: what is the most useful next practice action and why? Keep the primary action obvious and progress forgiving; do not turn a missed practice day into failure feedback.
+- Preserve accessible focus states, semantic headings and controls, non-colour status text, touch-size requirements, reduced-motion behaviour, readable lesson copy, 320px+ reflow and keyboard/hands-busy use.
+- For future screen/flow work, audit an existing experience before changing it, ground behavior in the Product Specification and Implementation Guidelines, capture all important states, and check comprehension and spacing across desktop/mobile. Source review or automated tests do not prove rendered visual or physical-device acceptance.
+- Use Product Design for user-goal/flow research and audits; use Better Design for UI/UX principles, token extraction and implementation review. Record findings as evidence and route accepted work into the existing engineering tracker. Do not install a competing design system over GuitarLab's tokens.
+
+### Theme-source clarification — 11 December 2026
+
+The source stylesheet `src/app.css` contains both dark and light theme selectors (including `data-theme='light'`). An extracted token sheet from the initial root block is not a full theme audit and must not be interpreted as evidence that GuitarLab is dark-only. Any token or theme change must inspect the complete stylesheet, preserve both themes and run contrast, keyboard, responsive and screenshot acceptance in each supported theme.
