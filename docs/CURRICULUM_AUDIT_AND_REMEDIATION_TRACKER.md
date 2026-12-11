@@ -263,16 +263,16 @@ PR #294 completed the first task-specific authoring pass across all 52 Year 1 le
 - [x] Make listen-and-notice cues task-specific and align generic worked-example success suffixes to authored evidence.
 - [x] Preserve all 52 lesson IDs, 208 exercise IDs, 35 skill IDs, all mappings, outline checkpoints and learner-history boundaries.
 - [x] Add scripts/validate-year1-second-pass.mjs to npm run curriculum:validate to prevent the identified templates from returning.
-- [ ] Complete exact-head curriculum validation, format, lint, type, unit, build and browser acceptance in CI.
-- [ ] Verify generated 0019_curriculum_release_1_0_19 migration/snapshot/journal and confirm previous release rows remain unchanged.
+- [x] Complete exact-head curriculum validation, format, lint, type, unit, build and browser acceptance in PR-head CI run [#48722912310](https://github.com/leenusdarnal/guitarlab/actions/runs/48722912310); all jobs passed.
+- [x] Verify generated 0019_curriculum_release_1_0_19 migration/snapshot/journal and confirm previous release rows remain unchanged; migration finalizer reported no generated-file diff and isolated D1 migration/integrity checks passed.
+- [ ] Merge PR #316 only after qualified guitar-instructor review and approval of musical examples, playability, ergonomics and accessibility.
 - [ ] Verify post-merge CI on the exact merge SHA.
-- [ ] Obtain qualified guitar-instructor review of musical examples, playability, ergonomics and accessibility.
 
 **Source audit baseline:** 38 affected lessons were identified by exact repeated-template matches. The remediation targets those 38 records only; the other 14 Year 1 lessons are retained. The regression check covers the target week set, unique lesson/exercise IDs, and distinct task-specific objectives, criteria, retrieval prompts and correction entries.
 
 **Release boundary:** this branch proposes curriculum-v1.0.19; until merged, the active published release remains curriculum-v1.0.18. Existing release rows and learner evidence remain unchanged.
 
-**Status:** Authoring and immutable migration candidate prepared; PR-head CI, merge-SHA CI and independent instructor review are pending.
+**Status:** Ready for qualified instructor review. PR #316 head `9f8b5973cbd9523b01821330022635cf60655c52` passes curriculum validation and full GuitarLab CI [#48722912310](https://github.com/leenusdarnal/guitarlab/actions/runs/48722912310); independent instructor review is the remaining pre-merge release-quality gate.
 
 ### CURR-P1-05 — Year 2 task-specific authoring
 
