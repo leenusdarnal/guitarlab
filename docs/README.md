@@ -8,13 +8,13 @@ This index defines which document owns each kind of decision or status. Its purp
 |---|---|---|
 | Product requirements and learner behaviour | [Product specification](PRODUCT_SPEC.md) | Product promise, learner journey, learning model, privacy and first-release behaviour |
 | Product milestone delivery | [Implementation roadmap](ROADMAP.md) | M0–M9 milestone scope and milestone-level state; not task-level engineering evidence |
+| Execution order and dependency gates | [Execution Order](EXECUTION_ORDER.md) | Required order, dependencies, stop conditions and acceptance gates; does not duplicate task status |
 | Engineering quality and release gates | [Engineering Quality & Release Tracker](ENGINEERING_QUALITY_TRACKER.md) | Current engineering, offline/privacy, UX, accessibility, performance, CI, security, deployment and release-gate status |
 | Curriculum remediation | [Curriculum Audit & Remediation Tracker](CURRICULUM_AUDIT_AND_REMEDIATION_TRACKER.md) | Current curriculum authoring, mapping, assessment, taxonomy and progression work |
 | Curriculum documentation authority | [Curriculum Documentation Index](CURRICULUM_DOCUMENTATION_INDEX.md) | Current curriculum source files, generated mapping inventory, supporting references and historical audit snapshots |
 | Machine-readable curriculum release | `content/curriculum/release.json` and versioned lesson/catalogue files | Active curriculum release, lesson records, stable identifiers and skill definitions |
 | System architecture | [Architecture decision](ARCHITECTURE.md) | Runtime, trust boundaries, data ownership, persistence, sync and technology decisions |
 | Curriculum Control Panel | [Control Panel architecture](CURRICULUM_CONTROL_PANEL_ARCHITECTURE.md) | In-app CMS module, editorial workflow, revisioning, roles, review and publishing boundaries |
-| Instructor curriculum review | [Instructor Curriculum Review Program](INSTRUCTOR_CURRICULUM_REVIEW_PROGRAM.md) | Canonical lesson review rubric, revision binding, reviewer authorization, review persistence and instructor workspace acceptance; live engineering status is tracked in the Engineering Quality tracker |
 | Application service boundaries | [Application services](APPLICATION_SERVICES.md) | Use-case, repository and domain-service contracts |
 | Learner-data persistence model | [Data model](DATA_MODEL.md) | Learner-owned records, local persistence and future sync constraints |
 | Product implementation behaviour | [Implementation guidelines](IMPLEMENTATION_GUIDELINES.md) | Personalisation, lesson delivery, practice, mastery and privacy implementation rules |
@@ -61,3 +61,20 @@ The following filenames remain for existing links. They do not own current task 
 4. GitHub Issues and pull requests are the live record for issue/PR state, review and merge outcomes. Trackers link to evidence; they do not replace GitHub.
 5. Each decision/specification document owns only its defined subject. Where implementation or verification state matters, link to the canonical tracker.
 6. A historical report is not silently rewritten to make its original findings appear current. Correct its scope/date and point to the current authority instead.
+
+
+## Roadmap-to-delivery traceability
+
+The roadmap is the product-level scope and sequence authority. It is not a substitute for the canonical task trackers. Each implementation change must be traceable through this chain:
+
+1. [Product specification](PRODUCT_SPEC.md) — learner promise and product behaviour.
+2. [Implementation roadmap](ROADMAP.md) — product milestone and sequence.
+3. [Architecture](ARCHITECTURE.md), [Implementation Guidelines](IMPLEMENTATION_GUIDELINES.md), [Design Direction](DESIGN_DIRECTION.md), or the relevant feature architecture — enduring technical, product and visual rules.
+4. [Engineering Quality & Release Tracker](ENGINEERING_QUALITY_TRACKER.md) or [Curriculum Audit & Remediation Tracker](CURRICULUM_AUDIT_AND_REMEDIATION_TRACKER.md) — one canonical live task status and acceptance evidence.
+5. GitHub issue/PR/checks and exact deployment artifacts — execution and verification evidence.
+
+If a work item cannot be mapped to a milestone and a canonical tracker/decision document, treat it as **unscoped**: do not implement it until its purpose, dependencies and acceptance criteria are recorded. Historical reports remain historical; do not update their dates, counts or conclusions to appear current.
+
+### Current documentation reconciliation
+
+The roadmap-to-delivery traceability chain is: Product Specification → Roadmap milestone → governing architecture/design specification → one canonical tracker → GitHub issue/PR and exact-SHA verification evidence. When these disagree, defer to source content for machine-readable curriculum facts, specifications for design decisions, trackers for task status, GitHub for workflow state and guarded deployment records for production state. See the dated current-baseline appendices in the roadmap and curriculum/engineering trackers.
