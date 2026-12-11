@@ -1,9 +1,9 @@
 # Skill assessment profile evidence audit
 
 **Review date:** 10 December 2026  
-**Source baseline:** `07421ce3dfe33c493ae6550298f9da9afa44089b` (PR #311 merge)  
+**Audit source baseline:** `07421ce3dfe33c493ae6550298f9da9afa44089b` (PR #311 merge; historical structural audit)  
 **Profile source:** `content/curriculum/skill-assessment-profiles.json` (blob `a7f6ab49e9908d0850de50b277689154ac053a10`)  
-**Skill catalogue:** `content/curriculum/skill-catalog.json` (release `curriculum-v1.0.18`, catalogue `1.0.1`)  
+**Skill catalogue:** `content/curriculum/skill-catalog.json` (current release `curriculum-v1.0.19`, catalogue `1.0.1`)  
 **Disposition:** Evidence audit only. No profile is approved or changed.
 
 ## Executive findings
