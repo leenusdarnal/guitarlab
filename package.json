@@ -16,7 +16,7 @@
     "format:check": "node scripts/format-check.mjs",
     "test": "vitest",
     "test:run": "vitest run && node --test scripts/build-asset-report.test.mjs scripts/route-transfer-report.test.mjs",
-    "curriculum:validate": "node scripts/validate-curriculum.mjs && node scripts/validate-practice-taxonomy.mjs",
+    "curriculum:validate": "node scripts/validate-curriculum.mjs && node scripts/validate-practice-taxonomy.mjs && node scripts/validate-year1-second-pass.mjs",
     "cf-typegen": "wrangler types",
     "design:validate": "node scripts/validate-design-tokens.mjs && node scripts/validate-brand-assets.mjs",
     "db:generate": "drizzle-kit generate",
