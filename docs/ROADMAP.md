@@ -142,7 +142,7 @@ PR #61 and PR #67 deliver the first local, generated-audio listening exercises. 
 M9 is the product-level release milestone. Detailed engineering-quality tasks, their owners, current states, CI links and physical-device evidence are maintained **only** in the [Engineering Quality & Release Tracker](ENGINEERING_QUALITY_TRACKER.md). This roadmap records the milestone gates, not duplicate task-level checklists.
 
 - [ ] Privacy-safe offline caching and useful offline recovery verified (OFF-01–OFF-04).
-- [ ] Accessibility, responsive usability and physical-device acceptance verified (UX-01–UX-09; QA-01–QA-03).
+- [ ] Accessibility, responsive usability and physical-device acceptance verified (UX-01–UX-10; QA-01–QA-03).
 - [ ] Authentication lifecycle, environment isolation, CSP and privacy/security review verified (SEC-01–SEC-06).
 - [ ] Performance, reliability, audio and data-recovery evidence recorded (PERF-01–PERF-05; QA-01–QA-05).
 - [ ] Current production SHA, smoke tests and rollback procedure verified (QA-04).
