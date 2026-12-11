@@ -117,9 +117,9 @@ PRs #45–46 provide the fretboard, chord library and metronome. The audio follo
 - [x] Append-only local dismiss/correct feedback with provenance, deterministic resolution, backup/restore/reset handling and browser acceptance (PR #103).
 - [x] Per-skill measured-score summaries, descriptive score spread and conservative four-score trends within the latest assessment kind (PR #104).
 - [ ] Structured per-item assessment outcomes and confusion metadata with provenance, versioning and privacy-safe backup/restore.
-- [ ] Canonical topic/technique/fretboard tags and derived exposure coverage based only on explicit tags and learner evidence (Issue #69).
+- [x] Canonical topic/technique/fretboard tags and derived exposure coverage based only on explicit tags and learner evidence (PRs #113, #115–#116; Issue #69 closed 15 November 2026).
 
-M7.1's core evidence loop is implemented in PRs #50–59. M7.2 added deterministic recommendations, category assessment coverage, append-only learner feedback and comparable measured-score trends. Current curriculum taxonomy and evidence remediation is tracked in the [Curriculum Audit & Remediation Tracker](CURRICULUM_AUDIT_AND_REMEDIATION_TRACKER.md); engineering gates remain in the [Engineering Quality & Release Tracker](ENGINEERING_QUALITY_TRACKER.md). Issue #69 remains the issue-level record for learner practice-evidence expansion. Do not infer accuracy from repetition notes or mastery from time, lesson completion or repetitions.
+M7.1's core evidence loop is implemented in PRs #50–59. M7.2 added deterministic recommendations, category assessment coverage, append-only learner feedback, comparable measured-score trends, authored topic/technique/fretboard metadata and derived exposure coverage. Issue #69 closed on 15 November 2026 after its accepted scope was delivered; it is not an open implementation dependency. The separate structured per-item assessment-outcome/confusion-metadata work above remains unfinished and must not be merged into the closed Issue #69 scope. Current curriculum taxonomy and evidence remediation is tracked in the [Curriculum Audit & Remediation Tracker](CURRICULUM_AUDIT_AND_REMEDIATION_TRACKER.md); engineering gates remain in the [Engineering Quality & Release Tracker](ENGINEERING_QUALITY_TRACKER.md). Do not infer accuracy from repetition notes or mastery from time, lesson completion or repetitions.
 
 - [ ] Optional external ComposeYogi launcher; core practice remains native.
 
@@ -142,7 +142,7 @@ PR #61 and PR #67 deliver the first local, generated-audio listening exercises. 
 M9 is the product-level release milestone. Detailed engineering-quality tasks, their owners, current states, CI links and physical-device evidence are maintained **only** in the [Engineering Quality & Release Tracker](ENGINEERING_QUALITY_TRACKER.md). This roadmap records the milestone gates, not duplicate task-level checklists.
 
 - [ ] Privacy-safe offline caching and useful offline recovery verified (OFF-01–OFF-04).
-- [ ] Accessibility, responsive usability and physical-device acceptance verified (UX-01–UX-09; QA-01–QA-03).
+- [ ] Accessibility, responsive usability and physical-device acceptance verified (UX-01–UX-10; QA-01–QA-03).
 - [ ] Authentication lifecycle, environment isolation, CSP and privacy/security review verified (SEC-01–SEC-06).
 - [ ] Performance, reliability, audio and data-recovery evidence recorded (PERF-01–PERF-05; QA-01–QA-05).
 - [ ] Current production SHA, smoke tests and rollback procedure verified (QA-04).
@@ -184,3 +184,43 @@ Follow [Implementation Guidelines](IMPLEMENTATION_GUIDELINES.md) for the approve
 ### Historical M7.2 session-timing delivery
 
 Pause/resume, accumulated active-time persistence, multi-tab session creation protection and browser acceptance were delivered in PR #51. Current remaining M7 product work is represented at milestone level above; task-level quality/evidence status belongs in the canonical trackers.
+
+
+## Documentation governance and current delivery reconciliation — 11 December 2026
+
+This roadmap owns **product milestone scope and sequence only**. It does not own task-level issue, pull-request, CI, manual-acceptance or deployment status. Those live in the two canonical execution trackers: the [Engineering Quality & Release Tracker](ENGINEERING_QUALITY_TRACKER.md) for cross-cutting engineering/release gates and the [Curriculum Audit & Remediation Tracker](CURRICULUM_AUDIT_AND_REMEDIATION_TRACKER.md) for authored content, mappings, progression, assessment and human musical review.
+
+### Current roadmap interpretation
+
+- **M0–M8 product capabilities:** the original product foundation and learner-facing capability milestones remain the product scope. Their checkboxes describe milestone-level feature delivery; they do not certify all quality, human-review, production or release acceptance.
+- **Curriculum content work:** current Year 1–4 authoring and analysis tasks are governed by the curriculum tracker and its linked evidence registers. Do not infer instructor approval or curriculum completion from authored lesson counts, release metadata, a merged content PR or green automated validation.
+- **M9 release hardening:** M9 remains the final product release gate. Its detailed evidence is exclusively in the engineering tracker, including privacy/offline, accessibility, physical-device, audio, security, performance, CI and exact-production-SHA verification. M9 cannot be marked complete by a successful older deployment or by a merged feature PR.
+- **Curriculum Control Panel:** the in-app CMS is an administrative/editorial capability that extends the original roadmap and is governed by [CURRICULUM_CONTROL_PANEL_ARCHITECTURE.md](CURRICULUM_CONTROL_PANEL_ARCHITECTURE.md). Keep it in the existing SvelteKit application and Worker. Production CMS database provisioning, GitHub App credentials and deployment remain separate authorization gates.
+- **Instructor curriculum review:** the canonical lesson-review workspace is a distinct quality/assurance capability governed by [INSTRUCTOR_CURRICULUM_REVIEW_PROGRAM.md](INSTRUCTOR_CURRICULUM_REVIEW_PROGRAM.md). It is not the CMS draft-review workflow, and it does not turn an editorial decision into musical approval.
+- **Year 4:** Year 4 remains a proposal/blueprint until the curriculum tracker's explicit outcome, evidence, source-contract and qualified human-review gates pass. No learner-facing Year 4 sequence should be implied merely because a blueprint exists.
+
+### Verified curriculum-content baseline from PR #316 source SHA `5305226d7f9c8d31f8c303238f628793788a277b`
+
+- PR #316 merged at this exact SHA on 11 December 2026. It completes the Year 1 second-pass task-specific authoring batch for 38 lessons, preserves the stable Year 1 lesson/exercise/skill IDs and mappings, and adds the regression validator to the curriculum validation command.
+- Exact PR-head full GuitarLab CI [run #48729492690](https://github.com/leenusdarnal/guitarlab/actions/runs/48729492690) and curriculum validation [run #48729492451](https://github.com/leenusdarnal/guitarlab/actions/runs/48729492451) both passed before merge. Exact post-merge mainline GuitarLab CI [run #48732646873](https://github.com/leenusdarnal/guitarlab/actions/runs/48732646873) and curriculum validation [run #48732647088](https://github.com/leenusdarnal/guitarlab/actions/runs/48732647088) also passed on the merge SHA.
+- The repository's current `content/curriculum/release.json` declares `curriculum-v1.0.19` as active, published 11 December 2026, parented to v1.0.18. This is the machine-readable release authority; PR #318 reconciles the curriculum index and tracker to this release and distinguishes the PR #316 curriculum-content SHA from current main. The v1.0.19 mapping register still needs to be generated from active source. The merge does **not** establish qualified human musical approval or production deployment.
+- Open task-level release gates remain open in GitHub and the engineering tracker. Issue #297's 9 December failure on SHA `06d3a1b12cfd83d0ef49ef6204846e7d2e8a7886` is historical; PRs #298–#300 and later successful full-main CI are follow-up evidence. The issue remains open only for a focused targeted persisted-presentation reload confirmation, tracked as CI-12 in the Engineering Quality Tracker.
+
+### Required delivery order
+
+1. Keep the canonical curriculum tracker and index aligned to active `curriculum-v1.0.19` and the current main baseline (reconciled in PR #318); generate the v1.0.19 mapping register from active source as specified in Stage 2 of `EXECUTION_ORDER.md`, and keep historic release analyses dated and immutable.
+2. Finish the Year 3 mapping/prerequisite evidence review and resolve the Year 4 blueprint gates using the linked registers before expanding or activating content.
+3. Continue the Year 1/Year 2/Year 3+ qualified instructor review across the canonical catalogue; treat automated structural validation and human musical review as independent gates.
+4. Deliver the instructor curriculum review workspace as tracked under IR-01, without conflating it with CMS editorial review.
+5. Continue only the next roadmap-aligned product capability after its prerequisites and acceptance contract are clear; keep M9 release evidence visible and do not trade it for feature velocity.
+6. Close M9 only after all blocking evidence and owner sign-off recorded in the engineering tracker are complete.
+
+### Change-control rule
+
+Every new implementation PR must state the governing roadmap milestone/initiative, canonical tracker task or curriculum register, relevant source-of-truth document, dependencies, scope exclusions, and automated plus manual acceptance evidence. When docs conflict, machine-readable source content governs current content facts; architecture/specification documents govern design decisions; canonical trackers govern task state; GitHub governs issue/PR/check state; deployed Worker metadata and guarded deployment evidence govern production state. A document-only reconciliation must not change runtime, curriculum data, database schemas, migrations or deployment configuration unless its PR explicitly states that scope and includes the corresponding review.
+
+### Current roadmap-to-delivery status — 11 December 2026
+
+The roadmap's M0–M9 milestones remain the product-level scope authority. The more recent Curriculum Control Panel and Instructor Curriculum Review workflows are supporting in-application governance capabilities, not new learner product directions. Their architecture, requirements and remaining gates are documented in [CURRICULUM_CONTROL_PANEL_ARCHITECTURE.md](CURRICULUM_CONTROL_PANEL_ARCHITECTURE.md) and [INSTRUCTOR_CURRICULUM_REVIEW_PROGRAM.md](INSTRUCTOR_CURRICULUM_REVIEW_PROGRAM.md); task status must remain in the engineering tracker.
+
+Current main is SHA `9c4eee4666e5524bee6bb73e47fd22c801913d22` after PR #317; exact-main GuitarLab CI [#48734823272](https://github.com/leenusdarnal/guitarlab/actions/runs/48734823272) passed. The curriculum-content source remains PR #316 merge SHA `5305226d7f9c8d31f8c303238f628793788a277b`, active release `curriculum-v1.0.19`; exact merge-SHA GuitarLab CI [#48732646873](https://github.com/leenusdarnal/guitarlab/actions/runs/48732646873) and curriculum validation [#48732647088](https://github.com/leenusdarnal/guitarlab/actions/runs/48732647088) passed. The latest confirmed production deployment remains older (source SHA `8887636c29adf652ee54a86283956a5ea503f5fd`, guarded run #45050317202), so current main is not claimed to be deployed. None of these automated checks closes qualified instructor review, mapping/prerequisite/assessment decisions, production deployment or M9 release gates. The only permitted interpretation of roadmap checkboxes is the capability or milestone work they specifically describe; they are not substitutes for current evidence in the canonical trackers.

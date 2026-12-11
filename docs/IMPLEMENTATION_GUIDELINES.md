@@ -278,3 +278,10 @@ A feature is not complete when its screen merely looks finished. It is complete 
 - [First-release scope](RELEASE_SCOPE.md)
 - [Implementation roadmap](ROADMAP.md)
 - [Pre-implementation readiness](PRE_IMPLEMENTATION_READINESS.md)
+
+
+## Roadmap and documentation change control — 11 December 2026
+
+Use this implementation order for every new slice: (1) identify the product requirement in [PRODUCT_SPEC.md](PRODUCT_SPEC.md); (2) map it to the appropriate [ROADMAP.md](ROADMAP.md) milestone; (3) follow this document, [ARCHITECTURE.md](ARCHITECTURE.md), [DESIGN_DIRECTION.md](DESIGN_DIRECTION.md) and the feature-specific architecture; (4) update exactly one canonical task tracker; (5) implement in a small PR with explicit exclusions and tests; (6) verify CI on the exact PR head and again on the exact merge SHA; (7) separately record manual, instructor and production evidence where required.
+
+Do not use a capability's presence in the UI or source as proof its behavior is complete. A learner feature requires its persistence, ownership, error/empty/offline states and relevant privacy/accessibility checks; a curriculum feature requires source integrity and, where musical quality is claimed, qualified human review; an administrative feature requires server-side authorization, auditability and strict separation of data stores. An accepted design direction or design-tool review is not a substitute for user testing or the manual acceptance specified in the engineering tracker.

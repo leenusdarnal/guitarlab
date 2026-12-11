@@ -1,18 +1,18 @@
-# Curriculum v1.0.16 — Lesson-to-skill Mapping Register
+# Curriculum v1.0.16 — Historical Lesson-to-skill Mapping Register
 
-**Source release:** `curriculum-v1.0.16`  
+**Source release:** `curriculum-v1.0.16` (historical snapshot; current source release is `curriculum-v1.0.19`)  
 **Parent release:** `curriculum-v1.0.15`  
 **Source commit:** `734617013fb72e609ff18481488e8a7f16e50798`  
 **Generated:** 2026-12-09  
 **Scope:** 152 lessons, 35 skill identifiers, 393 lesson-to-skill associations. Year 2 contains 52 week-specific authored lessons; existing skill associations are preserved and remain pending evidence-based human review.
 
-> **Current generated register — mapping decisions are not yet approved.** This file is a reproducible inventory of the mappings and lesson evidence present in the source release. Generation does not validate a mapping. Every association starts as **Pending evidence review**; do not remove or change a mapping solely from this register. Record a disposition only after a reviewer compares the mapped skill with the full objective, teaching content, worked example, demonstration, exercise and checkpoint. Curriculum-owner approval is required for consequential changes.
+> **Historical generated register — mapping decisions are not yet approved.** This file is a reproducible inventory of the mappings and lesson evidence present in the source release. Generation does not validate a mapping. Every association starts as **Pending evidence review**; do not remove or change a mapping solely from this register. Record a disposition only after a reviewer compares the mapped skill with the full objective, teaching content, worked example, demonstration, exercise and checkpoint. Curriculum-owner approval is required for consequential changes.
 
 ## Review method
 
 For each association, reviewers should record one of: **Keep**, **Remove**, **Clarify**, or **Owner decision**. Evidence should identify the exact lesson field and the specific task that demonstrates the skill. Generic objectives, broad titles, lexical matches and sequence position alone are insufficient. Where evidence is ambiguous, retain the source mapping pending owner decision rather than guessing.
 
-## Summary
+## Summary — historical v1.0.16 snapshot
 
 | Measure | Count |
 |---|---:|
@@ -23,6 +23,12 @@ For each association, reviewers should record one of: **Keep**, **Remove**, **Cl
 | Unknown skill references | 0 |
 | Associations with approved dispositions in this generated register | 0 |
 | Associations pending evidence review | 393 |
+
+
+
+## Regeneration note
+
+This register is retained unchanged as historical v1.0.16 source evidence. Its 393 association inventory may remain numerically unchanged in v1.0.19, but the current generated register must be rebuilt from the active files and stamped with the v1.0.19 source SHA. Do not use this historical file as the live disposition record; review each of the 393 associations with the qualified instructor and curriculum owner as required.
 
 ## Lesson register
 

@@ -120,3 +120,8 @@ Supported lesson presentation preferences include balanced, visual-first, demons
 Compose a personalised practice plan from the learner's profile, prerequisites, current lesson, skill evidence, due reviews, available time, stated difficulty/confidence and goals. Explain each recommendation and let the learner edit, postpone or dismiss it. Do not create a separate conflicting syllabus for each learner, change stable curriculum IDs, or infer mastery from a timer or lesson viewing.
 
 Collect instrument, experience, schedule, goals and presentation preferences from each learner through private profile setup. Store these values only in that learner's local profile, never in shared curriculum files, global defaults or generic fixtures. Do not infer handedness; leave it unset until the learner selects it.
+
+
+## Scope and roadmap authority clarification — 11 December 2026
+
+This Product Specification owns what GuitarLab is intended to do for learners and the enduring product boundaries. It does not own current implementation status. [ROADMAP.md](ROADMAP.md) owns product milestone sequence; [ENGINEERING_QUALITY_TRACKER.md](ENGINEERING_QUALITY_TRACKER.md) owns cross-cutting engineering and release evidence; [CURRICULUM_AUDIT_AND_REMEDIATION_TRACKER.md](CURRICULUM_AUDIT_AND_REMEDIATION_TRACKER.md) owns lesson authoring, mappings, prerequisite/progression and assessment remediation. The Curriculum Control Panel and instructor curriculum review programme are supporting governance capabilities and must not alter the core learner promise or make instructor verification claims beyond their documented gates.
