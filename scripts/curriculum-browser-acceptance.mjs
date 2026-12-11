@@ -102,7 +102,7 @@ try {
   page.on('pageerror', (error) => pageErrors.push(error.message));
 
   await page.goto(origin, { waitUntil: 'domcontentloaded' });
-  const learnLink = page.getByRole('link', { name: 'Learn' }).first();
+  const learnLink = page.getByRole('link', { name: 'Learn', exact: true }).first();
   await learnLink.waitFor({ state: 'visible' });
   assert.equal(
     new URL(await learnLink.getAttribute('href'), origin).pathname,
