@@ -102,7 +102,7 @@ try {
   page.on('pageerror', (error) => pageErrors.push(error.message));
 
   await page.goto(origin, { waitUntil: 'domcontentloaded' });
-  await page.getByRole('link', { name: 'Curriculum' }).first().click();
+  await page.getByRole('link', { name: 'Learn' }).first().click();
   await page.getByRole('heading', { name: /Find your next lesson/ }).waitFor();
   await page.getByRole('navigation', { name: 'Primary navigation' }).waitFor();
   await page.getByRole('searchbox', { name: 'Search lessons' }).waitFor();
