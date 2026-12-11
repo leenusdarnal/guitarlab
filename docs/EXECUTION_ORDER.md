@@ -9,6 +9,26 @@
 
 ## 1. Non-negotiable execution protocol
 
+### 1.1 GitHub issue and tracker reconciliation
+
+GitHub issues remain the durable work and discussion records; the two canonical trackers remain the only task-status authorities. Every open issue must resolve to a canonical task or an explicitly documented owner decision. Do not create a duplicate task checklist in the roadmap or execution-order document.
+
+**Repository issue inventory checked 11 December 2026:** six issues are open.
+
+| Open issue | Canonical task / authority | Reconciliation rule |
+|---|---|---|
+| [#297 — lesson-presentation reload timeout](https://github.com/leenusdarnal/guitarlab/issues/297) | CI-12 in the Engineering Quality Tracker | Preserve the 9 December failure as historical; PRs #298–#300 and later exact-main CI are follow-up evidence. Keep open only for the remaining targeted regression confirmation. |
+| [#176 — optional Google/GitHub OAuth](https://github.com/leenusdarnal/guitarlab/issues/176) | SEC-02 in the Engineering Quality Tracker | Record owner-confirmed production sign-in separately from independent session, guest-flow and fail-closed acceptance. |
+| [#18 — M9 release hardening](https://github.com/leenusdarnal/guitarlab/issues/18) | QA-06 and linked P1/P2 gates in the Engineering Quality Tracker | Keep the umbrella open until every applicable release gate and owner sign-off is evidenced. |
+| [#89 — real-guitar validation](https://github.com/leenusdarnal/guitarlab/issues/89) | QA-01 / QA-02 | Keep real-recording and physical-device evidence distinct from synthetic and mocked tests. |
+| [#10 — export/restore/reset](https://github.com/leenusdarnal/guitarlab/issues/10) | QA-03 | Keep open until physical desktop/mobile acceptance is recorded. |
+| [#9 — IndexedDB persistence/offline restart](https://github.com/leenusdarnal/guitarlab/issues/9) | QA-03 | Keep open until physical-device upgrade, reload and offline-restart acceptance is recorded. |
+
+**Closed-issue cross-check:** [#69 — M7.2 adaptive practice and learning analytics](https://github.com/leenusdarnal/guitarlab/issues/69) was closed on 15 November 2026 after delivery of its accepted scope. The roadmap must not continue to list the canonical topic/technique/fretboard tagging and exposure-coverage work delivered under that issue as unfinished. Distinct outstanding per-item assessment/confusion work remains separately listed.
+
+Before a docs PR is merged, re-run the issue inventory and verify that (a) every open issue has a canonical mapping, (b) issue descriptions do not claim superseded failures as current, (c) closed issues are not still represented as open roadmap work, and (d) no issue is closed merely because its implementation PR merged when manual or production acceptance remains outstanding. Historical issue text and evidence must remain traceable.
+
+
 1. **Select one next task only.** It must be the first unblocked item in the ordered sequence below. Do not start a later item while an earlier dependency or release gate is unresolved.
 2. **Read governing sources before changing code or content.** At minimum inspect the relevant roadmap milestone, product/specification contract, architecture/design authority, canonical tracker row and linked issue/PR history.
 3. **Write a bounded implementation contract before editing.** State the task ID, user-visible outcome, files/surfaces in scope, stable IDs/data boundaries, dependencies, explicit exclusions, automated tests and manual acceptance.
@@ -24,16 +44,18 @@
 
 ### Stage 0 — Restore a trustworthy documentation baseline
 
-**Gate:** PR #318 must be reconciled against the current mainline after PR #317 merged. The screenshot showed a conflict in `docs/ENGINEERING_QUALITY_TRACKER.md`; the required application/curriculum validation was waiting for conflict resolution. Do not merge while any conflict remains.
+**Gate:** PR #318 must be reconciled against the current mainline after PR #317 merged. The original tracker conflict was resolved in the PR branch; GitHub currently reports the PR as mergeable. The pre-issue-audit PR head `9d2017011612f97c6aa5433385ff294dfe33a521` passed GuitarLab CI run [#48737300810](https://github.com/leenusdarnal/guitarlab/actions/runs/48737300810), and current main `9c4eee4666e5524bee6bb73e47fd22c801913d22` passed GuitarLab CI run [#48734823272](https://github.com/leenusdarnal/guitarlab/actions/runs/48734823272). These runs do not certify commits added by this issue-reconciliation pass; the final changed head must receive fresh required checks. Do not merge while any conflict remains.
 
 1. Reconcile the tracker with the merged IR-01 instructor-review row from PR #317; preserve both the current curriculum/engineering updates and the IR-01 scope boundary.
 2. Add this execution-order authority and link it from the documentation index/readme.
 3. Incorporate the live Product Design finding as UX-10 in the canonical Engineering Quality Tracker.
-4. Review the complete PR diff for stale baselines, contradictory active/historical labels, duplicate task lists, unverified status claims and unintended non-documentation changes.
-5. Recheck GitHub mergeability and changed files; run the required PR checks on the final head. If the branch remains conflicted, stop and resolve the precise remaining file(s) before proceeding.
-6. Merge only after the final head is conflict-free, all required checks pass, review is complete and the merge uses the exact verified head SHA. Then verify CI on the exact merge SHA.
+4. Reconcile all six open GitHub issues against canonical tracker rows: #297 → CI-12, #176 → SEC-02, #18 → QA-06, #89 → QA-01/QA-02, and #9/#10 → QA-03. Update issue descriptions where implementation evidence changed their remaining scope; do not close issues with outstanding manual/production gates.
+5. Reconcile closed Issue #69 with the M7 roadmap so delivered tagging/exposure work is not left unchecked; preserve genuinely separate unfinished M7 work.
+6. Review the complete PR diff for stale baselines, contradictory active/historical labels, duplicate task lists, unverified status claims and unintended non-documentation changes. Distinguish current main, curriculum-content source and production-deployment SHAs.
+7. Recheck GitHub mergeability and changed files; run the required PR checks on the final head. If the branch remains conflicted, stop and resolve the precise remaining file(s) before proceeding.
+8. Merge only after the final head is conflict-free, all required checks pass, review is complete and the merge uses the exact verified head SHA. Then verify CI on the exact merge SHA.
 
-**Completion evidence:** merged PR URL, final PR head SHA, exact-head required check run IDs, merge SHA, exact-main check run IDs and a clean conflict-free PR state.
+**Completion evidence:** merged PR URL, final PR head SHA, exact-head required check run IDs, merge SHA, exact-main check run IDs, a clean conflict-free PR state, and the open/closed issue crosswalk with issue bodies reconciled to canonical task evidence.
 
 ### Stage 1 — Address the live learner-facing P1 design defect
 
