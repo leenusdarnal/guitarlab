@@ -2,7 +2,7 @@
 
 **Status:** Active execution-control document  
 **Established:** 11 December 2026  
-**Current source baseline:** `main` SHA `5305226d7f9c8d31f8c303238f628793788a277b`; active curriculum release `curriculum-v1.0.19`. This is the last verified main baseline recorded when this document was created; update it only from a verified merge SHA.  
+**Current source baseline:** `main` SHA `9c4eee4666e5524bee6bb73e47fd22c801913d22` (PR #317 merge); active curriculum release `curriculum-v1.0.19`. Update it only from a subsequently verified merge SHA.  
 **Purpose:** Preserve one dependency-aware delivery sequence from the current repository state through completion of the tracked work, preventing parallel implementation, skipped prerequisites, duplicate task lists or premature release claims.
 
 > **Authority rule:** This document owns execution order and dependency gates only. The [Engineering Quality & Release Tracker](ENGINEERING_QUALITY_TRACKER.md) owns engineering task status and evidence. The [Curriculum Audit & Remediation Tracker](CURRICULUM_AUDIT_AND_REMEDIATION_TRACKER.md) owns curriculum task status. [ROADMAP.md](ROADMAP.md) owns product milestone scope. Product/design specifications own intended behaviour and visual direction. GitHub issues, pull requests and exact-SHA checks own implementation and CI state. Never copy task status here as a second mutable checklist; link to the canonical task instead.
