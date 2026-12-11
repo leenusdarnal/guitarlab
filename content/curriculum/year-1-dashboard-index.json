@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "outlineVersion": "1.1.2",
-  "contentVersion": "1.0.4",
+  "contentVersion": "1.0.5",
   "phases": [
     {
       "id": "beginner-base",
@@ -39,10 +39,7 @@
       "title": "Meet your guitar",
       "focus": "Setup, posture, string names and tuning",
       "estimatedMinutes": 30,
-      "skillIds": [
-        "instrument.tuning",
-        "instrument.posture"
-      ]
+      "skillIds": ["instrument.tuning", "instrument.posture"]
     },
     {
       "id": "y1-w02-lesson",
@@ -50,9 +47,7 @@
       "title": "Clear single notes",
       "focus": "Fretting-hand basics, clean tone and relaxed pressure",
       "estimatedMinutes": 30,
-      "skillIds": [
-        "instrument.fretting"
-      ]
+      "skillIds": ["instrument.fretting"]
     },
     {
       "id": "y1-w03-lesson",
@@ -60,9 +55,7 @@
       "title": "Read guitar maps",
       "focus": "Chord-box orientation, TAB lines and fret numbers",
       "estimatedMinutes": 30,
-      "skillIds": [
-        "notation.tab"
-      ]
+      "skillIds": ["notation.tab"]
     },
     {
       "id": "y1-w04-lesson",
@@ -70,9 +63,7 @@
       "title": "First chord shapes",
       "focus": "Em and G open-position shapes: clean individual strings and relaxed changes",
       "estimatedMinutes": 30,
-      "skillIds": [
-        "harmony.open-chords"
-      ]
+      "skillIds": ["harmony.open-chords"]
     },
     {
       "id": "y1-w05-lesson",
@@ -80,9 +71,7 @@
       "title": "Open chords A, D and E",
       "focus": "Three essential open-chord shapes",
       "estimatedMinutes": 30,
-      "skillIds": [
-        "harmony.open-chords"
-      ]
+      "skillIds": ["harmony.open-chords"]
     },
     {
       "id": "y1-w06-lesson",
@@ -90,10 +79,7 @@
       "title": "First complete chord loop",
       "focus": "Chord changes with pulse and a first musical phrase",
       "estimatedMinutes": 30,
-      "skillIds": [
-        "harmony.open-chords",
-        "harmony.transitions"
-      ]
+      "skillIds": ["harmony.open-chords", "harmony.transitions"]
     },
     {
       "id": "y1-w07-lesson",
@@ -101,11 +87,7 @@
       "title": "Strum in time",
       "focus": "Downstrokes, upstrokes, subdivisions and continuous hand motion",
       "estimatedMinutes": 30,
-      "skillIds": [
-        "rhythm.pulse",
-        "rhythm.subdivision",
-        "rhythm.strumming"
-      ]
+      "skillIds": ["rhythm.pulse", "rhythm.subdivision", "rhythm.strumming"]
     },
     {
       "id": "y1-w08-lesson",
@@ -113,9 +95,7 @@
       "title": "Optional notation: strings 1 and 2",
       "focus": "Parallel track: first-position notes on high E and B",
       "estimatedMinutes": 30,
-      "skillIds": [
-        "notation.tab"
-      ]
+      "skillIds": ["notation.tab"]
     },
     {
       "id": "y1-w09-lesson",
@@ -123,10 +103,7 @@
       "title": "Add C, Am and Dm",
       "focus": "Major/minor open chords and smooth transitions",
       "estimatedMinutes": 30,
-      "skillIds": [
-        "harmony.triads",
-        "harmony.voice-leading"
-      ]
+      "skillIds": ["harmony.triads", "harmony.voice-leading"]
     },
     {
       "id": "y1-w10-lesson",
@@ -134,10 +111,7 @@
       "title": "Make rhythm musical",
       "focus": "Accents, rests and dynamics",
       "estimatedMinutes": 30,
-      "skillIds": [
-        "rhythm.pulse",
-        "rhythm.subdivision"
-      ]
+      "skillIds": ["rhythm.pulse", "rhythm.subdivision"]
     },
     {
       "id": "y1-w11-lesson",
@@ -145,10 +119,7 @@
       "title": "Your first music map",
       "focus": "Open-string names, semitone spacing and natural-note landmarks",
       "estimatedMinutes": 30,
-      "skillIds": [
-        "fretboard.string-map",
-        "fretboard.natural-notes"
-      ]
+      "skillIds": ["fretboard.string-map", "fretboard.natural-notes"]
     },
     {
       "id": "y1-w12-lesson",
@@ -168,9 +139,7 @@
       "title": "Optional notation: strings 3 and 4",
       "focus": "Parallel track: extend staff-reading to G and D strings",
       "estimatedMinutes": 30,
-      "skillIds": [
-        "notation.tab"
-      ]
+      "skillIds": ["notation.tab"]
     },
     {
       "id": "y1-w14-lesson",
@@ -178,9 +147,7 @@
       "title": "Optional notation: low E and A landmarks",
       "focus": "Parallel track: low-string fretboard landmarks",
       "estimatedMinutes": 30,
-      "skillIds": [
-        "notation.tab"
-      ]
+      "skillIds": ["notation.tab"]
     },
     {
       "id": "y1-w15-lesson",
@@ -188,10 +155,7 @@
       "title": "Pick control and clean tone",
       "focus": "Alternate-picking sequence and controlled string crossings",
       "estimatedMinutes": 30,
-      "skillIds": [
-        "technique.alternate-picking",
-        "technique.string-crossing"
-      ]
+      "skillIds": ["technique.alternate-picking", "technique.string-crossing"]
     },
     {
       "id": "y1-w16-lesson",
@@ -199,10 +163,7 @@
       "title": "Fingerstyle foundation",
       "focus": "Independent thumb pulse with treble-finger patterns",
       "estimatedMinutes": 30,
-      "skillIds": [
-        "fingerstyle.thumb-independence",
-        "fingerstyle.patterns"
-      ]
+      "skillIds": ["fingerstyle.thumb-independence", "fingerstyle.patterns"]
     },
     {
       "id": "y1-w17-lesson",
@@ -210,10 +171,7 @@
       "title": "Build the major scale",
       "focus": "Major-scale formula and comparison with A minor pentatonic",
       "estimatedMinutes": 30,
-      "skillIds": [
-        "lead.major-scale",
-        "lead.pentatonic"
-      ]
+      "skillIds": ["lead.major-scale", "lead.pentatonic"]
     },
     {
       "id": "y1-w18-lesson",
@@ -221,10 +179,7 @@
       "title": "Shell chords: roots and guide tones",
       "focus": "Three-note chord grips as a bridge to movable chords",
       "estimatedMinutes": 30,
-      "skillIds": [
-        "harmony.seventh-chords",
-        "harmony.voice-leading"
-      ]
+      "skillIds": ["harmony.seventh-chords", "harmony.voice-leading"]
     },
     {
       "id": "y1-w19-lesson",
@@ -232,10 +187,7 @@
       "title": "Your first 12-bar blues",
       "focus": "Blues form, dominant seventh colour and groove",
       "estimatedMinutes": 30,
-      "skillIds": [
-        "lead.pentatonic",
-        "lead.phrasing"
-      ]
+      "skillIds": ["lead.pentatonic", "lead.phrasing"]
     },
     {
       "id": "y1-w20-lesson",
@@ -243,10 +195,7 @@
       "title": "Play with expression",
       "focus": "Slides, bends, dynamics and phrasing",
       "estimatedMinutes": 30,
-      "skillIds": [
-        "lead.phrasing",
-        "technique.bends"
-      ]
+      "skillIds": ["lead.phrasing", "technique.bends"]
     },
     {
       "id": "y1-w21-lesson",
@@ -254,9 +203,7 @@
       "title": "Movable power chords",
       "focus": "Root-5 shapes, muting and rock rhythm",
       "estimatedMinutes": 30,
-      "skillIds": [
-        "harmony.power-chords"
-      ]
+      "skillIds": ["harmony.power-chords"]
     },
     {
       "id": "y1-w22-lesson",
@@ -264,9 +211,7 @@
       "title": "Approach barre chords safely",
       "focus": "Partial barre shape and efficient pressure",
       "estimatedMinutes": 30,
-      "skillIds": [
-        "harmony.barre-chords"
-      ]
+      "skillIds": ["harmony.barre-chords"]
     },
     {
       "id": "y1-w23-lesson",
@@ -274,9 +219,7 @@
       "title": "Minor pentatonic box 1",
       "focus": "A minor pentatonic box 1: five notes, root locations and phrase resolution",
       "estimatedMinutes": 30,
-      "skillIds": [
-        "lead.pentatonic"
-      ]
+      "skillIds": ["lead.pentatonic"]
     },
     {
       "id": "y1-w24-lesson",
@@ -308,9 +251,7 @@
       "title": "Triads on the top strings",
       "focus": "C, F and G triads on the top three strings",
       "estimatedMinutes": 30,
-      "skillIds": [
-        "harmony.triads"
-      ]
+      "skillIds": ["harmony.triads"]
     },
     {
       "id": "y1-w27-lesson",
@@ -318,9 +259,7 @@
       "title": "Chords in keys",
       "focus": "Roman numerals and diatonic chord families",
       "estimatedMinutes": 30,
-      "skillIds": [
-        "harmony.open-chords"
-      ]
+      "skillIds": ["harmony.open-chords"]
     },
     {
       "id": "y1-w28-lesson",
@@ -328,10 +267,7 @@
       "title": "Capo and transposition",
       "focus": "Move a song to a comfortable singing key",
       "estimatedMinutes": 30,
-      "skillIds": [
-        "fretboard.string-map",
-        "fretboard.natural-notes"
-      ]
+      "skillIds": ["fretboard.string-map", "fretboard.natural-notes"]
     },
     {
       "id": "y1-w29-lesson",
@@ -339,10 +275,7 @@
       "title": "Suspended and seventh chords",
       "focus": "Add colour tones without losing pulse",
       "estimatedMinutes": 30,
-      "skillIds": [
-        "harmony.open-chords",
-        "harmony.seventh-chords"
-      ]
+      "skillIds": ["harmony.open-chords", "harmony.seventh-chords"]
     },
     {
       "id": "y1-w30-lesson",
@@ -350,10 +283,7 @@
       "title": "Sixteenth-note rhythm",
       "focus": "Count subdivisions and control accents",
       "estimatedMinutes": 30,
-      "skillIds": [
-        "rhythm.pulse",
-        "rhythm.subdivision"
-      ]
+      "skillIds": ["rhythm.pulse", "rhythm.subdivision"]
     },
     {
       "id": "y1-w31-lesson",
@@ -385,10 +315,7 @@
       "title": "Major pentatonic and phrasing",
       "focus": "Contrast major and minor pentatonic colour",
       "estimatedMinutes": 30,
-      "skillIds": [
-        "lead.major-scale",
-        "lead.pentatonic"
-      ]
+      "skillIds": ["lead.major-scale", "lead.pentatonic"]
     },
     {
       "id": "y1-w34-lesson",
@@ -396,10 +323,7 @@
       "title": "Improvise with motifs",
       "focus": "Repeat, vary and resolve short melodic ideas",
       "estimatedMinutes": 30,
-      "skillIds": [
-        "arrangement.song-form",
-        "lead.phrasing"
-      ]
+      "skillIds": ["arrangement.song-form", "lead.phrasing"]
     },
     {
       "id": "y1-w35-lesson",
@@ -407,9 +331,7 @@
       "title": "Arpeggios and chord tones",
       "focus": "Outline harmony with notes of each chord",
       "estimatedMinutes": 30,
-      "skillIds": [
-        "harmony.open-chords"
-      ]
+      "skillIds": ["harmony.open-chords"]
     },
     {
       "id": "y1-w36-lesson",
@@ -417,10 +339,7 @@
       "title": "Three notes per string",
       "focus": "Extend the scale beyond first position",
       "estimatedMinutes": 30,
-      "skillIds": [
-        "lead.major-scale",
-        "lead.pentatonic"
-      ]
+      "skillIds": ["lead.major-scale", "lead.pentatonic"]
     },
     {
       "id": "y1-w37-lesson",
@@ -441,10 +360,7 @@
       "title": "Songwriting and arrangement",
       "focus": "Create an original 4- or 8-bar section",
       "estimatedMinutes": 30,
-      "skillIds": [
-        "arrangement.song-form",
-        "lead.phrasing"
-      ]
+      "skillIds": ["arrangement.song-form", "lead.phrasing"]
     },
     {
       "id": "y1-w39-lesson",
@@ -452,10 +368,7 @@
       "title": "Blues turnarounds",
       "focus": "End a blues chorus and lead into the next cycle",
       "estimatedMinutes": 30,
-      "skillIds": [
-        "lead.pentatonic",
-        "lead.phrasing"
-      ]
+      "skillIds": ["lead.pentatonic", "lead.phrasing"]
     },
     {
       "id": "y1-w40-lesson",
@@ -463,11 +376,7 @@
       "title": "Rock rhythm and muting",
       "focus": "Palm muting, power-chord changes and silence",
       "estimatedMinutes": 30,
-      "skillIds": [
-        "rhythm.pulse",
-        "rhythm.subdivision",
-        "rhythm.muting"
-      ]
+      "skillIds": ["rhythm.pulse", "rhythm.subdivision", "rhythm.muting"]
     },
     {
       "id": "y1-w41-lesson",
@@ -475,9 +384,7 @@
       "title": "Jazz chord grips",
       "focus": "Basic maj7, m7 and dominant 7 colour",
       "estimatedMinutes": 30,
-      "skillIds": [
-        "harmony.open-chords"
-      ]
+      "skillIds": ["harmony.open-chords"]
     },
     {
       "id": "y1-w42-lesson",
@@ -485,9 +392,7 @@
       "title": "The ii-V-I connection",
       "focus": "Connect jazz chords with voice leading",
       "estimatedMinutes": 30,
-      "skillIds": [
-        "harmony.voice-leading"
-      ]
+      "skillIds": ["harmony.voice-leading"]
     },
     {
       "id": "y1-w43-lesson",
@@ -495,11 +400,7 @@
       "title": "Comping styles",
       "focus": "Change the accompaniment rhythm without changing harmony",
       "estimatedMinutes": 30,
-      "skillIds": [
-        "rhythm.pulse",
-        "rhythm.subdivision",
-        "rhythm.strumming"
-      ]
+      "skillIds": ["rhythm.pulse", "rhythm.subdivision", "rhythm.strumming"]
     },
     {
       "id": "y1-w44-lesson",
@@ -519,9 +420,7 @@
       "title": "Sight-read a melody in TAB",
       "focus": "Read string, fret and rhythm together from guitar tablature",
       "estimatedMinutes": 30,
-      "skillIds": [
-        "notation.tab"
-      ]
+      "skillIds": ["notation.tab"]
     },
     {
       "id": "y1-w46-lesson",
@@ -529,10 +428,7 @@
       "title": "Move between positions",
       "focus": "Connect two scale areas using a guide tone",
       "estimatedMinutes": 30,
-      "skillIds": [
-        "fretboard.string-map",
-        "fretboard.natural-notes"
-      ]
+      "skillIds": ["fretboard.string-map", "fretboard.natural-notes"]
     },
     {
       "id": "y1-w47-lesson",
@@ -540,9 +436,7 @@
       "title": "Chord melody basics",
       "focus": "Place melody notes above simple chord tones",
       "estimatedMinutes": 30,
-      "skillIds": [
-        "harmony.open-chords"
-      ]
+      "skillIds": ["harmony.open-chords"]
     },
     {
       "id": "y1-w48-lesson",
@@ -550,10 +444,7 @@
       "title": "Compose a complete study",
       "focus": "Write an 8-bar piece with clear form",
       "estimatedMinutes": 30,
-      "skillIds": [
-        "arrangement.song-form",
-        "lead.phrasing"
-      ]
+      "skillIds": ["arrangement.song-form", "lead.phrasing"]
     },
     {
       "id": "y1-w49-lesson",
@@ -561,10 +452,7 @@
       "title": "Dynamics and articulation",
       "focus": "Control volume, note length and phrase endings",
       "estimatedMinutes": 30,
-      "skillIds": [
-        "arrangement.song-form",
-        "lead.phrasing"
-      ]
+      "skillIds": ["arrangement.song-form", "lead.phrasing"]
     },
     {
       "id": "y1-w50-lesson",
