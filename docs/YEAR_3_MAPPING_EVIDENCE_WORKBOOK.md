@@ -1,7 +1,7 @@
 # Year 3 lesson-to-skill mapping evidence workbook
 
 **Status:** Evidence inventory for qualified instructor / curriculum-owner review. No mapping dispositions are approved by this workbook.  
-**Baseline:** `curriculum-v1.0.18`; Year 3 source `content/curriculum/year-3-specialisation-lessons.json` v1.0.9; skill catalogue `1.0.1`.  
+**Baseline:** `curriculum-v1.0.19`; Year 3 source `content/curriculum/year-3-specialisation-lessons.json` v1.0.9; skill catalogue `1.0.1`.  
 **Scope:** 48 lessons and 172 lesson-to-skill associations across 4 optional routes.
 
 ## Review rules
