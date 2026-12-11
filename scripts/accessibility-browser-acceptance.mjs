@@ -247,6 +247,50 @@ async function assertDashboardTypography(page, viewport) {
   );
 }
 
+
+async function assertPrimaryLessonActionContrast(page, theme, viewport) {
+  const result = await page
+    .locator('.next-step-card .target-action')
+    .evaluate((element) => {
+      const style = getComputedStyle(element);
+      const channels = (value) =>
+        (value.match(/[\d.]+/g) ?? []).slice(0, 3).map(Number);
+      const linear = (channel) => {
+        const normalized = channel / 255;
+        return normalized <= 0.04045
+          ? normalized / 12.92
+          : ((normalized + 0.055) / 1.055) ** 2.4;
+      };
+      const luminance = (value) => {
+        const [red, green, blue] = channels(value).map(linear);
+        return 0.2126 * red + 0.7152 * green + 0.0722 * blue;
+      };
+      const foreground = luminance(style.color);
+      const background = luminance(style.backgroundColor);
+      const lighter = Math.max(foreground, background);
+      const darker = Math.min(foreground, background);
+      return {
+        color: style.color,
+        backgroundColor: style.backgroundColor,
+        contrastRatio: (lighter + 0.05) / (darker + 0.05)
+      };
+    });
+
+  assert.ok(
+    result.contrastRatio >= 4.5,
+    'The primary lesson action must meet 4.5:1 text contrast in ' +
+      theme +
+      ' theme at ' +
+      viewport +
+      '; foreground=' +
+      result.color +
+      ', background=' +
+      result.backgroundColor +
+      ', ratio=' +
+      result.contrastRatio.toFixed(2)
+  );
+}
+
 async function scanPage(page, route, theme, viewport) {
   const results = await page.evaluate(async (tags) => {
     return window.axe.run(document, {
@@ -357,6 +401,12 @@ try {
       const mobileResponse = await navigateAndWaitFor(page, origin + route);
       if (route === '/') {
         await page.getByRole('link', { name: 'Sign in' }).waitFor();
+        await page.waitForFunction(
+          (expectedTheme) =>
+            document.documentElement.dataset.theme === expectedTheme,
+          theme
+        );
+        await assertPrimaryLessonActionContrast(page, theme, '320px');
       }
       assert.equal(
         mobileResponse?.status(),
@@ -760,6 +810,7 @@ try {
       await scanPage(page, route, theme, 'desktop');
       if (route === '/') {
         await assertDashboardTypography(page, 'desktop');
+        await assertPrimaryLessonActionContrast(page, theme, '1440px');
       }
       // 640 CSS px represents 200% zoom reflow from a 1280px desktop viewport.
       // This does not emulate browser UI zoom.
