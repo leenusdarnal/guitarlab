@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "version": "0.4.3",
-  "curriculumReleaseId": "curriculum-v1.0.18",
+  "curriculumReleaseId": "curriculum-v1.0.19",
   "authoringPolicy": "Only tag dimensions directly stated by the authored exercise instructions or success criterion. Omit unknown string, fret and position details; never infer them from a lesson title, skill name or generic exercise template.",
   "topics": [
     {

@@ -134,6 +134,13 @@
       "when": 1796860800000,
       "tag": "0018_curriculum_release_1_0_18",
       "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "6",
+      "when": 1796965200000,
+      "tag": "0019_curriculum_release_1_0_19",
+      "breakpoints": true
     }
   ]
 }
