@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
-  "id": "curriculum-v1.0.18",
-  "version": "1.0.18",
-  "parentReleaseId": "curriculum-v1.0.17",
-  "publishedAt": "2026-12-10T00:00:00.000Z",
+  "id": "curriculum-v1.0.19",
+  "version": "1.0.19",
+  "parentReleaseId": "curriculum-v1.0.18",
+  "publishedAt": "2026-12-11T05:00:00.000Z",
   "changeType": "content_patch",
-  "summary": "Add route-specific formative midpoint and capstone checkpoints across all four optional Year 3 specialisations. Preserve stable identifiers, keep assessment formative, and do not gate route access or rewrite learner history.",
+  "summary": "Complete Year 1 second-pass task-specific authoring across 38 lessons, replacing residual generic objectives, success evidence, retrieval prompts and corrective guidance while preserving stable identifiers and learner history.",
   "compatibility": {
     "skillIdsUnchanged": true,
     "lessonIdsUnchanged": true,
     "mappingsUnchanged": true,
-    "learnerHistory": "Existing learner evidence remains associated with its original immutable curriculum release. New progress is recorded against curriculum-v1.0.18; no automatic migration, history rewrite or mastery carry-forward is performed."
+    "learnerHistory": "Existing learner evidence remains associated with its original immutable curriculum release. New progress is recorded against curriculum-v1.0.19; no automatic migration, history rewrite or mastery carry-forward is performed."
   }
 }
