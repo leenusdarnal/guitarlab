@@ -3,7 +3,7 @@
 **Status:** In progress — active merged release `curriculum-v1.0.19` includes Year 1 second-pass task-specific authoring (PR #316). Year 1 and Year 2 authoring batches are delivered; mapping dispositions, prerequisite decisions, draft assessment-profile decisions and qualified musical review remain open. PR #313's Year 4 outcome/evidence framework and 52-week draft specification remain proposal-only. 
 **Audit date:** 2026-12-11  
 **Baseline branch:** `main`  
-**Current main baseline:** `9c4eee4666e5524bee6bb73e47fd22c801913d22` (PR #317 merge); exact-main GuitarLab CI [#48734823272](https://github.com/leenusdarnal/guitarlab/actions/runs/48734823272) passed.  
+**Current main baseline:** `5408b1af6670a0582aad69fa3067dd726bb1636a` (PR #325 merge); exact-merge-SHA GuitarLab CI [#48831748111](https://github.com/leenusdarnal/guitarlab/actions/runs/48831748111) passed all three required jobs.  
 **Curriculum-content source baseline:** PR #316 merge `5305226d7f9c8d31f8c303238f628793788a277b`; exact merge-SHA GuitarLab CI [#48732646873](https://github.com/leenusdarnal/guitarlab/actions/runs/48732646873) and curriculum validation [#48732647088](https://github.com/leenusdarnal/guitarlab/actions/runs/48732647088) passed.  
 **Active merged curriculum release:** `curriculum-v1.0.19`  
 **Latest completed content release:** PR #316 merged as `curriculum-v1.0.19`; PR #307 remains the historical Year 3 checkpoint release `curriculum-v1.0.18`; PRs #305, #312 and #313 added Year 3/Year 4 audit and proposal artifacts.  
@@ -21,7 +21,7 @@
 
 > This file remains the sole live curriculum checklist. A structurally valid lesson, clean generic-template scan or green CI run does not alone prove musical accuracy, pedagogical effectiveness, approved mappings or learner mastery.
 
-**Documentation navigation:** [Curriculum Documentation Index](CURRICULUM_DOCUMENTATION_INDEX.md) identifies authoritative current sources and historical reports. [Curriculum v1.0.16 Lesson-to-Skill Mapping Register](CURRICULUM_V1_0_16_LESSON_SKILL_MAPPING_REGISTER.md) is a historical inventory only. A fresh `CURRICULUM_V1_0_19_LESSON_SKILL_MAPPING_REGISTER.md` remains to be generated from active v1.0.19 source and must reset all 393 associations to Pending evidence review; see Stage 2 in [Execution Order](EXECUTION_ORDER.md). [Curriculum supplementary resource register](CURRICULUM_SUPPLEMENTARY_RESOURCE_REGISTER.md) records external resources and optional alignment. None of these replaces this tracker or approves mappings.
+**Documentation navigation:** [Curriculum Documentation Index](CURRICULUM_DOCUMENTATION_INDEX.md) identifies authoritative current sources and historical reports. [Curriculum v1.0.16 Lesson-to-Skill Mapping Register](CURRICULUM_V1_0_16_LESSON_SKILL_MAPPING_REGISTER.md) is a historical inventory only. The current `CURRICULUM_V1_0_19_LESSON_SKILL_MAPPING_REGISTER.md` is generated from active v1.0.19 source; all 393 associations start Pending evidence review and still require qualified dispositions; see CURR-P1-06 and Stage 3 in [Execution Order](EXECUTION_ORDER.md). [Curriculum supplementary resource register](CURRICULUM_SUPPLEMENTARY_RESOURCE_REGISTER.md) records external resources and optional alignment. None of these replaces this tracker or approves mappings.
 
 ---
 
@@ -346,9 +346,9 @@ The exact lesson IDs and source records remain in the three authored lesson JSON
 
 ### CURR-P1-06 — Rebaseline the mapping register to active v1.0.19
 
-**Current finding:** `docs/M7_2_LESSON_SKILL_MAPPING_REGISTER.md` is retained as a historical snapshot. The retained `docs/CURRICULUM_V1_0_16_LESSON_SKILL_MAPPING_REGISTER.md` is historical. Generate `docs/CURRICULUM_V1_0_19_LESSON_SKILL_MAPPING_REGISTER.md` from the active source before marking inventory generation complete.
+**Current finding:** `docs/M7_2_LESSON_SKILL_MAPPING_REGISTER.md` and `docs/CURRICULUM_V1_0_16_LESSON_SKILL_MAPPING_REGISTER.md` are historical snapshots. The current `docs/CURRICULUM_V1_0_19_LESSON_SKILL_MAPPING_REGISTER.md` has now been generated from the active v1.0.19 manifest, lesson files and skill catalogue at main snapshot `5408b1af6670a0582aad69fa3067dd726bb1636a`.
 
-- [x] Generate a 152-row register from the active v1.0.19 lesson sources.
+- [x] Generate a 152-row register from the active v1.0.19 lesson sources (`CURRICULUM_V1_0_19_LESSON_SKILL_MAPPING_REGISTER.md`).
 - [ ] Review every current skill association and record an evidence-backed disposition; the generated inventory currently labels all 393 associations **Pending evidence review**.
 - [x] Capture source evidence cues from lesson focus, objective, key idea, worked example and checkpoint where available; reviewers must still inspect full lesson blocks before deciding.
 - [ ] Record explicit human dispositions: Keep, Remove, Clarify or Owner decision.
@@ -358,7 +358,7 @@ The exact lesson IDs and source records remain in the three authored lesson JSON
 
 **Acceptance evidence:** The new v1.0.19 register must match all 152 lessons and all 393 associations; every association ultimately has a human-reviewed rationale and disposition or a clearly assigned owner decision.
 
-**Status:** Historical v1.0.16 register retained; v1.0.19 register generation remains open; all 393 dispositions remain open.
+**Status:** INVENTORY GENERATION COMPLETE — 152 unique lessons, 393 associations, 35 catalogue IDs and zero unknown references. All 393 associations remain Pending evidence review; qualified instructor/curriculum-owner dispositions remain open.
 
 ### CURR-P1-07 — Review all mapping associations
 

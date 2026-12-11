@@ -3,7 +3,7 @@
 **Audit date:** 11 December 2026  
 **Canonical product under review:** [GuitarLab learner app](https://guitarlab.leenusdarnal.workers.dev/)  
 **Reference supplied for comparison:** [Guitar Lab public learning site](https://guitar-lab.app/en/?utm_source=chatgpt.com)  
-**Canonical source baseline at follow-up:** `main` at `b0f8ac5180c647cc39a8b92eb13d5f536da14fea` (PR #323 merge); exact-main GuitarLab CI [#48777987068](https://github.com/leenusdarnal/guitarlab/actions/runs/48777987068) passed all three jobs. Guarded production deployment [#48774242927](https://github.com/leenusdarnal/guitarlab/actions/runs/48774242927) deployed this exact SHA successfully and retained artifact `guitarlab-production-deployment-0dee321992e45906c65224c281c2b2ba8bb39080` (ID `16518450191`). Live browser QA verified homepage desktop/mobile rendering, CTA contrast 6.48:1 light / 8.82:1 dark, no mobile overflow and four requested routes.  
+**Canonical source baseline at follow-up:** `main` at `5408b1af6670a0582aad69fa3067dd726bb1636a` (PR #325 merge); exact-merge-SHA GuitarLab CI [#48831748111](https://github.com/leenusdarnal/guitarlab/actions/runs/48831748111) passed all three required jobs. Guarded production deployment [#48774242927](https://github.com/leenusdarnal/guitarlab/actions/runs/48774242927) deployed this exact SHA successfully and retained artifact `guitarlab-production-deployment-0dee321992e45906c65224c281c2b2ba8bb39080` (ID `16518450191`). Live browser QA verified homepage desktop/mobile rendering, CTA contrast 6.48:1 light / 8.82:1 dark, no mobile overflow and four requested routes.  
 **Record type:** combined UX / responsive / copy audit and reference-pattern transfer. Recommendations are not implementation or qualified curriculum approval.
 
 ## 1. Audit scope
@@ -151,3 +151,13 @@ The two screenshots supplied by the user are distinct acceptance references:
 - **Desktop-site mode:** the second screenshot was taken on a phone with Brave's “desktop site” mode enabled. The user explicitly identifies it as the intended desktop workspace appearance. Use it as the structural reference for the desktop left sidebar, workspace/top context bar, account/theme controls and main content canvas. Do not treat the phone screenshot's pixel dimensions as a real desktop viewport measurement; capture and validate at actual desktop widths separately.
 
 UX-11 therefore means harmonising destination naming across the desktop sidebar and mobile bottom/More navigation while preserving their distinct information architecture. In particular, align `Curriculum` with `Learn` and `Skills` with `Progress` without changing route destinations. For the lesson section navigator, add an explicit mobile overflow cue and ensure the horizontal scroll region is keyboard-focusable and operable. No desktop sidebar replacement, forced mobile layout on desktop, or curriculum/learner-data change is intended.
+
+## 10. UX-11 implementation follow-up — 11 December 2026
+
+PR [#325](https://github.com/leenusdarnal/guitarlab/pull/325) implemented the navigation consistency and lesson-section discoverability recommendations:
+- Desktop sidebar destinations now use `Learn` and `Progress`, matching mobile labels.
+- Lesson-section navigation now has a small-screen swipe/scroll hint, accessible description, keyboard-focusable region and visible focus outline.
+- Existing route destinations, desktop sidebar/workspace/content structure, compact mobile navigation, curriculum IDs and assessment/mastery semantics were preserved.
+- Exact PR-head CI passed on `0d517c51049aeb1ab12eb93e7e889a8df3d49890`; PR merged at `5408b1af6670a0582aad69fa3067dd726bb1636a`; exact-merge-SHA main CI [#48831748111](https://github.com/leenusdarnal/guitarlab/actions/runs/48831748111) passed all three required jobs.
+
+**Acceptance limit:** automated CI does not replace the requested manual 320px/390px and true desktop-width review, keyboard-only operation, focus visibility and screen-reader naming. UX-11 remains partial until those manual checks are recorded.

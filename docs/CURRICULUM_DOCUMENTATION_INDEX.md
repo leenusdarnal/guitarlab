@@ -4,7 +4,7 @@
 **Active merged curriculum release:** `curriculum-v1.0.19`  
 **Latest active content release:** PR #316 merged `curriculum-v1.0.19` (Year 1 second-pass authoring); PR #307's `curriculum-v1.0.18` is the historical Year 3 checkpoint release  
 **Latest planning/review update:** PR #313 merged the proposal-only Year 4 outcome/evidence framework and 52-week draft specification; PR #317 merged the instructor-review tracker row and PR #318 carries the current documentation reconciliation  
-**Current main baseline:** `9c4eee4666e5524bee6bb73e47fd22c801913d22` (PR #317 merge, 11 December 2026); exact-main GuitarLab CI [#48734823272](https://github.com/leenusdarnal/guitarlab/actions/runs/48734823272) passed. **Curriculum-content source baseline:** PR #316 merge `5305226d7f9c8d31f8c303238f628793788a277b`; active release `curriculum-v1.0.19` is declared in `content/curriculum/release.json`.
+**Current main baseline:** `5408b1af6670a0582aad69fa3067dd726bb1636a` (PR #325 merge, 11 December 2026); exact-merge-SHA GuitarLab CI [#48831748111](https://github.com/leenusdarnal/guitarlab/actions/runs/48831748111) passed all three required jobs. **Active curriculum release:** `curriculum-v1.0.19`, declared in `content/curriculum/release.json`.
 
 This index prevents dated audit reports and implementation notes from being mistaken for current status. It does not replace the curriculum JSON, immutable release manifest or review evidence.
 
@@ -17,7 +17,8 @@ This index prevents dated audit reports and implementation notes from being mist
 | Skill catalogue | `content/curriculum/skill-catalog.json` | Source of the 35 stable skill IDs and definitions |
 | Assessment profiles | `content/curriculum/skill-assessment-profiles.json` | Source of profile status; all 35 remain draft |
 | Current audit status and priorities | [Curriculum Audit & Remediation Tracker](CURRICULUM_AUDIT_AND_REMEDIATION_TRACKER.md) | Sole live checklist, status and priority source |
-| Historical v1.0.16 mapping inventory | [Curriculum v1.0.16 Lesson-to-Skill Mapping Register](CURRICULUM_V1_0_16_LESSON_SKILL_MAPPING_REGISTER.md) | Historical release snapshot only; all 393 associations were pending evidence review, not approved decisions. The current v1.0.19 register is not yet generated; follow Stage 2 in [Execution Order](EXECUTION_ORDER.md) |
+| Current v1.0.19 mapping inventory | [Curriculum v1.0.19 Lesson-to-Skill Mapping Register](CURRICULUM_V1_0_19_LESSON_SKILL_MAPPING_REGISTER.md) | Generated from active release sources at main snapshot `5408b1af6670a0582aad69fa3067dd726bb1636a`; 152 lessons, 393 associations, 35 stable skill IDs, zero unknown references; all dispositions remain pending qualified review |
+| Historical v1.0.16 mapping inventory | [Curriculum v1.0.16 Lesson-to-Skill Mapping Register](CURRICULUM_V1_0_16_LESSON_SKILL_MAPPING_REGISTER.md) | Historical release snapshot only; preserve unchanged; do not reuse its evidence or dispositions as current |
 
 ## Project execution sequence
 

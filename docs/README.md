@@ -13,6 +13,7 @@ This index defines which document owns each kind of decision or status. Its purp
 | Curriculum remediation | [Curriculum Audit & Remediation Tracker](CURRICULUM_AUDIT_AND_REMEDIATION_TRACKER.md) | Current curriculum authoring, mapping, assessment, taxonomy and progression work |
 | Instructor curriculum review | [Instructor Curriculum Review Program](INSTRUCTOR_CURRICULUM_REVIEW_PROGRAM.md) | Canonical lesson review requirements and acceptance; live engineering status is tracked in the Engineering Quality tracker |
 | Curriculum documentation authority | [Curriculum Documentation Index](CURRICULUM_DOCUMENTATION_INDEX.md) | Current curriculum source files, generated mapping inventory, supporting references and historical audit snapshots |
+| Current v1.0.19 lesson-to-skill inventory | [Curriculum v1.0.19 Mapping Register](CURRICULUM_V1_0_19_LESSON_SKILL_MAPPING_REGISTER.md) | Source-derived 152-lesson/393-association inventory; pending review, not mapping approval |
 | Machine-readable curriculum release | `content/curriculum/release.json` and versioned lesson/catalogue files | Active curriculum release, lesson records, stable identifiers and skill definitions |
 | System architecture | [Architecture decision](ARCHITECTURE.md) | Runtime, trust boundaries, data ownership, persistence, sync and technology decisions |
 | Curriculum Control Panel | [Control Panel architecture](CURRICULUM_CONTROL_PANEL_ARCHITECTURE.md) | In-app CMS module, editorial workflow, revisioning, roles, review and publishing boundaries |
