@@ -90,7 +90,7 @@ async function verifySecurityContracts() {
   assert.match(workspaceLayout, /aria-current=\{isCurriculumWorkspace \? 'page' : undefined\}/);
   assert.match(workspaceLayout, /Drafts &amp; reviews/);
   assert.equal(
-    (workspaceLayout.match(/href=\{resolve\(['"]\\/control\\/curriculum['"]\)\}/g) ?? []).length,
+    workspaceLayout.split("href={resolve('/control/curriculum')}").length - 1,
     1,
     'Control Panel curriculum navigation must not duplicate the same destination.'
   );
