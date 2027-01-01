@@ -1,8 +1,14 @@
 <script lang="ts">
+  import { page } from '$app/state';
   import { resolve } from '$app/paths';
   import type { LayoutProps } from './$types';
 
   let { data, children }: LayoutProps = $props();
+  const currentPath = $derived(page.url.pathname);
+  const isOverview = $derived(currentPath === '/control');
+  const isCurriculumWorkspace = $derived(currentPath.startsWith('/control/curriculum'));
+  const isPublishing = $derived(currentPath.startsWith('/control/releases'));
+  const isUserManagement = $derived(currentPath.startsWith('/control/users'));
 </script>
 
 <svelte:head>
@@ -20,15 +26,18 @@
       </span>
     </a>
 
-    <nav>
-      <a class="active" href={resolve('/control')} aria-current="page">Overview</a>
+    <nav aria-label="Control Panel sections">
+      <a class:active={isOverview} aria-current={isOverview ? 'page' : undefined} href={resolve('/control')}>Overview</a>
       <span class="nav-group-label">CURRICULUM</span>
-      <a href={resolve("/control/curriculum")}>Curriculum editor</a>
-      <a href={resolve("/control/curriculum")}>Revisions</a>
-      <a href={resolve('/control/curriculum')}>Instructor reviews</a>
-      {#if data.capabilities.includes('release.validate')}<a href={resolve('/control/releases')}>Publishing</a>{/if}
-      <span class="nav-group-label">ADMINISTRATION</span>
-      {#if data.capabilities.includes('roles.manage')}<a href={resolve('/control/users')}>Users &amp; roles</a>{/if}
+      <a class:active={isCurriculumWorkspace} aria-current={isCurriculumWorkspace ? 'page' : undefined} href={resolve('/control/curriculum')}>Drafts &amp; reviews</a>
+      {#if data.capabilities.includes('release.validate')}
+        <span class="nav-group-label">RELEASES</span>
+        <a class:active={isPublishing} aria-current={isPublishing ? 'page' : undefined} href={resolve('/control/releases')}>Publishing</a>
+      {/if}
+      {#if data.capabilities.includes('roles.manage')}
+        <span class="nav-group-label">ADMINISTRATION</span>
+        <a class:active={isUserManagement} aria-current={isUserManagement ? 'page' : undefined} href={resolve('/control/users')}>Users &amp; roles</a>
+      {/if}
       <span class="nav-disabled">Audit log <small>Planned</small></span>
     </nav>
 
