@@ -182,3 +182,11 @@ No such rendered inspections have been run in this session because there is no u
 - **Authorization boundary preserved:** Publishing and Users & roles remain conditionally rendered from the server-provided `release.validate` and `roles.manage` capabilities. This is navigation presentation only; route and action authorization remain server-enforced.
 - **Regression coverage:** the Control Panel browser acceptance's source-contract checks now require a unique curriculum destination and route-aware active states for the protected sections. The test remains subject to hosted CI execution on the latest PR head.
 
+
+
+### Today and Tools copy refinement
+- **Today hierarchy:** removed the generic explanatory sentence beneath the page heading and changed the heading to `Your next step.` The next-lesson/practice content now carries the task-specific explanation.
+- **Practice target language:** replaced `quota` with direct, non-judgemental guidance: `Use it as a guide. A shorter focused session still counts.`
+- **Tools introduction:** shortened the description while retaining the explicit fact that microphone access is requested only when starting tuner or note-recognition.
+- **Status:** copy-only changes; app content, practice targets, privacy behaviour and tool permission code are unchanged. Text review is not a substitute for rendered visual or learner acceptance.
+
