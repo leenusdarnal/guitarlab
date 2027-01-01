@@ -96,6 +96,8 @@ async function verifySecurityContracts() {
   );
   assert.match(workspaceLayout, /class:active=\{isPublishing\}/);
   assert.match(workspaceLayout, /class:active=\{isUserManagement\}/);
+  assert.match(workspaceLayout, /nav a,\.nav-disabled\{[^}]*min-height:44px/);
+  assert.match(workspaceLayout, /nav a,\.nav-disabled\{flex:none;min-height:44px/);
   assert.match(routeContext, /!runtime\.AUTH_DB \|\| !runtime\.CURRICULUM_CMS_DB/);
   assert.match(curriculumList, /requireCurriculumEdit\(access\)/);
   assert.match(curriculumList, /listAssignedReviewerRevisions/);
