@@ -176,10 +176,24 @@ try {
     await page.locator('.lesson-result h3').first().innerText(),
     'Fretboard map 1'
   );
-  await page
-    .getByLabel('Learning path', { exact: true })
-    .selectOption('year-2');
-  await page.getByLabel('Lesson length', { exact: true }).selectOption('21-30');
+  const learningPathFilter = page.getByLabel('Learning path', { exact: true });
+  const lessonLengthFilter = page.getByLabel('Lesson length', { exact: true });
+  await learningPathFilter.selectOption('year-2');
+  await lessonLengthFilter.selectOption('21-30');
+  assert.equal(await page.locator('.lesson-result').count(), 1);
+
+  // Clearing the query must not discard the learner's independent route or
+  // duration selections. The separate recovery action clears all filters.
+  await page.getByRole('button', { name: 'Clear search' }).click();
+  assert.equal(await lessonSearch.inputValue(), '');
+  assert.equal(await learningPathFilter.inputValue(), 'year-2');
+  assert.equal(await lessonLengthFilter.inputValue(), '21-30');
+  assert.ok(
+    (await page.locator('.lesson-result').count()) > 0,
+    'Clearing search should retain matching route and duration results'
+  );
+
+  await lessonSearch.fill('fretboard map 1');
   assert.equal(await page.locator('.lesson-result').count(), 1);
   await page
     .getByRole('link', { name: 'Open lesson: Fretboard map 1' })
