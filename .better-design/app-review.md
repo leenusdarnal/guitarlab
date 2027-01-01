@@ -174,3 +174,11 @@ No such rendered inspections have been run in this session because there is no u
 - **Regression coverage:** the accessibility browser acceptance script now asserts that activating the skip link focuses the main landmark and that the focused landmark exposes a visible 3px outline. Existing subsequent keyboard-control focus checks remain in place.
 - **Status:** source changes and automated assertions are committed. The hosted browser acceptance result on the current exact PR head remains the verification gate; physical device, actual 200% zoom and screen-reader acceptance remain blocked.
 
+
+
+### Control Panel navigation refinement
+- **SOURCE-DERIVED finding:** the Control Panel sidebar exposed three curriculum labels that all navigated to `/control/curriculum`; Overview also retained a hard-coded active state on every route.
+- **Implementation correction:** the duplicate links are consolidated into one **Drafts & reviews** destination. Overview, Curriculum, Publishing and Users & roles now derive their active state and `aria-current="page"` from the current route.
+- **Authorization boundary preserved:** Publishing and Users & roles remain conditionally rendered from the server-provided `release.validate` and `roles.manage` capabilities. This is navigation presentation only; route and action authorization remain server-enforced.
+- **Regression coverage:** the Control Panel browser acceptance's source-contract checks now require a unique curriculum destination and route-aware active states for the protected sections. The test remains subject to hosted CI execution on the latest PR head.
+
