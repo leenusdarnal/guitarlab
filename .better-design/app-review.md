@@ -166,3 +166,11 @@ No such rendered inspections have been run in this session because there is no u
 - **Data durability:** the catalogue's visible search label, metadata description and authored-lesson footer now derive the lesson total from route data instead of repeating the current literal count.
 - **Status:** source edits and regression assertions are committed to the redesign branch. The regression has not yet run locally or in hosted CI; it must pass on the exact new PR head before this refinement can be marked verified. UX-01 remains PARTIAL pending full-catalogue/manual acceptance.
 
+
+
+### Keyboard route and skip-link focus
+- **SOURCE-DERIVED defect:** the root layout programmatically focuses the page's main landmark after SPA navigation and when the skip link is activated, but the shared stylesheet explicitly removed the main landmark's focus outline.
+- **Implementation correction:** the main landmark now uses the active theme's 3px focus colour with an inset outline, making the programmatic focus target visible without changing navigation or content semantics.
+- **Regression coverage:** the accessibility browser acceptance script now asserts that activating the skip link focuses the main landmark and that the focused landmark exposes a visible 3px outline. Existing subsequent keyboard-control focus checks remain in place.
+- **Status:** source changes and automated assertions are committed. The hosted browser acceptance result on the current exact PR head remains the verification gate; physical device, actual 200% zoom and screen-reader acceptance remain blocked.
+
