@@ -1,0 +1,116 @@
+# GuitarLab whole-site UI/UX audit
+
+**Audit date:** 2 January 2027  
+**Repository:** `leenusdarnal/guitarlab`  
+**Code baseline reviewed:** `84c8cd95b70946c219aee82956d66f8a28c3cd97`  
+**Working branch:** `redesign/full-site-ui-ux`  
+**Scope:** 28 Svelte screens across learner, curriculum, tools, account, instructor and Control; shared navigation/brand/icon components; canonical design and engineering quality authorities.
+
+## Status summary
+
+This is a source-and-design audit plus an initial high-fidelity direction canvas. It is **not yet a complete rendered UI/UX acceptance audit**. The connected browser has no running session, so screenshot comparison, DOM spacing capture, 200% browser zoom, end-to-end task walks and live screen review could not be performed. Physical-device and assistive-technology checks also remain outstanding.
+
+## Authorities and constraints
+
+- `docs/BRAND_IDENTITY.md` and `docs/DESIGN_DIRECTION.md` own the brand and Modern Music Studio visual/interaction direction.
+- `docs/IMPLEMENTATION_GUIDELINES.md` owns product behaviour for lessons, practice and mastery.
+- `docs/ENGINEERING_QUALITY_TRACKER.md` Section 3 owns UX/accessibility status; the legacy `docs/UI_UX_IMPLEMENTATION_TRACKER.md` is superseded.
+- Published curriculum and stable lesson/skill IDs must remain unchanged by a visual redesign.
+- Local IndexedDB remains the learner data authority. Optional authentication is account identity only, not cloud learner-data sync.
+- Microphone access must be explicit and local-first; instructor/control surfaces remain role-gated.
+- Practice completion, lesson completion and skill mastery are distinct.
+
+## Screen inventory
+
+28 Svelte screen/layout files inventoried:
+- Learner: Today, Learn, lesson reader, Practice Studio, Progress/Skills, Songs/Repertoire, onboarding, account, sign in and Data & backups.
+- Instrument tools: hub, Tuner, Metronome, Fretboard, Chords, Ear Training, Note Recognition and Theory Recall.
+- Instructor: review queue and lesson review detail.
+- Control: dashboard, curriculum library, draft detail, releases and user/role administration.
+- Shared: root shell, Learn shell/error state, Control shell, Brand, Icon and MobileTabBar.
+
+A route-to-feature/flow map is added at `.better-design/feature-map.json`.
+
+## Direction selected
+
+See `.better-design/brand.md` and the private MagicPath canvas:
+https://www.magicpath.ai/files/489830432276365312
+
+The canvas includes the proposed desktop learner home, 390px home layout, lesson reader, focused practice surface, instrument-tools hub, and role-separated instructor/control direction. It is a layout/prototype direction, not an implementation preview.
+
+## Findings
+
+### P1 — Learner-critical and accessibility
+
+| ID | Grade | Evidence | Required fix / verification |
+|---|---|---|---|
+| A11Y-01 | BLOCKED | Tracker UX-02 remains blocked. No current keyboard/AT/real-browser acceptance evidence for this pass. | Test core flows with keyboard-only, visible focus, skip link, Escape/focus return, route focus, actual 200% browser zoom, VoiceOver and TalkBack. |
+| A11Y-02 | BLOCKED | Tracker UX-03 remains blocked; the five-tab mobile bar is implemented but physical reach/safe area is not verified. | Test 320/360/390px, portrait/landscape, notch, browser chrome, 44–48px controls and one-handed reach on real iOS/Android devices. |
+| UX-04 | PARTIAL | Canonical tracker says Today hierarchy remains partial. Source already calculates personalised next lesson and adaptive practice plan. | Remove redundant intro prose; put next lesson and action first on mobile; make action-looking cards true links/buttons with visible focus. Keep existing planner state/logic. |
+| UX-05 | PARTIAL | Canonical tracker says Practice Studio remains partial. | Keep active task dominant; secondary correction/evidence actions; add resilient tuner/metronome handoff, session recovery and accurate active-time accounting. Verify unsupported/denied/auto-released wake lock states. |
+| UX-06 | PARTIAL | Canonical tracker says instrument-tool ergonomics remain partial. | Verify fretboard/chord keyboard+touch/text equivalents, stable tuner state announcements, mic denial/recovery, metronome tempo controls and physical-device audio behaviour. |
+| UX-09 | OPEN | No representative learner think-aloud results exist. | Run five real tasks with representative learners, record device/browser, completion, time, taps, confusion and barriers. |
+
+### P2 — Consistency and maintainability
+
+| ID | Grade | Evidence | Required fix / verification |
+|---|---|---|---|
+| DS-01 | PARTIAL | UX-07 remains partial; PR #231 improved body/lesson readability, but remaining route-level duplication and shared control patterns are still in the canonical tracker. | Consolidate semantic tokens and shared buttons, fields, panels, banners, alerts, empty/loading/error states incrementally. Audit both themes and every route. |
+| IA-01 | SOURCE-DERIVED | Root shell and individual route shells coexist; 28 screen paths span learner, instructor and admin role contexts. | One coherent navigation contract: five primary mobile destinations; secondary learner/account actions in More; role-aware instructor/control workspaces. Deep links and breadcrumbs preserved. |
+| PERF-01 | OPEN/PARTIAL | Tracker states layout-shift and Core Web Vitals baselines incomplete; no current visual capture. | Measure CLS/LCP/INP for Today, Learn, lesson, Practice and Tools before adding skeletons or optimizing. |
+| CONTENT-01 | SOURCE-DERIVED | Better Design copy review flags Today’s explanatory intro as excess text and labels “quota” as insider jargon. | Remove redundant intro; prefer “daily practice target”/“suggested session time” only where needed, and clarify that it is flexible without using internal jargon. |
+
+### Copy checks — Better Design
+
+These checks read the supplied screen copy only; they do not inspect layout or behaviour.
+- Today workspace: **revise**, 1 serious focus issue + 1 minor term. The subtitle/lesson explanation should be removed or attached to the content it describes; “quota” should be replaced with everyday language.
+- Today phone: **revise**, 1 serious finding. Remove the explanatory sentence under the title and lead directly into the next lesson content/action.
+- Lesson reader: pass with a minor 15-second explanation opportunity (50 words / estimated 23 seconds). Shorten the first explanatory block, retaining instructional and checkpoint content.
+- Tools hub: pass with a minor 15-second explanation opportunity (42 words / estimated 20 seconds). Reduce introductory explanation and keep real tool names/actions prominent.
+
+## Accessibility token sample check
+
+UI Design / AI Sciences Lab accessibility checker score: **100 / 100**, 10 / 10 supplied checks passed.
+- Dark text #F1F4F7 on #101318: 16.86:1 (AAA)
+- Dark muted #AAB4C0 on #101318: 8.86:1 (AAA)
+- Dark primary ink #06251B on #42D6A0: 8.82:1 (AAA)
+- Light text #20252C on #F5F4F0: 14.01:1 (AAA)
+- Light muted #566170 on #F5F4F0: 5.71:1 (AA)
+- Light primary white on #176B4B: 6.48:1 (AA)
+- Supplied sample targets 72×52, 140×48, 44×44 all pass comfortable target check; supplied body text 16px passes.
+
+**Important:** this is a token/sample check, not a contrast audit of every computed colour or rendered page. No screenshot/DOM capture was available.
+
+## Layout system proposal
+
+| Width | Columns | Gutter | Inset | Content width |
+|---|---:|---:|---:|---:|
+| 390 | 4 | 16px | 16px | 358px |
+| 768 | 8 | 20px | 24px | 720px |
+| 1280 | 12 | 24px | 32px | 1216px |
+| 1440 | 12 | 24px | 48px | 1280px cap |
+
+Main content cap 1280px; long lesson text 640–720px; 4px base spacing scale; 44–48px target heights. Preserve exact brand tokens from `src/app.css` and docs; do not replace with generated third-party palette.
+
+## Browser and visual acceptance blockers
+
+- No Browser.lol/ego session was active; the connected account reports 0 running sessions and cannot start its own user session.
+- Not captured: desktop/mobile screenshots for all screens, real browser spacing geometry, state variants, 200% zoom, RTL, keyboard task completion, screen reader behaviour, responsive safe areas, real audio/microphone and physical one-handed use.
+- Not completed: five learner think-aloud tasks and performance Web Vitals.
+- MagicPath canvas is a concept direction only; no repository runtime component has been changed by that canvas.
+
+## Next work order
+
+1. Start a user-owned browser session and complete screenshots/DOM capture at 390, 768, 1280 and 1440 (plus 320 and 200% zoom).
+2. Walk primary learner tasks: start 10-minute practice, resume lesson, find by topic, tune guitar, start 60 BPM metronome and back up data.
+3. Walk role-gated instructor and Control tasks with allowed and denied permissions.
+4. Complete source review of every route/component and check error/loading/empty/restricted states.
+5. Implement one shared shell/token/control pass; then page-specific layout refinements while preserving every action and state.
+6. Run source/static checks, accessibility suite, route browser suites, music-tool browser tests, curriculum validation, build and exact-head CI. Do not merge or deploy until all applicable CI and review gates pass.
+
+## Evidence labels
+
+- **SOURCE-DERIVED:** repository route/implementation or canonical tracker.
+- **MEASURED-SAMPLE:** checker output for supplied design tokens and target-size samples only.
+- **COPY-CHECK:** Better Design's text-only comprehension review.
+- **NOT MEASURED:** visual and interaction checks that need a live browser or device.
