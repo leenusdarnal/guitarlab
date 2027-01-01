@@ -853,7 +853,13 @@
             This browser cannot keep the screen awake right now. Your session will still save normally.
           </p>
         {/if}
-        <p class="elapsed" aria-live="off">
+        <p class="elapsed-label">ACTIVE PRACTICE TIME</p>
+        <p
+          class="elapsed"
+          role="timer"
+          aria-label="Active practice time"
+          aria-live="off"
+        >
           {durationLabel(
             activeSession.actualDurationSeconds +
               (activeSession.status === 'in_progress'
@@ -1712,11 +1718,19 @@
     line-height: 1.65;
   }
 
+  .elapsed-label {
+    color: var(--muted);
+    font-size: var(--font-size-metadata);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    margin: 18px 0 0;
+  }
+
   .elapsed {
     font-size: clamp(2rem, 6vw, 3rem);
     font-variant-numeric: tabular-nums;
     font-weight: 700;
-    margin: 18px 0;
+    margin: 4px 0 18px;
   }
 
   .adaptive-panel {
@@ -2089,7 +2103,9 @@
   }
 
   .session-actions .primary {
+    min-height: 48px;
     margin-top: 0;
+    padding: 12px 16px;
   }
 
   .session-tool-links {

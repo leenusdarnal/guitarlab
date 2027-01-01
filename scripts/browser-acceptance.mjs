@@ -365,7 +365,7 @@ try {
   await cacheBoundaryContext.setOffline(false);
   await cacheBoundaryPage.goto(origin, { waitUntil: 'domcontentloaded' });
   await cacheBoundaryPage
-    .getByRole('heading', { name: 'One step at a time.' })
+    .getByRole('heading', { name: 'Your next step.' })
     .waitFor();
   await cacheBoundaryPage.locator('.hero-grid').waitFor();
   await cacheBoundaryContext.close();
@@ -377,7 +377,7 @@ try {
   const upgradePage = await upgradeContext.newPage();
   await upgradePage.goto(origin, { waitUntil: 'domcontentloaded' });
   await upgradePage
-    .getByRole('heading', { name: 'One step at a time.' })
+    .getByRole('heading', { name: 'Your next step.' })
     .waitFor();
   await upgradePage.locator('.hero-grid').waitFor();
   await upgradePage.setViewportSize({ width: 390, height: 844 });
@@ -530,7 +530,7 @@ try {
   });
   await upgradePage.reload({ waitUntil: 'domcontentloaded' });
   await upgradePage
-    .getByRole('heading', { name: 'One step at a time.' })
+    .getByRole('heading', { name: 'Your next step.' })
     .waitFor();
   await upgradePage.locator('.hero-grid').waitFor();
   await upgradePage.waitForFunction(async () => {
@@ -690,7 +690,7 @@ try {
   );
   await restrictedStoragePage.goto(origin, { waitUntil: 'domcontentloaded' });
   await restrictedStoragePage
-    .getByRole('heading', { name: 'One step at a time.' })
+    .getByRole('heading', { name: 'Your next step.' })
     .waitFor();
   await restrictedStoragePage.locator('.hero-grid').waitFor();
   await restrictedStoragePage
@@ -756,7 +756,7 @@ try {
     .getByRole('button', { name: 'Try again' })
     .click();
   await recoveryPage
-    .getByRole('heading', { name: 'One step at a time.' })
+    .getByRole('heading', { name: 'Your next step.' })
     .waitFor();
   await recoveryPage.locator('.hero-grid').waitFor();
   await recoveryPage
@@ -1048,7 +1048,7 @@ try {
 
   await page.goto(origin, { waitUntil: 'domcontentloaded' });
   await page
-    .getByRole('heading', { name: 'One step at a time.' })
+    .getByRole('heading', { name: 'Your next step.' })
     .waitFor();
   await page.locator('.hero-grid').waitFor();
   await page.locator('#progress-overview summary').click();
@@ -2137,6 +2137,14 @@ try {
   );
   assert.equal(await finishSessionAction.count(), 1);
   assert.equal(await finishSessionAction.innerText(), 'Finish session');
+  const activePracticeTimer = page.getByRole('timer', {
+    name: 'Active practice time'
+  });
+  await activePracticeTimer.waitFor();
+  assert.equal(
+    await page.locator('.elapsed-label').innerText(),
+    'ACTIVE PRACTICE TIME'
+  );
   const finishActionLayout = await finishSessionAction.evaluate((button) => {
     const bounds = button.getBoundingClientRect();
     const finishForm = document.getElementById('finish-session-form');
@@ -2164,6 +2172,18 @@ try {
           )
         );
       })(),
+      sessionButtonTargets: Array.from(
+        document.querySelectorAll('.session-actions button')
+      ).map((action) => ({
+        label: action.textContent?.trim() ?? '',
+        height: action.getBoundingClientRect().height
+      })),
+      sessionToolTargets: Array.from(
+        document.querySelectorAll('.session-tool-links a')
+      ).map((action) => ({
+        label: action.textContent?.trim() ?? '',
+        height: action.getBoundingClientRect().height
+      })),
       viewport: {
         top: bounds.top,
         bottom: bounds.bottom,
@@ -2192,6 +2212,26 @@ try {
     true,
     'The finish control must be reachable in the initial mobile session viewport: ' +
       JSON.stringify(finishActionLayout.viewport)
+  );
+  assert.equal(
+    finishActionLayout.sessionButtonTargets.length,
+    2,
+    'The active session must expose both Finish and Pause/Resume actions.'
+  );
+  assert.ok(
+    finishActionLayout.sessionButtonTargets.every((target) => target.height >= 48),
+    'Pause/Resume and Finish controls must each provide at least a 48px target: ' +
+      JSON.stringify(finishActionLayout.sessionButtonTargets)
+  );
+  assert.equal(
+    finishActionLayout.sessionToolTargets.length,
+    2,
+    'The active session must keep both tuner and metronome hand-off links available.'
+  );
+  assert.ok(
+    finishActionLayout.sessionToolTargets.every((target) => target.height >= 44),
+    'Tuner and metronome links must each provide at least a 44px target: ' +
+      JSON.stringify(finishActionLayout.sessionToolTargets)
   );
   await page.setViewportSize({ width: 1280, height: 720 });
 

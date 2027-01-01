@@ -47,7 +47,7 @@ The canvas includes the proposed desktop learner home, 390px home layout, lesson
 | A11Y-01 | BLOCKED | Tracker UX-02 remains blocked. No current keyboard/AT/real-browser acceptance evidence for this pass. | Test core flows with keyboard-only, visible focus, skip link, Escape/focus return, route focus, actual 200% browser zoom, VoiceOver and TalkBack. |
 | A11Y-02 | BLOCKED | Tracker UX-03 remains blocked; the five-tab mobile bar is implemented but physical reach/safe area is not verified. | Test 320/360/390px, portrait/landscape, notch, browser chrome, 44–48px controls and one-handed reach on real iOS/Android devices. |
 | UX-04 | PARTIAL | Canonical tracker says Today hierarchy remains partial. Source already calculates personalised next lesson and adaptive practice plan. | Remove redundant intro prose; put next lesson and action first on mobile; make action-looking cards true links/buttons with visible focus. Keep existing planner state/logic. |
-| UX-05 | PARTIAL | Canonical tracker says Practice Studio remains partial. | Keep active task dominant; secondary correction/evidence actions; add resilient tuner/metronome handoff, session recovery and accurate active-time accounting. Verify unsupported/denied/auto-released wake lock states. |
+| UX-05 | PARTIAL | Practice source review plus browser acceptance cover the existing session lifecycle, reload recovery, active-time pause/resume and wake-lock transitions. The active counter now has an explicit visible/programmatic label; main session actions are 48px minimum and tuner/metronome hand-off links are 44px minimum. | Continue with physical-device one-handed reach, real hidden/idle-session behaviour, browser wake-lock denial/auto-release on devices and learner task validation. |
 | UX-06 | PARTIAL | Canonical tracker says instrument-tool ergonomics remain partial. | Verify fretboard/chord keyboard+touch/text equivalents, stable tuner state announcements, mic denial/recovery, metronome tempo controls and physical-device audio behaviour. |
 | UX-09 | OPEN | No representative learner think-aloud results exist. | Run five real tasks with representative learners, record device/browser, completion, time, taps, confusion and barriers. |
 
@@ -190,3 +190,12 @@ No such rendered inspections have been run in this session because there is no u
 - **Tools introduction:** shortened the description while retaining the explicit fact that microphone access is requested only when starting tuner or note-recognition.
 - **Status:** copy-only changes; app content, practice targets, privacy behaviour and tool permission code are unchanged. Text review is not a substitute for rendered visual or learner acceptance.
 
+
+
+## 2 January 2027 — Practice Studio refinement
+
+- Added a visible “ACTIVE PRACTICE TIME” label and an explicitly named `timer` role. Timer updates remain `aria-live="off"` so a per-second counter does not flood assistive technology.
+- Set Pause/Resume and Finish controls to a 48px minimum height; tuner and metronome hand-off links retain a 44px minimum.
+- Extended the existing Practice Studio browser acceptance path to assert the timer's accessible name, the visible label, both session actions and both tool-link target sizes at 390px.
+- Corrected six stale homepage-heading assertions in `scripts/browser-acceptance.mjs` to match the approved “Your next step.” copy. The previous exact-head CI failure was waiting for the superseded heading; the new head must complete the full required suite before this correction is considered verified.
+- This remains source/automated work only. No rendered screenshot, actual device, assistive-technology or learner research acceptance is claimed.
