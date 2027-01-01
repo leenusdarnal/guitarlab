@@ -155,3 +155,14 @@ No route is deleted, no feature is hidden behind a sign-up, no course/lesson/ski
 Better Design's current full-app review rules are recorded for the implementation pass. Each route must be read against the source and its CSS, receive its own comprehension check, rendered spacing inspection at desktop and phone widths, and a structure review. Include dialogs, sheets, empty/loading/error/restricted states as separate states even when they are not routes. Walk the primary tasks as a new learner, with keyboard only, and with invalid input/cancel/back recovery. A UI is not reviewed until every enumerated screen has either evidence or a specific not-run reason.
 
 No such rendered inspections have been run in this session because there is no user-started browser session. The source review and token checks in this report remain distinct from visual findings.
+
+
+## 2 January 2027 — Source-level interaction refinement
+
+### Lesson finder: clear semantics and regression coverage
+- **SOURCE-DERIVED defect:** the search-field Clear action called the same handler as Clear filters, unexpectedly resetting the selected learning path and lesson-duration filter.
+- **Implementation correction:** the search-field action now clears only the query and resets the visible result window; the dedicated no-results Clear filters action continues to reset all three controls.
+- **Regression coverage:** the curriculum browser acceptance script now sets a learning path and duration, clears the search query, and asserts that both independent filter values and their matching results remain. It then restores the query and continues the direct lesson-link assertion.
+- **Data durability:** the catalogue's visible search label, metadata description and authored-lesson footer now derive the lesson total from route data instead of repeating the current literal count.
+- **Status:** source edits and regression assertions are committed to the redesign branch. The regression has not yet run locally or in hosted CI; it must pass on the exact new PR head before this refinement can be marked verified. UX-01 remains PARTIAL pending full-catalogue/manual acceptance.
+
