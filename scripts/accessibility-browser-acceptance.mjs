@@ -1063,6 +1063,26 @@ try {
         'MAIN',
         'Skip navigation must focus the actual page main landmark'
       );
+      const mainFocusIndicator = await page
+        .locator('main#main-content')
+        .evaluate((element) => {
+          const style = getComputedStyle(element);
+          const bounds = element.getBoundingClientRect();
+          return {
+            outlineStyle: style.outlineStyle,
+            outlineWidth: Number.parseFloat(style.outlineWidth),
+            visible: bounds.width > 0 && bounds.height > 0
+          };
+        });
+      assert.equal(
+        mainFocusIndicator.outlineStyle,
+        'solid',
+        'Skip navigation must expose a visible focus indicator on the main landmark'
+      );
+      assert.ok(
+        mainFocusIndicator.outlineWidth >= 3 && mainFocusIndicator.visible,
+        'The focused main landmark must have a visible 3px focus indicator'
+      );
       await page.keyboard.press('Tab');
       const keyboardFocus = await page.evaluate(() => {
         const active = document.activeElement;
