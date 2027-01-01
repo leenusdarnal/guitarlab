@@ -44,3 +44,45 @@ Use 4, 8, 12, 16, 24, 32, 48 and 64px spacing. Main text lines should sit in a 4
 ## Explicit exclusions
 
 No curriculum rewrite or stable-ID changes, no learner-data migration, no cloud sync, no replacement of SvelteKit/Svelte 5, no third-party design-system rebrand, and no redesign that makes instructor/admin functionality available to a learner role.
+
+
+## Detailed layout and interaction refinement (2 January 2027)
+
+### Responsive grid — adopted with clarified desktop cap
+The responsive grid uses 4 columns at 390px (16px gutters / 16px inset), 8 columns at 768px (20px / 24px), and 12 columns at 1280px (24px / 32px). At 1440px, the work area caps at 1280px and is centred, leaving 80px outer gutters. This corrects the earlier ambiguity between a 48px layout inset and the 1280px content cap. The table and span widths are in `.better-design/qa-refinement.md`.
+
+### Screen composition
+- **Today:** title and current learning task first. Remove general-purpose explanatory subtitles. Show lesson title, year/week and realistic duration, then one primary Start/Continue action. Show the flexible practice plan beside it on desktop and directly after the lesson on mobile. Keep review suggestions and history below the fold.
+- **Learn:** search/filter controls stay close to the results they change. Preserve direct lesson deep links, stable curriculum order, no-results recovery and filters when opening/returning from a lesson.
+- **Lesson reader:** keep a readable 640–720px reading column, anchored outline on wide screens and collapsible outline on narrow screens. Each section includes actionable instruction, the actual instrument example and one checkpoint. Previous/next remain descriptive links; progress semantics distinguish section, lesson and skill.
+- **Practice Studio:** one main active practice surface; clear elapsed active-time evidence, not wall-clock-only totals. Pause/resume/finish controls are reachable without scrolling. Tuner/metronome hand-offs preserve session state. Correction, notes and analytics remain secondary.
+- **Tools:** each tool is a focused instrument surface, not a generic card catalog. Fretboard/chord visualisations have text equivalents. Tuner's live frequency stream is not continuously announced; only stable note/state transitions receive concise status announcements. Microphone permission is requested in context, with recoverable denial.
+- **Progress:** distinguish lesson completion, practice activity and demonstrated skill evidence. Charts cannot imply mastery based only on time or page views.
+- **Account / settings / data:** state what lives on-device. Export, restore and destructive reset have clear labels, file validation and a deliberate confirmation/recovery path.
+- **Instructor / Control:** independent role-aware workspaces. Reviewer sees queue, lesson revision, evidence, rubric and decision rationale together. Admin sees drafts, revisions/releases and user roles, with permission-denied states that explain how to recover/request access.
+
+### Component contracts
+All shared components use the same focus, disabled and loading conventions. Buttons/fields stay at least 44px high, with 44px minimum hit targets. Body text is 16px minimum. Form labels are visible and errors are attached via `aria-describedby`.
+- Primary button: one per view; emerald fill in dark theme, dark emerald fill in light theme, high contrast ink, 44–48px height.
+- Secondary button: quiet surface and strong enough outline; use for alternate navigation or cancel.
+- Destructive action: semantic danger token, explicit action verb, confirmation only for irreversible operations.
+- Text input/select: 44px minimum height, visible label, 16px text, clear focus, error/help relationship and disabled state.
+- Navigation link: whole destination item is clickable; selected state uses more than colour (weight and indicator/aria-current).
+- Surface: no nested cards by default; use whitespace and one border. Cards only when they create a real actionable grouping.
+- Inline status: concise text plus icon/label; use role=status for asynchronous success and role=alert for blocking errors.
+- Dialog/popover: labelled title, Escape closes non-destructive overlays, focus returns to trigger, modal focus remains contained while open.
+- Tool transport controls: at least 48px, persistent active/paused/stopped text, keyboard operation and no rapid screen-reader announcements.
+
+### State coverage
+For every route, review: initial/empty, populated, loading, recoverable error, offline, restricted permission, disabled, focused, and small-screen states. For long lists include zero, one, normal, and many results. For user-generated text and titles include long names, diacritics and unbroken strings. Ensure no route has an action-like non-interactive container or a decorative icon masquerading as an action.
+
+### Accessibility and performance release gates
+No visual restyle is complete until:
+- keyboard-only traversal and visible focus tested on Today, Learn, lesson, Practice, tuner, Tools and Data & backups;
+- route-change focus, skip link, Escape/return-focus and actual 200% zoom verified;
+- iOS VoiceOver and Android TalkBack checked for the primary journeys;
+- 320, 360, 390, 768 and 1280 widths, orientation and physical-device safe areas checked;
+- dark/light contrast and focus states measured from rendered computed styles;
+- LCP, INP and CLS captured with exact source SHA and device profile;
+- every existing primary button/link, filter, form and session control remains functional.
+
