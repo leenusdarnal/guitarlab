@@ -114,3 +114,38 @@ Main content cap 1280px; long lesson text 640–720px; 4px base spacing scale; 4
 - **MEASURED-SAMPLE:** checker output for supplied design tokens and target-size samples only.
 - **COPY-CHECK:** Better Design's text-only comprehension review.
 - **NOT MEASURED:** visual and interaction checks that need a live browser or device.
+
+
+## 2 January 2027 — Detailed refinement addendum
+
+### UI Design plugin results
+The brand-derived design system generator returned an emerald palette with a greener neutral scale and changed dark surface hues. That generated palette is **not adopted as a replacement** because `docs/DESIGN_DIRECTION.md` and `src/app.css` are the accepted GuitarLab brand authority. Its useful type/spacing/component suggestions were compared and reconciled with existing tokens instead.
+
+Responsive grid computation: 4-column phone, 8-column tablet and 12-column laptop/desktop. Use a 1280px maximum work area. At 1440px, this yields 80px centred outer gutters. The earlier rough grid note's 48px margin at 1440px was ambiguous; the explicit content cap is now the controlling rule.
+
+### Refined accessibility input check
+UI Design checker: **100/100, 15/15 supplied checks passed**.
+- Dark main text `#F1F4F7` on `#101318`: 16.86:1.
+- Dark muted text `#AAB4C0` on `#171C24`: 8.14:1.
+- Dark primary action ink `#06251B` on `#42D6A0`: 8.82:1.
+- Dark UI border `#7D8997` on `#171C24`: 4.80:1.
+- Light main text `#20252C` on `#F5F4F0`: 14.01:1.
+- Light muted text `#566170` on `#F5F4F0`: 5.71:1.
+- Light primary action white on `#176B4B`: 6.48:1.
+- Light UI border `#66717C` on `#FFFFFF`: 4.98:1.
+- Sampled mobile primary/navigation buttons, icon controls, practice transport, metronome control and tuner permission target all passed 44px comfort targets.
+- Body text 16px passed.
+
+These are supplied token and target samples only. Rendered computed styles, actual control hit boxes, assistive tech, keyboard, zoom and device behaviour remain unverified.
+
+### Refined priorities
+1. P1: rendered visual/interaction verification after user-started browser session.
+2. P1: Today and Practice mobile task hierarchy; preserve local dashboard and active-session logic.
+3. P1: Tuner/metronome/fretboard/chord touch and accessible status behaviour.
+4. P1: role-gated instructor/Control workflows and permission-denied recovery.
+5. P2: shared semantic button/field/panel/alert/empty/loading state patterns.
+6. P2: instrument icon consistency and asset sizing, with no decorative icon dependency for meaning.
+7. P2: route-level CSS reduction only where measurable duplication creates visual or maintenance drift.
+
+### Implementation non-regressions
+No route is deleted, no feature is hidden behind a sign-up, no course/lesson/skill IDs are changed, no mastery inference is added, and no learner records are moved off-device. No browser/device or learner research result is inferred from static design checks.
