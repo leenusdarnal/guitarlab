@@ -440,6 +440,18 @@
         "tools",
         "skills"
       ]
+    },
+    {
+      "path": "src/lib/components/Brand.svelte",
+      "purpose": "Brand wordmark and logo"
+    },
+    {
+      "path": "src/lib/components/Icon.svelte",
+      "purpose": "Central icon set; use semantic accessible names"
+    },
+    {
+      "path": "src/lib/components/MobileTabBar.svelte",
+      "purpose": "Five core destinations and safe-area-aware mobile navigation"
     }
   ],
   "apiRoutes": [
@@ -455,5 +467,13 @@
     "Authentication remains optional; account identity does not imply cloud learner-data sync.",
     "Microphone access remains explicit with local audio processing by default.",
     "Instructor and Control routes remain role-gated; production CMS storage must be described accurately."
+  ],
+  "screenCount": 28,
+  "reviewRequirements": [
+    "Every route and role state is reviewed separately.",
+    "Dialogs, sheets, empty states, error states, loading and restricted states are included in the screen inventory.",
+    "Each screen receives source/CSS review, text comprehension review and rendered spacing review at 1440, 1728, 390 and 320 widths.",
+    "Keyboard, touch and newcomer task walks are recorded separately.",
+    "Rendered findings are distinguished from source-derived or inferred findings."
   ]
 }
