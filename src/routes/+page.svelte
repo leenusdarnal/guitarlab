@@ -289,8 +289,7 @@
       <section class="welcome" id="today">
         <div>
           <div class="eyebrow">TODAY</div>
-          <h1>One step at a time.</h1>
-          <p>Choose one thing to work on. Your lessons, practice tools and progress are here whenever you need them.</p>
+          <h1>Your next step.</h1>
         </div>
       </section>
 
@@ -337,7 +336,7 @@
             {#if dashboard.practiceMinutes}
               <div class="practice-number">{dashboard.practiceMinutes}<small>min</small></div>
               <h2>Your daily target</h2>
-              <p>A flexible guide, not a quota. A shorter focused session still counts.</p>
+              <p>Use it as a guide. A shorter focused session still counts.</p>
             {:else}
               <div class="practice-symbol" aria-hidden="true"><Icon name="clock" size={30} /></div>
               <h2>Choose your own pace</h2>
