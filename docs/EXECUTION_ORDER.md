@@ -162,3 +162,19 @@ Every implementation PR must include:
 - **2026-12-11:** PR #323 merged at `b0f8ac5180c647cc39a8b92eb13d5f536da14fea`; exact-main CI [#48777987068](https://github.com/leenusdarnal/guitarlab/actions/runs/48777987068) passed all three jobs. Screenshot evidence was clarified: the first supplied image is the responsive mobile layout; the second is Brave desktop-site mode captured on a phone and is the desktop workspace structural reference (left sidebar, workspace top bar, content canvas), not a full-resolution desktop viewport measurement.
 - **2026-12-11:** UX-11 implementation merged in PR [#325](https://github.com/leenusdarnal/guitarlab/pull/325) at `5408b1af6670a0582aad69fa3067dd726bb1636a`; exact-merge-SHA main CI [#48831748111](https://github.com/leenusdarnal/guitarlab/actions/runs/48831748111) passed all three required jobs. Manual responsive/keyboard/screen-reader acceptance remains open.
 - **2026-12-11:** Stage 2 CURR-P1-06 inventory generated from active v1.0.19 sources in `CURRICULUM_V1_0_19_LESSON_SKILL_MAPPING_REGISTER.md`: 152 unique lessons, 393 associations, 35 skill IDs, zero unknown references; all 393 dispositions remain pending qualified review. Stage 3 remains next.
+
+## ForgeKit engineering baseline adoption — 2 January 2027
+
+**Scope:** adopt ForgeKit's six-control engineering baseline without replacing GuitarLab's product authorities, architecture, design system, curriculum or release gates.
+
+- Root `AGENTS.md` establishes the canonical repository-wide agent instructions.
+- `docs/AGENT_COMPATIBILITY.md` defines host-specific instruction discovery and evidence requirements. Actual discovery is not inferred from file presence.
+- `docs/KNOWN_FAILURES.md` records evidence-backed CI and acceptance lessons; it is not a second task tracker.
+- `docs/FORGEKIT_ADOPTION.md` maps the six controls and five reusable workflows to GuitarLab's existing authorities.
+- `docs/README.md` indexes the new authorities.
+- Existing `DESIGN_DIRECTION.md`, `IMPLEMENTATION_GUIDELINES.md`, security/authentication decisions, package scripts, GitHub workflows, execution order and canonical trackers remain authoritative for their respective concerns.
+
+**Adoption boundary:** this is a guidance/process adoption, not a ForgeKit application/framework import. ForgeKit skill files are not copied wholesale. Their methods are mapped to GuitarLab's project-specific task paths. No stack, runtime, dependency, curriculum source, learner-data, production binding or deployment change is included.
+
+**Verification required:** inspect the exact PR-head required checks and post-merge exact-main checks. Verify host/version instruction discovery in an actual supported agent session before claiming universal agent compatibility. No manual acceptance or deployment is implied by this documentation change.
+

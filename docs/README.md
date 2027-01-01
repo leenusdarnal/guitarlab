@@ -6,6 +6,8 @@ This index defines which document owns each kind of decision or status. Its purp
 
 | Concern | Canonical authority | What it owns |
 |---|---|---|
+| Agent operating instructions | [Repository agent instructions](../AGENTS.md) and [agent compatibility](AGENT_COMPATIBILITY.md) | Repository-wide working rules, task routing, host discovery and instruction precedence |
+| ForgeKit adoption | [ForgeKit adoption](FORGEKIT_ADOPTION.md) | Six-control mapping and adopted engineering workflow; not task status |
 | Product requirements and learner behaviour | [Product specification](PRODUCT_SPEC.md) | Product promise, learner journey, learning model, privacy and first-release behaviour |
 | Product milestone delivery | [Implementation roadmap](ROADMAP.md) | M0–M9 milestone scope and milestone-level state; not task-level engineering evidence |
 | Execution order and dependency gates | [Execution Order](EXECUTION_ORDER.md) | Required order, dependencies, stop conditions and acceptance gates; does not duplicate task status |
@@ -13,7 +15,6 @@ This index defines which document owns each kind of decision or status. Its purp
 | Curriculum remediation | [Curriculum Audit & Remediation Tracker](CURRICULUM_AUDIT_AND_REMEDIATION_TRACKER.md) | Current curriculum authoring, mapping, assessment, taxonomy and progression work |
 | Instructor curriculum review | [Instructor Curriculum Review Program](INSTRUCTOR_CURRICULUM_REVIEW_PROGRAM.md) | Canonical lesson review requirements and acceptance; live engineering status is tracked in the Engineering Quality tracker |
 | Curriculum documentation authority | [Curriculum Documentation Index](CURRICULUM_DOCUMENTATION_INDEX.md) | Current curriculum source files, generated mapping inventory, supporting references and historical audit snapshots |
-| Current v1.0.19 lesson-to-skill inventory | [Curriculum v1.0.19 Mapping Register](CURRICULUM_V1_0_19_LESSON_SKILL_MAPPING_REGISTER.md) | Source-derived 152-lesson/393-association inventory; pending review, not mapping approval |
 | Machine-readable curriculum release | `content/curriculum/release.json` and versioned lesson/catalogue files | Active curriculum release, lesson records, stable identifiers and skill definitions |
 | System architecture | [Architecture decision](ARCHITECTURE.md) | Runtime, trust boundaries, data ownership, persistence, sync and technology decisions |
 | Curriculum Control Panel | [Control Panel architecture](CURRICULUM_CONTROL_PANEL_ARCHITECTURE.md) | In-app CMS module, editorial workflow, revisioning, roles, review and publishing boundaries |
@@ -29,6 +30,7 @@ This index defines which document owns each kind of decision or status. Its purp
 | Automated browser procedure | [Browser acceptance](BROWSER_ACCEPTANCE.md) | How to run and interpret automated browser acceptance |
 | Curriculum reader procedure | [Curriculum reader acceptance](CURRICULUM_READER_ACCEPTANCE.md) | Curriculum reader-specific automated checks |
 | Manual/device procedure | [Manual acceptance](MANUAL_ACCEPTANCE.md) | Repeatable physical-browser, accessibility and recovery test steps |
+| Known engineering failures | [Known Failures](KNOWN_FAILURES.md) | Verified recurring engineering lessons and prevention; not current task status |
 
 ## Supporting references — not status trackers
 
@@ -63,7 +65,6 @@ The following filenames remain for existing links. They do not own current task 
 4. GitHub Issues and pull requests are the live record for issue/PR state, review and merge outcomes. Trackers link to evidence; they do not replace GitHub.
 5. Each decision/specification document owns only its defined subject. Where implementation or verification state matters, link to the canonical tracker.
 6. A historical report is not silently rewritten to make its original findings appear current. Correct its scope/date and point to the current authority instead.
-
 
 ## Roadmap-to-delivery traceability
 
