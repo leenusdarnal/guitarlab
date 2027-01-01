@@ -899,6 +899,37 @@ try {
             'px in ' +
             theme
         );
+        if (route === '/tools') {
+          const toolNavigationTargets = await page.evaluate(() => ({
+            links: Array.from(document.querySelectorAll('.open-tool')).map((link) => ({
+              label: link.textContent?.trim() ?? '',
+              width: link.getBoundingClientRect().width,
+              height: link.getBoundingClientRect().height
+            })),
+            back: (() => {
+              const link = document.querySelector('.back-link');
+              if (!link) return null;
+              const bounds = link.getBoundingClientRect();
+              return { width: bounds.width, height: bounds.height };
+            })()
+          }));
+          assert.equal(
+            toolNavigationTargets.links.length,
+            8,
+            'The Tools hub must retain all eight tool/project destinations.'
+          );
+          assert.ok(
+            toolNavigationTargets.links.every((link) => link.width >= 44 && link.height >= 44),
+            'Every Tools hub destination must provide a 44px minimum hit area: ' +
+              JSON.stringify(toolNavigationTargets.links)
+          );
+          assert.ok(
+            toolNavigationTargets.back !== null &&
+              toolNavigationTargets.back.width >= 44 &&
+              toolNavigationTargets.back.height >= 44,
+            'The Tools hub back link must provide a 44px minimum hit area.'
+          );
+        }
         if (route === '/tools/fretboard' && width <= 640) {
           const fretboardScroll = await page
             .locator('.fretboard-scroll')

@@ -14,7 +14,7 @@
 </svelte:head>
 
 <main id="main-content" tabindex="-1" class="mx-auto max-w-[1000px] px-[clamp(16px,4vw,50px)] pb-20 pt-8 text-content">
-  <a class="inline-flex min-h-10 items-center text-sm font-semibold text-[var(--primary)] hover:underline" href={resolve('/instructor/review')}>← Back to curriculum queue</a>
+  <a class="inline-flex min-h-11 items-center text-sm font-semibold text-[var(--primary)] hover:underline" href={resolve('/instructor/review')}>← Back to curriculum queue</a>
   <header class="mb-8 mt-5">
     <p class="text-xs font-bold tracking-[.14em] text-[var(--muted)]">{data.detail.route.title} · WEEK {data.detail.week.week}</p>
     <h1 class="mt-2 text-3xl font-bold tracking-tight">{lesson.title}</h1>
