@@ -17,8 +17,8 @@
     <div class="eyebrow">THE PRACTICE WORKBENCH</div>
     <h1>Tools for your <em>practice.</em></h1>
     <p>
-      Choose a tool by the task you want to work on. The tuner and note recognition
-      use your microphone only after you press Start; the other tools do not request it.
+      Choose a tool by task. Microphone access is requested only when you start
+      the tuner or note-recognition exercise; the other tools work without it.
     </p>
   </header>
 
