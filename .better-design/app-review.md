@@ -204,3 +204,12 @@ No such rendered inspections have been run in this session because there is no u
 ## 2 January 2027 — Secondary workspace target-size refinement
 
 Source review found several secondary navigation and disclosure controls below the approved 44px interaction target despite the shared global button sizing. The Tools hub now wraps destination labels and exposes eight measured 44px targets; Instructor review links and Control Panel back links, release links, role-history summaries and role-confirmation rows are aligned to the same target contract. The accessibility browser suite measures the Tools hub controls at each existing responsive width and in both themes. Authenticated Instructor/Control visual and task acceptance remains unrun because this pass has no authenticated browser/device session.
+
+
+## 2 January 2027 — Repertoire and account-preview refinements
+
+- Repertoire empty state now gives a neutral example song structure without pre-populating user data. A four-step, rights-safe practice routine explains how to work on a short passage using material the learner owns, created or is authorised to use.
+- The rights note now explicitly states that Repertoire stores learner notes and external links only; it does not import, stream, store or display third-party audio, tabs, scores or lyrics.
+- The accessibility browser acceptance checks for the practice routine and explicit capability boundary, while retaining the 16px+ readability assertion.
+- Account profile preview now renders the validated URL currently being edited rather than always showing the saved provider image; its alternative text follows the edited display name. The auth/profile source-contract test guards both behaviours.
+- These are source and automated-test refinements. Authenticated rendered account preview behaviour and physical/learner acceptance still require their applicable browser/device tests.

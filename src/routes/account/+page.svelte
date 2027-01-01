@@ -134,8 +134,8 @@
         <div class="avatar" aria-label="Profile image preview">
           {#if getAvatarPreviewUrl() && !avatarLoadFailed}
             <img
-              src={data.account.image}
-              alt={`${data.account.name} profile`}
+              src={getAvatarPreviewUrl() ?? undefined}
+              alt={`${displayName || data.account.name} profile image`}
               loading="lazy"
               decoding="async"
               referrerpolicy="no-referrer"

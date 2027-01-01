@@ -41,6 +41,8 @@ assert.doesNotMatch(login, /email address|password|verification email|reset link
 
 assert.match(account, /fetch\('\/api\/account\/profile'/);
 assert.match(account, /Save account profile/);
+assert.match(account, /src=\{getAvatarPreviewUrl\(\) \?\? undefined\}/);
+assert.match(account, /alt=\{\`\$\{displayName \|\| data\.account\.name\} profile image\`\}/);
 assert.match(account, /Open learner profile/);
 assert.match(
   account,

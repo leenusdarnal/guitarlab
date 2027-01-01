@@ -683,6 +683,16 @@ try {
             repertoireCopy.every((fontSize) => fontSize >= 15),
           'Repertoire guidance and rights copy must remain readable.'
         );
+        assert.equal(
+          await page.getByRole('heading', { name: 'Work on one short passage' }).count(),
+          1,
+          'Repertoire must provide a concise, rights-safe practice routine.'
+        );
+        assert.match(
+          await page.locator('.rights-note').innerText(),
+          /does not import,\s*stream,\s*store or display third-party audio, tabs, scores or lyrics/i
+        );
+
       }
 
       if (route === '/tools') {
