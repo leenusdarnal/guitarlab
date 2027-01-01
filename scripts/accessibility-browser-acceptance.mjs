@@ -48,6 +48,24 @@ const routes =
         '/repertoire'
       ]
     : baseRoutes;
+const instructorReviewSource = await readFile(
+  new URL('../src/routes/instructor/review/+page.svelte', import.meta.url),
+  'utf8'
+);
+const instructorDetailSource = await readFile(
+  new URL('../src/routes/instructor/review/[lessonId]/+page.svelte', import.meta.url),
+  'utf8'
+);
+assert.match(
+  instructorReviewSource,
+  /inline-flex min-h-11 items-center rounded-lg bg-\[var\(--primary\)\]/,
+  'Instructor queue review links must provide a 44px minimum target.'
+);
+assert.match(
+  instructorDetailSource,
+  /inline-flex min-h-11 items-center text-sm/,
+  'Instructor lesson back navigation must provide a 44px minimum target.'
+);
 const wcagTags = [
   'wcag2a',
   'wcag2aa',

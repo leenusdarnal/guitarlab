@@ -213,3 +213,8 @@ Source review found several secondary navigation and disclosure controls below t
 - The accessibility browser acceptance checks for the practice routine and explicit capability boundary, while retaining the 16px+ readability assertion.
 - Account profile preview now renders the validated URL currently being edited rather than always showing the saved provider image; its alternative text follows the edited display name. The auth/profile source-contract test guards both behaviours.
 - These are source and automated-test refinements. Authenticated rendered account preview behaviour and physical/learner acceptance still require their applicable browser/device tests.
+
+
+## 2 January 2027 — Workspace regression guardrails
+
+The existing accessibility and Control Panel browser acceptance scripts now include source-contract assertions for Instructor and role-gated Control navigation/disclosure target sizes. These checks validate the 44px source declarations while the actual authenticated screen layouts, computed hitboxes, keyboard flows and role-specific learner/operator tasks remain manual/browser-session acceptance items.

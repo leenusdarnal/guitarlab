@@ -638,3 +638,9 @@ Every engineering item in this tracker should link to the product milestone or r
 - Clarified that Repertoire stores learner notes and external links only; it does not import, stream, store or display third-party audio, tabs, scores or lyrics.
 - Fixed the account avatar preview to render the currently validated URL in the edit field, and made its alternative text follow the edited display name.
 - Added browser/source-contract assertions for the Repertoire rights boundary and practice guide, and the account avatar preview binding. These changes remain subject to exact-head CI and authenticated rendered acceptance.
+
+
+### 2 January 2027 — Authenticated workspace source contracts
+
+- Added source-contract assertions for Instructor review navigation and Control Panel back links, release candidate links, role-history disclosures and role-confirmation rows. These are checked by the existing accessibility and Control Panel acceptance scripts.
+- These assertions prevent regression in declared minimum target sizes; they do not replace rendered hitbox measurement on authenticated screens or physical-device use.

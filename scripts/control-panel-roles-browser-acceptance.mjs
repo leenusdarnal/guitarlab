@@ -27,6 +27,9 @@ async function verifySecurityContracts() {
     workspaceLayoutServer,
     curriculumList,
     curriculumDetail,
+    curriculumListPage,
+    curriculumDetailPage,
+    releasesPage,
     usersServer,
     usersPage,
     reviewerAssignments,
@@ -43,6 +46,9 @@ async function verifySecurityContracts() {
     source('src/routes/control/+layout.server.ts'),
     source('src/routes/control/curriculum/+page.server.ts'),
     source('src/routes/control/curriculum/[draftId]/+page.server.ts'),
+    source('src/routes/control/curriculum/+page.svelte'),
+    source('src/routes/control/curriculum/[draftId]/+page.svelte'),
+    source('src/routes/control/releases/+page.svelte'),
     source('src/routes/control/users/+page.server.ts'),
     source('src/routes/control/users/+page.svelte'),
     source('src/lib/server/curriculum-cms/reviewer-assignment.ts'),
@@ -98,6 +104,13 @@ async function verifySecurityContracts() {
   assert.match(workspaceLayout, /class:active=\{isUserManagement\}/);
   assert.match(workspaceLayout, /nav a,\.nav-disabled\{[^}]*min-height:44px/);
   assert.match(workspaceLayout, /nav a,\.nav-disabled\{flex:none;min-height:44px/);
+  assert.match(curriculumListPage, /\.back\{display:inline-flex;min-height:44px/);
+  assert.match(curriculumDetailPage, /\.back\{display:inline-flex;min-height:44px/);
+  assert.match(releasesPage, /\.back\{display:inline-flex;min-height:44px/);
+  assert.match(releasesPage, /\.candidate a\{display:inline-flex;min-height:44px/);
+  assert.match(usersPage, /summary\{display:flex;min-height:44px/);
+  assert.match(usersPage, /\.role-change \.confirm\{display:flex;min-height:44px/);
+
   assert.match(routeContext, /!runtime\.AUTH_DB \|\| !runtime\.CURRICULUM_CMS_DB/);
   assert.match(curriculumList, /requireCurriculumEdit\(access\)/);
   assert.match(curriculumList, /listAssignedReviewerRevisions/);
