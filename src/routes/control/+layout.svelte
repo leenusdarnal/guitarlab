@@ -71,7 +71,7 @@
   .brand strong{font-size:15px;line-height:1.3}
   .brand small,.topbar-label{color:var(--muted);font-size:10px;font-weight:800;letter-spacing:.13em}
   nav{display:grid;gap:5px}
-  nav a,.nav-disabled{display:flex;align-items:center;justify-content:space-between;min-height:42px;padding:9px 12px;border-radius:9px;color:var(--muted);font-size:14px;font-weight:650}
+  nav a,.nav-disabled{display:flex;align-items:center;justify-content:space-between;min-height:44px;padding:10px 12px;border-radius:9px;color:var(--muted);font-size:14px;font-weight:650}
   nav a:hover{background:var(--surface-raised);color:var(--text)}
   nav a.active{background:color-mix(in srgb,var(--primary) 14%,var(--surface));color:var(--primary)}
   .nav-group-label{margin:18px 10px 4px;color:var(--text-subtle);font-size:10px;font-weight:850;letter-spacing:.14em}
@@ -88,6 +88,6 @@
   .return-link{color:var(--muted);font-size:13px;font-weight:700}
   .return-link:hover{color:var(--primary)}
   main{max-width:1280px;margin:0 auto;padding:clamp(24px,4vw,48px)}
-  @media(max-width:760px){.control-shell{grid-template-columns:1fr}.control-sidebar{position:static;height:auto;padding:16px;border-right:0;border-bottom:1px solid var(--border)}.brand{padding:0 4px 16px}.control-sidebar nav{display:flex;overflow-x:auto;gap:6px;padding-bottom:4px}.control-sidebar nav a,.nav-disabled{flex:none;min-height:38px;padding:8px 10px;font-size:12px}.nav-group-label{display:none}.nav-disabled small{display:none}.sidebar-footer{display:none}.topbar{min-height:64px;padding:12px 16px}.topbar strong{font-size:13px}.return-link{font-size:12px}main{padding:24px 16px}}
+  @media(max-width:760px){.control-shell{grid-template-columns:1fr}.control-sidebar{position:static;height:auto;padding:16px;border-right:0;border-bottom:1px solid var(--border)}.brand{padding:0 4px 16px}.control-sidebar nav{display:flex;overflow-x:auto;gap:6px;padding-bottom:4px}.control-sidebar nav a,.nav-disabled{flex:none;min-height:44px;padding:10px 10px;font-size:12px}.nav-group-label{display:none}.nav-disabled small{display:none}.sidebar-footer{display:none}.topbar{min-height:64px;padding:12px 16px}.topbar strong{font-size:13px}.return-link{font-size:12px}main{padding:24px 16px}}
   @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style>
