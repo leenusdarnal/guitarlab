@@ -149,3 +149,9 @@ These are supplied token and target samples only. Rendered computed styles, actu
 
 ### Implementation non-regressions
 No route is deleted, no feature is hidden behind a sign-up, no course/lesson/skill IDs are changed, no mastery inference is added, and no learner records are moved off-device. No browser/device or learner research result is inferred from static design checks.
+
+## Additional review standard
+
+Better Design's current full-app review rules are recorded for the implementation pass. Each route must be read against the source and its CSS, receive its own comprehension check, rendered spacing inspection at desktop and phone widths, and a structure review. Include dialogs, sheets, empty/loading/error/restricted states as separate states even when they are not routes. Walk the primary tasks as a new learner, with keyboard only, and with invalid input/cancel/back recovery. A UI is not reviewed until every enumerated screen has either evidence or a specific not-run reason.
+
+No such rendered inspections have been run in this session because there is no user-started browser session. The source review and token checks in this report remain distinct from visual findings.
