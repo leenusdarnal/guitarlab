@@ -199,3 +199,8 @@ No such rendered inspections have been run in this session because there is no u
 - Extended the existing Practice Studio browser acceptance path to assert the timer's accessible name, the visible label, both session actions and both tool-link target sizes at 390px.
 - Corrected six stale homepage-heading assertions in `scripts/browser-acceptance.mjs` to match the approved “Your next step.” copy. The previous exact-head CI failure was waiting for the superseded heading; the new head must complete the full required suite before this correction is considered verified.
 - This remains source/automated work only. No rendered screenshot, actual device, assistive-technology or learner research acceptance is claimed.
+
+
+## 2 January 2027 — Secondary workspace target-size refinement
+
+Source review found several secondary navigation and disclosure controls below the approved 44px interaction target despite the shared global button sizing. The Tools hub now wraps destination labels and exposes eight measured 44px targets; Instructor review links and Control Panel back links, release links, role-history summaries and role-confirmation rows are aligned to the same target contract. The accessibility browser suite measures the Tools hub controls at each existing responsive width and in both themes. Authenticated Instructor/Control visual and task acceptance remains unrun because this pass has no authenticated browser/device session.
