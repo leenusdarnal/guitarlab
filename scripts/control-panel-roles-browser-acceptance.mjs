@@ -84,6 +84,18 @@ async function verifySecurityContracts() {
   assert.match(workspaceLayoutServer, /private, no-store/);
   assert.match(workspaceLayoutServer, /resolveControlPanelAccess/);
   assert.match(workspaceLayout, /data\.capabilities\.includes\('roles\.manage'\)/);
+  assert.match(workspaceLayout, /const currentPath = \$derived\(page\.url\.pathname\)/);
+  assert.match(workspaceLayout, /class:active=\{isOverview\}/);
+  assert.match(workspaceLayout, /class:active=\{isCurriculumWorkspace\}/);
+  assert.match(workspaceLayout, /aria-current=\{isCurriculumWorkspace \? 'page' : undefined\}/);
+  assert.match(workspaceLayout, /Drafts &amp; reviews/);
+  assert.equal(
+    (workspaceLayout.match(/href=\{resolve\(['"]\\/control\\/curriculum['"]\)\}/g) ?? []).length,
+    1,
+    'Control Panel curriculum navigation must not duplicate the same destination.'
+  );
+  assert.match(workspaceLayout, /class:active=\{isPublishing\}/);
+  assert.match(workspaceLayout, /class:active=\{isUserManagement\}/);
   assert.match(routeContext, /!runtime\.AUTH_DB \|\| !runtime\.CURRICULUM_CMS_DB/);
   assert.match(curriculumList, /requireCurriculumEdit\(access\)/);
   assert.match(curriculumList, /listAssignedReviewerRevisions/);
