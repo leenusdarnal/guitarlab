@@ -701,6 +701,9 @@ try {
             repertoireCopy.every((fontSize) => fontSize >= 15),
           'Repertoire guidance and rights copy must remain readable.'
         );
+        await page
+          .getByRole('heading', { name: 'Work on one short passage' })
+          .waitFor();
         assert.equal(
           await page.getByRole('heading', { name: 'Work on one short passage' }).count(),
           1,

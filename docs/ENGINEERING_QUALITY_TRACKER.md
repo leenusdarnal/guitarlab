@@ -644,3 +644,6 @@ Every engineering item in this tracker should link to the product milestone or r
 
 - Added source-contract assertions for Instructor review navigation and Control Panel back links, release candidate links, role-history disclosures and role-confirmation rows. These are checked by the existing accessibility and Control Panel acceptance scripts.
 - These assertions prevent regression in declared minimum target sizes; they do not replace rendered hitbox measurement on authenticated screens or physical-device use.
+
+
+- Repertoire navigation and recovery links now also meet the 44px minimum interaction height. Account avatar preview exposes one named image to assistive technology, with decorative inner image/initials hidden to avoid duplicate announcements.

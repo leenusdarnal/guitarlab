@@ -430,7 +430,7 @@
     padding: 30px 0 64px;
     color: var(--text);
   }
-  .back-link { display: inline-block; margin-bottom: 28px; color: var(--muted); font-size: 12px; }
+  .back-link { display: inline-flex; min-height: 44px; align-items: center; margin-bottom: 28px; padding: 6px 2px; color: var(--muted); font-size: 12px; }
   .page-heading { max-width: 720px; padding-bottom: 22px; }
   .eyebrow { color: var(--muted); font-size: 9px; font-weight: 800; letter-spacing: 1.2px; }
   h1 { margin: 10px 0; font: 500 clamp(36px, 5vw, 54px) / 1.08 Georgia, serif; letter-spacing: -1.5px; }
@@ -486,7 +486,7 @@
   .workspace-loading-editor .loading-field:nth-child(4), .workspace-loading-editor .loading-field:nth-child(5) { height: 58px; }
   .load-error p { margin: 0 0 12px; }
   .status-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
-  .status-actions a { color: var(--primary); font-weight: 650; text-decoration: underline; text-underline-offset: 3px; }
+  .status-actions a { display: inline-flex; min-height: 44px; align-items: center; color: var(--primary); font-weight: 650; text-decoration: underline; text-underline-offset: 3px; }
   .project-list, .editor { padding: 16px; }
   .list-heading { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 12px; color: var(--muted); font-size: 10px; }
   .project-choice {
