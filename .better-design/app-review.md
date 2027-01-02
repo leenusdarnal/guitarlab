@@ -236,3 +236,10 @@ The existing accessibility and Control Panel browser acceptance scripts now incl
 - Settings → Data & backups now presents explicit alert feedback if storage-status or persistent-storage request helpers unexpectedly throw; the existing Check again action remains the recovery control.
 - Added browser acceptance proving that a failed onboarding profile read blocks saving and that a successful retry restores editing. Extended route-report unit tests to preserve attribution data and distinguish unsupported layout-shift observation from a measured zero.
 - Practice Studio's layout-shift root cause is not yet fixed: the attribution report must identify the shifting nodes before choosing between layout reservation, content sequencing or other targeted corrections. Manual device and field metrics remain outstanding.
+
+
+## 2 January 2027 — Practice Studio CLS lifecycle diagnostics
+
+- CI attributed the Practice Studio initial-load shift to `aside.principle`; its source rectangle changes from 852 × 157 (desktop) / 358 × 244 (mobile) to 0 × 0. The measured CLS remains 0.109 desktop and 0.265 mobile in local Wrangler/Chromium.
+- Extended the report to capture whether each attributed element is connected, its computed `display` and `visibility`, plus the final Practice note's DOM presence, computed state and bounding rectangle. No visible text or learner data is collected.
+- This is a diagnostic step, not yet a layout fix. The next pass will use the connected/display state to distinguish hydration detachment from a hidden element before altering markup or reserving space.

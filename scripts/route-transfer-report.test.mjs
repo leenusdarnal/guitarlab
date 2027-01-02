@@ -139,7 +139,7 @@ test('formats the measurement environment and its limitations', () => {
           layoutShifts: [{
             value: 0.02,
             startTimeMs: 128.4,
-            sources: [{ selector: '.practice-session-panel' }]
+            sources: [{ selector: '.practice-session-panel', connected: false, display: 'none', visibility: 'visible' }]
           }]
         }
       }
@@ -162,11 +162,15 @@ test('normalizes LCP and CLS attribution while preserving unavailable measuremen
     normalizeWebVitals({
       lcpMs: 1234.56,
       cls: 0.12345,
+      practicePrinciple: { exists: true, connected: true, display: 'block', visibility: 'visible', opacity: 1, rect: { x: 0, y: 0, width: 320, height: 120 } },
       layoutShifts: [{
         value: 0.12345,
         startTimeMs: 45.67,
         sources: [{
           selector: '.practice-panel',
+          connected: true,
+          display: 'block',
+          visibility: 'visible',
           previousRect: { x: 0, y: 0, width: 320, height: 200 },
           currentRect: { x: 0, y: 80, width: 320, height: 200 }
         }]
@@ -175,11 +179,15 @@ test('normalizes LCP and CLS attribution while preserving unavailable measuremen
     {
       lcpMs: 1234.6,
       cls: 0.123,
+      practicePrinciple: { exists: true, connected: true, display: 'block', visibility: 'visible', opacity: 1, rect: { x: 0, y: 0, width: 320, height: 120 } },
       layoutShifts: [{
         value: 0.123,
         startTimeMs: 45.7,
         sources: [{
           selector: '.practice-panel',
+          connected: true,
+          display: 'block',
+          visibility: 'visible',
           previousRect: { x: 0, y: 0, width: 320, height: 200 },
           currentRect: { x: 0, y: 80, width: 320, height: 200 }
         }]
@@ -188,7 +196,7 @@ test('normalizes LCP and CLS attribution while preserving unavailable measuremen
   );
   assert.deepEqual(
     normalizeWebVitals({ lcpMs: Number.NaN, cls: -1, layoutShifts: null }),
-    { lcpMs: null, cls: null, layoutShifts: null }
+    { lcpMs: null, cls: null, layoutShifts: null, practicePrinciple: null }
   );
 });
 

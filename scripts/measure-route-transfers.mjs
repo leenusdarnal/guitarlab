@@ -159,11 +159,18 @@ async function captureRoute(browser, path, profile) {
           metrics.layoutShifts.push({
             value: Math.round(entry.value * 1000) / 1000,
             startTimeMs: Math.round(entry.startTime * 10) / 10,
-            sources: (entry.sources ?? []).slice(0, 4).map((source) => ({
-              selector: describeNode(source.node),
-              previousRect: roundRect(source.previousRect),
-              currentRect: roundRect(source.currentRect)
-            }))
+            sources: (entry.sources ?? []).slice(0, 4).map((source) => {
+              const element = source.node instanceof Element ? source.node : null;
+              const style = element ? getComputedStyle(element) : null;
+              return {
+                selector: describeNode(source.node),
+                connected: Boolean(element?.isConnected),
+                display: style?.display ?? null,
+                visibility: style?.visibility ?? null,
+                previousRect: roundRect(source.previousRect),
+                currentRect: roundRect(source.currentRect)
+              };
+            })
           });
         }
       };
@@ -232,7 +239,20 @@ async function captureRoute(browser, path, profile) {
       return {
         lcpMs: window.__guitarlabWebVitals.lcpMs,
         cls: window.__guitarlabWebVitals.cls,
-        layoutShifts: window.__guitarlabWebVitals.layoutShifts
+        layoutShifts: window.__guitarlabWebVitals.layoutShifts,
+        practicePrinciple: (() => {
+          const element = document.querySelector('aside.principle');
+          if (!element) return { exists: false, connected: false, display: null, visibility: null, opacity: null, rect: null };
+          const style = getComputedStyle(element);
+          return {
+            exists: true,
+            connected: element.isConnected,
+            display: style.display,
+            visibility: style.visibility,
+            opacity: Number(style.opacity),
+            rect: roundRect(element.getBoundingClientRect())
+          };
+        })()
       };
     });
 

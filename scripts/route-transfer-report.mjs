@@ -133,10 +133,24 @@ export function normalizeWebVitals(metrics = {}) {
         startTimeMs: roundMilliseconds(shift.startTimeMs),
         sources: Array.isArray(shift.sources) ? shift.sources.slice(0, 4).map((source) => ({
           selector: typeof source.selector === 'string' ? source.selector : 'unknown',
+          connected: source.connected === true,
+          display: typeof source.display === 'string' ? source.display : null,
+          visibility: typeof source.visibility === 'string' ? source.visibility : null,
           previousRect: source.previousRect ?? null,
           currentRect: source.currentRect ?? null
         })) : []
       }))
     : null;
-  return { lcpMs, cls: layoutShifts === null ? null : cls, layoutShifts };
+  const rawPrinciple = metrics.practicePrinciple;
+  const practicePrinciple = rawPrinciple && typeof rawPrinciple === 'object'
+    ? {
+        exists: rawPrinciple.exists === true,
+        connected: rawPrinciple.connected === true,
+        display: typeof rawPrinciple.display === 'string' ? rawPrinciple.display : null,
+        visibility: typeof rawPrinciple.visibility === 'string' ? rawPrinciple.visibility : null,
+        opacity: Number.isFinite(rawPrinciple.opacity) ? rawPrinciple.opacity : null,
+        rect: rawPrinciple.rect ?? null
+      }
+    : null;
+  return { lcpMs, cls: layoutShifts === null ? null : cls, layoutShifts, practicePrinciple };
 }
