@@ -293,3 +293,11 @@ The browser acceptance failure on `74e6e2cdbf174a98ea13a714a3fd802de1f9c54c` was
 - **Verification boundary:** the failing exact-head CI run #53298201702 is historical evidence for the sort defect. The subsequent corrections are committed on the same PR branch; replacement exact-head CI is not yet available. Do not mark these source changes automated-verified until the new head completes the full required workflow. Physical device, 200% zoom, screen-reader and learner research gates remain outstanding.
 
 - **Regression coverage:** `scripts/accessibility-browser-acceptance.mjs` now measures the note-recognition lesson, microphone-permission and privacy guidance at 320px and asserts each uses at least 16px computed text. This supplements the axe heading-order scan; exact-head CI is still required.
+
+
+## 2 January 2027 — Instructor reading hierarchy refinement
+
+- Source review found the instructor lesson-detail route styled nearly all substantive curriculum text (objectives, explanation, worked examples, lesson blocks, exercises, musical application, corrections, accessible alternatives and instructor notes) at 14px / 1.5. This was too small for sustained reading of lesson content and inconsistent with the app's 16px body-text token.
+- Changed substantive instructional content to 16px / 1.75 while retaining compact metadata and the navigation link's supporting type scale.
+- Added a regression assertion to `scripts/control-panel-roles-browser-acceptance.mjs` that rejects 14px / 1.5 instructional copy and requires the 16px / 1.75 body style.
+- This is a source and regression improvement. The instructor route is role-gated; it still requires role-authenticated visual/task acceptance. No physical-device or assistive-technology sign-off is inferred.
