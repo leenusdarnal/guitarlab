@@ -224,6 +224,6 @@ The existing accessibility and Control Panel browser acceptance scripts now incl
 
 - Moved the six-item open-string pitch recall check out of the pre-teaching area and into the first lesson's Review section, after the authored lesson content and musical application.
 - Relabelled the check as optional recall practice and made clear that a learner can skip it and still complete the lesson. The lesson-completion checkpoint and assessment evidence rules are unchanged.
-- Increased the recall check's explanatory text, answer labels and selects to readable 14px text; item metadata remains secondary.
+- Increased the recall check's explanatory paragraphs and list copy to the lesson reader's 15px readability floor; answer labels and selects remain at least 14px, with compact item metadata retained.
 - Rewrote the Practice Studio introduction as one plain-language sequence: choose one thing to practise, start the timer, note what you notice and choose one next step. Local-first storage language is retained.
 - Added browser assertions for post-teaching placement, optional/non-blocking copy, assessment text sizing and Practice Studio introductory wording. This is source plus automated acceptance only; beginner learner validation and physical-device/assistive-technology checks remain outstanding.

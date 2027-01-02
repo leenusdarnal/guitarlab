@@ -177,4 +177,6 @@
   .secondary-button{margin-top:14px;background:transparent;color:var(--primary)}
   button:focus-visible,select:focus-visible{outline:2px solid var(--primary);outline-offset:3px}
   @media(max-width:650px){.assessment{padding:17px}.assessment-items{grid-template-columns:1fr}.assessment-actions{align-items:flex-start;flex-direction:column}.assessment-actions button{width:100%}}
+  /* Match the lesson reader's 15px minimum for instructional and supporting copy. */
+  .assessment p,.assessment li{font-size:15px}
 </style>
