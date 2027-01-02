@@ -274,9 +274,32 @@ try {
     // selected format; otherwise a failed hydration looks like a generic
     // 30-second selector timeout.
     await lessonContent.waitFor();
+    const presentationNote = page.locator('.presentation-note');
+    await presentationNote.waitFor();
+    const pendingPresentationVisibility = await presentationNote.evaluate((note) => {
+      note.classList.add('pending');
+      const visibility = getComputedStyle(note).visibility;
+      note.classList.remove('pending');
+      return visibility;
+    });
+    assert.equal(
+      pendingPresentationVisibility,
+      'hidden',
+      'The lesson-format note must reserve its final space without appearing during profile loading.'
+    );
     await page
       .locator('.lesson-content[data-presentation-ready="true"]')
       .waitFor();
+    assert.equal(
+      await presentationNote.evaluate((note) => getComputedStyle(note).visibility),
+      'visible',
+      'The lesson-format note must appear after the saved presentation has loaded.'
+    );
+    assert.equal(
+      await presentationNote.getAttribute('aria-hidden'),
+      'false',
+      'The loaded lesson-format note must be exposed to assistive technology.'
+    );
     const initialState = await lessonContent.evaluate((article) => ({
       presentation: article.getAttribute('data-presentation'),
       loadState: article.getAttribute('data-presentation-load-state'),
