@@ -490,16 +490,41 @@ try {
         assert.equal(await recallButton.getAttribute('aria-pressed'), 'true');
         const recallBounds = await recallButton.boundingBox();
         assert.ok(recallBounds && recallBounds.height >= 44, 'The chord-name recall action must meet the 44px target contract.');
-        const visibleLabels = await cards.locator('.chord-diagram').evaluateAll((elements) =>
+        const diagramSemantics = await cards.locator('.chord-diagram').evaluateAll((elements) =>
+          elements.map((element) => ({
+            role: element.getAttribute('role'),
+            label: element.getAttribute('aria-label') ?? '',
+            svgHidden: element.querySelector('svg')?.getAttribute('aria-hidden') === 'true',
+            svgFocusable: element.querySelector('svg')?.getAttribute('focusable') === 'false'
+          }))
+        );
+        assert.equal(diagramSemantics.length, expectedChordNames.length);
+        diagramSemantics.forEach((diagram, index) => {
+          assert.equal(diagram.role, 'img', route + ' chord shape needs image semantics.');
+          assert.match(diagram.label, new RegExp('^' + expectedChordNames[index] + ' chord'));
+          assert.ok(diagram.label.includes('string 1:') && diagram.label.includes('string 6:'), route + ' chord alternative must describe all six strings.');
+          assert.equal(diagram.svgHidden, true, 'Decorative SVG paths must not duplicate the image announcement.');
+          assert.equal(diagram.svgFocusable, true, 'Static chord artwork must stay out of keyboard focus order.');
+        });
+
+        const hiddenLabelsBeforeKeyboard = await cards.locator('.chord-diagram').evaluateAll((elements) =>
           elements.map((element) => element.getAttribute('aria-label') ?? '')
         );
         expectedChordNames.forEach((name, index) => {
-          assert.match(visibleLabels[index], new RegExp('^' + name + ' chord'));
+          assert.match(hiddenLabelsBeforeKeyboard[index], new RegExp('^' + name + ' chord'));
         });
 
-        await recallButton.click();
+        await recallButton.focus();
+        await recallButton.press('Space');
         assert.equal((await recallButton.innerText()).trim(), 'Reveal chord names');
         assert.equal(await recallButton.getAttribute('aria-pressed'), 'false');
+        assert.equal(await recallButton.evaluate((element) => document.activeElement === element), true, 'Space activation must retain focus on the recall control.');
+        const keyboardFocus = await recallButton.evaluate((element) => {
+          const style = getComputedStyle(element);
+          return { outlineStyle: style.outlineStyle, outlineWidth: Number.parseFloat(style.outlineWidth) };
+        });
+        assert.equal(keyboardFocus.outlineStyle, 'solid');
+        assert.ok(keyboardFocus.outlineWidth >= 3, 'Keyboard focus on chord recall must remain visibly outlined.');
         assert.deepEqual(
           await cards.locator('h4').allInnerTexts(),
           expectedChordNames.map(() => 'Name this chord')
@@ -511,9 +536,10 @@ try {
           assert.doesNotMatch(hiddenLabels[index], new RegExp('\\b' + name + '\\b', 'i'));
         });
 
-        await recallButton.click();
+        await recallButton.press('Enter');
         assert.equal((await recallButton.innerText()).trim(), 'Hide chord names');
         assert.equal(await recallButton.getAttribute('aria-pressed'), 'true');
+        assert.equal(await recallButton.evaluate((element) => document.activeElement === element), true, 'Enter activation must retain focus on the recall control.');
         assert.deepEqual(await cards.locator('h4').allInnerTexts(), expectedChordNames);
       }
       if (route === '/learn/y1-w01-lesson') {
