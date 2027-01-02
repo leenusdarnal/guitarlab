@@ -20,7 +20,9 @@ type Year1Lesson = (typeof year1Content.lessons)[number] & {
 type Year2Lesson = (typeof year2Content.lessons)[number];
 type Year3Lesson = (typeof year3Content.lessons)[number];
 
-export type AuthoredLesson = Year1Lesson | Year2Lesson | Year3Lesson;
+export type AuthoredLesson = (Year1Lesson | Year2Lesson | Year3Lesson) & {
+  visualAids?: LessonVisualAid[];
+};
 
 export type CurriculumPhase = {
   id: string;
