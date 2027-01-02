@@ -46,7 +46,7 @@ The canvas includes the proposed desktop learner home, 390px home layout, lesson
 |---|---|---|---|
 | A11Y-01 | BLOCKED | Tracker UX-02 remains blocked. No current keyboard/AT/real-browser acceptance evidence for this pass. | Test core flows with keyboard-only, visible focus, skip link, Escape/focus return, route focus, actual 200% browser zoom, VoiceOver and TalkBack. |
 | A11Y-02 | BLOCKED | Tracker UX-03 remains blocked; the five-tab mobile bar is implemented but physical reach/safe area is not verified. | Test 320/360/390px, portrait/landscape, notch, browser chrome, 44–48px controls and one-handed reach on real iOS/Android devices. |
-| UX-04 | PARTIAL | Canonical tracker says Today hierarchy remains partial. Source already calculates personalised next lesson and adaptive practice plan. | Remove redundant intro prose; put next lesson and action first on mobile; make action-looking cards true links/buttons with visible focus. Keep existing planner state/logic. |
+| UX-04 | PARTIAL | The next-lesson card leads Today on mobile; its primary action is now outcome-specific, remains a semantic lesson link, and has automated 44px target/keyboard-focus checks. | PR #338 tests the fresh-learner CTA label/destination, mobile target geometry and visible 3px keyboard focus. Keep planner and learner-state logic unchanged. Manual visual/learner acceptance remains outstanding. |
 | UX-05 | PARTIAL | Practice source review plus browser acceptance cover the existing session lifecycle, reload recovery, active-time pause/resume and wake-lock transitions. The active counter now has an explicit visible/programmatic label; main session actions are 48px minimum and tuner/metronome hand-off links are 44px minimum. | Continue with physical-device one-handed reach, real hidden/idle-session behaviour, browser wake-lock denial/auto-release on devices and learner task validation. |
 | UX-06 | PARTIAL | Canonical tracker says instrument-tool ergonomics remain partial. | Verify fretboard/chord keyboard+touch/text equivalents, stable tuner state announcements, mic denial/recovery, metronome tempo controls and physical-device audio behaviour. |
 | UX-09 | OPEN | No representative learner think-aloud results exist. | Run five real tasks with representative learners, record device/browser, completion, time, taps, confusion and barriers. |
@@ -301,3 +301,11 @@ The browser acceptance failure on `74e6e2cdbf174a98ea13a714a3fd802de1f9c54c` was
 - Changed substantive instructional content to 16px / 1.75 while retaining compact metadata and the navigation link's supporting type scale.
 - Added a regression assertion to `scripts/control-panel-roles-browser-acceptance.mjs` that rejects 14px / 1.5 instructional copy and requires the 16px / 1.75 body style.
 - This is a source and regression improvement. The instructor route is role-gated; it still requires role-authenticated visual/task acceptance. No physical-device or assistive-technology sign-off is inferred.
+
+
+## 3 January 2027 — Today primary-action refinement
+
+- Fresh learners now see “Start your first lesson”; returning learners see “Continue this lesson”. This makes the primary action's outcome clearer without changing its lesson destination or dashboard state.
+- Browser acceptance in PR #338 verifies the real anchor destination, 44px minimum phone hit target and keyboard-visible 3px focus at 390px.
+- Today’s mobile ordering (next lesson before optional practice planner and progress disclosures) already had geometry coverage; the new assertion covers the primary action itself.
+- Status remains PARTIAL until rendered visual review and learner validation are recorded. The source/test change does not imply physical-device, assistive-technology or usability acceptance.
