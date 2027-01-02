@@ -8,6 +8,7 @@
   } from '../../../lib/audio/microphone-input';
   import { estimatePitch } from '../../../lib/audio/pitch-estimator';
   import { StableNoteTracker } from '../../../lib/audio/stable-note-tracker';
+  import { describeStableNoteAnnouncement } from '../../../lib/audio/stable-note-announcement';
   import { playReferenceTone } from '../../../lib/audio/metronome';
   import type { StableNoteUpdate } from '../../../lib/audio/stable-note-tracker';
 
@@ -147,13 +148,10 @@
           microphone.sampleRate ?? 48_000
         );
         const update = tracker.update(estimate, timestamp);
-        if (update.event === 'note-on' && update.note) {
-          screenReaderMessage = 'Detected ' + update.note.noteName + '.';
-        } else if (update.event === 'note-change' && update.note) {
-          screenReaderMessage = 'Note changed to ' + update.note.noteName + '.';
-        } else if (update.event === 'note-off') {
-          screenReaderMessage = 'No stable note is being detected.';
-        }
+        // Announce only stable note-state transitions. Frequency and cents
+        // measurements continue to update visually without live-region chatter.
+        const announcement = describeStableNoteAnnouncement(update);
+        if (announcement) screenReaderMessage = announcement;
         result = update;
       } catch (error) {
         errorMessage =
