@@ -1090,6 +1090,65 @@ try {
     .getByRole('heading', { name: 'Your next step.' })
     .waitFor();
   await page.locator('.hero-grid').waitFor();
+
+  // The first Today action must describe the lesson outcome, remain a real
+  // navigable link and keep a visible keyboard target at phone width.
+  await page.setViewportSize({ width: 390, height: 844 });
+  const firstLessonAction = page.locator('.next-step-card .target-action');
+  await firstLessonAction.waitFor({ state: 'visible' });
+  assert.equal(
+    (await firstLessonAction.innerText()).trim(),
+    'Start your first lesson',
+    'A fresh learner should see an outcome-specific first-lesson action'
+  );
+  const firstLessonHref = await firstLessonAction.getAttribute('href');
+  assert.ok(firstLessonHref, 'The primary Today action must remain a link');
+  assert.equal(
+    new URL(firstLessonHref, origin).pathname,
+    '/learn/y1-w01-lesson',
+    'The primary Today action must open the first authored lesson'
+  );
+  const firstLessonBounds = await firstLessonAction.boundingBox();
+  assert.ok(
+    firstLessonBounds && firstLessonBounds.width >= 44 && firstLessonBounds.height >= 44,
+    'The primary Today action must provide a 44px minimum mobile hit target'
+  );
+
+  await page.locator('.welcome').click({ position: { x: 4, y: 4 } });
+  let firstLessonActionFocused = false;
+  for (let tab = 0; tab < 80; tab += 1) {
+    await page.keyboard.press('Tab');
+    if (
+      await firstLessonAction.evaluate((element) => element === document.activeElement)
+    ) {
+      firstLessonActionFocused = true;
+      break;
+    }
+  }
+  assert.equal(
+    firstLessonActionFocused,
+    true,
+    'The primary Today action must be reachable in the keyboard tab order'
+  );
+  const firstLessonFocus = await firstLessonAction.evaluate((element) => {
+    const style = getComputedStyle(element);
+    return {
+      outlineStyle: style.outlineStyle,
+      outlineWidth: Number.parseFloat(style.outlineWidth),
+      visible: element.getBoundingClientRect().width > 0
+    };
+  });
+  assert.equal(
+    firstLessonFocus.outlineStyle,
+    'solid',
+    'The primary Today action must expose a visible keyboard focus outline'
+  );
+  assert.ok(
+    firstLessonFocus.outlineWidth >= 3 && firstLessonFocus.visible,
+    'The primary Today action focus outline must be visible and at least 3px'
+  );
+  await page.setViewportSize({ width: 1280, height: 800 });
+
   await page.locator('#progress-overview summary').click();
   await page.locator('#practice-planner-details summary').click();
   await page.getByRole('heading', { name: 'Year 1 learning path' }).waitFor();
