@@ -11,7 +11,7 @@ permissions:
 
 concurrency:
   group: guitarlab-production-deployment
-  cancel-in-progress: false
+  queue: max
 
 jobs:
   verify-ci:
