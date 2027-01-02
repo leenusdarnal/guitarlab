@@ -647,3 +647,11 @@ Every engineering item in this tracker should link to the product milestone or r
 
 
 - Repertoire navigation and recovery links now also meet the 44px minimum interaction height. Account avatar preview exposes one named image to assistive technology, with decorative inner image/initials hidden to avoid duplicate announcements.
+
+
+### 2 January 2027 — Practice Studio acceptance selector correction
+
+- The exact-head CI run on `74e6e2cdbf174a98ea13a714a3fd802de1f9c54c` failed in the browser acceptance assertion for the Practice principle placement. The failure was in the test selector, not evidence of a rendered layout defect: the principle is a direct child of `.practice-page`, but follows both the session panel and the separate practice-history section, so it is not an adjacent sibling of the panel.
+- Updated the assertion selector from `.practice-page > .panel + .principle` to `.practice-page > .principle`, retaining the measured requirement that the principle's top edge is at or below the session panel's bottom edge.
+- Commit: `daede3f14a199c4b5414bfd2fdc242f4e3cd58a4`. The fix is committed to PR #333. The exact-head workflow has not yet appeared in the workflow-run API at the time of this note; do not mark the check passed until the new run completes.
+- This corrects the automated test's DOM assumption only. The separate UX-08 CLS lifecycle investigation remains open; this change does not claim a layout-shift fix or manual acceptance.
