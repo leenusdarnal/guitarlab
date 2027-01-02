@@ -148,6 +148,48 @@ const chordDefinitions = [
       fretted(2, 1, 1),
       open(1)
     ]
+  },
+  {
+    id: 'a-major',
+    name: 'A',
+    quality: 'Major',
+    description: 'A bright open A major shape. Keep the low E string muted.',
+    strings: [
+      muted(6),
+      open(5),
+      fretted(4, 2, 1),
+      fretted(3, 2, 2),
+      fretted(2, 2, 3),
+      open(1)
+    ]
+  },
+  {
+    id: 'e-major',
+    name: 'E',
+    quality: 'Major',
+    description: 'A full open E major shape with a clear low E root.',
+    strings: [
+      open(6),
+      fretted(5, 2, 2),
+      fretted(4, 2, 3),
+      fretted(3, 1, 1),
+      open(2),
+      open(1)
+    ]
+  },
+  {
+    id: 'd-minor',
+    name: 'Dm',
+    quality: 'Minor',
+    description: 'A compact D minor shape. Avoid striking the two muted bass strings.',
+    strings: [
+      muted(6),
+      muted(5),
+      open(4),
+      fretted(3, 2, 2),
+      fretted(2, 3, 3),
+      fretted(1, 1, 1)
+    ]
   }
 ] satisfies z.input<typeof chordDefinitionSchema>[];
 

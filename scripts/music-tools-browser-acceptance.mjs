@@ -130,6 +130,25 @@ try {
     /string 5: fret 2, finger 1/
   );
 
+  await page.getByLabel('Choose an open chord').selectOption('a-major');
+  const aMajorDiagram = page.getByRole('img', { name: /A chord, right-handed chord box/ });
+  await aMajorDiagram.waitFor();
+  assert.match(await aMajorDiagram.getAttribute('aria-label'), /string 6: muted/);
+  assert.match(await aMajorDiagram.getAttribute('aria-label'), /string 4: fret 2, finger 1/);
+
+  await page.getByLabel('Choose an open chord').selectOption('e-major');
+  const eMajorDiagram = page.getByRole('img', { name: /E chord, right-handed chord box/ });
+  await eMajorDiagram.waitFor();
+  assert.match(await eMajorDiagram.getAttribute('aria-label'), /string 3: fret 1, finger 1/);
+
+  await page.getByLabel('Choose an open chord').selectOption('d-minor');
+  const dMinorDiagram = page.getByRole('img', { name: /Dm chord, right-handed chord box/ });
+  await dMinorDiagram.waitFor();
+  assert.match(await dMinorDiagram.getAttribute('aria-label'), /string 6: muted/);
+  assert.match(await dMinorDiagram.getAttribute('aria-label'), /string 1: fret 1, finger 1/);
+
+  await page.getByLabel('Choose an open chord').selectOption('g-major');
+
   // The two-chord drill alternates targets and records outcomes separately.
   await page.getByLabel('First drill chord').selectOption('c-major');
   await page.getByLabel('Second drill chord').selectOption('g-major');
