@@ -82,9 +82,12 @@
 
 <section class="assessment" aria-labelledby="standard-tuning-assessment-title">
   <div class="assessment-heading">
-    <span class="eyebrow">OBJECTIVE RECALL CHECK · 6 ITEMS</span>
+    <span class="eyebrow">OPTIONAL RECALL CHECK · 6 ITEMS</span>
     <h2 id="standard-tuning-assessment-title">{standardTuningAssessment.title}</h2>
     <p>{standardTuningAssessment.description}</p>
+    <p class="assessment-guidance">
+      This is optional practice, not a test you must pass. You can skip it and continue with the lesson; it does not determine lesson completion.
+    </p>
   </div>
 
   {#if loading}
@@ -149,25 +152,26 @@
 <style>
   .assessment{margin:26px 0 30px;padding:22px;border:1px solid var(--border);border-radius:14px;background:var(--surface)}
   .assessment-heading h2{font:500 25px/1.2 Georgia,serif;margin:8px 0}
-  .assessment-heading p,.assessment-result>p{font-size:11px;line-height:1.65;color:var(--muted);margin:0}
+  .assessment-heading p,.assessment-result>p{font-size:14px;line-height:1.6;color:var(--muted);margin:0}
+  .assessment-heading .assessment-guidance{margin-top:10px;color:var(--text)}
   .assessment-items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
   .assessment-item{display:grid;gap:8px;padding:13px;border:1px solid var(--border);border-radius:10px;background:var(--surface-raised)}
-  .assessment-item label{display:grid;gap:5px;font-size:11px;line-height:1.5;font-weight:650}
-  .assessment-item label span{font-size:8px;letter-spacing:1px;color:var(--muted)}
-  .assessment-item select{width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text);font:inherit;font-size:11px}
+  .assessment-item label{display:grid;gap:5px;font-size:14px;line-height:1.5;font-weight:650}
+  .assessment-item label span{font-size:10px;letter-spacing:1px;color:var(--muted)}
+  .assessment-item select{width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text);font:inherit;font-size:14px}
   .assessment-actions,.result-summary{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:17px}
-  .assessment-actions span{font-size:10px;color:var(--muted)}
-  .assessment-actions button,.secondary-button{min-height:44px;padding:9px 14px;border:1px solid var(--primary);border-radius:9px;background:var(--primary);color:var(--surface);font-size:10px;font-weight:750}
+  .assessment-actions span{font-size:12px;color:var(--muted)}
+  .assessment-actions button,.secondary-button{min-height:44px;padding:9px 14px;border:1px solid var(--primary);border-radius:9px;background:var(--primary);color:var(--surface);font-size:13px;font-weight:750}
   .assessment-actions button:disabled{opacity:.45;cursor:not-allowed}
-  .local-note,.mastery-boundary{margin:12px 0 0;font-size:9px;line-height:1.6;color:var(--muted)}
-  .assessment-error{font-size:10px;color:var(--danger,#b45309);margin:10px 0 0}
+  .local-note,.mastery-boundary{margin:12px 0 0;font-size:12px;line-height:1.6;color:var(--muted)}
+  .assessment-error{font-size:12px;color:var(--danger,#b45309);margin:10px 0 0}
   .assessment-result{margin-top:18px}
   .result-summary{margin:0 0 7px}
   .result-summary strong{font-size:13px}
   .result-summary span{font:500 22px Georgia,serif;color:var(--primary)}
   .item-results{display:grid;gap:7px;padding:0;margin:15px 0;list-style:none}
-  .item-results li{display:grid;gap:4px;padding:10px 12px;border:1px solid var(--border);border-radius:8px;font-size:10px;color:var(--muted)}
-  .item-results li strong{font-size:9px;text-transform:uppercase;letter-spacing:.4px;color:var(--text)}
+  .item-results li{display:grid;gap:4px;padding:10px 12px;border:1px solid var(--border);border-radius:8px;font-size:13px;color:var(--muted)}
+  .item-results li strong{font-size:11px;text-transform:uppercase;letter-spacing:.4px;color:var(--text)}
   .item-results li.correct{border-color:color-mix(in srgb,var(--primary) 45%,var(--border))}
   .item-results li.incorrect strong{color:var(--danger,#b45309)}
   .secondary-button{margin-top:14px;background:transparent;color:var(--primary)}

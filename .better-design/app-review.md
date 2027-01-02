@@ -218,3 +218,12 @@ Source review found several secondary navigation and disclosure controls below t
 ## 2 January 2027 — Workspace regression guardrails
 
 The existing accessibility and Control Panel browser acceptance scripts now include source-contract assertions for Instructor and role-gated Control navigation/disclosure target sizes. These checks validate the 44px source declarations while the actual authenticated screen layouts, computed hitboxes, keyboard flows and role-specific learner/operator tasks remain manual/browser-session acceptance items.
+
+
+## 2 January 2027 — UX-12 first-lesson and Practice Studio refinement
+
+- Moved the six-item open-string pitch recall check out of the pre-teaching area and into the first lesson's Review section, after the authored lesson content and musical application.
+- Relabelled the check as optional recall practice and made clear that a learner can skip it and still complete the lesson. The lesson-completion checkpoint and assessment evidence rules are unchanged.
+- Increased the recall check's explanatory text, answer labels and selects to readable 14px text; item metadata remains secondary.
+- Rewrote the Practice Studio introduction as one plain-language sequence: choose one thing to practise, start the timer, note what you notice and choose one next step. Local-first storage language is retained.
+- Added browser assertions for post-teaching placement, optional/non-blocking copy, assessment text sizing and Practice Studio introductory wording. This is source plus automated acceptance only; beginner learner validation and physical-device/assistive-technology checks remain outstanding.

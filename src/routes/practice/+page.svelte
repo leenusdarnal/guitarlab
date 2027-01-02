@@ -803,8 +803,8 @@
     <p class="eyebrow">YOUR PRACTICE SPACE</p>
     <h1>Make practice <em>count.</em></h1>
     <p>
-      Track a session, record what you worked on and choose one useful next
-      target. Your private practice record stays on this device.
+      Choose one thing to practise. Start the timer, note what you notice, and
+      choose one next step. Your notes stay on this device.
     </p>
   </section>
 

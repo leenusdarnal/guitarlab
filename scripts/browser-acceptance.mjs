@@ -2017,6 +2017,17 @@ try {
 
   // M7.3 saved routines: CRUD, authored sequence order, reuse and session snapshot recovery.
   await page.goto(origin + '/practice', { waitUntil: 'domcontentloaded' });
+  const practiceIntroduction = await page.locator('.intro > p:last-child').innerText();
+  assert.match(
+    practiceIntroduction,
+    /^Choose one thing to practise\./,
+    'Practice Studio must begin with one clear, plain-language task.'
+  );
+  assert.doesNotMatch(
+    practiceIntroduction,
+    /\bsession\b/i,
+    'The introductory copy should avoid insider language where plain practice wording is clearer.'
+  );
   await page
     .getByRole('heading', { name: 'Start a practice session' })
     .waitFor();

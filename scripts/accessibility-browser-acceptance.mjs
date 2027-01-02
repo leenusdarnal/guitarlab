@@ -577,6 +577,36 @@ try {
           }));
         assert.equal(outline.position, 'sticky');
         assert.equal(outline.top, '60px');
+
+        const recallSection = page.locator('#lesson-section-recall');
+        const optionalAssessment = recallSection.locator('.assessment');
+        assert.equal(
+          await optionalAssessment.count(),
+          1,
+          'The first lesson pitch check must appear inside the Review section, after teaching content.'
+        );
+        assert.match(
+          await optionalAssessment.locator('.assessment-guidance').innerText(),
+          /optional practice[\s\S]*skip it[\s\S]*does not determine lesson completion/i
+        );
+        const lessonSectionOrder = await page
+          .locator('.content-section')
+          .evaluateAll((sections) => sections.map((section) => section.id));
+        assert.ok(
+          lessonSectionOrder.indexOf('lesson-section-music') >= 0 &&
+            lessonSectionOrder.indexOf('lesson-section-recall') >
+              lessonSectionOrder.indexOf('lesson-section-music'),
+          'The optional pitch recall must follow the authored musical application.'
+        );
+        const assessmentTextSizes = await optionalAssessment
+          .locator('.assessment-heading p, .assessment-item label, .assessment-item select')
+          .evaluateAll((elements) =>
+            elements.map((element) => Number.parseFloat(getComputedStyle(element).fontSize))
+          );
+        assert.ok(
+          assessmentTextSizes.length > 0 && assessmentTextSizes.every((size) => size >= 14),
+          'Assessment instructions and input labels must remain readable at 14px or larger.'
+        );
       }
 
       if (route === '/') {

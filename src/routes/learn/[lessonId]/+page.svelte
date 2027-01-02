@@ -333,10 +333,6 @@
 
 
 
-  {#if lesson.id === standardTuningAssessment.lessonId}
-    <StandardTuningAssessment />
-  {/if}
-
   {#snippet overviewSection()}
     <section class="content-section" id="lesson-section-overview">
             <div class="kicker">01 · LEARN</div>
@@ -494,6 +490,9 @@
             <p>{lesson.nextReviewSuggestion.approach}</p>
             <ul>{#each lesson.nextReviewSuggestion.suggestedChecks as check (check)}<li>{check}</li>{/each}</ul>
             <p>{lesson.nextReviewSuggestion.adaptation}</p>
+            {#if lesson.id === standardTuningAssessment.lessonId}
+              <StandardTuningAssessment />
+            {/if}
           </section>
   {/snippet}
 
