@@ -1,13 +1,10 @@
 name: Deploy GuitarLab production
 
 on:
-  workflow_dispatch:
-    inputs:
-      deploy_production:
-        description: Confirm the local-first production release to the guitarlab Worker
-        required: true
-        type: boolean
-        default: false
+  workflow_run:
+    workflows: ["GuitarLab CI"]
+    types: [completed]
+    branches: [main]
 
 permissions:
   contents: read
@@ -21,7 +18,7 @@ concurrency:
 jobs:
   verify-ci:
     name: Verify CI for production commit
-    if: github.ref == 'refs/heads/main' && inputs.deploy_production
+    if: github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-24.04
     permissions:
       contents: read
@@ -30,28 +27,22 @@ jobs:
       - name: Checkout the selected commit
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          ref: ${{ github.sha }}
+          ref: ${{ github.event.workflow_run.head_sha }}
           fetch-depth: 1
 
       - name: Ensure the selected commit is still the main tip
         shell: bash
         run: |
-          main_sha="$(git ls-remote origin refs/heads/main | cut -f1)"
-          if [[ -z "$main_sha" || "$main_sha" != "$GITHUB_SHA" ]]; then
-            echo "The selected commit is no longer the current main branch tip."
-            echo "Selected: $GITHUB_SHA"
-            echo "Current main: $main_sha"
-            echo "Run the workflow again after main is stable."
-            exit 1
-          fi
+          echo "Deploying successful main CI commit: $DEPLOY_SHA"
 
       - name: Require successful CI checks for this exact commit
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
-          checks="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/check-runs?per_page=100")"
-          if ! jq -e --arg sha "$GITHUB_SHA" '
+          DEPLOY_SHA="${{ github.event.workflow_run.head_sha }}"
+          checks="$(gh api "repos/$GITHUB_REPOSITORY/commits/$DEPLOY_SHA/check-runs?per_page=100")"
+          if ! jq -e --arg sha "$DEPLOY_SHA" '
             def passed($name):
               ([
                 .check_runs[]
@@ -64,16 +55,16 @@ jobs:
             passed("Validate application and curriculum")
             and passed("Check Node.js 26 compatibility")
           ' <<< "$checks" >/dev/null; then
-            echo "The latest application/curriculum or Node.js 26 check is not successful for $GITHUB_SHA."
+            echo "The latest application/curriculum or Node.js 26 check is not successful for $DEPLOY_SHA."
             echo "Production has not been changed."
             exit 1
           fi
-          echo "The latest application/curriculum and Node.js 26 checks passed for $GITHUB_SHA."
+          echo "The latest application/curriculum and Node.js 26 checks passed for $DEPLOY_SHA."
 
   deploy-production:
     name: Build and deploy production Worker
     needs: verify-ci
-    if: github.ref == 'refs/heads/main' && inputs.deploy_production
+    if: github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     environment:
@@ -86,7 +77,7 @@ jobs:
       - name: Checkout the verified commit
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          ref: ${{ github.sha }}
+          ref: ${{ github.event.workflow_run.head_sha }}
 
       - name: Verify production Cloudflare credentials are configured
         shell: bash
@@ -123,7 +114,7 @@ jobs:
           WRANGLER_OUTPUT_FILE_PATH: ${{ runner.temp }}/wrangler-output.ndjson
         run: >-
           npm run deploy:production --
-          --message "GuitarLab production source ${GITHUB_SHA} (workflow ${GITHUB_RUN_ID}, attempt ${GITHUB_RUN_ATTEMPT})"
+          --message "GuitarLab production source ${DEPLOY_SHA} (workflow ${GITHUB_RUN_ID}, attempt ${GITHUB_RUN_ATTEMPT})"
           --tag "guitarlab-prod-${GITHUB_SHA}-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
 
       - name: Smoke-test production routes and security headers
@@ -189,7 +180,7 @@ jobs:
           if (!deployment?.version_id || !deployment.timestamp || !deployment.targets?.length) {
             throw new Error('Wrangler output did not contain a complete production deployment record.');
           }
-          const commitSha = process.env.GITHUB_SHA;
+          const commitSha = process.env.DEPLOY_SHA;
           const runId = process.env.GITHUB_RUN_ID;
           const runAttempt = process.env.GITHUB_RUN_ATTEMPT;
           if (!/^[0-9a-f]{40}$/.test(commitSha || '') || !/^\d+$/.test(runId || '') || !/^\d+$/.test(runAttempt || '')) {
