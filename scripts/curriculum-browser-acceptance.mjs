@@ -346,7 +346,7 @@ try {
     const orderedSections = initialState.sections;
     assert.equal(
       orderedSections.length,
-      11,
+      12,
       'Every authored lesson section should remain rendered; observed ' +
         JSON.stringify(orderedSections.map((section) => section.id))
     );
@@ -354,6 +354,11 @@ try {
       orderedSections[0]?.id,
       presentation.firstSection,
       `${presentation.label} should put its defining teaching section first`
+    );
+    assert.equal(
+      orderedSections.filter((section) => section.id === 'lesson-section-visuals').length,
+      1,
+      'The authored visual-learning section should appear exactly once'
     );
     assert.ok(
       orderedSections.every((section) => section.visible),
@@ -393,9 +398,14 @@ try {
     const reloadedSections = reloadedState.sectionIds;
     assert.equal(
       reloadedSections.length,
-      11,
-      'Reload should render all 11 sections; observed ' +
+      12,
+      'Reload should render all 12 sections; observed ' +
         JSON.stringify(reloadedSections)
+    );
+    assert.equal(
+      reloadedSections.filter((sectionId) => sectionId === 'lesson-section-visuals').length,
+      1,
+      'Reload should retain the authored visual-learning section exactly once'
     );
     assert.equal(
       reloadedSections[0],
