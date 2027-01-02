@@ -439,6 +439,58 @@
         },
         "additionalProperties": true
       }
+    },
+    "visualAids": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "title",
+          "description",
+          "interactiveTool",
+          "data",
+          "accessibleAlternative"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "enum": [
+              "open-string-map",
+              "rhythm-grid",
+              "tablature-map",
+              "chord-map"
+            ]
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1
+          },
+          "interactiveTool": {
+            "enum": [
+              "fretboard",
+              "chords",
+              "metronome"
+            ]
+          },
+          "data": {
+            "type": "object"
+          },
+          "accessibleAlternative": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false
+      }
     }
   },
   "additionalProperties": true
