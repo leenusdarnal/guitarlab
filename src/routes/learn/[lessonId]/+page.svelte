@@ -428,7 +428,7 @@
                 </div>
               {:else if aid.kind === 'chord-map'}
                 <div class="chord-pattern-visual" role="img" aria-label={aid.accessibleAlternative}>
-                  {#each (aid.data.stringPattern as string) as position, index (index)}
+                  {#each (aid.data.stringPattern as string[]) as position, index (index)}
                     <div><span>String {6-index}</span><strong>{position === '0' ? 'O' : position === 'x' ? 'X' : position}</strong></div>
                   {/each}
                 </div>
