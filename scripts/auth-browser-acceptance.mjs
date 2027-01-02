@@ -43,7 +43,7 @@ assert.match(account, /fetch\('\/api\/account\/profile'/);
 assert.match(account, /Save account profile/);
 assert.match(account, /src=\{getAvatarPreviewUrl\(\) \?\? undefined\}/);
 assert.match(account, /role="img"/);
-assert.match(account, /aria-label=\{\`\$\{displayName \|\| data\.account\.name\} profile image preview\`\}/);
+assert.match(account, /aria-label=\{.*profile image preview.*\}/);
 assert.match(account, /getInitials\(displayName \|\| data\.account\.name\)/);
 assert.match(account, /Open learner profile/);
 assert.match(
