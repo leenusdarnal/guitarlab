@@ -2171,7 +2171,22 @@ try {
     'Mobile Practice Studio must not introduce horizontal overflow'
   );
   await page.setViewportSize({ width: 1280, height: 800 });
-  await page.locator('.routine-builder summary').click();
+  const routineBuilder = page.locator('.routine-builder');
+  await routineBuilder.evaluate((element) => {
+    element.open = true;
+  });
+  await routineBuilder.locator('summary').click();
+  assert.equal(
+    await routineBuilder.evaluate((element) => element.open),
+    false,
+    'The routine-builder summary must close the native disclosure'
+  );
+  await routineBuilder.locator('summary').click();
+  assert.equal(
+    await routineBuilder.evaluate((element) => element.open),
+    true,
+    'The routine-builder summary must open the native disclosure'
+  );
   await page.locator('#routine-name').fill('Browser routine acceptance');
   await page.locator('#routine-focus').fill('Practice in a consistent order');
   await page.getByRole('button', { name: 'Add exercise' }).click();
