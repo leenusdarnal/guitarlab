@@ -61,7 +61,7 @@
 
   const description = $derived(
     `${revealChordName ? `${chord.name} chord` : 'Open-position chord shape'}, ${handedness}-handed chord box. ${displayStrings
-      .map((string) => `string ${string.stringNumber} (${stringName(string.stringNumber)}): ${stringDescription(string)}`)
+      .map((string) => `string ${string.stringNumber}: ${stringDescription(string)}`)
       .join('; ')}.`
   );
 </script>
