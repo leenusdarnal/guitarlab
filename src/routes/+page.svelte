@@ -319,7 +319,7 @@
               <div class="target-footer">
                 <span>{dashboard.nextLesson.estimatedMinutes} min lesson guide</span>
                 <a class="target-action" href={resolve('/learn/[lessonId]', { lessonId: dashboard.nextLesson.id })}>
-                  {dashboard.isFreshStart ? 'Start learning' : 'Continue lesson'} <Icon name="arrow-right" size={14} />
+                  {dashboard.isFreshStart ? 'Start your first lesson' : 'Continue this lesson'} <Icon name="arrow-right" size={14} />
                 </a>
               </div>
             {:else}
