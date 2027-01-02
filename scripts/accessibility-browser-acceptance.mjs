@@ -462,16 +462,18 @@ try {
       }
       if (route === '/learn/y1-w01-lesson') {
         const stringMap = page.locator('.visual-learning .string-map');
-        const pitchToggle = page.getByRole('button', { name: 'Toggle pitch names' });
+        const pitchToggle = page.locator('.visual-learning .pitch-toggle');
         await stringMap.waitFor({ state: 'visible' });
         await pitchToggle.waitFor({ state: 'visible' });
         assert.equal(await pitchToggle.getAttribute('aria-pressed'), 'true');
+        assert.equal((await pitchToggle.innerText()).trim(), 'Hide pitch names');
         assert.match(await stringMap.getAttribute('aria-label'), /string 1 E4.*string 6 E2/);
         const toggleBounds = await pitchToggle.boundingBox();
         assert.ok(toggleBounds && toggleBounds.height >= 44, 'The pitch recall control must meet the 44px target contract.');
 
         await pitchToggle.click();
         assert.equal(await pitchToggle.getAttribute('aria-pressed'), 'false');
+        assert.equal((await pitchToggle.innerText()).trim(), 'Reveal pitch names');
         assert.match(await stringMap.getAttribute('aria-label'), /hidden for active recall/i);
         assert.doesNotMatch(await stringMap.innerText(), /(?:E4|B3|G3|D3|A2|E2)/);
         assert.ok((await stringMap.innerText()).includes('?'));

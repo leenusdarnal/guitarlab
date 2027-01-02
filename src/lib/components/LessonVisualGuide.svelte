@@ -17,7 +17,6 @@
     <button
       type="button"
       class="pitch-toggle"
-      aria-label="Toggle pitch names"
       aria-pressed={showPitchNames}
       onclick={() => (showPitchNames = !showPitchNames)}
     >
