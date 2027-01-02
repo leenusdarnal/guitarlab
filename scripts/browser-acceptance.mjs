@@ -2270,7 +2270,7 @@ try {
   );
   const practicePrincipleLayout = await page.evaluate(() => {
     const panel = document.querySelector('.practice-page > .panel');
-    const principle = document.querySelector('.practice-page > .panel + .principle');
+    const principle = document.querySelector('.practice-page > .principle');
     return {
       panelBottom: panel?.getBoundingClientRect().bottom ?? null,
       principleTop: principle?.getBoundingClientRect().top ?? null
