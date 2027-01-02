@@ -562,7 +562,7 @@
     font-weight: 700;
   }
   .field select {
-    min-height: 42px;
+    min-height: 44px;
     padding: 8px 10px;
     border: 1px solid var(--border);
     border-radius: 9px;
