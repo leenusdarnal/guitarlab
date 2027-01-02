@@ -20,6 +20,11 @@ const baseRoutes = [
   '/',
   '/learn',
   '/learn/y1-w01-lesson',
+  '/learn/y1-w03-lesson',
+  '/learn/y1-w04-lesson',
+  '/learn/y1-w05-lesson',
+  '/learn/y1-w06-lesson',
+  '/learn/y1-w09-lesson',
   '/onboarding',
   '/practice',
   '/settings/data',
@@ -40,6 +45,8 @@ const routes =
         '/',
         '/learn',
         '/learn/y1-w01-lesson',
+        '/learn/y1-w04-lesson',
+        '/learn/y1-w09-lesson',
         '/practice',
         '/settings/data',
         '/tools',
@@ -459,6 +466,55 @@ try {
       }
       if (route === '/tools/note-recognition') {
         await assertNoteRecognitionTypography(page, '320px');
+      }
+      const expectedLessonChords = {
+        '/learn/y1-w03-lesson': ['Em'],
+        '/learn/y1-w04-lesson': ['Em', 'G'],
+        '/learn/y1-w05-lesson': ['A', 'D', 'E'],
+        '/learn/y1-w06-lesson': ['Em', 'G', 'D', 'A'],
+        '/learn/y1-w09-lesson': ['C', 'Am', 'Dm']
+      };
+      const expectedChordNames = expectedLessonChords[route];
+      if (expectedChordNames) {
+        const guide = page.locator('.lesson-chord-guide');
+        await guide.waitFor({ state: 'visible' });
+        const cards = guide.locator('.lesson-chord-card');
+        assert.equal(await cards.count(), expectedChordNames.length, route + ' must show only its authored chord shapes.');
+        assert.deepEqual(
+          await cards.locator('h4').allInnerTexts(),
+          expectedChordNames,
+          route + ' chord diagrams must follow the lesson chord sequence.'
+        );
+        const recallButton = guide.locator('.chord-recall-toggle');
+        assert.equal((await recallButton.innerText()).trim(), 'Hide chord names');
+        assert.equal(await recallButton.getAttribute('aria-pressed'), 'true');
+        const recallBounds = await recallButton.boundingBox();
+        assert.ok(recallBounds && recallBounds.height >= 44, 'The chord-name recall action must meet the 44px target contract.');
+        const visibleLabels = await cards.locator('.chord-diagram').evaluateAll((elements) =>
+          elements.map((element) => element.getAttribute('aria-label') ?? '')
+        );
+        expectedChordNames.forEach((name, index) => {
+          assert.match(visibleLabels[index], new RegExp('^' + name + ' chord'));
+        });
+
+        await recallButton.click();
+        assert.equal((await recallButton.innerText()).trim(), 'Reveal chord names');
+        assert.equal(await recallButton.getAttribute('aria-pressed'), 'false');
+        assert.deepEqual(
+          await cards.locator('h4').allInnerTexts(),
+          expectedChordNames.map(() => 'Name this chord')
+        );
+        const hiddenLabels = await cards.locator('.chord-diagram').evaluateAll((elements) =>
+          elements.map((element) => element.getAttribute('aria-label') ?? '')
+        );
+        expectedChordNames.forEach((name, index) => {
+          assert.doesNotMatch(hiddenLabels[index], new RegExp('\\b' + name + '\\b', 'i'));
+        });
+
+        await recallButton.click();
+        assert.equal((await recallButton.innerText()).trim(), 'Hide chord names');
+        assert.equal(await recallButton.getAttribute('aria-pressed'), 'true');
+        assert.deepEqual(await cards.locator('h4').allInnerTexts(), expectedChordNames);
       }
       if (route === '/learn/y1-w01-lesson') {
         const stringMap = page.locator('.visual-learning .string-map');
