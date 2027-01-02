@@ -24,15 +24,6 @@
   let { data }: { data: PageData } = $props();
   const lesson = $derived(data.detail.lesson);
   const curriculumReleaseId = 'curriculum-v1';
-  type LessonVisualAid = {
-    id: string;
-    kind: 'open-string-map' | 'rhythm-grid' | 'tablature-map' | 'chord-map';
-    title: string;
-    description: string;
-    interactiveTool: 'fretboard' | 'chords' | 'metronome';
-    data: Record<string, unknown>;
-    accessibleAlternative: string;
-  };
   const hasVisualAids = $derived(Boolean(lesson.visualAids?.length));
   let lessonPresentation = $state<LessonPresentation>('balanced');
   let presentationLoading = $state(true);
@@ -407,7 +398,7 @@
               <p>{aid.description}</p>
               {#if aid.kind === 'open-string-map'}
                 <div class="open-string-visual" role="img" aria-label={aid.accessibleAlternative}>
-                  {#each (aid.data.notes as string[]) as note, index}
+                  {#each (aid.data.notes as string[]) as note, index (note)}
                     <div class="open-string-row">
                       <span>String {aid.data.stringNumbers[index]}</span><span class="open-string-line" aria-hidden="true"></span><strong>{note}</strong>
                     </div>
@@ -449,7 +440,7 @@
                 {:else if aid.interactiveTool === 'chords'}
                   <a href={resolve('/tools/chords')}>Explore chord shapes <span aria-hidden="true">→</span></a>
                 {:else}
-                  <a href={resolve('/tools/metronome') + (lesson.startingTempoBpm ? '?bpm=' + lesson.startingTempoBpm : '')}>Open metronome <span aria-hidden="true">→</span></a>
+                  <a href={resolve('/tools/metronome' + (lesson.startingTempoBpm ? '?bpm=' + lesson.startingTempoBpm : ''))}>Open metronome <span aria-hidden="true">→</span></a>
                 {/if}
               </div>
             </article>
