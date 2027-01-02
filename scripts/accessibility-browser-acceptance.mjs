@@ -252,12 +252,12 @@ async function assertDashboardTypography(page, viewport) {
     'Today should expose learner-facing explanatory copy at ' + viewport
   );
   assert.deepEqual(
-    result.bodyCopy.filter((item) => item.fontSize < 14),
+    result.bodyCopy.filter((item) => item.fontSize < 15),
     [],
-    'Today has learner-facing copy below 14px at ' +
+    'Today has learner-facing copy below the 15px supporting-text token at ' +
       viewport +
       ': ' +
-      JSON.stringify(result.bodyCopy.filter((item) => item.fontSize < 14))
+      JSON.stringify(result.bodyCopy.filter((item) => item.fontSize < 15))
   );
   assert.ok(
     result.headings.every((item) => item.fontSize >= 16),
@@ -265,6 +265,37 @@ async function assertDashboardTypography(page, viewport) {
   );
 }
 
+
+async function assertNoteRecognitionTypography(page, viewport) {
+  const copy = await page.evaluate(() => {
+    const selectors = [
+      '.page-heading p',
+      '.guidance-panel li',
+      '.microphone-permission-note h2',
+      '.microphone-permission-note p',
+      '.privacy-note'
+    ];
+    return Array.from(document.querySelectorAll(selectors.join(',')))
+      .filter((element) => element.getClientRects().length > 0)
+      .map((element) => ({
+        text: element.textContent?.trim().slice(0, 80) ?? '',
+        fontSize: Number.parseFloat(getComputedStyle(element).fontSize)
+      }));
+  });
+
+  assert.ok(
+    copy.length >= 5,
+    'Note recognition should expose its lesson, permission and privacy guidance at ' + viewport
+  );
+  assert.deepEqual(
+    copy.filter((item) => item.fontSize < 16),
+    [],
+    'Note recognition guidance must use the 16px body-text contract at ' +
+      viewport +
+      ': ' +
+      JSON.stringify(copy.filter((item) => item.fontSize < 16))
+  );
+}
 
 async function assertPrimaryLessonActionContrast(page, theme, viewport) {
   const result = await page
@@ -425,6 +456,31 @@ try {
           theme
         );
         await assertPrimaryLessonActionContrast(page, theme, '320px');
+      }
+      if (route === '/tools/note-recognition') {
+        await assertNoteRecognitionTypography(page, '320px');
+      }
+      if (route === '/learn/y1-w01-lesson') {
+        const stringMap = page.locator('.visual-learning .string-map');
+        const pitchToggle = page.locator('.visual-learning .pitch-toggle');
+        await stringMap.waitFor({ state: 'visible' });
+        await pitchToggle.waitFor({ state: 'visible' });
+        assert.equal(await pitchToggle.getAttribute('aria-pressed'), 'true');
+        assert.equal((await pitchToggle.innerText()).trim(), 'Hide pitch names');
+        assert.match(await stringMap.getAttribute('aria-label'), /string 1 E4.*string 6 E2/);
+        const toggleBounds = await pitchToggle.boundingBox();
+        assert.ok(toggleBounds && toggleBounds.height >= 44, 'The pitch recall control must meet the 44px target contract.');
+
+        await pitchToggle.click();
+        assert.equal(await pitchToggle.getAttribute('aria-pressed'), 'false');
+        assert.equal((await pitchToggle.innerText()).trim(), 'Reveal pitch names');
+        assert.match(await stringMap.getAttribute('aria-label'), /hidden for active recall/i);
+        assert.doesNotMatch(await stringMap.innerText(), /(?:E4|B3|G3|D3|A2|E2)/);
+        assert.ok((await stringMap.innerText()).includes('?'));
+
+        await pitchToggle.click();
+        assert.equal(await pitchToggle.getAttribute('aria-pressed'), 'true');
+        assert.match(await stringMap.getAttribute('aria-label'), /string 1 E4.*string 6 E2/);
       }
       assert.equal(
         mobileResponse?.status(),
@@ -762,19 +818,41 @@ try {
         );
       }
       if (route === '/skills') {
-        const smallestSkillCopy = await page.evaluate(() =>
-          Math.min(
-            ...Array.from(
-              document.querySelectorAll('header > p, .guide-item p')
-            ).map((element) =>
-              Number.parseFloat(getComputedStyle(element).fontSize)
-            )
+        const skillCopySizes = await page.evaluate(() =>
+          Array.from(
+            document.querySelectorAll('header > p, .guide-item p')
           )
+            .filter((element) => element.getClientRects().length > 0)
+            .map((element) => Number.parseFloat(getComputedStyle(element).fontSize))
         );
         assert.ok(
-          smallestSkillCopy >= 13,
-          'Skills guidance and supporting copy must not use tiny metadata sizing.'
+          skillCopySizes.length > 0 &&
+            skillCopySizes.every((fontSize) => fontSize >= 15),
+          'Skills guidance and supporting copy must meet the 15px supporting-text token.'
         );
+
+        const skillsRecoveryPage = await context.newPage();
+        try {
+          await skillsRecoveryPage.setViewportSize({ width: 320, height: 900 });
+          await navigateAndWaitFor(skillsRecoveryPage, origin + '/skills');
+          await skillsRecoveryPage.locator('#skill-search').fill('no-matching-skill-query-7f2c');
+          const clearFilters = skillsRecoveryPage.getByRole('button', { name: 'Clear search and category' });
+          await clearFilters.waitFor({ state: 'visible' });
+          const clearBounds = await clearFilters.boundingBox();
+          assert.ok(clearBounds && clearBounds.height >= 44, 'The Skills empty-state recovery action must meet the 44px target contract.');
+          await clearFilters.click();
+          await skillsRecoveryPage.locator('.skill-choice').first().waitFor({ state: 'visible' });
+
+          await skillsRecoveryPage.locator('.skill-choice').first().click();
+          const mobileBack = skillsRecoveryPage.getByRole('button', { name: /All skills/ });
+          await mobileBack.waitFor({ state: 'visible' });
+          const backBounds = await mobileBack.boundingBox();
+          assert.ok(backBounds && backBounds.height >= 44, 'The Skills mobile detail back action must meet the 44px target contract.');
+          await mobileBack.click();
+          await skillsRecoveryPage.locator('.skill-list:not(.mobile-hidden)').waitFor({ state: 'visible' });
+        } finally {
+          await skillsRecoveryPage.close();
+        }
       }
 
       if (route === '/learn/y1-w01-lesson') {

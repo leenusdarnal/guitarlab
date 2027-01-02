@@ -34,7 +34,8 @@ async function verifySecurityContracts() {
     usersPage,
     reviewerAssignments,
     roleMigration,
-    productionConfig
+    productionConfig,
+    instructorLessonReview
   ] = await Promise.all([
     source('src/lib/server/control-panel/roles.ts'),
     source('src/lib/server/control-panel/permissions.ts'),
@@ -53,7 +54,8 @@ async function verifySecurityContracts() {
     source('src/routes/control/users/+page.svelte'),
     source('src/lib/server/curriculum-cms/reviewer-assignment.ts'),
     source('drizzle/curriculum-cms-migrations/0002_curriculum_cms_role_request_ids.sql'),
-    source('wrangler.production.jsonc')
+    source('wrangler.production.jsonc'),
+    source('src/routes/instructor/review/[lessonId]/+page.svelte')
   ]);
 
   for (const role of [
@@ -134,6 +136,17 @@ async function verifySecurityContracts() {
   assert.match(usersPage, /data\.grantableRoles/);
   assert.doesNotMatch(usersPage, /<option[^>]+value="super_admin"/i);
   assert.doesNotMatch(productionConfig, /CURRICULUM_CMS_DB/);
+
+  assert.doesNotMatch(
+    instructorLessonReview,
+    /text-sm leading-6/,
+    'Instructor lesson objectives, explanations, exercises and guidance must use readable 16px body copy.'
+  );
+  assert.match(
+    instructorLessonReview,
+    /text-base leading-7/,
+    'Instructor lesson review must preserve readable instructional line height.'
+  );
 
   console.log('Control Panel authorization contract passed: six roles, bootstrap-only Super Admin, verified identity, immutable/idempotent audit, scoped reviewers, role-guarded actions and production infrastructure boundary.');
 }

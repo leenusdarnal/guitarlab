@@ -88,7 +88,7 @@ UI Design / AI Sciences Lab accessibility checker score: **100 / 100**, 10 / 10 
 | 390 | 4 | 16px | 16px | 358px |
 | 768 | 8 | 20px | 24px | 720px |
 | 1280 | 12 | 24px | 32px | 1216px |
-| 1440 | 12 | 24px | 48px | 1280px cap |
+| 1440 | 12 | 24px | 80px centred outer gutters | 1280px cap |
 
 Main content cap 1280px; long lesson text 640–720px; 4px base spacing scale; 44–48px target heights. Preserve exact brand tokens from `src/app.css` and docs; do not replace with generated third-party palette.
 
@@ -283,3 +283,21 @@ The browser acceptance failure on `74e6e2cdbf174a98ea13a714a3fd802de1f9c54c` was
 - The music-tools browser suite now measures the visible control bounding boxes, requiring at least 44px on both desktop and 390px mobile layouts for chord selectors, metronome selector, tuner calibration selector and fretboard controls.
 - No fretboard cell geometry, audio behaviour, chord voicing, note mapping or permission flow was changed. Physical-device reach and real audio/microphone acceptance remain separate gates.
 - Source commits: `7e70bac2d92810636e8b558d7b2d4f6f9635862f`, `727cb6b6e17fb27a50a79dcd8cde49faa63a63cf`, `6f74728db15703e6a7e7db354f6428400cb3f53f`, `fe8a3606442382f4589b6a84f0ee42abeefd413f`; test `9a6ec975dfb713c3ab7650e7a9673d30c1f53f84`; tracker `bda642e954006362f555de9dce0a4daa8c892525`. Exact-head CI remains pending.
+
+
+## 2 January 2027 — Follow-up implementation and CI root-cause correction
+
+- **Visual string order:** the first visual-learning pilot run failed because `getStandardTuningVisualRows()` sorted the numeric string identifiers in descending order, which placed string 6 / E2 at the top. The intended diagram and accessible description require string 1 / E4 through string 6 / E2 from top to bottom. Corrected the domain sort to ascending string number; the existing unit test asserts both pitch order and string numbers. This is a code correction, not a test-expectation change.
+- **Note-recognition heading hierarchy:** the permission disclosure used an `h3` immediately after the page `h1`, while the following panel used `h2`. The hosted axe scan reported a moderate heading-order violation at `#microphone-access-title`. Changed the disclosure heading to `h2`.
+- **Note-recognition readability:** the page intro, guidance list and privacy note used a fixed 12px font despite the product's 16px body-text contract. They now use the existing body-size and body-line-height tokens; no new typography tokens or font dependency were added.
+- **Verification boundary:** the failing exact-head CI run #53298201702 is historical evidence for the sort defect. The subsequent corrections are committed on the same PR branch; replacement exact-head CI is not yet available. Do not mark these source changes automated-verified until the new head completes the full required workflow. Physical device, 200% zoom, screen-reader and learner research gates remain outstanding.
+
+- **Regression coverage:** `scripts/accessibility-browser-acceptance.mjs` now measures the note-recognition lesson, microphone-permission and privacy guidance at 320px and asserts each uses at least 16px computed text. This supplements the axe heading-order scan; it passed in exact-head CI run #53299961353.
+
+
+## 2 January 2027 — Instructor reading hierarchy refinement
+
+- Source review found the instructor lesson-detail route styled nearly all substantive curriculum text (objectives, explanation, worked examples, lesson blocks, exercises, musical application, corrections, accessible alternatives and instructor notes) at 14px / 1.5. This was too small for sustained reading of lesson content and inconsistent with the app's 16px body-text token.
+- Changed substantive instructional content to 16px / 1.75 while retaining compact metadata and the navigation link's supporting type scale.
+- Added a regression assertion to `scripts/control-panel-roles-browser-acceptance.mjs` that rejects 14px / 1.5 instructional copy and requires the 16px / 1.75 body style.
+- This is a source and regression improvement. The instructor route is role-gated; it still requires role-authenticated visual/task acceptance. No physical-device or assistive-technology sign-off is inferred.
