@@ -266,6 +266,37 @@ async function assertDashboardTypography(page, viewport) {
 }
 
 
+async function assertNoteRecognitionTypography(page, viewport) {
+  const copy = await page.evaluate(() => {
+    const selectors = [
+      '.page-heading p',
+      '.guidance-panel li',
+      '.microphone-permission-note h2',
+      '.microphone-permission-note p',
+      '.privacy-note'
+    ];
+    return Array.from(document.querySelectorAll(selectors.join(',')))
+      .filter((element) => element.getClientRects().length > 0)
+      .map((element) => ({
+        text: element.textContent?.trim().slice(0, 80) ?? '',
+        fontSize: Number.parseFloat(getComputedStyle(element).fontSize)
+      }));
+  });
+
+  assert.ok(
+    copy.length >= 5,
+    'Note recognition should expose its lesson, permission and privacy guidance at ' + viewport
+  );
+  assert.deepEqual(
+    copy.filter((item) => item.fontSize < 16),
+    [],
+    'Note recognition guidance must use the 16px body-text contract at ' +
+      viewport +
+      ': ' +
+      JSON.stringify(copy.filter((item) => item.fontSize < 16))
+  );
+}
+
 async function assertPrimaryLessonActionContrast(page, theme, viewport) {
   const result = await page
     .locator('.next-step-card .target-action')
@@ -425,6 +456,9 @@ try {
           theme
         );
         await assertPrimaryLessonActionContrast(page, theme, '320px');
+      }
+      if (route === '/tools/note-recognition') {
+        await assertNoteRecognitionTypography(page, '320px');
       }
       assert.equal(
         mobileResponse?.status(),
