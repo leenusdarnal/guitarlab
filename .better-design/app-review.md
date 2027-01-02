@@ -259,3 +259,12 @@ The browser acceptance failure on `74e6e2cdbf174a98ea13a714a3fd802de1f9c54c` was
 
 - Follow-up lesson-reader source inspection confirmed the first-lesson shift mechanism: the `LESSON FORMAT` note was inserted only after the local learner-profile read, pushing the checkpoint and subsequent lesson layout down. The note now exists in its final DOM position from the initial render and remains visually/assistively hidden until the profile preference resolves. This reserves the note's actual box rather than adding an arbitrary page skeleton. The curriculum browser acceptance script checks the pending visibility contract and the final visible/accessibility state.
 - Lesson source commit: `0c43b33333f0e16b703906c86344bb0c3e2f43b6`; test commit: `7b74ddef6fd2b5bee69bd61dad3e544511a6fa46`; tracker reconciliation: `ad24a0271b197bbc409ab8a5b5dc5021f5efba4e`. Exact-head CI and fresh route-transfer evidence are pending.
+
+
+## 2 January 2027 — Exact-head route stability recheck
+
+- Exact PR head `5a483708bd216866b3b17b68e7313a5722e4b27e` passed all required CI jobs in [run #53294574951](https://github.com/leenusdarnal/guitarlab/actions/runs/53294574951). The associated cold-cache route report [artifact #18464267199](https://github.com/leenusdarnal/guitarlab/actions/runs/53294574951/artifacts/18464267199) reports CLS 0.000 across all ten route/profile pairs: Today, Learn, first lesson reader, Practice Studio and Tools, at desktop 1365×900 and mobile 390×844.
+- LCP lab samples ranged from 140–192ms on desktop and 116–276ms on mobile. These are CI-local Wrangler/Chromium lab numbers, not field Core Web Vitals or production performance claims.
+- Practice Studio's mastery principle is connected, visible and non-zero-sized at the final capture in both profiles. The earlier measured Practice CLS 0.109 desktop / 0.265 mobile remains part of the regression history; the present result is a clean later run, not proof that all device/field cases are closed.
+- The Today footer and lesson-format note now reserve their final layout space while their data loads. This exact-head route matrix indicates no layout shift on the five sampled routes after those changes.
+- UX-08 stays PARTIAL pending repeated independent CI samples, tablet/wider/short-height viewports, production/field metrics, physical devices and the remaining loading/error/restricted state sweep.
