@@ -88,7 +88,7 @@ UI Design / AI Sciences Lab accessibility checker score: **100 / 100**, 10 / 10 
 | 390 | 4 | 16px | 16px | 358px |
 | 768 | 8 | 20px | 24px | 720px |
 | 1280 | 12 | 24px | 32px | 1216px |
-| 1440 | 12 | 24px | 48px | 1280px cap |
+| 1440 | 12 | 24px | 80px centred outer gutters | 1280px cap |
 
 Main content cap 1280px; long lesson text 640–720px; 4px base spacing scale; 44–48px target heights. Preserve exact brand tokens from `src/app.css` and docs; do not replace with generated third-party palette.
 
