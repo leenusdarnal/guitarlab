@@ -669,7 +669,7 @@
   .lesson-tool-links a{display:inline-flex;align-items:center;min-height:44px;padding:9px 13px;border:1px solid var(--border-strong);border-radius:9px;background:var(--surface);color:var(--primary);font-size:12px;font-weight:750;text-decoration:none}
   .lesson-tool-links a:hover{background:var(--surface-raised)}
   .progress-complete{font-size:11px;line-height:1.6;color:var(--muted);margin:5px 0}.progress-complete strong{color:var(--primary)}
-  .resume-button,.checkpoint-actions button,.completion-actions button,.block-complete{min-height:40px;border:1px solid var(--border);border-radius:9px;padding:9px 12px;font-size:10px;font-weight:700}
+  .resume-button,.checkpoint-actions button,.completion-actions button,.block-complete{min-height:44px;border:1px solid var(--border);border-radius:9px;padding:9px 12px;font-size:10px;font-weight:700}
   .resume-button{color:var(--primary);margin:0 0 12px}.checkpoint-check{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 0;border-top:1px solid var(--border)}
   .checkpoint-check p{font-size:11px;line-height:1.5;color:var(--muted);margin:5px 0 0}.checkpoint-actions{display:flex;flex-wrap:wrap;gap:7px}
   .checkpoint-actions button.chosen{border-color:var(--primary);background:color-mix(in srgb,var(--primary) 11%,var(--surface));color:var(--primary)}
