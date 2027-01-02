@@ -247,3 +247,12 @@ The existing accessibility and Control Panel browser acceptance scripts now incl
 ## 2 January 2027 — Practice Studio acceptance selector correction
 
 The browser acceptance failure on `74e6e2cdbf174a98ea13a714a3fd802de1f9c54c` was caused by an overly restrictive adjacent-sibling selector. The Practice principle is a direct child of the page but follows the full session panel and practice-history section. Updated the test to locate `.practice-page > .principle` while retaining the panel-bottom/principle-top ordering assertion. Commit `daede3f14a199c4b5414bfd2fdc242f4e3cd58a4` is on PR #333; its exact-head CI is still pending. This is a test-selector correction, not a fix for the separately tracked CLS issue.
+
+
+## 2 January 2027 — Route CLS evidence and Today loading refinement
+
+- The exact-head CI route-transfer artifact from `d05e6e4082d15e651255fa7392eafb826557c38b` reports Practice CLS 0.000 at 1365×900 and 390×844, with no layout-shift entries; the Practice principle is present, connected, visible and non-zero-sized. This is a clean single lab sample, not proof that the historical Practice CLS regression is permanently resolved.
+- The same artifact records Today CLS 0.018 desktop / 0.067 mobile. Its attributed source is the page footer moving from the short loading shell as local dashboard content resolves. The first lesson reader records CLS 0.012 desktop / 0.024 mobile, with checkpoint and lesson-layout movement.
+- Today’s footer now stays visually hidden and `aria-hidden` during dashboard loading, then becomes visible when the dashboard finishes loading. The footer keeps its layout box, avoiding an early visible footer being displaced by the hydrated dashboard content. A browser acceptance assertion covers pending and completed visibility states.
+- Commits: `46cf3b52f81513bad7ce1d83caef82f168ebd47a` and `82e7b6963e9fd33f71408cddd3a5410f51950da8`. These changes await exact-head CI and fresh route-transfer evidence. No visual/device acceptance is claimed.
+- Next source investigation: reduce first-lesson checkpoint movement without hiding authored instructional content or adding arbitrary skeletons; rerun cold-cache route measurements after the Today fix.
