@@ -244,13 +244,19 @@ async function captureRoute(browser, path, profile) {
           const element = document.querySelector('aside.principle');
           if (!element) return { exists: false, connected: false, display: null, visibility: null, opacity: null, rect: null };
           const style = getComputedStyle(element);
+          const rect = element.getBoundingClientRect();
           return {
             exists: true,
             connected: element.isConnected,
             display: style.display,
             visibility: style.visibility,
             opacity: Number(style.opacity),
-            rect: roundRect(element.getBoundingClientRect())
+            rect: {
+              x: Math.round(rect.x * 10) / 10,
+              y: Math.round(rect.y * 10) / 10,
+              width: Math.round(rect.width * 10) / 10,
+              height: Math.round(rect.height * 10) / 10
+            }
           };
         })()
       };
