@@ -693,6 +693,7 @@
 <style>
   .lesson-page{max-width:1180px;margin:0 auto;padding:28px clamp(16px,4vw,50px) 70px;color:var(--text)}
   .breadcrumbs{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--muted);font-size:10px;margin-bottom:29px}
+  .breadcrumbs a{display:inline-flex;min-height:24px;align-items:center}
   .breadcrumbs a:hover{color:var(--primary)}.lesson-header{max-width:850px;margin-bottom:28px}
   .eyebrow,.kicker{font-size:9px;font-weight:800;letter-spacing:1.25px;color:var(--muted)}
   .lesson-header h1{font:500 clamp(36px,6vw,56px)/1.1 Georgia,serif;letter-spacing:-1.5px;margin:12px 0}

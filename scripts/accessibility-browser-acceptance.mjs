@@ -801,6 +801,26 @@ try {
         route + ' has text controls below 16px in ' + theme + ' theme'
       );
 
+      if (route.startsWith('/learn/') && route !== '/learn') {
+        const undersizedBreadcrumbLinks = await page.evaluate(() =>
+          Array.from(document.querySelectorAll('.breadcrumbs a'))
+            .map((element) => {
+              const rect = element.getBoundingClientRect();
+              return {
+                text: element.textContent?.trim(),
+                width: rect.width,
+                height: rect.height
+              };
+            })
+            .filter((element) => element.width < 24 || element.height < 24)
+        );
+        assert.deepEqual(
+          undersizedBreadcrumbLinks,
+          [],
+          route + ' has lesson breadcrumb links smaller than 24px by 24px at 320px in ' + theme + ' theme'
+        );
+      }
+
       if (route === '/onboarding') {
         const onboardingCopySizes = await page.evaluate(() =>
           Array.from(
