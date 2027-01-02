@@ -2129,6 +2129,43 @@ try {
   await page
     .getByRole('heading', { name: 'Start a practice session' })
     .waitFor();
+  await page.setViewportSize({ width: 390, height: 844 });
+  const practiceStartHierarchy = await page.evaluate(() => {
+    const startForm = document.querySelector('.start-form');
+    const routineBuilder = document.querySelector('.routine-builder');
+    const startButton = startForm?.querySelector('button[type="submit"]');
+    const buttonBounds = startButton?.getBoundingClientRect();
+    return {
+      startTop: startForm?.getBoundingClientRect().top ?? Number.POSITIVE_INFINITY,
+      builderTop: routineBuilder?.getBoundingClientRect().top ?? Number.NEGATIVE_INFINITY,
+      builderOpen: routineBuilder?.open ?? true,
+      startButtonWidth: buttonBounds?.width ?? 0,
+      startButtonHeight: buttonBounds?.height ?? 0,
+      documentWidth: document.documentElement.scrollWidth,
+      viewportWidth: document.documentElement.clientWidth
+    };
+  });
+  assert.ok(
+    practiceStartHierarchy.startTop < practiceStartHierarchy.builderTop,
+    'Mobile Practice Studio must present the session form before the advanced routine builder'
+  );
+  assert.equal(
+    practiceStartHierarchy.builderOpen,
+    false,
+    'The reusable routine editor must be collapsed on first view'
+  );
+  assert.ok(
+    practiceStartHierarchy.startButtonWidth >= 44 &&
+      practiceStartHierarchy.startButtonHeight >= 44,
+    'The primary Start practice action must retain a 44px minimum mobile target'
+  );
+  assert.equal(
+    practiceStartHierarchy.documentWidth,
+    practiceStartHierarchy.viewportWidth,
+    'Mobile Practice Studio must not introduce horizontal overflow'
+  );
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.locator('.routine-builder summary').click();
   await page.locator('#routine-name').fill('Browser routine acceptance');
   await page.locator('#routine-focus').fill('Practice in a consistent order');
   await page.getByRole('button', { name: 'Add exercise' }).click();
@@ -2208,7 +2245,7 @@ try {
     .click();
   await page
     .getByText(
-      'No saved routines yet. Build one below, or start a one-off session.'
+      'No saved routines yet. Start a one-off session or build a reusable routine below.'
     )
     .waitFor();
 
