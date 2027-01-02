@@ -473,8 +473,8 @@ try {
         await pitchToggle.click();
         assert.equal(await pitchToggle.getAttribute('aria-pressed'), 'false');
         assert.match(await stringMap.getAttribute('aria-label'), /hidden for active recall/i);
-        assert.doesNotMatch(await stringMap.innerText(), /\\b(?:E4|B3|G3|D3|A2|E2)\\b/);
-        assert.match(await stringMap.innerText(), /\\?/);
+        assert.doesNotMatch(await stringMap.innerText(), /(?:E4|B3|G3|D3|A2|E2)/);
+        assert.ok((await stringMap.innerText()).includes('?'));
 
         await pitchToggle.click();
         assert.equal(await pitchToggle.getAttribute('aria-pressed'), 'true');
