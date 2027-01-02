@@ -20,12 +20,14 @@
   } from '../../../lib/domain/profile/lesson-presentation';
   import StandardTuningAssessment from '../../../lib/components/assessments/StandardTuningAssessment.svelte';
   import LessonVisualGuide from '../../../lib/components/LessonVisualGuide.svelte';
+  import LessonChordGuide from '../../../lib/components/LessonChordGuide.svelte';
   import { standardTuningAssessment } from '../../../lib/domain/learning/standard-tuning-assessment';
 
   let { data }: { data: PageData } = $props();
   const lesson = $derived(data.detail.lesson);
   const curriculumReleaseId = 'curriculum-v1';
   let lessonPresentation = $state<LessonPresentation>('balanced');
+  let handedness = $state<'right' | 'left'>('right');
   let presentationLoading = $state(true);
   let presentationLoadState = $state<'loading' | 'loaded' | 'failed'>('loading');
   let presentationLoadError = $state('');
@@ -40,6 +42,7 @@
       .then((profile) => {
         if (active) {
           lessonPresentation = resolveLessonPresentation(profile.preferences.lessonPresentation);
+          handedness = profile.preferences.handedness === 'left' ? 'left' : 'right';
           presentationLoadState = 'loaded';
           presentationLoadError = '';
         }
@@ -374,6 +377,7 @@
             {#if lesson.id === 'y1-w01-lesson'}
               <LessonVisualGuide />
             {/if}
+            <LessonChordGuide lessonId={lesson.id} handedness={handedness} />
           </section>
   {/snippet}
 
