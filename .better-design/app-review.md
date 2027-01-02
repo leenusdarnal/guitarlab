@@ -227,3 +227,12 @@ The existing accessibility and Control Panel browser acceptance scripts now incl
 - Increased the recall check's explanatory paragraphs and list copy to the lesson reader's 15px readability floor; answer labels and selects remain at least 14px, with compact item metadata retained.
 - Rewrote the Practice Studio introduction as one plain-language sequence: choose one thing to practise, start the timer, note what you notice and choose one next step. Local-first storage language is retained.
 - Added browser assertions for post-teaching placement, optional/non-blocking copy, assessment text sizing and Practice Studio introductory wording. This is source plus automated acceptance only; beginner learner validation and physical-device/assistive-technology checks remain outstanding.
+
+
+## 2 January 2027 — UX-08 layout-shift and error-recovery follow-up
+
+- The CI cold-cache local Wrangler/Chromium report on `f530f93777fc8715ee5f8dd2654f0babcb368543` measured Practice Studio CLS at 0.109 desktop (1365 × 900) and 0.265 mobile (390 × 844), while other sampled routes were below those values. These are initial-load lab readings, not field Core Web Vitals. The diagnostic increment records DOM selectors and previous/current rectangles for browser-attributed layout-shift sources, without recording page text.
+- Onboarding's first profile read now has an explicit retry state. All preference fieldsets and the save action remain disabled after a failed read, preventing blank/default preferences from overwriting an existing local profile before it is successfully loaded.
+- Settings → Data & backups now presents explicit alert feedback if storage-status or persistent-storage request helpers unexpectedly throw; the existing Check again action remains the recovery control.
+- Added browser acceptance proving that a failed onboarding profile read blocks saving and that a successful retry restores editing. Extended route-report unit tests to preserve attribution data and distinguish unsupported layout-shift observation from a measured zero.
+- Practice Studio's layout-shift root cause is not yet fixed: the attribution report must identify the shifting nodes before choosing between layout reservation, content sequencing or other targeted corrections. Manual device and field metrics remain outstanding.

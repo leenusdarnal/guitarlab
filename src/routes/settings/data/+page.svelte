@@ -52,6 +52,12 @@
     isCheckingStorage = true;
     try {
       storageStatus = await getLearnerStoragePersistenceStatus();
+    } catch {
+      showMessage(
+        'storage',
+        "The browser's storage status could not be checked. Your learner data has not been changed. Select Check again to retry.",
+        true
+      );
     } finally {
       isCheckingStorage = false;
     }
@@ -68,6 +74,12 @@
       } else {
         showMessage('storage', 'This browser cannot make a keep-data request. Keep a downloaded backup for recovery.', true);
       }
+    } catch {
+      showMessage(
+        'storage',
+        "The browser could not complete the storage request. Your learner data has not been changed. Select Check again to retry.",
+        true
+      );
     } finally {
       isRequestingPersistence = false;
     }

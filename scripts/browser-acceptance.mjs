@@ -868,6 +868,20 @@ try {
     0,
     'A recovered local database must clear the Repertoire load error'
   );
+
+  // Onboarding must not allow a blank/default profile save after a failed profile read.
+  await recoveryPage.evaluate(() => window.__guitarlabSetDatabaseAvailable(false));
+  await recoveryPage.goto(origin + '/onboarding', { waitUntil: 'domcontentloaded' });
+  const onboardingLoadRecovery = recoveryPage.locator('.profile-load-error');
+  await onboardingLoadRecovery.waitFor();
+  assert.equal(await onboardingLoadRecovery.getByRole('button', { name: 'Try again' }).count(), 1, 'Onboarding profile-load failures must expose an explicit retry');
+  assert.equal(await recoveryPage.getByRole('button', { name: 'Save learner profile' }).isDisabled(), true, 'Onboarding must not save default preferences when the existing profile failed to load');
+  await recoveryPage.evaluate(() => window.__guitarlabSetDatabaseAvailable(true));
+  await onboardingLoadRecovery.getByRole('button', { name: 'Try again' }).click();
+  await waitForOnboardingProfile(recoveryPage);
+  await onboardingLoadRecovery.waitFor({ state: 'detached' });
+  assert.equal(await recoveryPage.getByRole('button', { name: 'Save learner profile' }).isDisabled(), false, 'Onboarding becomes editable again only after the existing profile loads');
+
   await recoveryContext.close();
 
   // Saved theme preferences apply when a learner opens a nested route directly.

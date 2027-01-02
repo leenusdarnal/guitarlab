@@ -138,11 +138,37 @@ async function captureRoute(browser, path, profile) {
     await cdp.send('Network.setCacheDisabled', { cacheDisabled: true });
     await page.addInitScript(() => {
       performance.setResourceTimingBufferSize(2000);
-      const metrics = { lcpMs: null, cls: 0 };
-      Object.defineProperty(window, '__guitarlabWebVitals', {
-        value: metrics,
-        configurable: false
+      const metrics = { lcpMs: null, cls: 0, layoutShifts: null };
+      const roundRect = (rect) => ({
+        x: Math.round(rect.x * 10) / 10,
+        y: Math.round(rect.y * 10) / 10,
+        width: Math.round(rect.width * 10) / 10,
+        height: Math.round(rect.height * 10) / 10
       });
+      const describeNode = (node) => {
+        if (!(node instanceof Element)) return 'unknown';
+        const classes = Array.from(node.classList).slice(0, 3).map((name) => '.' + name).join('');
+        return node.tagName.toLowerCase() + (node.id ? '#' + node.id : '') + classes;
+      };
+      const recordLayoutShifts = (entries) => {
+        if (!Array.isArray(metrics.layoutShifts)) return;
+        for (const entry of entries) {
+          if (entry.hadRecentInput) continue;
+          metrics.cls += entry.value;
+          if (metrics.layoutShifts.length >= 20) continue;
+          metrics.layoutShifts.push({
+            value: Math.round(entry.value * 1000) / 1000,
+            startTimeMs: Math.round(entry.startTime * 10) / 10,
+            sources: (entry.sources ?? []).slice(0, 4).map((source) => ({
+              selector: describeNode(source.node),
+              previousRect: roundRect(source.previousRect),
+              currentRect: roundRect(source.currentRect)
+            }))
+          });
+        }
+      };
+      Object.defineProperty(window, '__guitarlabWebVitals', { value: metrics, configurable: false });
+      Object.defineProperty(window, '__guitarlabRecordLayoutShifts', { value: recordLayoutShifts, configurable: false });
 
       if ('PerformanceObserver' in window) {
         try {
@@ -162,6 +188,7 @@ async function captureRoute(browser, path, profile) {
             }
           });
           observer.observe({ type: 'layout-shift', buffered: true });
+          metrics.layoutShifts = [];
           window.__guitarlabClsObserver = observer;
         } catch {
           // Unsupported layout-shift observation remains unavailable in the report.
@@ -201,14 +228,13 @@ async function captureRoute(browser, path, profile) {
       for (const entry of lcpObserver?.takeRecords() ?? []) {
         window.__guitarlabWebVitals.lcpMs = entry.startTime;
       }
-      for (const entry of clsObserver?.takeRecords() ?? []) {
-        if (!entry.hadRecentInput) window.__guitarlabWebVitals.cls += entry.value;
-      }
+      window.__guitarlabRecordLayoutShifts?.(clsObserver?.takeRecords() ?? []);
       lcpObserver?.disconnect();
       clsObserver?.disconnect();
       return {
         lcpMs: window.__guitarlabWebVitals.lcpMs,
-        cls: window.__guitarlabWebVitals.cls
+        cls: window.__guitarlabWebVitals.cls,
+        layoutShifts: window.__guitarlabWebVitals.layoutShifts
       };
     });
 
