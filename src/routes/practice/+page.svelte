@@ -2446,6 +2446,34 @@
     border-top: 1px solid var(--border);
   }
 
+  .routine-builder {
+    margin-top: 18px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface-raised);
+  }
+
+  .routine-builder summary {
+    min-height: 48px;
+    padding: 12px 14px;
+    cursor: pointer;
+    font-weight: 700;
+  }
+
+  .routine-builder summary:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+    border-radius: 10px;
+  }
+
+  .routine-builder[open] {
+    padding: 0 14px 14px;
+  }
+
+  .routine-builder[open] .routine-editor {
+    margin-top: 0;
+  }
+
   .routine-editor h4 {
     margin: 0;
     font-size: 1rem;
