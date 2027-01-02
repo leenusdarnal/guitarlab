@@ -60,7 +60,7 @@ The repository already contains meaningful music-domain logic. Do not recreate i
 | `src/lib/audio/` | Existing browser audio utilities; retain one audio timing authority |
 | `src/lib/storage/indexeddb` | Existing local-first learner data boundary |
 
-The current tool routes already contain visual implementations, but some rendering is embedded in route components. The main opportunity is to extract reusable renderers and use them in lessons without duplicating domain calculations.
+The current tool routes already contain visual implementations, but some rendering is embedded in route components. The main opportunity is to extract reusable renderers and use them in lessons without duplicating domain calculations. The current `lesson.schema.json` permits extra properties on lesson blocks, but the lesson reader currently renders only the block title/type and string or string-array `content`; it does not render a visual payload. The server curriculum validator also checks required lesson fields and worked-example basics without enforcing a typed visual-block union. Therefore, permissive JSON acceptance is not sufficient: add explicit kind-specific validation and a renderer branch before authoring visual payloads.
 
 No charting dependency is currently declared in `package.json`. Do not add one until a specific data-chart requirement, bundle-size comparison and accessibility review justify it.
 
