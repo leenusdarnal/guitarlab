@@ -95,6 +95,7 @@ const sectionSequences: Record<
   ],
   'demonstration-first': [
     'demonstration',
+    'visuals',
     'walkthrough',
     'exercises',
     'key-idea',
@@ -111,7 +112,6 @@ const sectionSequences: Record<
     'key-idea',
     'prerequisites',
     'walkthrough',
-    'visuals',
     'success',
     'coaching',
     'demonstration',
@@ -125,6 +125,7 @@ const sectionSequences: Record<
     'exercises',
     'walkthrough',
     'demonstration',
+    'visuals',
     'success',
     'coaching',
     'music',
@@ -137,6 +138,7 @@ const sectionSequences: Record<
   'song-first': [
     'music',
     'demonstration',
+    'visuals',
     'exercises',
     'walkthrough',
     'key-idea',
