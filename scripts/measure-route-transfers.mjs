@@ -460,6 +460,12 @@ try {
     for (const path of routes) {
       const result = await captureRoute(browser, path, profile);
       measuredRoutes.push(result);
+      if (path === '/practice' && result.webVitals.cls !== null) {
+        assert.ok(
+          result.webVitals.cls <= 0.1,
+          `Practice Studio cold-cache CLS exceeded the local lab guardrail for ${profile.name}: ${result.webVitals.cls}. Inspect CLS attribution in the report.`
+        );
+      }
       console.log(
         `${profile.name} ${path}: ${result.requestCount} requests, ${result.encodedBodyBytes} encoded body bytes, ${result.transferBytes} transferred bytes (${result.unmeasuredTransferCount} unmeasured).`
       );

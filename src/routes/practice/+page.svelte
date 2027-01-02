@@ -1652,17 +1652,16 @@
         {/if}
       {/if}
     </section>
+    <aside class="principle">
+      <strong>Practice time is not mastery.</strong>
+      <p>
+        Active time counts only the time between starting or resuming and pausing or
+        finishing. Repetition counts, clean repetitions, tempo and difficulty are
+        practice notes; they do not establish skill mastery. Skill states come from
+        separate assessments, not time spent practising.
+      </p>
+    </aside>
   {/if}
-
-  <aside class="principle">
-    <strong>Practice time is not mastery.</strong>
-    <p>
-      Active time counts only the time between starting or resuming and pausing or
-      finishing. Repetition counts, clean repetitions, tempo and difficulty are
-      practice notes; they do not establish skill mastery. Skill states come from
-      separate assessments, not time spent practising.
-    </p>
-  </aside>
 </main>
 
 <style>

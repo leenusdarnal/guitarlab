@@ -2268,6 +2268,21 @@ try {
     1,
     'Practice Studio should keep one clear explanation of how time and observations relate to mastery.'
   );
+  const practicePrincipleLayout = await page.evaluate(() => {
+    const panel = document.querySelector('.practice-page > .panel');
+    const principle = document.querySelector('.practice-page > .panel + .principle');
+    return {
+      panelBottom: panel?.getBoundingClientRect().bottom ?? null,
+      principleTop: principle?.getBoundingClientRect().top ?? null
+    };
+  });
+  assert.ok(
+    practicePrincipleLayout.panelBottom !== null &&
+      practicePrincipleLayout.principleTop !== null &&
+      practicePrincipleLayout.principleTop >= practicePrincipleLayout.panelBottom,
+    'The Practice principle must render after the loaded session panel, never alongside the loading placeholder: ' +
+      JSON.stringify(practicePrincipleLayout)
+  );
   assert.equal(
     await page.locator('.adaptive-footnote').count(),
     0,
