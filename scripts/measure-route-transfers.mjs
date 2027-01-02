@@ -183,9 +183,7 @@ async function captureRoute(browser, path, profile) {
 
         try {
           const observer = new PerformanceObserver((list) => {
-            for (const entry of list.getEntries()) {
-              if (!entry.hadRecentInput) metrics.cls += entry.value;
-            }
+            recordLayoutShifts(list.getEntries());
           });
           observer.observe({ type: 'layout-shift', buffered: true });
           metrics.layoutShifts = [];
