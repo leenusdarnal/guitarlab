@@ -275,3 +275,11 @@ The browser acceptance failure on `74e6e2cdbf174a98ea13a714a3fd802de1f9c54c` was
 - Source inspection found the lesson reader's Resume, checkpoint-choice, completion and per-block completion controls still declared a 40px minimum, below the 44px target contract. These controls now declare 44px minimum height, preserving their labels, placement, checkpoint persistence and completion gating.
 - The curriculum browser suite now measures the visible controls' actual DOM bounding-box height at 390px mobile and 1440px desktop; each must be at least 44px. This is an automated browser geometry assertion, not proof of one-handed physical-device reach or assistive-technology acceptance.
 - Commits: source `0fae7deb151481507e00bdb8fe9e582b6cb239c9`, test `d4ab4478fb7143828b48fdaadb9356b386799ea0`, tracker `0fdbfeba3c904a744e909cb963ef07d34bd7775d`. Exact-head CI is pending.
+
+
+## 2 January 2027 — Instrument-tool control target-size pass
+
+- Source inspection found undersized controls in four instrument tools: tuner calibration selector 36px; metronome meter selector 42px; fretboard preference selectors 42px and preference actions 38px; chord-library form fields 42px. These are now 44px minimum, consistent with the accepted 44px interactive-control contract.
+- The music-tools browser suite now measures the visible control bounding boxes, requiring at least 44px on both desktop and 390px mobile layouts for chord selectors, metronome selector, tuner calibration selector and fretboard controls.
+- No fretboard cell geometry, audio behaviour, chord voicing, note mapping or permission flow was changed. Physical-device reach and real audio/microphone acceptance remain separate gates.
+- Source commits: `7e70bac2d92810636e8b558d7b2d4f6f9635862f`, `727cb6b6e17fb27a50a79dcd8cde49faa63a63cf`, `6f74728db15703e6a7e7db354f6428400cb3f53f`, `fe8a3606442382f4589b6a84f0ee42abeefd413f`; test `9a6ec975dfb713c3ab7650e7a9673d30c1f53f84`; tracker `bda642e954006362f555de9dce0a4daa8c892525`. Exact-head CI remains pending.
