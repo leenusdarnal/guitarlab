@@ -1013,7 +1013,7 @@ try {
   );
   assert.match(
     await page.locator('.page-heading p').innerText(),
-    /only tools that request microphone access,\\s*and each waits for your explicit Start action/
+    /only tools that request microphone access,\s*and each waits for your explicit Start action/
   );
 
   // Microphone tools explain capture and permission before any Start action.
