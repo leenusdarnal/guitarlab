@@ -30,10 +30,10 @@ jobs:
           ref: ${{ github.event.workflow_run.head_sha }}
           fetch-depth: 1
 
-      - name: Ensure the selected commit is still the main tip
-        shell: bash
-        run: |
-          echo "Deploying successful main CI commit: $DEPLOY_SHA"
+      - name: Record the successful main commit selected for deployment
+        env:
+          DEPLOY_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: echo "Deploying successful main CI commit: $DEPLOY_SHA"
 
       - name: Require successful CI checks for this exact commit
         env:
@@ -71,6 +71,7 @@ jobs:
       name: production
       url: https://guitarlab.leenusdarnal.workers.dev
     env:
+      DEPLOY_SHA: ${{ github.event.workflow_run.head_sha }}
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
     steps:
@@ -115,7 +116,7 @@ jobs:
         run: >-
           npm run deploy:production --
           --message "GuitarLab production source ${DEPLOY_SHA} (workflow ${GITHUB_RUN_ID}, attempt ${GITHUB_RUN_ATTEMPT})"
-          --tag "guitarlab-prod-${GITHUB_SHA}-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          --tag "guitarlab-prod-${DEPLOY_SHA}-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
 
       - name: Smoke-test production routes and security headers
         shell: bash
@@ -163,6 +164,7 @@ jobs:
         shell: bash
         env:
           WRANGLER_OUTPUT_FILE_PATH: ${{ runner.temp }}/wrangler-output.ndjson
+          DEPLOY_SHA: ${{ github.event.workflow_run.head_sha }}
         run: |
           node <<'NODE'
           const fs = require('node:fs');
