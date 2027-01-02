@@ -19,8 +19,8 @@
   <section class="lesson-chord-guide" aria-labelledby="lesson-chord-guide-title">
     <div class="guide-heading">
       <span class="guide-eyebrow">VISUAL GUIDE · OPEN CHORDS</span>
-      <h3 id="lesson-chord-guide-title">See the shape. Hear each string.</h3>
-      <p>Read each box from the low E string on the left to the high e string on the right. Dots show where to fret; the number inside each dot identifies the finger.</p>
+      <h3 id="lesson-chord-guide-title">See the shape. Check each string.</h3>
+      <p>Read each box {handedness === 'left' ? 'from the high e string on the left to the low E string on the right.' : 'from the low E string on the left to the high e string on the right.'} Dots show where to fret; the number inside each dot identifies the finger.</p>
     </div>
 
     <div class="recall-controls">
