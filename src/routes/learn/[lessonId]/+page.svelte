@@ -304,13 +304,15 @@
       <span>{lesson.estimatedMinutes} min lesson guide</span>
       {#if lesson.startingTempoBpm}<span>{lesson.startingTempoBpm} BPM starting reference</span>{/if}
     </div>
-    {#if !presentationLoading}
-      <p class="presentation-note">
-        <span class="eyebrow">LESSON FORMAT</span>
-        <strong>{presentationLabel}</strong>
-        <a href={resolve('/onboarding')}>Change</a>
-      </p>
-    {/if}
+    <p
+      class="presentation-note"
+      class:pending={presentationLoading}
+      aria-hidden={presentationLoading}
+    >
+      <span class="eyebrow">LESSON FORMAT</span>
+      <strong>{presentationLabel}</strong>
+      <a href={resolve('/onboarding')}>Change</a>
+    </p>
     <div class="checkpoint">
       <span class="eyebrow">LESSON CHECKPOINT</span>
       <p>{lesson.checkpoint}</p>
@@ -623,7 +625,7 @@
   .lesson-layout{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:25px;align-items:start}
   .lesson-content{min-width:0}
   .content-section{padding:26px 0;border-bottom:1px solid var(--border);scroll-margin-top:20px}
-  .presentation-note{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin:0 0 22px;color:var(--muted);font-size:var(--font-size-supporting)}
+  .presentation-note{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin:0 0 22px;color:var(--muted);font-size:var(--font-size-supporting)}.presentation-note.pending{visibility:hidden}
   .presentation-note .eyebrow{margin-right:3px}
   .presentation-note strong{color:var(--text);font-weight:700}
   .presentation-note a{color:var(--primary);font-weight:700;text-decoration:underline;text-underline-offset:3px}
