@@ -252,12 +252,12 @@ async function assertDashboardTypography(page, viewport) {
     'Today should expose learner-facing explanatory copy at ' + viewport
   );
   assert.deepEqual(
-    result.bodyCopy.filter((item) => item.fontSize < 14),
+    result.bodyCopy.filter((item) => item.fontSize < 15),
     [],
-    'Today has learner-facing copy below 14px at ' +
+    'Today has learner-facing copy below the 15px supporting-text token at ' +
       viewport +
       ': ' +
-      JSON.stringify(result.bodyCopy.filter((item) => item.fontSize < 14))
+      JSON.stringify(result.bodyCopy.filter((item) => item.fontSize < 15))
   );
   assert.ok(
     result.headings.every((item) => item.fontSize >= 16),
@@ -796,18 +796,17 @@ try {
         );
       }
       if (route === '/skills') {
-        const smallestSkillCopy = await page.evaluate(() =>
-          Math.min(
-            ...Array.from(
-              document.querySelectorAll('header > p, .guide-item p')
-            ).map((element) =>
-              Number.parseFloat(getComputedStyle(element).fontSize)
-            )
+        const skillCopySizes = await page.evaluate(() =>
+          Array.from(
+            document.querySelectorAll('header > p, .guide-item p')
           )
+            .filter((element) => element.getClientRects().length > 0)
+            .map((element) => Number.parseFloat(getComputedStyle(element).fontSize))
         );
         assert.ok(
-          smallestSkillCopy >= 13,
-          'Skills guidance and supporting copy must not use tiny metadata sizing.'
+          skillCopySizes.length > 0 &&
+            skillCopySizes.every((fontSize) => fontSize >= 15),
+          'Skills guidance and supporting copy must meet the 15px supporting-text token.'
         );
       }
 
