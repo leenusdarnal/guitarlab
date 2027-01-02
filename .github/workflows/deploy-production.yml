@@ -1,13 +1,8 @@
 name: Deploy GuitarLab production
 
 on:
-  workflow_dispatch:
-    inputs:
-      deploy_production:
-        description: Confirm the local-first production release to the guitarlab Worker
-        required: true
-        type: boolean
-        default: false
+  push:
+    branches: [main]
 
 permissions:
   contents: read
@@ -16,12 +11,12 @@ permissions:
 
 concurrency:
   group: guitarlab-production-deployment
-  cancel-in-progress: false
+  queue: max
 
 jobs:
   verify-ci:
     name: Verify CI for production commit
-    if: github.ref == 'refs/heads/main' && inputs.deploy_production
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     permissions:
       contents: read
@@ -33,53 +28,59 @@ jobs:
           ref: ${{ github.sha }}
           fetch-depth: 1
 
-      - name: Ensure the selected commit is still the main tip
-        shell: bash
-        run: |
-          main_sha="$(git ls-remote origin refs/heads/main | cut -f1)"
-          if [[ -z "$main_sha" || "$main_sha" != "$GITHUB_SHA" ]]; then
-            echo "The selected commit is no longer the current main branch tip."
-            echo "Selected: $GITHUB_SHA"
-            echo "Current main: $main_sha"
-            echo "Run the workflow again after main is stable."
-            exit 1
-          fi
-
-      - name: Require successful CI checks for this exact commit
+      - name: Wait for successful CI checks on this exact main commit
         env:
           GH_TOKEN: ${{ github.token }}
+          DEPLOY_SHA: ${{ github.sha }}
         shell: bash
         run: |
-          checks="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/check-runs?per_page=100")"
-          if ! jq -e --arg sha "$GITHUB_SHA" '
-            def passed($name):
-              ([
-                .check_runs[]
-                | select(.head_sha == $sha and .name == $name)
-              ]
-              | sort_by(.started_at // .created_at // "")
-              | last // {}) as $latest
-              | $latest.status == "completed"
-                and $latest.conclusion == "success";
-            passed("Validate application and curriculum")
-            and passed("Check Node.js 26 compatibility")
-          ' <<< "$checks" >/dev/null; then
-            echo "The latest application/curriculum or Node.js 26 check is not successful for $GITHUB_SHA."
-            echo "Production has not been changed."
-            exit 1
-          fi
-          echo "The latest application/curriculum and Node.js 26 checks passed for $GITHUB_SHA."
+          for attempt in $(seq 1 40); do
+            checks="$(gh api "repos/$GITHUB_REPOSITORY/commits/$DEPLOY_SHA/check-runs?per_page=100")"
+            if jq -e --arg sha "$DEPLOY_SHA" '
+              def latest($name):
+                ([
+                  .check_runs[]
+                  | select(.head_sha == $sha and .name == $name)
+                ]
+                | sort_by(.started_at // .created_at // "")
+                | last // {});
+              latest("Validate application and curriculum") as $validation
+              | latest("Check Node.js 26 compatibility") as $node26
+              | $validation.status == "completed"
+                and $validation.conclusion == "success"
+                and $node26.status == "completed"
+                and $node26.conclusion == "success"
+            ' <<< "$checks" >/dev/null; then
+              echo "All required CI checks passed for $DEPLOY_SHA."
+              exit 0
+            fi
+            if jq -e --arg sha "$DEPLOY_SHA" '
+              any(.check_runs[];
+                .head_sha == $sha
+                and (.name == "Validate application and curriculum" or .name == "Check Node.js 26 compatibility")
+                and .status == "completed"
+                and (.conclusion != "success"))
+            ' <<< "$checks" >/dev/null; then
+              echo "A required CI check failed for $DEPLOY_SHA. Production will not be changed."
+              exit 1
+            fi
+            echo "Waiting for required CI checks on $DEPLOY_SHA (attempt $attempt/40)."
+            sleep 30
+          done
+          echo "Timed out waiting for successful CI checks on $DEPLOY_SHA. Production will not be changed."
+          exit 1
 
   deploy-production:
     name: Build and deploy production Worker
     needs: verify-ci
-    if: github.ref == 'refs/heads/main' && inputs.deploy_production
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     environment:
       name: production
       url: https://guitarlab.leenusdarnal.workers.dev
     env:
+      DEPLOY_SHA: ${{ github.sha }}
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
     steps:
@@ -123,8 +124,8 @@ jobs:
           WRANGLER_OUTPUT_FILE_PATH: ${{ runner.temp }}/wrangler-output.ndjson
         run: >-
           npm run deploy:production --
-          --message "GuitarLab production source ${GITHUB_SHA} (workflow ${GITHUB_RUN_ID}, attempt ${GITHUB_RUN_ATTEMPT})"
-          --tag "guitarlab-prod-${GITHUB_SHA}-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          --message "GuitarLab production source ${DEPLOY_SHA} (workflow ${GITHUB_RUN_ID}, attempt ${GITHUB_RUN_ATTEMPT})"
+          --tag "guitarlab-prod-${DEPLOY_SHA}-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
 
       - name: Smoke-test production routes and security headers
         shell: bash
@@ -172,6 +173,7 @@ jobs:
         shell: bash
         env:
           WRANGLER_OUTPUT_FILE_PATH: ${{ runner.temp }}/wrangler-output.ndjson
+          DEPLOY_SHA: ${{ github.sha }}
         run: |
           node <<'NODE'
           const fs = require('node:fs');
@@ -189,7 +191,7 @@ jobs:
           if (!deployment?.version_id || !deployment.timestamp || !deployment.targets?.length) {
             throw new Error('Wrangler output did not contain a complete production deployment record.');
           }
-          const commitSha = process.env.GITHUB_SHA;
+          const commitSha = process.env.DEPLOY_SHA;
           const runId = process.env.GITHUB_RUN_ID;
           const runAttempt = process.env.GITHUB_RUN_ATTEMPT;
           if (!/^[0-9a-f]{40}$/.test(commitSha || '') || !/^\d+$/.test(runId || '') || !/^\d+$/.test(runAttempt || '')) {

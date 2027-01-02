@@ -1188,46 +1188,10 @@
               {/each}
             </ul>
           {:else}
-            <p class="empty-inline">No saved routines yet. Build one below, or start a one-off session.</p>
+            <p class="empty-inline">No saved routines yet. Start a one-off session or build a reusable routine below.</p>
           {/if}
 
-          <form class="routine-editor" aria-labelledby="routine-editor-heading" onsubmit={(event) => { event.preventDefault(); void saveRoutine(); }}>
-            <h4 id="routine-editor-heading">{editingRoutineId ? 'Edit routine' : 'Create a routine'}</h4>
-            <label for="routine-name">Routine name</label>
-            <input id="routine-name" bind:value={routineName} maxlength="80" placeholder="e.g. Balanced daily practice" required />
-            <label for="routine-focus">Main focus <span>optional</span></label>
-            <input id="routine-focus" bind:value={routineFocus} maxlength="180" placeholder="e.g. Build relaxed, steady fundamentals" />
-            <div class="routine-editor-heading">
-              <strong>Exercise sequence</strong>
-              <span>{routineExercises.length}/12 · {routineDraftMinutes} min</span>
-            </div>
-            {#each routineExercises as exercise, index (exercise.id)}
-              <div class="routine-exercise-row">
-                <label>
-                  <span class="visually-hidden">Exercise {index + 1} name</span>
-                  <input bind:value={exercise.name} maxlength="160" placeholder="Exercise {index + 1}" required />
-                </label>
-                <label>
-                  <span class="visually-hidden">Minutes for exercise {index + 1}</span>
-                  <input type="number" bind:value={exercise.minutes} min="1" max="180" step="1" aria-label="Minutes for exercise {index + 1}" required />
-                </label>
-                <div class="routine-order-actions" role="group" aria-label="Reorder exercise {index + 1}">
-                  <button type="button" class="text-button" aria-label="Move exercise {index + 1} up" onclick={() => moveRoutineExercise(exercise.id, -1)} disabled={index === 0}>↑</button>
-                  <button type="button" class="text-button" aria-label="Move exercise {index + 1} down" onclick={() => moveRoutineExercise(exercise.id, 1)} disabled={index === routineExercises.length - 1}>↓</button>
-                  <button type="button" class="text-button" aria-label="Remove exercise {index + 1}" onclick={() => removeRoutineExercise(exercise.id)}>×</button>
-                </div>
-              </div>
-            {/each}
-            <p class="muted">Add at least one exercise. A routine must total 5–180 minutes. The saved order is used when you start a session.</p>
-            <div class="routine-editor-actions">
-              <button type="button" class="text-button" onclick={addRoutineExercise} disabled={routineExercises.length >= 12 || routineSaving}>Add exercise</button>
-              <button type="submit" class="primary" disabled={routineSaving}>{routineSaving ? 'Saving…' : editingRoutineId ? 'Save changes' : 'Save routine'}</button>
-              {#if editingRoutineId}
-                <button type="button" class="text-button" onclick={resetRoutineEditor} disabled={routineSaving}>Cancel</button>
-              {/if}
-            </div>
-          </form>
-        </section>
+                  </section>
         <form
           class="start-form"
           onsubmit={(event) => {
@@ -1276,6 +1240,45 @@
             {saving ? 'Starting…' : 'Start practice'}
           </button>
         </form>
+        <details class="routine-builder" open={!!editingRoutineId}>
+          <summary>{editingRoutineId ? 'Editing saved routine' : 'Build a reusable routine'}</summary>
+          <form class="routine-editor" aria-labelledby="routine-editor-heading" onsubmit={(event) => { event.preventDefault(); void saveRoutine(); }}>
+            <h4 id="routine-editor-heading">{editingRoutineId ? 'Edit routine' : 'Create a routine'}</h4>
+            <label for="routine-name">Routine name</label>
+            <input id="routine-name" bind:value={routineName} maxlength="80" placeholder="e.g. Balanced daily practice" required />
+            <label for="routine-focus">Main focus <span>optional</span></label>
+            <input id="routine-focus" bind:value={routineFocus} maxlength="180" placeholder="e.g. Build relaxed, steady fundamentals" />
+            <div class="routine-editor-heading">
+              <strong>Exercise sequence</strong>
+              <span>{routineExercises.length}/12 · {routineDraftMinutes} min</span>
+            </div>
+            {#each routineExercises as exercise, index (exercise.id)}
+              <div class="routine-exercise-row">
+                <label>
+                  <span class="visually-hidden">Exercise {index + 1} name</span>
+                  <input bind:value={exercise.name} maxlength="160" placeholder="Exercise {index + 1}" required />
+                </label>
+                <label>
+                  <span class="visually-hidden">Minutes for exercise {index + 1}</span>
+                  <input type="number" bind:value={exercise.minutes} min="1" max="180" step="1" aria-label="Minutes for exercise {index + 1}" required />
+                </label>
+                <div class="routine-order-actions" role="group" aria-label="Reorder exercise {index + 1}">
+                  <button type="button" class="text-button" aria-label="Move exercise {index + 1} up" onclick={() => moveRoutineExercise(exercise.id, -1)} disabled={index === 0}>↑</button>
+                  <button type="button" class="text-button" aria-label="Move exercise {index + 1} down" onclick={() => moveRoutineExercise(exercise.id, 1)} disabled={index === routineExercises.length - 1}>↓</button>
+                  <button type="button" class="text-button" aria-label="Remove exercise {index + 1}" onclick={() => removeRoutineExercise(exercise.id)}>×</button>
+                </div>
+              </div>
+            {/each}
+            <p class="muted">Add at least one exercise. A routine must total 5–180 minutes. The saved order is used when you start a session.</p>
+            <div class="routine-editor-actions">
+              <button type="button" class="text-button" onclick={addRoutineExercise} disabled={routineExercises.length >= 12 || routineSaving}>Add exercise</button>
+              <button type="submit" class="primary" disabled={routineSaving}>{routineSaving ? 'Saving…' : editingRoutineId ? 'Save changes' : 'Save routine'}</button>
+              {#if editingRoutineId}
+                <button type="button" class="text-button" onclick={resetRoutineEditor} disabled={routineSaving}>Cancel</button>
+              {/if}
+            </div>
+          </form>
+        </details>
       {/if}
     </section>
 
@@ -2441,6 +2444,34 @@
     padding-top: 18px;
     margin-top: 18px;
     border-top: 1px solid var(--border);
+  }
+
+  .routine-builder {
+    margin-top: 18px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface-raised);
+  }
+
+  .routine-builder summary {
+    min-height: 48px;
+    padding: 12px 14px;
+    cursor: pointer;
+    font-weight: 700;
+  }
+
+  .routine-builder summary:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+    border-radius: 10px;
+  }
+
+  .routine-builder[open] {
+    padding: 0 14px 14px;
+  }
+
+  .routine-builder[open] .routine-editor {
+    margin-top: 0;
   }
 
   .routine-editor h4 {
