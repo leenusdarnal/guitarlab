@@ -2141,6 +2141,8 @@ try {
       builderOpen: routineBuilder?.open ?? true,
       startButtonWidth: buttonBounds?.width ?? 0,
       startButtonHeight: buttonBounds?.height ?? 0,
+      builderSummaryHeight:
+        routineBuilder?.querySelector('summary')?.getBoundingClientRect().height ?? 0,
       documentWidth: document.documentElement.scrollWidth,
       viewportWidth: document.documentElement.clientWidth
     };
@@ -2158,6 +2160,10 @@ try {
     practiceStartHierarchy.startButtonWidth >= 44 &&
       practiceStartHierarchy.startButtonHeight >= 44,
     'The primary Start practice action must retain a 44px minimum mobile target'
+  );
+  assert.ok(
+    practiceStartHierarchy.builderSummaryHeight >= 44,
+    'The routine-builder disclosure summary must retain a 44px minimum mobile target'
   );
   assert.equal(
     practiceStartHierarchy.documentWidth,
@@ -2222,6 +2228,11 @@ try {
     hasText: 'Browser routine acceptance'
   });
   await routineToEdit.getByRole('button', { name: 'Edit' }).click();
+  assert.equal(
+    await page.locator('.routine-builder').evaluate((element) => element.open),
+    true,
+    'Editing a saved routine must automatically reveal the routine editor'
+  );
   await page.locator('#routine-name').fill('Browser routine acceptance edited');
   await page.getByRole('button', { name: 'Save changes' }).click();
 
