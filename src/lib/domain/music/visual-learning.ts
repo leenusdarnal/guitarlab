@@ -12,7 +12,7 @@ const OPEN_STRING_PITCHES: Readonly<Record<number, string>> = {
 /** Standard-tuning rows in visual order, without duplicating fretboard pitch data. */
 export function getStandardTuningVisualRows() {
   return [...STANDARD_GUITAR_TUNING.strings]
-    .sort((left, right) => right.stringNumber - left.stringNumber)
+    .sort((left, right) => left.stringNumber - right.stringNumber)
     .map((string) => ({
       stringNumber: string.stringNumber,
       pitch: OPEN_STRING_PITCHES[string.stringNumber]
