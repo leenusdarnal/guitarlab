@@ -460,6 +460,26 @@ try {
       if (route === '/tools/note-recognition') {
         await assertNoteRecognitionTypography(page, '320px');
       }
+      if (route === '/learn/y1-w01-lesson') {
+        const stringMap = page.locator('.visual-learning .string-map');
+        const pitchToggle = page.getByRole('button', { name: 'Toggle pitch names' });
+        await stringMap.waitFor({ state: 'visible' });
+        await pitchToggle.waitFor({ state: 'visible' });
+        assert.equal(await pitchToggle.getAttribute('aria-pressed'), 'true');
+        assert.match(await stringMap.getAttribute('aria-label'), /string 1 E4.*string 6 E2/);
+        const toggleBounds = await pitchToggle.boundingBox();
+        assert.ok(toggleBounds && toggleBounds.height >= 44, 'The pitch recall control must meet the 44px target contract.');
+
+        await pitchToggle.click();
+        assert.equal(await pitchToggle.getAttribute('aria-pressed'), 'false');
+        assert.match(await stringMap.getAttribute('aria-label'), /hidden for active recall/i);
+        assert.doesNotMatch(await stringMap.innerText(), /\\b(?:E4|B3|G3|D3|A2|E2)\\b/);
+        assert.match(await stringMap.innerText(), /\\?/);
+
+        await pitchToggle.click();
+        assert.equal(await pitchToggle.getAttribute('aria-pressed'), 'true');
+        assert.match(await stringMap.getAttribute('aria-label'), /string 1 E4.*string 6 E2/);
+      }
       assert.equal(
         mobileResponse?.status(),
         200,

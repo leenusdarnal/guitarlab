@@ -2,6 +2,7 @@
   import { getStandardTuningVisualRows, QUARTER_NOTE_BEATS } from '../domain/music/visual-learning';
 
   const strings = getStandardTuningVisualRows();
+  let showPitchNames = $state(true);
 </script>
 
 <section class="visual-learning" aria-labelledby="visual-learning-title">
@@ -11,12 +12,31 @@
     <p>Read from the thickest string at the bottom to the thinnest string at the top. String 1 is the high E; string 6 is the low E.</p>
   </div>
 
-  <div class="string-map" role="img" aria-label="Standard guitar tuning, from top to bottom: string 1 E4, string 2 B3, string 3 G3, string 4 D3, string 5 A2, string 6 E2.">
+  <div class="visual-controls">
+    <p>Study the notes, then hide the labels and try to recall each pitch before revealing the answers.</p>
+    <button
+      type="button"
+      class="pitch-toggle"
+      aria-label="Toggle pitch names"
+      aria-pressed={showPitchNames}
+      onclick={() => (showPitchNames = !showPitchNames)}
+    >
+      {showPitchNames ? 'Hide pitch names' : 'Reveal pitch names'}
+    </button>
+  </div>
+
+  <div
+    class="string-map"
+    role="img"
+    aria-label={showPitchNames
+      ? 'Standard guitar tuning, from top to bottom: string 1 E4, string 2 B3, string 3 G3, string 4 D3, string 5 A2, string 6 E2.'
+      : 'Standard guitar tuning with pitch labels hidden for active recall. String numbers remain visible from 1 to 6.'}
+  >
     {#each strings as string (string.stringNumber)}
       <div class="string-row">
         <span class="string-number">S{string.stringNumber}</span>
         <span class="string-line" aria-hidden="true"></span>
-        <strong>{string.pitch}</strong>
+        <strong>{showPitchNames ? string.pitch : '?'}</strong>
         <span class="string-direction">{string.stringNumber === 1 ? 'Thinnest' : string.stringNumber === 6 ? 'Thickest' : ''}</span>
       </div>
     {/each}
@@ -45,6 +65,11 @@
   .visual-header h3,.rhythm-guide h4{font:500 21px/1.25 Georgia,serif;margin:7px 0}
   .visual-header p,.visual-caption,.rhythm-guide p{max-width:65ch;margin:0;color:var(--muted);font-size:var(--font-size-body);line-height:var(--line-height-body)}
   .eyebrow{font-size:var(--font-size-metadata);font-weight:800;letter-spacing:1px;color:var(--muted)}
+  .visual-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .visual-controls p{flex:1 1 260px;margin:0;color:var(--muted);font-size:var(--font-size-supporting);line-height:var(--line-height-body)}
+  .pitch-toggle{min-height:44px;padding:8px 14px;border:1px solid var(--control-border);border-radius:var(--radius-control);background:var(--surface-raised);color:var(--text);font:inherit;font-size:var(--font-size-supporting);font-weight:700;cursor:pointer}
+  .pitch-toggle:hover{border-color:var(--primary)}
+  .pitch-toggle:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
   .string-map{display:grid;gap:8px;padding:14px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface-raised)}
   .string-row{display:grid;grid-template-columns:42px minmax(50px,1fr) 48px minmax(64px,auto);gap:10px;align-items:center;min-height:34px}
   .string-number{font-size:var(--font-size-supporting);font-weight:750;color:var(--muted)}
