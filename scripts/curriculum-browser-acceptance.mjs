@@ -223,13 +223,13 @@ try {
   await page.getByRole('heading', { name: 'Four quarter-note beats' }).waitFor();
   await page.getByText('E2, A2, D3, G3, B3 and E4.', { exact: false }).waitFor();
   await page.getByRole('link', { name: 'Explore fretboard' }).waitFor();
-  await page.getByRole('link', { name: 'Open metronome' }).waitFor();
+  await page.getByRole('link', { name: 'Open metronome', exact: true }).waitFor();
   await page.goto(origin + '/learn/y1-w03-lesson', { waitUntil: 'domcontentloaded' });
   await page.getByRole('heading', { name: 'Read guitar maps' }).waitFor();
   await page.getByRole('heading', { name: 'How to read a TAB staff' }).waitFor();
   await page.getByRole('heading', { name: 'E minor chord box' }).waitFor();
   await page.getByRole('link', { name: 'Explore chord shapes' }).waitFor();
-  const staticLesson = await page.goto(origin + '/learn/y1-w02-lesson', { waitUntil: 'domcontentloaded' });
+  await page.goto(origin + '/learn/y1-w02-lesson', { waitUntil: 'domcontentloaded' });
   await page.getByRole('heading', { name: 'Clear single notes' }).waitFor();
   assert.equal(await page.getByRole('link', { name: 'Visual guide' }).count(), 0,
     'Lessons without authored visual aids must not expose an empty visual guide section.');
