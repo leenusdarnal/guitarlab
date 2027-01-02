@@ -828,6 +828,29 @@ try {
             skillCopySizes.every((fontSize) => fontSize >= 15),
           'Skills guidance and supporting copy must meet the 15px supporting-text token.'
         );
+
+        const skillsRecoveryPage = await context.newPage();
+        try {
+          await skillsRecoveryPage.setViewportSize({ width: 320, height: 900 });
+          await navigateAndWaitFor(skillsRecoveryPage, origin + '/skills');
+          await skillsRecoveryPage.locator('#skill-search').fill('no-matching-skill-query-7f2c');
+          const clearFilters = skillsRecoveryPage.getByRole('button', { name: 'Clear search and category' });
+          await clearFilters.waitFor({ state: 'visible' });
+          const clearBounds = await clearFilters.boundingBox();
+          assert.ok(clearBounds && clearBounds.height >= 44, 'The Skills empty-state recovery action must meet the 44px target contract.');
+          await clearFilters.click();
+          await skillsRecoveryPage.locator('.skill-choice').first().waitFor({ state: 'visible' });
+
+          await skillsRecoveryPage.locator('.skill-choice').first().click();
+          const mobileBack = skillsRecoveryPage.getByRole('button', { name: /All skills/ });
+          await mobileBack.waitFor({ state: 'visible' });
+          const backBounds = await mobileBack.boundingBox();
+          assert.ok(backBounds && backBounds.height >= 44, 'The Skills mobile detail back action must meet the 44px target contract.');
+          await mobileBack.click();
+          await skillsRecoveryPage.locator('.skill-list:not(.mobile-hidden)').waitFor({ state: 'visible' });
+        } finally {
+          await skillsRecoveryPage.close();
+        }
       }
 
       if (route === '/learn/y1-w01-lesson') {
