@@ -268,3 +268,10 @@ The browser acceptance failure on `74e6e2cdbf174a98ea13a714a3fd802de1f9c54c` was
 - Practice Studio's mastery principle is connected, visible and non-zero-sized at the final capture in both profiles. The earlier measured Practice CLS 0.109 desktop / 0.265 mobile remains part of the regression history; the present result is a clean later run, not proof that all device/field cases are closed.
 - The Today footer and lesson-format note now reserve their final layout space while their data loads. This exact-head route matrix indicates no layout shift on the five sampled routes after those changes.
 - UX-08 stays PARTIAL pending repeated independent CI samples, tablet/wider/short-height viewports, production/field metrics, physical devices and the remaining loading/error/restricted state sweep.
+
+
+## 2 January 2027 — Lesson reader interaction-target refinement
+
+- Source inspection found the lesson reader's Resume, checkpoint-choice, completion and per-block completion controls still declared a 40px minimum, below the 44px target contract. These controls now declare 44px minimum height, preserving their labels, placement, checkpoint persistence and completion gating.
+- The curriculum browser suite now measures the visible controls' actual DOM bounding-box height at 390px mobile and 1440px desktop; each must be at least 44px. This is an automated browser geometry assertion, not proof of one-handed physical-device reach or assistive-technology acceptance.
+- Commits: source `0fae7deb151481507e00bdb8fe9e582b6cb239c9`, test `d4ab4478fb7143828b48fdaadb9356b386799ea0`, tracker `0fdbfeba3c904a744e909cb963ef07d34bd7775d`. Exact-head CI is pending.
