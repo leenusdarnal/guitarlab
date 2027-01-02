@@ -1005,6 +1005,23 @@ try {
           [],
           'Lesson progress and completion actions must meet the 44px target height.'
         );
+        const undersizedBreadcrumbLinks = await page.evaluate(() =>
+          Array.from(document.querySelectorAll('.breadcrumbs a'))
+            .map((element) => {
+              const rect = element.getBoundingClientRect();
+              return {
+                text: element.textContent?.trim(),
+                width: rect.width,
+                height: rect.height
+              };
+            })
+            .filter((element) => element.width < 24 || element.height < 24)
+        );
+        assert.deepEqual(
+          undersizedBreadcrumbLinks,
+          [],
+          'Lesson breadcrumb links must provide at least 24px by 24px pointer targets at mobile width.'
+        );
       }
 
       await scanPage(page, route, theme, '320px');
