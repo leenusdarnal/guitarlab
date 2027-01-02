@@ -322,7 +322,7 @@
     border-radius: 12px;
     background: var(--surface-raised);
   }
-  .microphone-permission-note h3 {
+  .microphone-permission-note h2 {
     margin: 0 0 6px;
     font-size: 12px;
   }
@@ -376,8 +376,19 @@
     line-height: 1.4;
   }
 
-  .microphone-permission-note h3,
-  .microphone-permission-note p,
+  .microphone-permission-note h2 {
+    margin: 0 0 6px;
+    font-size: var(--font-size-body);
+    line-height: var(--line-height-body);
+  }
+
+  .microphone-permission-note p {
+    margin: 0;
+    color: var(--muted);
+    font-size: var(--font-size-body);
+    line-height: var(--line-height-body);
+  }
+
   .feedback p,
   .result-state p {
     font-size: var(--font-size-supporting);
