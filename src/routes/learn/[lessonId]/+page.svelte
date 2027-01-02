@@ -19,6 +19,7 @@
     type LessonPresentationSection
   } from '../../../lib/domain/profile/lesson-presentation';
   import StandardTuningAssessment from '../../../lib/components/assessments/StandardTuningAssessment.svelte';
+  import LessonVisualGuide from '../../../lib/components/LessonVisualGuide.svelte';
   import { standardTuningAssessment } from '../../../lib/domain/learning/standard-tuning-assessment';
 
   let { data }: { data: PageData } = $props();
@@ -370,6 +371,9 @@
             <p>{lesson.explanation.keyIdea}</p>
             <p>{lesson.explanation.plainLanguage}</p>
             <div class="worked-example"><span class="eyebrow">WORKED EXAMPLE</span><p>{lesson.explanation.workedExample}</p></div>
+            {#if lesson.id === 'y1-w01-lesson'}
+              <LessonVisualGuide />
+            {/if}
           </section>
   {/snippet}
 
