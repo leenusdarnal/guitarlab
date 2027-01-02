@@ -214,6 +214,26 @@ try {
     .click();
   await page.getByRole('heading', { name: 'Meet your guitar' }).waitFor();
 
+  // Authored visual aids render in the lesson context with accessible text and tool hand-offs.
+  const visualGuideLink = page.getByRole('link', { name: 'Visual guide' });
+  await visualGuideLink.waitFor();
+  await visualGuideLink.click();
+  await page.getByRole('heading', { name: 'Explore the idea.' }).waitFor();
+  await page.getByRole('heading', { name: 'Standard tuning: six open strings' }).waitFor();
+  await page.getByRole('heading', { name: 'Four quarter-note beats' }).waitFor();
+  await page.getByText('E2, A2, D3, G3, B3 and E4.', { exact: false }).waitFor();
+  await page.getByRole('link', { name: 'Explore fretboard' }).waitFor();
+  await page.getByRole('link', { name: 'Open metronome', exact: true }).waitFor();
+  await page.goto(origin + '/learn/y1-w03-lesson', { waitUntil: 'domcontentloaded' });
+  await page.getByRole('heading', { name: 'Read guitar maps' }).waitFor();
+  await page.getByRole('heading', { name: 'How to read a TAB staff' }).waitFor();
+  await page.getByRole('heading', { name: 'E minor chord box' }).waitFor();
+  await page.getByRole('link', { name: 'Explore chord shapes' }).waitFor();
+  await page.goto(origin + '/learn/y1-w02-lesson', { waitUntil: 'domcontentloaded' });
+  await page.getByRole('heading', { name: 'Clear single notes' }).waitFor();
+  assert.equal(await page.getByRole('link', { name: 'Visual guide' }).count(), 0,
+    'Lessons without authored visual aids must not expose an empty visual guide section.');
+
   // Profile-selected lesson presentation changes teaching order, not content or progress identity.
   const presentationCases = [
     {
@@ -326,7 +346,7 @@ try {
     const orderedSections = initialState.sections;
     assert.equal(
       orderedSections.length,
-      11,
+      12,
       'Every authored lesson section should remain rendered; observed ' +
         JSON.stringify(orderedSections.map((section) => section.id))
     );
@@ -334,6 +354,11 @@ try {
       orderedSections[0]?.id,
       presentation.firstSection,
       `${presentation.label} should put its defining teaching section first`
+    );
+    assert.equal(
+      orderedSections.filter((section) => section.id === 'lesson-section-visuals').length,
+      1,
+      'The authored visual-learning section should appear exactly once'
     );
     assert.ok(
       orderedSections.every((section) => section.visible),
@@ -373,9 +398,14 @@ try {
     const reloadedSections = reloadedState.sectionIds;
     assert.equal(
       reloadedSections.length,
-      11,
-      'Reload should render all 11 sections; observed ' +
+      12,
+      'Reload should render all 12 sections; observed ' +
         JSON.stringify(reloadedSections)
+    );
+    assert.equal(
+      reloadedSections.filter((sectionId) => sectionId === 'lesson-section-visuals').length,
+      1,
+      'Reload should retain the authored visual-learning section exactly once'
     );
     assert.equal(
       reloadedSections[0],

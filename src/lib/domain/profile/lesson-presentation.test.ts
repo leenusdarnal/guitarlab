@@ -53,4 +53,19 @@ describe('profile-based lesson presentation', () => {
       lessonPresentationSectionIds
     );
   });
+  it('includes each visual section exactly once in every teaching format', () => {
+    for (const preference of lessonPresentationOptions) {
+      const sequence = getLessonPresentationSectionSequence(preference.value);
+      expect(sequence).toHaveLength(lessonPresentationSectionIds.length);
+      expect(new Set(sequence)).toEqual(new Set(lessonPresentationSectionIds));
+      expect(sequence.filter((section) => section === 'visuals')).toHaveLength(1);
+    }
+    expect(getLessonPresentationSectionOrder('balanced', 'visuals')).toBe(
+      getLessonPresentationSectionOrder('balanced', 'demonstration') + 1
+    );
+    expect(getLessonPresentationSectionOrder('visual-first', 'visuals')).toBeLessThan(
+      getLessonPresentationSectionOrder('visual-first', 'key-idea')
+    );
+  });
+
 });

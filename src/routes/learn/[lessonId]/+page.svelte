@@ -19,12 +19,12 @@
     type LessonPresentationSection
   } from '../../../lib/domain/profile/lesson-presentation';
   import StandardTuningAssessment from '../../../lib/components/assessments/StandardTuningAssessment.svelte';
-  import LessonVisualGuide from '../../../lib/components/LessonVisualGuide.svelte';
   import { standardTuningAssessment } from '../../../lib/domain/learning/standard-tuning-assessment';
 
   let { data }: { data: PageData } = $props();
   const lesson = $derived(data.detail.lesson);
   const curriculumReleaseId = 'curriculum-v1';
+  const hasVisualAids = $derived(Boolean(lesson.visualAids?.length));
   let lessonPresentation = $state<LessonPresentation>('balanced');
   let presentationLoading = $state(true);
   let presentationLoadState = $state<'loading' | 'loaded' | 'failed'>('loading');
@@ -327,6 +327,7 @@
     <a href="#lesson-section-overview">Overview</a>
     <a href="#lesson-section-key-idea">Key idea</a>
     <a href="#lesson-section-demonstration">Demonstration</a>
+    {#if hasVisualAids}<a href="#lesson-section-visuals">Visual guide</a>{/if}
     <a href="#lesson-section-walkthrough">Walkthrough</a>
     <a href="#lesson-section-exercises">Exercises</a>
     <a href="#lesson-section-music">Make music</a>
@@ -371,9 +372,6 @@
             <p>{lesson.explanation.keyIdea}</p>
             <p>{lesson.explanation.plainLanguage}</p>
             <div class="worked-example"><span class="eyebrow">WORKED EXAMPLE</span><p>{lesson.explanation.workedExample}</p></div>
-            {#if lesson.id === 'y1-w01-lesson'}
-              <LessonVisualGuide />
-            {/if}
           </section>
   {/snippet}
 
@@ -384,6 +382,72 @@
             <p>{lesson.demonstrationOrReference.referenceSuggestion}</p>
             <ol>{#each lesson.demonstrationOrReference.steps as step, stepIndex (stepIndex)}<li>{step}</li>{/each}</ol>
           </section>
+  {/snippet}
+
+  {#snippet visualAidsSection()}
+    {#if lesson.visualAids?.length}
+      <section class="content-section visual-learning-section" id="lesson-section-visuals" aria-labelledby="visual-learning-title">
+        <div class="kicker">VISUAL LEARNING · SEE / EXPLORE</div>
+        <h2 id="visual-learning-title">Explore the idea.</h2>
+        <p>Use the visual guide, then try the same task in the instrument tools. Each guide includes a text explanation so the information is available without the diagram.</p>
+        <div class="visual-aid-grid">
+          {#each lesson.visualAids as aid (aid.id)}
+            <article class="visual-aid-card">
+              <div class="block-type">{aid.kind.replaceAll('-', ' ')}</div>
+              <h3>{aid.title}</h3>
+              <p>{aid.description}</p>
+              {#if aid.kind === 'open-string-map'}
+                <div class="open-string-visual" role="img" aria-label={aid.accessibleAlternative}>
+                  {#each (aid.data.notes as string[]) as note, index (note)}
+                    <div class="open-string-row">
+                      <span>String {aid.data.stringNumbers[index]}</span><span class="open-string-line" aria-hidden="true"></span><strong>{note}</strong>
+                    </div>
+                  {/each}
+                </div>
+              {:else if aid.kind === 'rhythm-grid'}
+                <div class="rhythm-visual" role="img" aria-label={aid.accessibleAlternative}>
+                  <div class="rhythm-counts">
+                    {#each (aid.data.events as Array<{beat:number,label:string,accent?:boolean}>) as event (event.beat)}
+                      <span class:accent={event.accent}>{event.label}</span>
+                    {/each}
+                  </div>
+                  <div class="rhythm-beats" aria-hidden="true">
+                    {#each (aid.data.events as Array<{beat:number,label:string,accent?:boolean}>) as event (event.beat)}
+                      <span class:accent={event.accent}></span>
+                    {/each}
+                  </div>
+                  <small>{aid.data.beatsPerBar} beats per bar · {aid.data.subdivision} subdivision per beat</small>
+                </div>
+              {:else if aid.kind === 'tablature-map'}
+                <div class="tablature-visual" role="img" aria-label={aid.accessibleAlternative}>
+                  <div class="tab-strings">
+                    {#each (aid.data.tabLines as string[]) as stringName, index (stringName)}
+                      <div><span>{stringName}</span><span class="tab-line"></span>{#if index === 0}<strong>{(aid.data.example.frets as number[]).join('  —  ')}</strong>{/if}</div>
+                    {/each}
+                  </div>
+                </div>
+              {:else if aid.kind === 'chord-map'}
+                <div class="chord-pattern-visual" role="img" aria-label={aid.accessibleAlternative}>
+                  {#each (aid.data.stringPattern as string[]) as position, index (index)}
+                    <div><span>String {6-index}</span><strong>{position === '0' ? 'O' : position === 'x' ? 'X' : position}</strong></div>
+                  {/each}
+                </div>
+              {/if}
+              <p class="visual-aid-alternative"><strong>In words:</strong> {aid.accessibleAlternative}</p>
+              <div class="visual-aid-actions">
+                {#if aid.interactiveTool === 'fretboard'}
+                  <a href={resolve('/tools/fretboard')}>Explore fretboard <span aria-hidden="true">→</span></a>
+                {:else if aid.interactiveTool === 'chords'}
+                  <a href={resolve('/tools/chords')}>Explore chord shapes <span aria-hidden="true">→</span></a>
+                {:else}
+                  <a href={resolve('/tools/metronome')}>Open metronome <span aria-hidden="true">→</span></a>
+                {/if}
+              </div>
+            </article>
+          {/each}
+        </div>
+      </section>
+    {/if}
   {/snippet}
 
   {#snippet walkthroughSection()}
@@ -524,6 +588,8 @@
       {@render keyIdeaSection()}
     {:else if section === 'demonstration'}
       {@render demonstrationSection()}
+    {:else if section === 'visuals'}
+      {@render visualAidsSection()}
     {:else if section === 'walkthrough'}
       {@render walkthroughSection()}
     {:else if section === 'exercises'}
@@ -687,6 +753,35 @@
   @media(max-width:700px){.checkpoint-check{align-items:flex-start;flex-direction:column}.checkpoint-actions{width:100%}.checkpoint-actions button{flex:1}}
   @media(max-width:600px){.lesson-page{padding:20px 16px 55px}.breadcrumbs{margin-bottom:23px}.lesson-header h1{font-size:39px}.content-section{padding:22px 0}.content-section h2{font-size:22px}.practice-options{grid-template-columns:1fr}.lesson-sidebar{grid-template-columns:1fr}.lesson-pagination{flex-wrap:wrap}.lesson-pagination>*{flex:1 1 30%}.lesson-pagination>*:last-child{text-align:right}}
 
+  .visual-learning-section{border-block:1px solid var(--border)}
+  .visual-aid-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}
+  .visual-aid-card{display:grid;align-content:start;gap:12px;min-width:0;padding:16px;border:1px solid var(--border);border-radius:12px;background:var(--surface)}
+  .visual-aid-card h3{margin:4px 0;font:500 20px/1.25 Georgia,serif}
+  .visual-aid-card p{margin:0}
+  .open-string-visual,.rhythm-visual,.tablature-visual,.chord-pattern-visual{padding:14px;border:1px solid var(--border);border-radius:10px;background:var(--bg)}
+  .open-string-row{display:grid;grid-template-columns:76px minmax(20px,1fr) 55px;align-items:center;gap:10px;min-height:36px}
+  .open-string-row>span:first-child{font-size:12px;color:var(--muted)}
+  .open-string-line{height:2px;background:var(--border-strong)}
+  .open-string-row strong{font-size:15px;color:var(--primary);font-variant-numeric:tabular-nums}
+  .rhythm-counts,.rhythm-beats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;text-align:center}
+  .rhythm-counts span{font-size:17px;font-weight:800}
+  .rhythm-counts .accent{color:var(--primary)}
+  .rhythm-beats{margin:12px 0}
+  .rhythm-beats span{justify-self:center;width:22px;height:22px;border:2px solid var(--border-strong);border-radius:50%;background:var(--surface)}
+  .rhythm-beats span.accent{border-color:var(--primary);background:var(--primary)}
+  .rhythm-visual small{display:block;text-align:center;color:var(--muted);font-size:12px}
+  .tab-strings>div{display:grid;grid-template-columns:35px 1fr auto;gap:8px;align-items:center;min-height:28px;color:var(--muted);font-size:12px}
+  .tab-line{height:1px;background:var(--border-strong)}
+  .tab-strings strong{color:var(--primary);font-size:13px;white-space:pre}
+  .chord-pattern-visual{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;text-align:center}
+  .chord-pattern-visual>div{display:grid;gap:8px}
+  .chord-pattern-visual span{font-size:10px;color:var(--muted)}
+  .chord-pattern-visual strong{display:grid;min-height:38px;place-items:center;border:1px solid var(--primary);border-radius:8px;color:var(--primary);font-size:16px}
+  .visual-aid-alternative{padding-top:10px;border-top:1px solid var(--border)}
+  .visual-aid-actions{display:flex;flex-wrap:wrap;gap:8px}
+  .visual-aid-actions a{display:inline-flex;align-items:center;min-height:44px;padding:8px 12px;border:1px solid var(--border-strong);border-radius:9px;color:var(--primary);font-size:14px;font-weight:750}
+  .visual-aid-actions a:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+  @media(max-width:640px){.visual-aid-grid{grid-template-columns:1fr}}
   .lesson-outline-hint{display:none}
   .lesson-outline{position:sticky;top:66px;z-index:30;display:flex;gap:6px;overflow-x:auto;margin:0 0 17px;padding:9px;border:1px solid var(--border);border-radius:12px;background:color-mix(in srgb,var(--surface) 96%,transparent);backdrop-filter:blur(12px);scrollbar-width:thin;scroll-padding-inline:12px}
   .lesson-outline:focus-visible{outline:3px solid var(--focus);outline-offset:3px}

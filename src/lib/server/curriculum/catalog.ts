@@ -5,9 +5,58 @@ import year2Content from '../../../../content/curriculum/year-2-lessons.json';
 import year3Outline from '../../../../content/curriculum/year-3-specialisations.json';
 import year3Content from '../../../../content/curriculum/year-3-specialisation-lessons.json';
 
-type Year1Lesson = (typeof year1Content.lessons)[number];
-type Year2Lesson = (typeof year2Content.lessons)[number];
-type Year3Lesson = (typeof year3Content.lessons)[number];
+type LessonVisualAid =
+  | {
+      id: string;
+      kind: 'open-string-map';
+      title: string;
+      description: string;
+      interactiveTool: 'fretboard';
+      data: { tuningId: string; stringNumbers: number[]; notes: string[] };
+      accessibleAlternative: string;
+    }
+  | {
+      id: string;
+      kind: 'rhythm-grid';
+      title: string;
+      description: string;
+      interactiveTool: 'metronome';
+      data: {
+        beatsPerBar: number;
+        subdivision: number;
+        events: Array<{ beat: number; label: string; accent?: boolean }>;
+      };
+      accessibleAlternative: string;
+    }
+  | {
+      id: string;
+      kind: 'tablature-map';
+      title: string;
+      description: string;
+      interactiveTool: 'fretboard';
+      data: {
+        tuningId: string;
+        tabLines: string[];
+        example: { stringNumber: number; frets: number[] };
+      };
+      accessibleAlternative: string;
+    }
+  | {
+      id: string;
+      kind: 'chord-map';
+      title: string;
+      description: string;
+      interactiveTool: 'chords';
+      data: { chordId: string; stringPattern: string[] };
+      accessibleAlternative: string;
+    };
+
+type LessonWithVisualAids<T> = Omit<T, 'visualAids'> & {
+  visualAids?: LessonVisualAid[];
+};
+type Year1Lesson = LessonWithVisualAids<(typeof year1Content.lessons)[number]>;
+type Year2Lesson = LessonWithVisualAids<(typeof year2Content.lessons)[number]>;
+type Year3Lesson = LessonWithVisualAids<(typeof year3Content.lessons)[number]>;
 
 export type AuthoredLesson = Year1Lesson | Year2Lesson | Year3Lesson;
 
@@ -198,7 +247,7 @@ const routeRecords: RouteRecord[] = [
     contentVersion: year1Content.version,
     phases: year1Outline.phases,
     weeks: year1Outline.weeks,
-    lessons: year1Content.lessons
+    lessons: year1Content.lessons as unknown as Year1Lesson[]
   }),
   buildCoreRoute({
     id: 'year-2',
