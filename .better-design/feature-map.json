@@ -1,0 +1,479 @@
+{
+  "schemaVersion": 1,
+  "product": "GuitarLab",
+  "source": "Repository route and component inventory at main SHA 84c8cd95b70946c219aee82956d66f8a28c3cd97",
+  "lastReviewed": "2027-01-02",
+  "features": [
+    {
+      "id": "learner-home",
+      "name": "Today",
+      "flows": [
+        {
+          "name": "View daily learning workspace",
+          "steps": [
+            {
+              "name": "Load local dashboard",
+              "route": "/",
+              "screen": "src/routes/+page.svelte",
+              "components": [
+                "src/lib/components/Brand.svelte",
+                "src/lib/components/Icon.svelte"
+              ],
+              "data": [
+                "IndexedDB learner profile",
+                "next lesson snapshot",
+                "practice plan",
+                "recent practice history"
+              ]
+            },
+            {
+              "name": "Start next lesson",
+              "route": "/learn/[lessonId]",
+              "action": "Continue or start the next lesson"
+            },
+            {
+              "name": "Set today's practice plan",
+              "route": "/practice",
+              "action": "Choose flexible duration and suggested tasks"
+            }
+          ]
+        },
+        {
+          "name": "Switch theme",
+          "steps": [
+            {
+              "name": "Change appearance preference",
+              "route": "/",
+              "screen": "src/routes/+page.svelte",
+              "data": [
+                "system",
+                "light",
+                "dark"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "learn",
+      "name": "Learn",
+      "flows": [
+        {
+          "name": "Browse and find lessons",
+          "steps": [
+            {
+              "name": "Search, filter and browse curriculum",
+              "route": "/learn",
+              "screen": "src/routes/learn/+page.svelte",
+              "components": [
+                "src/routes/learn/+layout.svelte"
+              ],
+              "data": [
+                "152 authored lesson records",
+                "curriculum routes",
+                "search facets"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Read and complete a lesson",
+          "steps": [
+            {
+              "name": "Open lesson",
+              "route": "/learn/[lessonId]",
+              "screen": "src/routes/learn/[lessonId]/+page.svelte",
+              "data": [
+                "lesson content",
+                "lesson checkpoints",
+                "completion state",
+                "skill evidence"
+              ]
+            },
+            {
+              "name": "Recover from lesson error",
+              "route": "/learn",
+              "screen": "src/routes/learn/+error.svelte"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "name": "Practice",
+      "flows": [
+        {
+          "name": "Start and run practice session",
+          "steps": [
+            {
+              "name": "Configure and start session",
+              "route": "/practice",
+              "screen": "src/routes/practice/+page.svelte",
+              "data": [
+                "session duration",
+                "practice focus",
+                "active-time accounting",
+                "session state"
+              ]
+            },
+            {
+              "name": "Pause, resume and finish session",
+              "route": "/practice",
+              "screen": "src/routes/practice/+page.svelte"
+            }
+          ]
+        },
+        {
+          "name": "Resume practice from Today",
+          "steps": [
+            {
+              "name": "Open selected practice task",
+              "route": "/practice",
+              "screen": "src/routes/+page.svelte",
+              "data": [
+                "suggested task",
+                "practice plan"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tools",
+      "name": "Music tools",
+      "flows": [
+        {
+          "name": "Use tuner tool",
+          "steps": [
+            {
+              "name": "Open tuner tool",
+              "route": "/tools/tuner",
+              "screen": "src/routes/tools/tuner/+page.svelte"
+            }
+          ]
+        },
+        {
+          "name": "Use metronome tool",
+          "steps": [
+            {
+              "name": "Open metronome tool",
+              "route": "/tools/metronome",
+              "screen": "src/routes/tools/metronome/+page.svelte"
+            }
+          ]
+        },
+        {
+          "name": "Use fretboard tool",
+          "steps": [
+            {
+              "name": "Open fretboard tool",
+              "route": "/tools/fretboard",
+              "screen": "src/routes/tools/fretboard/+page.svelte"
+            }
+          ]
+        },
+        {
+          "name": "Use chords tool",
+          "steps": [
+            {
+              "name": "Open chords tool",
+              "route": "/tools/chords",
+              "screen": "src/routes/tools/chords/+page.svelte"
+            }
+          ]
+        },
+        {
+          "name": "Use ear training tool",
+          "steps": [
+            {
+              "name": "Open ear-training tool",
+              "route": "/tools/ear-training",
+              "screen": "src/routes/tools/ear-training/+page.svelte"
+            }
+          ]
+        },
+        {
+          "name": "Use note recognition tool",
+          "steps": [
+            {
+              "name": "Open note-recognition tool",
+              "route": "/tools/note-recognition",
+              "screen": "src/routes/tools/note-recognition/+page.svelte"
+            }
+          ]
+        },
+        {
+          "name": "Use theory recall tool",
+          "steps": [
+            {
+              "name": "Open theory-recall tool",
+              "route": "/tools/theory-recall",
+              "screen": "src/routes/tools/theory-recall/+page.svelte"
+            }
+          ]
+        },
+        {
+          "name": "Browse all tools",
+          "steps": [
+            {
+              "name": "Open tools hub",
+              "route": "/tools",
+              "screen": "src/routes/tools/+page.svelte"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "skills",
+      "name": "Progress and skills",
+      "flows": [
+        {
+          "name": "Review skill evidence and progress",
+          "steps": [
+            {
+              "name": "Open progress view",
+              "route": "/skills",
+              "screen": "src/routes/skills/+page.svelte",
+              "data": [
+                "demonstrated skill evidence",
+                "review state",
+                "learning history"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "repertoire",
+      "name": "Songs and repertoire",
+      "flows": [
+        {
+          "name": "Browse repertoire",
+          "steps": [
+            {
+              "name": "Open repertoire library",
+              "route": "/repertoire",
+              "screen": "src/routes/repertoire/+page.svelte"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "onboarding",
+      "name": "Learner profile",
+      "flows": [
+        {
+          "name": "Create or edit local profile",
+          "steps": [
+            {
+              "name": "Configure learner preferences",
+              "route": "/onboarding",
+              "screen": "src/routes/onboarding/+page.svelte",
+              "data": [
+                "local learner goals",
+                "instrument and practice preferences"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "account",
+      "name": "Account and sign-in",
+      "flows": [
+        {
+          "name": "Sign in",
+          "steps": [
+            {
+              "name": "Open supported authentication",
+              "route": "/login",
+              "screen": "src/routes/login/+page.svelte",
+              "data": [
+                "Google OAuth",
+                "GitHub OAuth"
+              ]
+            },
+            {
+              "name": "View account identity",
+              "route": "/account",
+              "screen": "src/routes/account/+page.svelte"
+            }
+          ]
+        },
+        {
+          "name": "Manage local data and backups",
+          "steps": [
+            {
+              "name": "Export, restore or reset local learning data",
+              "route": "/settings/data",
+              "screen": "src/routes/settings/data/+page.svelte",
+              "data": [
+                "local IndexedDB export",
+                "validated restore",
+                "confirmed reset"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "instructor",
+      "name": "Instructor review",
+      "flows": [
+        {
+          "name": "Review submitted lesson evidence",
+          "steps": [
+            {
+              "name": "Open review queue",
+              "route": "/instructor/review",
+              "screen": "src/routes/instructor/review/+page.svelte"
+            },
+            {
+              "name": "Inspect lesson evidence and submit decision",
+              "route": "/instructor/review/[lessonId]",
+              "screen": "src/routes/instructor/review/[lessonId]/+page.svelte",
+              "data": [
+                "lesson revision",
+                "evidence",
+                "review rubric",
+                "decision rationale"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "control",
+      "name": "Control panel",
+      "flows": [
+        {
+          "name": "View admin workspace",
+          "steps": [
+            {
+              "name": "Open control panel",
+              "route": "/control",
+              "screen": "src/routes/control/+page.svelte"
+            }
+          ]
+        },
+        {
+          "name": "Manage curriculum drafts",
+          "steps": [
+            {
+              "name": "Browse curriculum draft library",
+              "route": "/control/curriculum",
+              "screen": "src/routes/control/curriculum/+page.svelte"
+            },
+            {
+              "name": "Edit a draft",
+              "route": "/control/curriculum/[draftId]",
+              "screen": "src/routes/control/curriculum/[draftId]/+page.svelte"
+            }
+          ]
+        },
+        {
+          "name": "Manage releases",
+          "steps": [
+            {
+              "name": "Review release candidates",
+              "route": "/control/releases",
+              "screen": "src/routes/control/releases/+page.svelte"
+            }
+          ]
+        },
+        {
+          "name": "Manage user permissions",
+          "steps": [
+            {
+              "name": "Inspect role assignments",
+              "route": "/control/users",
+              "screen": "src/routes/control/users/+page.svelte"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sharedComponents": [
+    {
+      "path": "src/lib/components/Brand.svelte",
+      "purpose": "GuitarLab mark and wordmark",
+      "features": [
+        "learner-home",
+        "learn",
+        "practice",
+        "tools",
+        "skills",
+        "instructor",
+        "control"
+      ]
+    },
+    {
+      "path": "src/lib/components/Icon.svelte",
+      "purpose": "Shared icon rendering",
+      "features": [
+        "learner-home",
+        "learn",
+        "practice",
+        "tools",
+        "skills",
+        "instructor",
+        "control"
+      ]
+    },
+    {
+      "path": "src/lib/components/MobileTabBar.svelte",
+      "purpose": "Five primary mobile destinations",
+      "features": [
+        "learner-home",
+        "learn",
+        "practice",
+        "tools",
+        "skills"
+      ]
+    },
+    {
+      "path": "src/lib/components/Brand.svelte",
+      "purpose": "Brand wordmark and logo"
+    },
+    {
+      "path": "src/lib/components/Icon.svelte",
+      "purpose": "Central icon set; use semantic accessible names"
+    },
+    {
+      "path": "src/lib/components/MobileTabBar.svelte",
+      "purpose": "Five core destinations and safe-area-aware mobile navigation"
+    }
+  ],
+  "apiRoutes": [
+    "src/routes/api/account/profile/+server.ts",
+    "src/routes/api/auth/[...all]/+server.ts",
+    "src/routes/api/instructor/reviews/[lessonId]/+server.ts",
+    "src/routes/api/instructor/reviews/history/+server.ts"
+  ],
+  "constraints": [
+    "Preserve local-first learner profiles, practice history and IndexedDB authority.",
+    "Do not infer demonstrated mastery from lesson views, completion, timer duration or automated validation alone.",
+    "Do not change stable lesson or skill IDs without an approved curriculum decision.",
+    "Authentication remains optional; account identity does not imply cloud learner-data sync.",
+    "Microphone access remains explicit with local audio processing by default.",
+    "Instructor and Control routes remain role-gated; production CMS storage must be described accurately."
+  ],
+  "screenCount": 28,
+  "reviewRequirements": [
+    "Every route and role state is reviewed separately.",
+    "Dialogs, sheets, empty states, error states, loading and restricted states are included in the screen inventory.",
+    "Each screen receives source/CSS review, text comprehension review and rendered spacing review at 1440, 1728, 390 and 320 widths.",
+    "Keyboard, touch and newcomer task walks are recorded separately.",
+    "Rendered findings are distinguished from source-derived or inferred findings."
+  ]
+}

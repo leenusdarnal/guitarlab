@@ -65,6 +65,11 @@
     visibleCount = 12;
   }
 
+  function clearSearch() {
+    searchQuery = '';
+    visibleCount = 12;
+  }
+
   function updateRoute(event: Event) {
     selectedRoute = (event.currentTarget as HTMLSelectElement).value;
     visibleCount = 12;
@@ -85,7 +90,7 @@
 
 <svelte:head>
   <title>Find a lesson — GuitarLab</title>
-  <meta name="description" content="Search and browse all 152 GuitarLab lessons by name, topic, learning path and lesson length." />
+  <meta name="description" content={`Search and browse all ${data.stats.totalLessons} GuitarLab lessons by name, topic, learning path and lesson length.`} />
 </svelte:head>
 
 <main id="main-content" tabindex="-1" class="catalog max-w-[1180px] mx-auto px-[clamp(16px,4vw,50px)] pt-7 pb-[72px] text-content max-[520px]:px-[15px] max-[520px]:pt-5 max-[520px]:pb-[55px]">
@@ -115,7 +120,7 @@
       <a class="browse-paths-link" href="#browse-paths">Browse learning paths <Icon name="arrow-down" size={14} /></a>
     </div>
 
-    <label class="search-label" for="lesson-search">Search 152 lessons</label>
+    <label class="search-label" for="lesson-search">Search {data.stats.totalLessons} lessons</label>
     <div class="search-wrap">
       <span class="search-icon" aria-hidden="true"><Icon name="search" size={18} /></span>
       <input
@@ -128,7 +133,7 @@
         autocomplete="off"
       />
       {#if searchQuery}
-        <button class="clear-search" type="button" onclick={clearFilters}>Clear</button>
+        <button class="clear-search" type="button" aria-label="Clear search" onclick={clearSearch}>Clear</button>
       {/if}
     </div>
 
@@ -263,7 +268,7 @@
     </div>
   </section>
 
-  <footer>All 152 authored lessons remain available. Week numbers organise the material; they are not deadlines. Completing a lesson and demonstrating skill mastery are separate.</footer>
+  <footer>All {data.stats.totalLessons} authored lessons remain available. Week numbers organise the material; they are not deadlines. Completing a lesson and demonstrating skill mastery are separate.</footer>
 </main>
 
 <style>

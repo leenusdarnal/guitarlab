@@ -133,7 +133,15 @@ test('formats the measurement environment and its limitations', () => {
         encodedBodyBytes: 3000,
         transferBytes: 3200,
         unmeasuredTransferCount: 0,
-        webVitals: { lcpMs: 1234.5, cls: 0.02 }
+        webVitals: {
+          lcpMs: 1234.5,
+          cls: 0.02,
+          layoutShifts: [{
+            value: 0.02,
+            startTimeMs: 128.4,
+            sources: [{ selector: '.practice-session-panel', connected: false, display: 'none', visibility: 'visible' }]
+          }]
+        }
       }
     ]
   });
@@ -144,17 +152,51 @@ test('formats the measurement environment and its limitations', () => {
   assert.match(markdown, /not a production-edge transfer measurement/);
   assert.match(markdown, /Synthetic INP lab candidates are captured separately/);
   assert.match(markdown, /\|\/learn\|mobile\|200\|12\|3000\|3200\|0\|/);
+  assert.match(markdown, /CLS contributors/);
+  assert.match(markdown, /\.practice-session-panel/);
 });
 
 
-test('normalizes LCP and CLS while preserving unavailable measurements', () => {
+test('normalizes LCP and CLS attribution while preserving unavailable measurements', () => {
   assert.deepEqual(
-    normalizeWebVitals({ lcpMs: 1234.56, cls: 0.12345 }),
-    { lcpMs: 1234.6, cls: 0.123 }
+    normalizeWebVitals({
+      lcpMs: 1234.56,
+      cls: 0.12345,
+      practicePrinciple: { exists: true, connected: true, display: 'block', visibility: 'visible', opacity: 1, rect: { x: 0, y: 0, width: 320, height: 120 } },
+      layoutShifts: [{
+        value: 0.12345,
+        startTimeMs: 45.67,
+        sources: [{
+          selector: '.practice-panel',
+          connected: true,
+          display: 'block',
+          visibility: 'visible',
+          previousRect: { x: 0, y: 0, width: 320, height: 200 },
+          currentRect: { x: 0, y: 80, width: 320, height: 200 }
+        }]
+      }]
+    }),
+    {
+      lcpMs: 1234.6,
+      cls: 0.123,
+      practicePrinciple: { exists: true, connected: true, display: 'block', visibility: 'visible', opacity: 1, rect: { x: 0, y: 0, width: 320, height: 120 } },
+      layoutShifts: [{
+        value: 0.123,
+        startTimeMs: 45.7,
+        sources: [{
+          selector: '.practice-panel',
+          connected: true,
+          display: 'block',
+          visibility: 'visible',
+          previousRect: { x: 0, y: 0, width: 320, height: 200 },
+          currentRect: { x: 0, y: 80, width: 320, height: 200 }
+        }]
+      }]
+    }
   );
   assert.deepEqual(
-    normalizeWebVitals({ lcpMs: Number.NaN, cls: -1 }),
-    { lcpMs: null, cls: null }
+    normalizeWebVitals({ lcpMs: Number.NaN, cls: -1, layoutShifts: null }),
+    { lcpMs: null, cls: null, layoutShifts: null, practicePrinciple: null }
   );
 });
 

@@ -464,7 +464,10 @@
 
 <style>
   .back {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 6px 2px;
     margin-bottom: 24px;
     color: var(--muted);
     font-size: var(--font-size-supporting);
@@ -541,7 +544,7 @@
   .guide-item p {
     margin: 0;
     color: var(--muted);
-    font-size: var(--font-size-metadata);
+    font-size: var(--font-size-supporting);
     line-height: var(--line-height-body);
   }
   .state-dot {
@@ -688,7 +691,8 @@
   .no-results button,
   .mobile-back {
     justify-self: start;
-    min-height: 42px;
+    min-height: 44px;
+    padding: 8px 4px;
     border: 0;
     background: transparent;
     color: var(--primary);
@@ -884,7 +888,7 @@
   input:focus-visible,
   select:focus-visible,
   textarea:focus-visible {
-    outline: 2px solid var(--focus);
+    outline: 3px solid var(--focus);
     outline-offset: 3px;
   }
   @media (max-width: 1000px) {

@@ -652,7 +652,7 @@ h1 {
   }
   select {
     width: 100%;
-    min-height: 42px;
+    min-height: 44px;
     padding: 8px 10px;
     border: 1px solid var(--border);
     border-radius: 9px;
@@ -677,7 +677,7 @@ h1 {
   }
   .secondary-button,
   .primary-button {
-    min-height: 38px;
+    min-height: 44px;
     padding: 8px 12px;
     border: 1px solid var(--border);
     border-radius: 9px;

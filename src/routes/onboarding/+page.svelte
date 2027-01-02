@@ -19,6 +19,7 @@
 
   let preferences = $state<ProfilePreferences>(createEmptyProfilePreferences());
   let message = $state('');
+  let profileLoadError = $state('');
   let isLoading = $state(true);
   let isSaving = $state(false);
   let hasSavedPreferences = $state(false);
@@ -26,24 +27,26 @@
   let customPracticeTouched = $state(false);
   let customPracticeError = $state('');
 
+  async function loadProfile(isCurrent: () => boolean = () => true) {
+    isLoading = true;
+    try {
+      const profile = await loadActiveLearnerProfile();
+      if (!isCurrent()) return;
+      preferences = profile.preferences;
+      customPracticeMinutes = String(profile.preferences.practiceMinutes ?? 30);
+      profileLoadError = '';
+    } catch {
+      if (isCurrent()) {
+        profileLoadError = 'Your existing learner profile could not be loaded. Check browser storage, then try again. Your current learner data has not been changed.';
+      }
+    } finally {
+      if (isCurrent()) isLoading = false;
+    }
+  }
+
   onMount(() => {
     let active = true;
-    void loadActiveLearnerProfile()
-      .then((profile) => {
-        if (active) {
-          preferences = profile.preferences;
-          customPracticeMinutes = String(profile.preferences.practiceMinutes ?? 30);
-        }
-      })
-      .catch(() => {
-        if (active) {
-          message = 'Local storage is unavailable. Your learner profile has not been saved.';
-        }
-      })
-      .finally(() => {
-        if (active) isLoading = false;
-      });
-
+    void loadProfile(() => active);
     return () => {
       active = false;
     };
@@ -148,7 +151,7 @@
     <p class="intro">Keep your guitar setup, experience, musical goals and practice preferences up to date. Everything here is optional and remains in this browser, whether you use GuitarLab as a guest or while signed in.</p>
 
     <form onsubmit={submitSetup} onchange={clearSaveConfirmation}>
-      <fieldset disabled={isLoading}>
+      <fieldset disabled={isLoading || Boolean(profileLoadError)}>
         <legend>01 · Your guitar setup and experience</legend>
         <div class="profile-fields">
           <label>
@@ -185,7 +188,7 @@
         </div>
         <p class="preference-effect">These details are saved to your learner profile for future personalization. They do not yet change lesson content or recommendations. Leave anything blank when you are unsure.</p>
       </fieldset>
-      <fieldset disabled={isLoading}>
+      <fieldset disabled={isLoading || Boolean(profileLoadError)}>
         <legend>02 · What would you like to work towards?</legend>
         <div class="choices">
           {#each goalOptions as item (item.value)}
@@ -194,7 +197,7 @@
         </div>
         <p class="preference-effect">These goals shape the musical application suggestions in your daily plan.</p>
       </fieldset>
-      <fieldset disabled={isLoading}>
+      <fieldset disabled={isLoading || Boolean(profileLoadError)}>
         <legend>03 · How long would you like to practise?</legend>
         <div class="choices four">
           {#each practiceOptions as minutes (minutes)}
@@ -209,7 +212,7 @@
           {customPracticeError || 'Your saved target pre-fills Practice Studio and guides your daily plan. It is a flexible target, not a quota.'}
         </p>
       </fieldset>
-      <fieldset disabled={isLoading}>
+      <fieldset disabled={isLoading || Boolean(profileLoadError)}>
         <legend>04 · How should a lesson be presented?</legend>
         <div class="choices presentation-choices">
           {#each lessonPresentationOptions as item (item.value)}
@@ -232,7 +235,18 @@
           This changes the order of teaching sections, not the learning goals or content. Every lesson keeps its full text, exercises and checkpoints.
         </p>
       </fieldset>
-      <div class="form-actions"><button type="submit" disabled={isLoading || isSaving}>{isLoading ? 'Loading profile…' : isSaving ? 'Saving…' : 'Save learner profile'} <Icon name="arrow-right" size={14} /></button><a href={resolve('/')}>Return to Today</a></div>
+      {#if profileLoadError}
+        <div class="profile-load-error" role="alert">
+          <p>{profileLoadError}</p>
+          <div class="profile-load-error-actions">
+            <button type="button" onclick={() => void loadProfile()} disabled={isLoading}>
+              {isLoading ? 'Checking profile…' : 'Try again'}
+            </button>
+            <a href={resolve('/')}>Return to Today</a>
+          </div>
+        </div>
+      {/if}
+      <div class="form-actions"><button type="submit" disabled={isLoading || Boolean(profileLoadError) || isSaving}>{isLoading ? 'Loading profile…' : isSaving ? 'Saving…' : 'Save learner profile'} <Icon name="arrow-right" size={14} /></button><a href={resolve('/')}>Return to Today</a></div>
       {#if message}<p class="message" role="status">{message}</p>{/if}
       {#if hasSavedPreferences}
         <a class="return-today" href={resolve('/')}>Go to Today <Icon name="arrow-right" size={14} /></a>
@@ -346,4 +360,10 @@
     font-size: var(--font-size-supporting);
     line-height: var(--line-height-body);
   }
+  .profile-load-error{margin-top:18px;padding:14px 16px;border:1px solid var(--danger);border-radius:10px;background:var(--surface-raised)}
+  .profile-load-error p{margin:0;color:var(--text);font-size:var(--font-size-supporting);line-height:var(--line-height-body)}
+  .profile-load-error-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:12px}
+  .profile-load-error-actions button,.profile-load-error-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 14px;border-radius:9px;font-size:var(--font-size-supporting);font-weight:700}
+  .profile-load-error-actions button{border:1px solid var(--primary);background:var(--primary);color:var(--primary-ink)}
+  .profile-load-error-actions a{color:var(--primary);text-decoration:underline}
 </style>

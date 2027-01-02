@@ -76,6 +76,22 @@ try {
     );
   };
 
+  const assertMinimumTargetHeight = async (selector, description) => {
+    const targets = await page.locator(selector).evaluateAll((elements) =>
+      elements
+        .filter((element) => element.getClientRects().length > 0)
+        .map((element) => ({
+          label: (element.getAttribute('aria-label') || element.textContent || '').trim(),
+          height: element.getBoundingClientRect().height
+        }))
+    );
+    assert.ok(targets.length > 0, `${description} should expose visible controls`);
+    assert.ok(
+      targets.every((target) => target.height >= 44),
+      `${description} controls must measure at least 44px: ${JSON.stringify(targets)}`
+    );
+  };
+
   await page.goto(origin, { waitUntil: 'domcontentloaded' });
   await page.getByRole('link', { name: 'Tools', exact: true }).click();
   await page
@@ -87,6 +103,10 @@ try {
   await page.getByRole('link', { name: /Open chord library/ }).click();
   await page.getByRole('heading', { name: 'Chord library.' }).waitFor();
   await assertBackIcon();
+  await assertMinimumTargetHeight('.field select', 'Chord library selectors at desktop width');
+  await page.setViewportSize({ width: 390, height: 844 });
+  await assertMinimumTargetHeight('.field select', 'Chord library selectors on mobile');
+  await page.setViewportSize({ width: 1440, height: 1000 });
   await page.getByLabel('Choose an open chord').selectOption('g-major');
   await page.getByRole('heading', { name: 'G', exact: true }).waitFor();
   const chordDiagram = page.getByRole('img', {
@@ -148,6 +168,10 @@ try {
   await page.locator('.back-link').click();
   await page.getByRole('link', { name: /Open metronome/ }).click();
   await page.getByRole('heading', { name: 'Metronome.' }).waitFor();
+  await assertMinimumTargetHeight('.field select', 'Metronome meter selector at desktop width');
+  await page.setViewportSize({ width: 390, height: 844 });
+  await assertMinimumTargetHeight('.field select', 'Metronome meter selector on mobile');
+  await page.setViewportSize({ width: 1440, height: 1000 });
   await assertBackIcon();
 
   // Numeric, stepped, preset, tap-tempo and slider controls stay in sync.
@@ -564,6 +588,7 @@ try {
     .getByRole('status')
     .filter({ hasText: 'The tuner is ready' })
     .waitFor();
+  await assertMinimumTargetHeight('.calibration select', 'Tuner calibration selector at desktop width');
   await page.getByLabel('A4 reference frequency').selectOption('442');
   await page.reload({ waitUntil: 'domcontentloaded' });
   await page.getByRole('heading', { name: 'Find your note.' }).waitFor();
@@ -594,6 +619,7 @@ try {
     return button instanceof HTMLButtonElement && !button.disabled;
   });
   await page.setViewportSize({ width: 390, height: 844 });
+  await assertMinimumTargetHeight('.calibration select', 'Tuner calibration selector on mobile');
   const tunerDimensions = await page.evaluate(() => ({
     viewport: document.documentElement.clientWidth,
     page: document.documentElement.scrollWidth
@@ -623,6 +649,10 @@ try {
   await assertBackIcon();
   await page.getByRole('button', { name: 'Find a note' }).click();
   await page.locator('.find-progress').waitFor();
+  await assertMinimumTargetHeight(
+    '.controls select, .find-panel select, .preference-actions button, .find-actions button',
+    'Fretboard selectors and actions on mobile'
+  );
   await page.locator('.fret-cell[data-string="2"][data-fret="1"]').click();
   await page.getByText('1 found', { exact: true }).waitFor();
   await page.getByText('1 first-try · 1 selections', { exact: true }).waitFor();

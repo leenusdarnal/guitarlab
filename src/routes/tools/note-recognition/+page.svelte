@@ -252,7 +252,7 @@
     </div>
     {#if !isRunning && !isStarting}
       <aside class="microphone-permission-note" aria-labelledby="microphone-access-title">
-        <h3 id="microphone-access-title">Microphone access</h3>
+        <h2 id="microphone-access-title">Microphone access</h2>
         <p>
           Your browser asks for microphone permission only after you press Start exercise.
           Notes are analysed on this device; audio is not uploaded or saved. If access was
@@ -287,7 +287,7 @@
   .eyebrow { color: var(--muted); font-size: 10px; font-weight: 800; letter-spacing: 1.2px; }
   h1 { margin: 10px 0; font: 500 clamp(36px, 5vw, 54px) / 1.08 Georgia, serif; letter-spacing: -1.5px; }
   h1 em { color: var(--primary); }
-  .page-heading p, .guidance-panel li, .privacy-note { color: var(--muted); font-size: 12px; line-height: 1.7; }
+  .page-heading p, .guidance-panel li, .privacy-note { color: var(--muted); font-size: var(--font-size-body); line-height: var(--line-height-body); }
   .panel { padding: clamp(18px, 4vw, 30px); border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
   .exercise-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
   .progress, .capture-state { color: var(--muted); font-size: 10px; }
@@ -322,7 +322,7 @@
     border-radius: 12px;
     background: var(--surface-raised);
   }
-  .microphone-permission-note h3 {
+  .microphone-permission-note h2 {
     margin: 0 0 6px;
     font-size: 12px;
   }
@@ -334,7 +334,8 @@
   }
 
   .page-heading p,
-  .guidance-panel li {
+  .guidance-panel li,
+  .privacy-note {
     font-size: var(--font-size-body);
     line-height: var(--line-height-body);
   }
@@ -342,8 +343,7 @@
   .feedback p,
   .result-state p,
   .attempt-count,
-  .error-message,
-  .privacy-note {
+  .error-message {
     font-size: var(--font-size-supporting);
     line-height: var(--line-height-body);
   }
@@ -376,8 +376,19 @@
     line-height: 1.4;
   }
 
-  .microphone-permission-note h3,
-  .microphone-permission-note p,
+  .microphone-permission-note h2 {
+    margin: 0 0 6px;
+    font-size: var(--font-size-body);
+    line-height: var(--line-height-body);
+  }
+
+  .microphone-permission-note p {
+    margin: 0;
+    color: var(--muted);
+    font-size: var(--font-size-body);
+    line-height: var(--line-height-body);
+  }
+
   .feedback p,
   .result-state p {
     font-size: var(--font-size-supporting);

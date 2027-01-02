@@ -384,10 +384,27 @@
             <div class="eyebrow">START WITH A PROJECT</div>
             <h2>Your repertoire workspace.</h2>
             <p>Create a project to organise your own song notes, sections and goals.</p>
+            <p class="example-structure">
+              Example structure: <strong>Intro · Verse · Chorus · Bridge</strong>
+              <span>Use only the sections that fit your own arrangement; nothing is added until you choose Add section.</span>
+            </p>
           </div>
         {/if}
       </section>
     </div>
+    <section class="practice-recipe" aria-labelledby="practice-recipe-title">
+      <div class="recipe-heading">
+        <p class="eyebrow">A RIGHTS-SAFE PRACTICE ROUTINE</p>
+        <h2 id="practice-recipe-title">Work on one short passage</h2>
+        <p>Use your own arrangement, public-domain material or accompaniment you are authorised to use.</p>
+      </div>
+      <ol>
+        <li><strong>Choose a short passage.</strong> Pick one section or a few bars you can repeat comfortably.</li>
+        <li><strong>Listen and count.</strong> Establish the pulse before playing; count aloud or use the GuitarLab metronome.</li>
+        <li><strong>Play the guitar part.</strong> Keep the passage slow enough to stay relaxed and accurate.</li>
+        <li><strong>Repeat, then adjust.</strong> Loop the passage and raise the tempo only after several steady attempts. Shorten it if timing or technique becomes less reliable.</li>
+      </ol>
+    </section>
   {/if}
 
   {#if status}
@@ -399,9 +416,10 @@
 
   <p class="rights-note">
     Store only notes and notation you created yourself or are permitted to use.
-    GuitarLab does not bundle or redistribute copyrighted tabs, lyrics or audio.
-    External references remain links; GuitarLab does not fetch their content or
-    send your private project notes to those sites.
+    GuitarLab stores your notes and external links only; it does not import,
+    stream, store or display third-party audio, tabs, scores or lyrics. External
+    references remain links; GuitarLab does not fetch their content or send your
+    private project notes to those sites.
   </p>
 </main>
 
@@ -412,7 +430,7 @@
     padding: 30px 0 64px;
     color: var(--text);
   }
-  .back-link { display: inline-block; margin-bottom: 28px; color: var(--muted); font-size: 12px; }
+  .back-link { display: inline-flex; min-height: 44px; align-items: center; margin-bottom: 28px; padding: 6px 2px; color: var(--muted); font-size: 12px; }
   .page-heading { max-width: 720px; padding-bottom: 22px; }
   .eyebrow { color: var(--muted); font-size: 9px; font-weight: 800; letter-spacing: 1.2px; }
   h1 { margin: 10px 0; font: 500 clamp(36px, 5vw, 54px) / 1.08 Georgia, serif; letter-spacing: -1.5px; }
@@ -468,7 +486,7 @@
   .workspace-loading-editor .loading-field:nth-child(4), .workspace-loading-editor .loading-field:nth-child(5) { height: 58px; }
   .load-error p { margin: 0 0 12px; }
   .status-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
-  .status-actions a { color: var(--primary); font-weight: 650; text-decoration: underline; text-underline-offset: 3px; }
+  .status-actions a { display: inline-flex; min-height: 44px; align-items: center; color: var(--primary); font-weight: 650; text-decoration: underline; text-underline-offset: 3px; }
   .project-list, .editor { padding: 16px; }
   .list-heading { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 12px; color: var(--muted); font-size: 10px; }
   .project-choice {
@@ -505,6 +523,57 @@
   .status.success { color: var(--success); }
   .status.error { color: var(--danger); }
   .rights-note { margin-top: 18px; font-size: 10px; }
+  .practice-recipe {
+    display: grid;
+    grid-template-columns: minmax(190px, 0.8fr) minmax(0, 1.2fr);
+    gap: 18px 28px;
+    margin-top: 20px;
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    background: var(--surface);
+  }
+  .recipe-heading h2 {
+    margin: 6px 0;
+    font: 500 var(--font-size-section-title) / var(--line-height-heading) Georgia, serif;
+  }
+  .recipe-heading p:last-child {
+    margin: 0;
+    color: var(--muted);
+    font-size: var(--font-size-supporting);
+    line-height: var(--line-height-body);
+  }
+  .practice-recipe ol {
+    display: grid;
+    gap: 10px;
+    margin: 0;
+    padding-left: 22px;
+  }
+  .practice-recipe li {
+    padding-left: 3px;
+    color: var(--muted);
+    font-size: var(--font-size-supporting);
+    line-height: var(--line-height-body);
+  }
+  .practice-recipe li strong {
+    color: var(--text);
+  }
+  .example-structure {
+    display: grid;
+    gap: 5px;
+    margin-top: 14px;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--surface-raised);
+    color: var(--text);
+    font-size: var(--font-size-supporting);
+    line-height: var(--line-height-body);
+  }
+  .example-structure span {
+    color: var(--muted);
+  }
+
   button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
     outline: 3px solid var(--focus);
     outline-offset: 2px;
@@ -516,6 +585,14 @@
     .project-list { order: 2; }
     .editor { order: 1; }
   }
+  @media (max-width: 760px) {
+    .practice-recipe {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+      padding: 16px;
+    }
+  }
+
   @media (max-width: 540px) {
     .field-grid { grid-template-columns: 1fr; }
     .create-row { align-items: stretch; flex-direction: column; }

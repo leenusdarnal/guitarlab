@@ -48,6 +48,24 @@ const routes =
         '/repertoire'
       ]
     : baseRoutes;
+const instructorReviewSource = await readFile(
+  new URL('../src/routes/instructor/review/+page.svelte', import.meta.url),
+  'utf8'
+);
+const instructorDetailSource = await readFile(
+  new URL('../src/routes/instructor/review/[lessonId]/+page.svelte', import.meta.url),
+  'utf8'
+);
+assert.match(
+  instructorReviewSource,
+  /inline-flex min-h-11 items-center rounded-lg bg-\[var\(--primary\)\]/,
+  'Instructor queue review links must provide a 44px minimum target.'
+);
+assert.match(
+  instructorDetailSource,
+  /inline-flex min-h-11 items-center text-sm/,
+  'Instructor lesson back navigation must provide a 44px minimum target.'
+);
 const wcagTags = [
   'wcag2a',
   'wcag2aa',
@@ -234,12 +252,12 @@ async function assertDashboardTypography(page, viewport) {
     'Today should expose learner-facing explanatory copy at ' + viewport
   );
   assert.deepEqual(
-    result.bodyCopy.filter((item) => item.fontSize < 14),
+    result.bodyCopy.filter((item) => item.fontSize < 15),
     [],
-    'Today has learner-facing copy below 14px at ' +
+    'Today has learner-facing copy below the 15px supporting-text token at ' +
       viewport +
       ': ' +
-      JSON.stringify(result.bodyCopy.filter((item) => item.fontSize < 14))
+      JSON.stringify(result.bodyCopy.filter((item) => item.fontSize < 15))
   );
   assert.ok(
     result.headings.every((item) => item.fontSize >= 16),
@@ -247,6 +265,37 @@ async function assertDashboardTypography(page, viewport) {
   );
 }
 
+
+async function assertNoteRecognitionTypography(page, viewport) {
+  const copy = await page.evaluate(() => {
+    const selectors = [
+      '.page-heading p',
+      '.guidance-panel li',
+      '.microphone-permission-note h2',
+      '.microphone-permission-note p',
+      '.privacy-note'
+    ];
+    return Array.from(document.querySelectorAll(selectors.join(',')))
+      .filter((element) => element.getClientRects().length > 0)
+      .map((element) => ({
+        text: element.textContent?.trim().slice(0, 80) ?? '',
+        fontSize: Number.parseFloat(getComputedStyle(element).fontSize)
+      }));
+  });
+
+  assert.ok(
+    copy.length >= 5,
+    'Note recognition should expose its lesson, permission and privacy guidance at ' + viewport
+  );
+  assert.deepEqual(
+    copy.filter((item) => item.fontSize < 16),
+    [],
+    'Note recognition guidance must use the 16px body-text contract at ' +
+      viewport +
+      ': ' +
+      JSON.stringify(copy.filter((item) => item.fontSize < 16))
+  );
+}
 
 async function assertPrimaryLessonActionContrast(page, theme, viewport) {
   const result = await page
@@ -408,6 +457,31 @@ try {
         );
         await assertPrimaryLessonActionContrast(page, theme, '320px');
       }
+      if (route === '/tools/note-recognition') {
+        await assertNoteRecognitionTypography(page, '320px');
+      }
+      if (route === '/learn/y1-w01-lesson') {
+        const stringMap = page.locator('.visual-learning .string-map');
+        const pitchToggle = page.locator('.visual-learning .pitch-toggle');
+        await stringMap.waitFor({ state: 'visible' });
+        await pitchToggle.waitFor({ state: 'visible' });
+        assert.equal(await pitchToggle.getAttribute('aria-pressed'), 'true');
+        assert.equal((await pitchToggle.innerText()).trim(), 'Hide pitch names');
+        assert.match(await stringMap.getAttribute('aria-label'), /string 1 E4.*string 6 E2/);
+        const toggleBounds = await pitchToggle.boundingBox();
+        assert.ok(toggleBounds && toggleBounds.height >= 44, 'The pitch recall control must meet the 44px target contract.');
+
+        await pitchToggle.click();
+        assert.equal(await pitchToggle.getAttribute('aria-pressed'), 'false');
+        assert.equal((await pitchToggle.innerText()).trim(), 'Reveal pitch names');
+        assert.match(await stringMap.getAttribute('aria-label'), /hidden for active recall/i);
+        assert.doesNotMatch(await stringMap.innerText(), /(?:E4|B3|G3|D3|A2|E2)/);
+        assert.ok((await stringMap.innerText()).includes('?'));
+
+        await pitchToggle.click();
+        assert.equal(await pitchToggle.getAttribute('aria-pressed'), 'true');
+        assert.match(await stringMap.getAttribute('aria-label'), /string 1 E4.*string 6 E2/);
+      }
       assert.equal(
         mobileResponse?.status(),
         200,
@@ -559,6 +633,36 @@ try {
           }));
         assert.equal(outline.position, 'sticky');
         assert.equal(outline.top, '60px');
+
+        const recallSection = page.locator('#lesson-section-recall');
+        const optionalAssessment = recallSection.locator('.assessment');
+        assert.equal(
+          await optionalAssessment.count(),
+          1,
+          'The first lesson pitch check must appear inside the Review section, after teaching content.'
+        );
+        assert.match(
+          await optionalAssessment.locator('.assessment-guidance').innerText(),
+          /optional practice[\s\S]*skip it[\s\S]*does not determine lesson completion/i
+        );
+        const lessonSectionOrder = await page
+          .locator('.content-section')
+          .evaluateAll((sections) => sections.map((section) => section.id));
+        assert.ok(
+          lessonSectionOrder.indexOf('lesson-section-music') >= 0 &&
+            lessonSectionOrder.indexOf('lesson-section-recall') >
+              lessonSectionOrder.indexOf('lesson-section-music'),
+          'The optional pitch recall must follow the authored musical application.'
+        );
+        const assessmentTextSizes = await optionalAssessment
+          .locator('.assessment-heading p, .assessment-item label, .assessment-item select')
+          .evaluateAll((elements) =>
+            elements.map((element) => Number.parseFloat(getComputedStyle(element).fontSize))
+          );
+        assert.ok(
+          assessmentTextSizes.length > 0 && assessmentTextSizes.every((size) => size >= 14),
+          'Assessment instructions and input labels must remain readable at 14px or larger.'
+        );
       }
 
       if (route === '/') {
@@ -683,6 +787,19 @@ try {
             repertoireCopy.every((fontSize) => fontSize >= 15),
           'Repertoire guidance and rights copy must remain readable.'
         );
+        await page
+          .getByRole('heading', { name: 'Work on one short passage' })
+          .waitFor();
+        assert.equal(
+          await page.getByRole('heading', { name: 'Work on one short passage' }).count(),
+          1,
+          'Repertoire must provide a concise, rights-safe practice routine.'
+        );
+        assert.match(
+          await page.locator('.rights-note').innerText(),
+          /does not import,\s*stream,\s*store or display third-party audio, tabs, scores or lyrics/i
+        );
+
       }
 
       if (route === '/tools') {
@@ -701,19 +818,41 @@ try {
         );
       }
       if (route === '/skills') {
-        const smallestSkillCopy = await page.evaluate(() =>
-          Math.min(
-            ...Array.from(
-              document.querySelectorAll('header > p, .guide-item p')
-            ).map((element) =>
-              Number.parseFloat(getComputedStyle(element).fontSize)
-            )
+        const skillCopySizes = await page.evaluate(() =>
+          Array.from(
+            document.querySelectorAll('header > p, .guide-item p')
           )
+            .filter((element) => element.getClientRects().length > 0)
+            .map((element) => Number.parseFloat(getComputedStyle(element).fontSize))
         );
         assert.ok(
-          smallestSkillCopy >= 13,
-          'Skills guidance and supporting copy must not use tiny metadata sizing.'
+          skillCopySizes.length > 0 &&
+            skillCopySizes.every((fontSize) => fontSize >= 15),
+          'Skills guidance and supporting copy must meet the 15px supporting-text token.'
         );
+
+        const skillsRecoveryPage = await context.newPage();
+        try {
+          await skillsRecoveryPage.setViewportSize({ width: 320, height: 900 });
+          await navigateAndWaitFor(skillsRecoveryPage, origin + '/skills');
+          await skillsRecoveryPage.locator('#skill-search').fill('no-matching-skill-query-7f2c');
+          const clearFilters = skillsRecoveryPage.getByRole('button', { name: 'Clear search and category' });
+          await clearFilters.waitFor({ state: 'visible' });
+          const clearBounds = await clearFilters.boundingBox();
+          assert.ok(clearBounds && clearBounds.height >= 44, 'The Skills empty-state recovery action must meet the 44px target contract.');
+          await clearFilters.click();
+          await skillsRecoveryPage.locator('.skill-choice').first().waitFor({ state: 'visible' });
+
+          await skillsRecoveryPage.locator('.skill-choice').first().click();
+          const mobileBack = skillsRecoveryPage.getByRole('button', { name: /All skills/ });
+          await mobileBack.waitFor({ state: 'visible' });
+          const backBounds = await mobileBack.boundingBox();
+          assert.ok(backBounds && backBounds.height >= 44, 'The Skills mobile detail back action must meet the 44px target contract.');
+          await mobileBack.click();
+          await skillsRecoveryPage.locator('.skill-list:not(.mobile-hidden)').waitFor({ state: 'visible' });
+        } finally {
+          await skillsRecoveryPage.close();
+        }
       }
 
       if (route === '/learn/y1-w01-lesson') {
@@ -899,6 +1038,37 @@ try {
             'px in ' +
             theme
         );
+        if (route === '/tools') {
+          const toolNavigationTargets = await page.evaluate(() => ({
+            links: Array.from(document.querySelectorAll('.open-tool')).map((link) => ({
+              label: link.textContent?.trim() ?? '',
+              width: link.getBoundingClientRect().width,
+              height: link.getBoundingClientRect().height
+            })),
+            back: (() => {
+              const link = document.querySelector('.back-link');
+              if (!link) return null;
+              const bounds = link.getBoundingClientRect();
+              return { width: bounds.width, height: bounds.height };
+            })()
+          }));
+          assert.equal(
+            toolNavigationTargets.links.length,
+            8,
+            'The Tools hub must retain all eight tool/project destinations.'
+          );
+          assert.ok(
+            toolNavigationTargets.links.every((link) => link.width >= 44 && link.height >= 44),
+            'Every Tools hub destination must provide a 44px minimum hit area: ' +
+              JSON.stringify(toolNavigationTargets.links)
+          );
+          assert.ok(
+            toolNavigationTargets.back !== null &&
+              toolNavigationTargets.back.width >= 44 &&
+              toolNavigationTargets.back.height >= 44,
+            'The Tools hub back link must provide a 44px minimum hit area.'
+          );
+        }
         if (route === '/tools/fretboard' && width <= 640) {
           const fretboardScroll = await page
             .locator('.fretboard-scroll')
@@ -1062,6 +1232,26 @@ try {
         await page.evaluate(() => document.activeElement?.tagName),
         'MAIN',
         'Skip navigation must focus the actual page main landmark'
+      );
+      const mainFocusIndicator = await page
+        .locator('main#main-content')
+        .evaluate((element) => {
+          const style = getComputedStyle(element);
+          const bounds = element.getBoundingClientRect();
+          return {
+            outlineStyle: style.outlineStyle,
+            outlineWidth: Number.parseFloat(style.outlineWidth),
+            visible: bounds.width > 0 && bounds.height > 0
+          };
+        });
+      assert.equal(
+        mainFocusIndicator.outlineStyle,
+        'solid',
+        'Skip navigation must expose a visible focus indicator on the main landmark'
+      );
+      assert.ok(
+        mainFocusIndicator.outlineWidth >= 3 && mainFocusIndicator.visible,
+        'The focused main landmark must have a visible 3px focus indicator'
       );
       await page.keyboard.press('Tab');
       const keyboardFocus = await page.evaluate(() => {

@@ -803,8 +803,8 @@
     <p class="eyebrow">YOUR PRACTICE SPACE</p>
     <h1>Make practice <em>count.</em></h1>
     <p>
-      Track a session, record what you worked on and choose one useful next
-      target. Your private practice record stays on this device.
+      Choose one thing to practise. Start the timer, note what you notice, and
+      choose one next step. Your notes stay on this device.
     </p>
   </section>
 
@@ -853,7 +853,13 @@
             This browser cannot keep the screen awake right now. Your session will still save normally.
           </p>
         {/if}
-        <p class="elapsed" aria-live="off">
+        <p class="elapsed-label">ACTIVE PRACTICE TIME</p>
+        <p
+          class="elapsed"
+          role="timer"
+          aria-label="Active practice time"
+          aria-live="off"
+        >
           {durationLabel(
             activeSession.actualDurationSeconds +
               (activeSession.status === 'in_progress'
@@ -1646,17 +1652,16 @@
         {/if}
       {/if}
     </section>
+    <aside class="principle">
+      <strong>Practice time is not mastery.</strong>
+      <p>
+        Active time counts only the time between starting or resuming and pausing or
+        finishing. Repetition counts, clean repetitions, tempo and difficulty are
+        practice notes; they do not establish skill mastery. Skill states come from
+        separate assessments, not time spent practising.
+      </p>
+    </aside>
   {/if}
-
-  <aside class="principle">
-    <strong>Practice time is not mastery.</strong>
-    <p>
-      Active time counts only the time between starting or resuming and pausing or
-      finishing. Repetition counts, clean repetitions, tempo and difficulty are
-      practice notes; they do not establish skill mastery. Skill states come from
-      separate assessments, not time spent practising.
-    </p>
-  </aside>
 </main>
 
 <style>
@@ -1712,11 +1717,19 @@
     line-height: 1.65;
   }
 
+  .elapsed-label {
+    color: var(--muted);
+    font-size: var(--font-size-metadata);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    margin: 18px 0 0;
+  }
+
   .elapsed {
     font-size: clamp(2rem, 6vw, 3rem);
     font-variant-numeric: tabular-nums;
     font-weight: 700;
-    margin: 18px 0;
+    margin: 4px 0 18px;
   }
 
   .adaptive-panel {
@@ -2089,7 +2102,9 @@
   }
 
   .session-actions .primary {
+    min-height: 48px;
     margin-top: 0;
+    padding: 12px 16px;
   }
 
   .session-tool-links {

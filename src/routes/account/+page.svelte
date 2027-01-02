@@ -131,18 +131,23 @@
   <div class="account-layout">
     <section class="account-card profile-card" aria-labelledby="profile-title">
       <div class="profile-heading">
-        <div class="avatar" aria-label="Profile image preview">
+        <div
+          class="avatar"
+          role="img"
+          aria-label={`${displayName || data.account.name} profile image preview`}
+        >
           {#if getAvatarPreviewUrl() && !avatarLoadFailed}
             <img
-              src={data.account.image}
-              alt={`${data.account.name} profile`}
+              src={getAvatarPreviewUrl() ?? undefined}
+              alt=""
+              aria-hidden="true"
               loading="lazy"
               decoding="async"
               referrerpolicy="no-referrer"
               onerror={() => (avatarLoadFailed = true)}
             />
           {:else}
-            <span aria-hidden="true">{getInitials(data.account.name)}</span>
+            <span aria-hidden="true">{getInitials(displayName || data.account.name)}</span>
           {/if}
         </div>
         <div>

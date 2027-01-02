@@ -17,8 +17,8 @@
     <div class="eyebrow">THE PRACTICE WORKBENCH</div>
     <h1>Tools for your <em>practice.</em></h1>
     <p>
-      Choose a tool by the task you want to work on. The tuner and note recognition
-      use your microphone only after you press Start; the other tools do not request it.
+      Choose a tool by task. Microphone access is requested only when you start
+      the tuner or note-recognition exercise; the other tools work without it.
     </p>
   </header>
 
@@ -38,7 +38,7 @@
           sharp and flat spelling, mirror the diagram, and practise finding a note.
         </p>
       </div>
-      <a class="open-tool whitespace-nowrap text-[var(--font-size-supporting)] font-bold text-primary max-[680px]:col-start-2 max-[680px]:justify-self-start" href={resolve('/tools/fretboard')}>Open fretboard explorer <Icon name="arrow-right" size={14} /></a>
+      <a class="open-tool text-[var(--font-size-supporting)] font-bold text-primary max-[680px]:col-start-2 max-[680px]:justify-self-start" href={resolve('/tools/fretboard')}>Open fretboard explorer <Icon name="arrow-right" size={14} /></a>
     </article>
     <article class="tool-row grid grid-cols-[54px_minmax(0,1fr)_auto] items-center gap-[18px] border-b border-border px-[4px] py-[22px] max-[680px]:grid-cols-[42px_minmax(0,1fr)] max-[680px]:gap-[12px]">
       <div class="tool-symbol grid size-[48px] place-items-center rounded-[14px] border border-border bg-surface text-[22px] text-primary max-[680px]:size-[40px] max-[680px]:rounded-[12px]" aria-hidden="true"><Icon name="chord" /></div>
@@ -50,7 +50,7 @@
           record clean changes separately from elapsed practice time.
         </p>
       </div>
-      <a class="open-tool whitespace-nowrap text-[var(--font-size-supporting)] font-bold text-primary max-[680px]:col-start-2 max-[680px]:justify-self-start" href={resolve('/tools/chords')}>Open chord library <Icon name="arrow-right" size={14} /></a>
+      <a class="open-tool text-[var(--font-size-supporting)] font-bold text-primary max-[680px]:col-start-2 max-[680px]:justify-self-start" href={resolve('/tools/chords')}>Open chord library <Icon name="arrow-right" size={14} /></a>
     </article>
     <article class="tool-row grid grid-cols-[54px_minmax(0,1fr)_auto] items-center gap-[18px] border-b border-border px-[4px] py-[22px] max-[680px]:grid-cols-[42px_minmax(0,1fr)] max-[680px]:gap-[12px]">
       <div class="tool-symbol grid size-[48px] place-items-center rounded-[14px] border border-border bg-surface text-[22px] text-primary max-[680px]:size-[40px] max-[680px]:rounded-[12px]" aria-hidden="true"><Icon name="theory" /></div>
@@ -62,7 +62,7 @@
           in a key through short name, sound and use prompts.
         </p>
       </div>
-      <a class="open-tool whitespace-nowrap text-[var(--font-size-supporting)] font-bold text-primary max-[680px]:col-start-2 max-[680px]:justify-self-start" href={resolve('/tools/theory-recall')}>Open theory recall <Icon name="arrow-right" size={14} /></a>
+      <a class="open-tool text-[var(--font-size-supporting)] font-bold text-primary max-[680px]:col-start-2 max-[680px]:justify-self-start" href={resolve('/tools/theory-recall')}>Open theory recall <Icon name="arrow-right" size={14} /></a>
     </article>
     </div>
   </section>
@@ -83,7 +83,7 @@
           short audio examples generated locally in your browser.
         </p>
       </div>
-      <a class="open-tool whitespace-nowrap text-[var(--font-size-supporting)] font-bold text-primary max-[680px]:col-start-2 max-[680px]:justify-self-start" href={resolve('/tools/ear-training')}>Open ear training <Icon name="arrow-right" size={14} /></a>
+      <a class="open-tool text-[var(--font-size-supporting)] font-bold text-primary max-[680px]:col-start-2 max-[680px]:justify-self-start" href={resolve('/tools/ear-training')}>Open ear training <Icon name="arrow-right" size={14} /></a>
     </article>
     <article class="tool-row grid grid-cols-[54px_minmax(0,1fr)_auto] items-center gap-[18px] border-b border-border px-[4px] py-[22px] max-[680px]:grid-cols-[42px_minmax(0,1fr)] max-[680px]:gap-[12px]">
       <div class="tool-symbol grid size-[48px] place-items-center rounded-[14px] border border-border bg-surface text-[22px] text-primary max-[680px]:size-[40px] max-[680px]:rounded-[12px]" aria-hidden="true"><Icon name="microphone" /></div>
@@ -95,7 +95,7 @@
           feedback from local pitch recognition. Microphone access starts only after Start.
         </p>
       </div>
-      <a class="open-tool whitespace-nowrap text-[var(--font-size-supporting)] font-bold text-primary max-[680px]:col-start-2 max-[680px]:justify-self-start" href={resolve('/tools/note-recognition')}>Open note recognition <Icon name="arrow-right" size={14} /></a>
+      <a class="open-tool text-[var(--font-size-supporting)] font-bold text-primary max-[680px]:col-start-2 max-[680px]:justify-self-start" href={resolve('/tools/note-recognition')}>Open note recognition <Icon name="arrow-right" size={14} /></a>
     </article>
     </div>
   </section>
@@ -116,7 +116,7 @@
           separately triggered A4 reference tone.
         </p>
       </div>
-      <a class="open-tool whitespace-nowrap text-[var(--font-size-supporting)] font-bold text-primary max-[680px]:col-start-2 max-[680px]:justify-self-start" href={resolve('/tools/metronome')}>Open metronome <Icon name="arrow-right" size={14} /></a>
+      <a class="open-tool text-[var(--font-size-supporting)] font-bold text-primary max-[680px]:col-start-2 max-[680px]:justify-self-start" href={resolve('/tools/metronome')}>Open metronome <Icon name="arrow-right" size={14} /></a>
     </article>
     <article class="tool-row grid grid-cols-[54px_minmax(0,1fr)_auto] items-center gap-[18px] border-b border-border px-[4px] py-[22px] max-[680px]:grid-cols-[42px_minmax(0,1fr)] max-[680px]:gap-[12px]">
       <div class="tool-symbol grid size-[48px] place-items-center rounded-[14px] border border-border bg-surface text-[22px] text-primary max-[680px]:size-[40px] max-[680px]:rounded-[12px]" aria-hidden="true"><Icon name="tuner" /></div>
@@ -128,7 +128,7 @@
           flat-to-sharp meter. Microphone access starts only when you choose Start.
         </p>
       </div>
-      <a class="open-tool whitespace-nowrap text-[var(--font-size-supporting)] font-bold text-primary max-[680px]:col-start-2 max-[680px]:justify-self-start" href={resolve('/tools/tuner')}>Open chromatic tuner <Icon name="arrow-right" size={14} /></a>
+      <a class="open-tool text-[var(--font-size-supporting)] font-bold text-primary max-[680px]:col-start-2 max-[680px]:justify-self-start" href={resolve('/tools/tuner')}>Open chromatic tuner <Icon name="arrow-right" size={14} /></a>
     </article>
     </div>
   </section>
@@ -149,7 +149,7 @@
           locally, with learner backup and restore support.
         </p>
       </div>
-      <a class="open-tool whitespace-nowrap text-[var(--font-size-supporting)] font-bold text-primary max-[680px]:col-start-2 max-[680px]:justify-self-start" href={resolve('/repertoire')}>Open song projects <Icon name="arrow-right" size={14} /></a>
+      <a class="open-tool text-[var(--font-size-supporting)] font-bold text-primary max-[680px]:col-start-2 max-[680px]:justify-self-start" href={resolve('/repertoire')}>Open song projects <Icon name="arrow-right" size={14} /></a>
     </article>
     </div>
   </section>
@@ -163,10 +163,34 @@
 
 <style>
   .back-link {
-    display: inline-block;
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
     margin-bottom: 30px;
+    padding: 6px 2px;
     color: var(--muted);
     font-size: var(--font-size-supporting);
+  }
+
+  .back-link:focus-visible,
+  .open-tool:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+    border-radius: 5px;
+  }
+
+  .open-tool {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    padding: 8px 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .tool-row,
+  .tool-copy {
+    min-width: 0;
   }
   .page-heading {
     max-width: 700px;

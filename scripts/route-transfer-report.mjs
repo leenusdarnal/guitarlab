@@ -75,7 +75,12 @@ export function formatRouteTransferReport(report) {
       route.transferBytes,
       route.unmeasuredTransferCount,
       route.webVitals?.lcpMs ?? 'n/a',
-      route.webVitals?.cls ?? 'n/a'
+      route.webVitals?.cls ?? 'n/a',
+      route.webVitals?.layoutShifts === null || route.webVitals?.layoutShifts === undefined
+        ? 'n/a'
+        : [...new Set(route.webVitals.layoutShifts.flatMap((shift) =>
+            shift.sources.map((source) => source.selector)
+          ))].slice(0, 3).join(', ') || 'none'
     ];
   });
 
@@ -88,11 +93,11 @@ export function formatRouteTransferReport(report) {
     '- Environment: local Wrangler Worker preview in CI',
     '- Cache policy: fresh browser context and disabled HTTP cache for each route',
     '',
-    '| Route | Profile | HTTP | Requests | Encoded body (B) | Transfer (B) | Unmeasured | LCP (ms) | CLS |',
-    '|---|---|---:|---:|---:|---:|---:|---:|---:|',
+    '| Route | Profile | HTTP | Requests | Encoded body (B) | Transfer (B) | Unmeasured | LCP (ms) | CLS | CLS contributors |',
+    '|---|---|---:|---:|---:|---:|---:|---:|---:|---|',
     ...rows.map((row) => `|${row.join('|')}|`),
     '',
-    'Transfer bytes use the same-origin Resource Timing transferSize value, which includes response headers. Encoded body bytes use encodedBodySize; decoded bytes are retained in the JSON report. LCP and CLS are captured with buffered PerformanceObservers during this initial-load lab run; unavailable browser metrics are reported as n/a.',
+    'Transfer bytes use the same-origin Resource Timing transferSize value, which includes response headers. Encoded body bytes use encodedBodySize; decoded bytes are retained in the JSON report. LCP and CLS are captured with buffered PerformanceObservers during this initial-load lab run; unavailable browser metrics are reported as n/a. CLS contributors are browser-attributed DOM selectors with previous/current rectangles; text content is never captured.',
     '',
     'This is a repeatable CI lab measurement against the local Wrangler Worker preview. LCP/CLS are lab diagnostics, not field Core Web Vitals. Synthetic INP lab candidates are captured separately by exercising labelled theme and primary-navigation controls with Playwright and observing Chromium Event Timing entries grouped by interactionId. The maximum observed interaction latency is a lab diagnostic, not field INP. Unsupported observers and scenarios with no observable entries remain explicitly marked. This is not a production-edge transfer measurement, a physical-device result or a bundle budget. Browser cache and service-worker reuse are disabled for initial-load route measurements.'
   ];
@@ -122,5 +127,30 @@ export function normalizeWebVitals(metrics = {}) {
     ? Math.round(metrics.cls * 1000) / 1000
     : null;
 
-  return { lcpMs, cls };
+  const layoutShifts = Array.isArray(metrics.layoutShifts)
+    ? metrics.layoutShifts.slice(0, 20).map((shift) => ({
+        value: Number.isFinite(shift.value) && shift.value >= 0 ? Math.round(shift.value * 1000) / 1000 : 0,
+        startTimeMs: roundMilliseconds(shift.startTimeMs),
+        sources: Array.isArray(shift.sources) ? shift.sources.slice(0, 4).map((source) => ({
+          selector: typeof source.selector === 'string' ? source.selector : 'unknown',
+          connected: source.connected === true,
+          display: typeof source.display === 'string' ? source.display : null,
+          visibility: typeof source.visibility === 'string' ? source.visibility : null,
+          previousRect: source.previousRect ?? null,
+          currentRect: source.currentRect ?? null
+        })) : []
+      }))
+    : null;
+  const rawPrinciple = metrics.practicePrinciple;
+  const practicePrinciple = rawPrinciple && typeof rawPrinciple === 'object'
+    ? {
+        exists: rawPrinciple.exists === true,
+        connected: rawPrinciple.connected === true,
+        display: typeof rawPrinciple.display === 'string' ? rawPrinciple.display : null,
+        visibility: typeof rawPrinciple.visibility === 'string' ? rawPrinciple.visibility : null,
+        opacity: Number.isFinite(rawPrinciple.opacity) ? rawPrinciple.opacity : null,
+        rect: rawPrinciple.rect ?? null
+      }
+    : null;
+  return { lcpMs, cls: layoutShifts === null ? null : cls, layoutShifts, practicePrinciple };
 }

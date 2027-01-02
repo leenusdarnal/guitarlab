@@ -27,11 +27,15 @@ async function verifySecurityContracts() {
     workspaceLayoutServer,
     curriculumList,
     curriculumDetail,
+    curriculumListPage,
+    curriculumDetailPage,
+    releasesPage,
     usersServer,
     usersPage,
     reviewerAssignments,
     roleMigration,
-    productionConfig
+    productionConfig,
+    instructorLessonReview
   ] = await Promise.all([
     source('src/lib/server/control-panel/roles.ts'),
     source('src/lib/server/control-panel/permissions.ts'),
@@ -43,11 +47,15 @@ async function verifySecurityContracts() {
     source('src/routes/control/+layout.server.ts'),
     source('src/routes/control/curriculum/+page.server.ts'),
     source('src/routes/control/curriculum/[draftId]/+page.server.ts'),
+    source('src/routes/control/curriculum/+page.svelte'),
+    source('src/routes/control/curriculum/[draftId]/+page.svelte'),
+    source('src/routes/control/releases/+page.svelte'),
     source('src/routes/control/users/+page.server.ts'),
     source('src/routes/control/users/+page.svelte'),
     source('src/lib/server/curriculum-cms/reviewer-assignment.ts'),
     source('drizzle/curriculum-cms-migrations/0002_curriculum_cms_role_request_ids.sql'),
-    source('wrangler.production.jsonc')
+    source('wrangler.production.jsonc'),
+    source('src/routes/instructor/review/[lessonId]/+page.svelte')
   ]);
 
   for (const role of [
@@ -84,6 +92,27 @@ async function verifySecurityContracts() {
   assert.match(workspaceLayoutServer, /private, no-store/);
   assert.match(workspaceLayoutServer, /resolveControlPanelAccess/);
   assert.match(workspaceLayout, /data\.capabilities\.includes\('roles\.manage'\)/);
+  assert.match(workspaceLayout, /const currentPath = \$derived\(page\.url\.pathname\)/);
+  assert.match(workspaceLayout, /class:active=\{isOverview\}/);
+  assert.match(workspaceLayout, /class:active=\{isCurriculumWorkspace\}/);
+  assert.match(workspaceLayout, /aria-current=\{isCurriculumWorkspace \? 'page' : undefined\}/);
+  assert.match(workspaceLayout, /Drafts &amp; reviews/);
+  assert.equal(
+    workspaceLayout.split("href={resolve('/control/curriculum')}").length - 1,
+    1,
+    'Control Panel curriculum navigation must not duplicate the same destination.'
+  );
+  assert.match(workspaceLayout, /class:active=\{isPublishing\}/);
+  assert.match(workspaceLayout, /class:active=\{isUserManagement\}/);
+  assert.match(workspaceLayout, /nav a,\.nav-disabled\{[^}]*min-height:44px/);
+  assert.match(workspaceLayout, /nav a,\.nav-disabled\{flex:none;min-height:44px/);
+  assert.match(curriculumListPage, /\.back\{display:inline-flex;min-height:44px/);
+  assert.match(curriculumDetailPage, /\.back\{display:inline-flex;min-height:44px/);
+  assert.match(releasesPage, /\.back\{display:inline-flex;min-height:44px/);
+  assert.match(releasesPage, /\.candidate a\{display:inline-flex;min-height:44px/);
+  assert.match(usersPage, /summary\{display:flex;min-height:44px/);
+  assert.match(usersPage, /\.role-change \.confirm\{display:flex;min-height:44px/);
+
   assert.match(routeContext, /!runtime\.AUTH_DB \|\| !runtime\.CURRICULUM_CMS_DB/);
   assert.match(curriculumList, /requireCurriculumEdit\(access\)/);
   assert.match(curriculumList, /listAssignedReviewerRevisions/);
@@ -107,6 +136,17 @@ async function verifySecurityContracts() {
   assert.match(usersPage, /data\.grantableRoles/);
   assert.doesNotMatch(usersPage, /<option[^>]+value="super_admin"/i);
   assert.doesNotMatch(productionConfig, /CURRICULUM_CMS_DB/);
+
+  assert.doesNotMatch(
+    instructorLessonReview,
+    /text-sm leading-6/,
+    'Instructor lesson objectives, explanations, exercises and guidance must use readable 16px body copy.'
+  );
+  assert.match(
+    instructorLessonReview,
+    /text-base leading-7/,
+    'Instructor lesson review must preserve readable instructional line height.'
+  );
 
   console.log('Control Panel authorization contract passed: six roles, bootstrap-only Super Admin, verified identity, immutable/idempotent audit, scoped reviewers, role-guarded actions and production infrastructure boundary.');
 }

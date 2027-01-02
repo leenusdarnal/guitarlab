@@ -19,6 +19,7 @@
     type LessonPresentationSection
   } from '../../../lib/domain/profile/lesson-presentation';
   import StandardTuningAssessment from '../../../lib/components/assessments/StandardTuningAssessment.svelte';
+  import LessonVisualGuide from '../../../lib/components/LessonVisualGuide.svelte';
   import { standardTuningAssessment } from '../../../lib/domain/learning/standard-tuning-assessment';
 
   let { data }: { data: PageData } = $props();
@@ -304,13 +305,15 @@
       <span>{lesson.estimatedMinutes} min lesson guide</span>
       {#if lesson.startingTempoBpm}<span>{lesson.startingTempoBpm} BPM starting reference</span>{/if}
     </div>
-    {#if !presentationLoading}
-      <p class="presentation-note">
-        <span class="eyebrow">LESSON FORMAT</span>
-        <strong>{presentationLabel}</strong>
-        <a href={resolve('/onboarding')}>Change</a>
-      </p>
-    {/if}
+    <p
+      class="presentation-note"
+      class:pending={presentationLoading}
+      aria-hidden={presentationLoading}
+    >
+      <span class="eyebrow">LESSON FORMAT</span>
+      <strong>{presentationLabel}</strong>
+      <a href={resolve('/onboarding')}>Change</a>
+    </p>
     <div class="checkpoint">
       <span class="eyebrow">LESSON CHECKPOINT</span>
       <p>{lesson.checkpoint}</p>
@@ -332,10 +335,6 @@
   </nav>
 
 
-
-  {#if lesson.id === standardTuningAssessment.lessonId}
-    <StandardTuningAssessment />
-  {/if}
 
   {#snippet overviewSection()}
     <section class="content-section" id="lesson-section-overview">
@@ -372,6 +371,9 @@
             <p>{lesson.explanation.keyIdea}</p>
             <p>{lesson.explanation.plainLanguage}</p>
             <div class="worked-example"><span class="eyebrow">WORKED EXAMPLE</span><p>{lesson.explanation.workedExample}</p></div>
+            {#if lesson.id === 'y1-w01-lesson'}
+              <LessonVisualGuide />
+            {/if}
           </section>
   {/snippet}
 
@@ -494,6 +496,9 @@
             <p>{lesson.nextReviewSuggestion.approach}</p>
             <ul>{#each lesson.nextReviewSuggestion.suggestedChecks as check (check)}<li>{check}</li>{/each}</ul>
             <p>{lesson.nextReviewSuggestion.adaptation}</p>
+            {#if lesson.id === standardTuningAssessment.lessonId}
+              <StandardTuningAssessment />
+            {/if}
           </section>
   {/snippet}
 
@@ -624,7 +629,7 @@
   .lesson-layout{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:25px;align-items:start}
   .lesson-content{min-width:0}
   .content-section{padding:26px 0;border-bottom:1px solid var(--border);scroll-margin-top:20px}
-  .presentation-note{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin:0 0 22px;color:var(--muted);font-size:var(--font-size-supporting)}
+  .presentation-note{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin:0 0 22px;color:var(--muted);font-size:var(--font-size-supporting)}.presentation-note.pending{visibility:hidden}
   .presentation-note .eyebrow{margin-right:3px}
   .presentation-note strong{color:var(--text);font-weight:700}
   .presentation-note a{color:var(--primary);font-weight:700;text-decoration:underline;text-underline-offset:3px}
@@ -668,7 +673,7 @@
   .lesson-tool-links a{display:inline-flex;align-items:center;min-height:44px;padding:9px 13px;border:1px solid var(--border-strong);border-radius:9px;background:var(--surface);color:var(--primary);font-size:12px;font-weight:750;text-decoration:none}
   .lesson-tool-links a:hover{background:var(--surface-raised)}
   .progress-complete{font-size:11px;line-height:1.6;color:var(--muted);margin:5px 0}.progress-complete strong{color:var(--primary)}
-  .resume-button,.checkpoint-actions button,.completion-actions button,.block-complete{min-height:40px;border:1px solid var(--border);border-radius:9px;padding:9px 12px;font-size:10px;font-weight:700}
+  .resume-button,.checkpoint-actions button,.completion-actions button,.block-complete{min-height:44px;border:1px solid var(--border);border-radius:9px;padding:9px 12px;font-size:10px;font-weight:700}
   .resume-button{color:var(--primary);margin:0 0 12px}.checkpoint-check{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 0;border-top:1px solid var(--border)}
   .checkpoint-check p{font-size:11px;line-height:1.5;color:var(--muted);margin:5px 0 0}.checkpoint-actions{display:flex;flex-wrap:wrap;gap:7px}
   .checkpoint-actions button.chosen{border-color:var(--primary);background:color-mix(in srgb,var(--primary) 11%,var(--surface));color:var(--primary)}

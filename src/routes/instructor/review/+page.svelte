@@ -141,7 +141,7 @@
             </div>
             <div class="flex shrink-0 flex-col items-end gap-2">
               <span class="rounded-full border border-[var(--border)] px-2.5 py-1 text-xs font-semibold text-[var(--muted)]">Not reviewed</span>
-              <a class="inline-flex min-h-10 items-center rounded-lg bg-[var(--primary)] px-3 py-2 text-sm font-semibold text-[var(--primary-ink)] hover:opacity-90" href={resolve('/instructor/review/[lessonId]', { lessonId: lesson.id })}>Review lesson <span aria-hidden="true" class="ml-2">→</span></a>
+              <a class="inline-flex min-h-11 items-center rounded-lg bg-[var(--primary)] px-3 py-2 text-sm font-semibold text-[var(--primary-ink)] hover:opacity-90" href={resolve('/instructor/review/[lessonId]', { lessonId: lesson.id })}>Review lesson <span aria-hidden="true" class="ml-2">→</span></a>
             </div>
           </div>
         </article>
