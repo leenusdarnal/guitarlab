@@ -47,7 +47,7 @@ The canvas includes the proposed desktop learner home, 390px home layout, lesson
 | A11Y-01 | BLOCKED | Tracker UX-02 remains blocked. No current keyboard/AT/real-browser acceptance evidence for this pass. | Test core flows with keyboard-only, visible focus, skip link, Escape/focus return, route focus, actual 200% browser zoom, VoiceOver and TalkBack. |
 | A11Y-02 | BLOCKED | Tracker UX-03 remains blocked; the five-tab mobile bar is implemented but physical reach/safe area is not verified. | Test 320/360/390px, portrait/landscape, notch, browser chrome, 44–48px controls and one-handed reach on real iOS/Android devices. |
 | UX-04 | PARTIAL | The next-lesson card leads Today on mobile; its primary action is now outcome-specific, remains a semantic lesson link, and has automated 44px target/keyboard-focus checks. | PR #338 tests the fresh-learner CTA label/destination, mobile target geometry and visible 3px keyboard focus. Keep planner and learner-state logic unchanged. Manual visual/learner acceptance remains outstanding. |
-| UX-05 | PARTIAL | Practice source review plus browser acceptance cover the existing session lifecycle, reload recovery, active-time pause/resume and wake-lock transitions. The active counter now has an explicit visible/programmatic label; main session actions are 48px minimum and tuner/metronome hand-off links are 44px minimum. | Continue with physical-device one-handed reach, real hidden/idle-session behaviour, browser wake-lock denial/auto-release on devices and learner task validation. |
+| UX-05 | PARTIAL | The active session has a labelled timer, 48px session controls and 44px tool hand-offs. In the no-active-session state, the primary Start practice form now precedes the reusable-routine editor; the editor is a keyboard-operable collapsed disclosure and opens automatically when an existing routine is edited. | PR #339 adds 390px assertions for task order, disclosure default state, 44px primary action and overflow. Continue with physical-device one-handed reach, real hidden/idle-session behaviour, wake-lock denial/auto-release on devices and learner task validation. |
 | UX-06 | PARTIAL | Canonical tracker says instrument-tool ergonomics remain partial. | Verify fretboard/chord keyboard+touch/text equivalents, stable tuner state announcements, mic denial/recovery, metronome tempo controls and physical-device audio behaviour. |
 | UX-09 | OPEN | No representative learner think-aloud results exist. | Run five real tasks with representative learners, record device/browser, completion, time, taps, confusion and barriers. |
 
@@ -309,3 +309,12 @@ The browser acceptance failure on `74e6e2cdbf174a98ea13a714a3fd802de1f9c54c` was
 - Browser acceptance in PR #338 verifies the real anchor destination, 44px minimum phone hit target and keyboard-visible 3px focus at 390px.
 - Today’s mobile ordering (next lesson before optional practice planner and progress disclosures) already had geometry coverage; the new assertion covers the primary action itself.
 - Status remains PARTIAL until rendered visual review and learner validation are recorded. The source/test change does not imply physical-device, assistive-technology or usability acceptance.
+
+
+## 3 January 2027 — Practice Studio task hierarchy
+
+- Reordered the no-active-session view so the learner can configure and start a one-off practice session before reaching the advanced routine editor.
+- Existing saved routines remain available before the start form, so selecting one still supplies the duration and focus without changing session creation semantics.
+- The routine editor is now a native disclosure, collapsed on first view. Editing a saved routine opens it automatically; the existing routine CRUD and saved session snapshot behaviour are preserved.
+- Browser acceptance in PR #339 checks the 390px order, default disclosure state, 44px Start practice target and horizontal overflow. Exact-head CI is pending.
+- UX-05 remains PARTIAL pending physical-device reach, hidden/idle-session and wake-lock lifecycle verification, and learner validation.
