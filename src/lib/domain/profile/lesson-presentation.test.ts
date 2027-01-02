@@ -53,4 +53,18 @@ describe('profile-based lesson presentation', () => {
       lessonPresentationSectionIds
     );
   });
+  it('places visual guides after the demonstration and before the walkthrough', () => {
+    for (const preference of lessonPresentationOptions) {
+      const sequence = getLessonPresentationSectionSequence(preference.value);
+      expect(sequence).toContain('visuals');
+      expect(getLessonPresentationSectionOrder(preference.value, 'visuals')).toBeGreaterThan(0);
+    }
+    expect(getLessonPresentationSectionOrder('balanced', 'visuals')).toBe(
+      getLessonPresentationSectionOrder('balanced', 'demonstration') + 1
+    );
+    expect(getLessonPresentationSectionOrder('visual-first', 'visuals')).toBeLessThan(
+      getLessonPresentationSectionOrder('visual-first', 'key-idea')
+    );
+  });
+
 });
