@@ -5,7 +5,18 @@ import year2Content from '../../../../content/curriculum/year-2-lessons.json';
 import year3Outline from '../../../../content/curriculum/year-3-specialisations.json';
 import year3Content from '../../../../content/curriculum/year-3-specialisation-lessons.json';
 
-type Year1Lesson = (typeof year1Content.lessons)[number];
+type LessonVisualAid = {
+  id: string;
+  kind: 'open-string-map' | 'rhythm-grid' | 'tablature-map' | 'chord-map';
+  title: string;
+  description: string;
+  interactiveTool: 'fretboard' | 'chords' | 'metronome';
+  data: Record<string, unknown>;
+  accessibleAlternative: string;
+};
+type Year1Lesson = (typeof year1Content.lessons)[number] & {
+  visualAids?: LessonVisualAid[];
+};
 type Year2Lesson = (typeof year2Content.lessons)[number];
 type Year3Lesson = (typeof year3Content.lessons)[number];
 
