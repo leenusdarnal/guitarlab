@@ -70,6 +70,55 @@ export function validateCurriculum(input) {
       check(isText(lesson.title) && isText(lesson.focus) && isText(lesson.checkpoint), `${name} ${lesson.id}: blank lesson metadata`);
       check(lesson.learningObjectives?.length >= 2, `${name} ${lesson.id}: too few objectives`);
       check(lesson.lessonBlocks?.length >= 4, `${name} ${lesson.id}: lesson needs at least four blocks`);
+      if (lesson.visualAids !== undefined) {
+        check(Array.isArray(lesson.visualAids), `${name} ${lesson.id}: visualAids must be an array`);
+        check(unique((lesson.visualAids ?? []).map((aid) => aid.id)), `${name} ${lesson.id}: duplicate visual aid IDs`);
+        const visualKinds = new Set(["open-string-map", "rhythm-grid", "tablature-map", "chord-map"]);
+        const toolByKind = {
+          "open-string-map": "fretboard",
+          "rhythm-grid": "metronome",
+          "tablature-map": "fretboard",
+          "chord-map": "chords"
+        };
+        for (const aid of lesson.visualAids ?? []) {
+          check(isText(aid.id) && isText(aid.title) && isText(aid.description) && isText(aid.accessibleAlternative),
+            `${name} ${lesson.id}: visual aid metadata is incomplete`);
+          check(visualKinds.has(aid.kind), `${name} ${lesson.id}: unsupported visual aid kind ${aid.kind}`);
+          check(aid.interactiveTool === toolByKind[aid.kind],
+            `${name} ${lesson.id}: visual aid ${aid.id} uses the wrong interactive tool`);
+          check(aid.data && typeof aid.data === "object" && !Array.isArray(aid.data),
+            `${name} ${lesson.id}: visual aid ${aid.id} needs object data`);
+          if (aid.kind === "open-string-map") {
+            check(aid.data.tuningId === "standard-e" &&
+              JSON.stringify(aid.data.stringNumbers) === JSON.stringify([6, 5, 4, 3, 2, 1]) &&
+              JSON.stringify(aid.data.notes) === JSON.stringify(["E2", "A2", "D3", "G3", "B3", "E4"]),
+              `${name} ${lesson.id}: open-string map must match standard tuning and string order`);
+          }
+          if (aid.kind === "rhythm-grid") {
+            check(Number.isInteger(aid.data.beatsPerBar) && aid.data.beatsPerBar >= 1 && aid.data.beatsPerBar <= 12 &&
+              Number.isInteger(aid.data.subdivision) && aid.data.subdivision >= 1 && aid.data.subdivision <= 4 &&
+              Array.isArray(aid.data.events) && aid.data.events.length > 0 &&
+              aid.data.events.every((event) => Number.isInteger(event.beat) && event.beat >= 1 &&
+                event.beat <= aid.data.beatsPerBar && isText(event.label)),
+              `${name} ${lesson.id}: invalid rhythm grid data in ${aid.id}`);
+          }
+          if (aid.kind === "tablature-map") {
+            check(aid.data.tuningId === "standard-e" &&
+              JSON.stringify(aid.data.tabLines) === JSON.stringify(["E4", "B3", "G3", "D3", "A2", "E2"]) &&
+              aid.data.example?.stringNumber === 1 &&
+              Array.isArray(aid.data.example?.frets) && aid.data.example.frets.length >= 2 &&
+              aid.data.example.frets.every((fret) => Number.isInteger(fret) && fret >= 0 && fret <= 24),
+              `${name} ${lesson.id}: invalid tablature map data in ${aid.id}`);
+          }
+          if (aid.kind === "chord-map") {
+            check(isText(aid.data.chordId) &&
+              Array.isArray(aid.data.stringPattern) &&
+              aid.data.stringPattern.length === 6 &&
+              aid.data.stringPattern.every((value) => value === "x" || /^\\d{1,2}$/.test(value) && Number(value) <= 24),
+              `${name} ${lesson.id}: invalid six-string chord map data in ${aid.id}`);
+          }
+        }
+      }
       check(lesson.exercises?.length >= 3, `${name} ${lesson.id}: lesson needs at least three exercises`);
       check(lesson.skillIds?.length > 0 && unique(lesson.skillIds), `${name} ${lesson.id}: missing or duplicate skill IDs`);
       check(lesson.successCriteria?.length >= 3, `${name} ${lesson.id}: incomplete success criteria`);
