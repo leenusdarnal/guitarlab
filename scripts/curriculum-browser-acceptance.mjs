@@ -413,6 +413,29 @@ try {
     true,
     'Progress and completion actions should follow the learning sequence'
   );
+  const lessonActionTargets = async (width) => {
+    await page.setViewportSize({ width, height: 844 });
+    return page.evaluate(() => {
+      const selector = '.resume-button, .checkpoint-actions button, .completion-actions button, .block-complete';
+      return Array.from(document.querySelectorAll(selector))
+        .filter((element) => element.getClientRects().length > 0)
+        .map((element) => ({
+          label: (element.getAttribute('aria-label') || element.textContent || '').trim(),
+          height: element.getBoundingClientRect().height
+        }));
+    });
+  };
+  for (const width of [390, 1440]) {
+    const targets = await lessonActionTargets(width);
+    assert.ok(
+      targets.length > 0,
+      'The lesson must render its checkpoint or completion actions for target-size acceptance.'
+    );
+    assert.ok(
+      targets.every((target) => target.height >= 44),
+      `Lesson checkpoint and completion controls must measure at least 44px at ${width}px; observed ${JSON.stringify(targets)}`
+    );
+  }
   await page.setViewportSize({ width: 390, height: 844 });
   await page.getByRole('link', { name: 'Key idea', exact: true }).click();
   assert.equal(new URL(page.url()).hash, '#lesson-section-key-idea');
