@@ -440,7 +440,7 @@
                 {:else if aid.interactiveTool === 'chords'}
                   <a href={resolve('/tools/chords')}>Explore chord shapes <span aria-hidden="true">→</span></a>
                 {:else}
-                  <a href={resolve('/tools/metronome' + (lesson.startingTempoBpm ? '?bpm=' + lesson.startingTempoBpm : ''))}>Open metronome <span aria-hidden="true">→</span></a>
+                  <a href={resolve('/tools/metronome')}>Open metronome <span aria-hidden="true">→</span></a>
                 {/if}
               </div>
             </article>
