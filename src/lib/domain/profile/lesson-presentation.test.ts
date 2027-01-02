@@ -53,11 +53,12 @@ describe('profile-based lesson presentation', () => {
       lessonPresentationSectionIds
     );
   });
-  it('places visual guides after the demonstration and before the walkthrough', () => {
+  it('includes each visual section exactly once in every teaching format', () => {
     for (const preference of lessonPresentationOptions) {
       const sequence = getLessonPresentationSectionSequence(preference.value);
-      expect(sequence).toContain('visuals');
-      expect(getLessonPresentationSectionOrder(preference.value, 'visuals')).toBeGreaterThan(0);
+      expect(sequence).toHaveLength(lessonPresentationSectionIds.length);
+      expect(new Set(sequence)).toEqual(new Set(lessonPresentationSectionIds));
+      expect(sequence.filter((section) => section === 'visuals')).toHaveLength(1);
     }
     expect(getLessonPresentationSectionOrder('balanced', 'visuals')).toBe(
       getLessonPresentationSectionOrder('balanced', 'demonstration') + 1
