@@ -1013,7 +1013,7 @@ try {
   );
   assert.match(
     await page.locator('.page-heading p').innerText(),
-    /The tuner and note recognition use your microphone only after you press Start/
+    /only tools that request microphone access,\\s*and each waits for your explicit Start action/
   );
 
   // Microphone tools explain capture and permission before any Start action.
