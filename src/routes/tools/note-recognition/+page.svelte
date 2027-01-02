@@ -334,7 +334,8 @@
   }
 
   .page-heading p,
-  .guidance-panel li {
+  .guidance-panel li,
+  .privacy-note {
     font-size: var(--font-size-body);
     line-height: var(--line-height-body);
   }
@@ -342,8 +343,7 @@
   .feedback p,
   .result-state p,
   .attempt-count,
-  .error-message,
-  .privacy-note {
+  .error-message {
     font-size: var(--font-size-supporting);
     line-height: var(--line-height-body);
   }
