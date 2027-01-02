@@ -243,3 +243,7 @@ The existing accessibility and Control Panel browser acceptance scripts now incl
 - CI attributed the Practice Studio initial-load shift to `aside.principle`; its source rectangle changes from 852 × 157 (desktop) / 358 × 244 (mobile) to 0 × 0. The measured CLS remains 0.109 desktop and 0.265 mobile in local Wrangler/Chromium.
 - Extended the report to capture whether each attributed element is connected, its computed `display` and `visibility`, plus the final Practice note's DOM presence, computed state and bounding rectangle. No visible text or learner data is collected.
 - This is a diagnostic step, not yet a layout fix. The next pass will use the connected/display state to distinguish hydration detachment from a hidden element before altering markup or reserving space.
+
+## 2 January 2027 — Practice Studio acceptance selector correction
+
+The browser acceptance failure on `74e6e2cdbf174a98ea13a714a3fd802de1f9c54c` was caused by an overly restrictive adjacent-sibling selector. The Practice principle is a direct child of the page but follows the full session panel and practice-history section. Updated the test to locate `.practice-page > .principle` while retaining the panel-bottom/principle-top ordering assertion. Commit `daede3f14a199c4b5414bfd2fdc242f4e3cd58a4` is on PR #333; its exact-head CI is still pending. This is a test-selector correction, not a fix for the separately tracked CLS issue.
