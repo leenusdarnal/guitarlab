@@ -422,6 +422,31 @@ try {
   );
   assert.equal(desktopDashboardOrder.plannerOpen, false, 'Practice planning should be collapsed on first view.');
   assert.equal(desktopDashboardOrder.progressOpen, false, 'Progress history should be collapsed on first view.');
+  const dashboardFooterVisibility = await upgradePage.locator('footer').evaluate((footer) => {
+    footer.classList.add('pending');
+    const pendingVisibility = getComputedStyle(footer).visibility;
+    footer.classList.remove('pending');
+    return {
+      pendingVisibility,
+      finalVisibility: getComputedStyle(footer).visibility,
+      ariaHidden: footer.getAttribute('aria-hidden')
+    };
+  });
+  assert.equal(
+    dashboardFooterVisibility.pendingVisibility,
+    'hidden',
+    'The Today footer must stay visually hidden while dashboard content is loading so it cannot jump from the loading shell.'
+  );
+  assert.equal(
+    dashboardFooterVisibility.finalVisibility,
+    'visible',
+    'The Today footer must become visible after dashboard loading finishes.'
+  );
+  assert.equal(
+    dashboardFooterVisibility.ariaHidden,
+    'false',
+    'The completed Today footer must be exposed to assistive technology.'
+  );
   await upgradePage.evaluate(async () => {
     await new Promise((resolve, reject) => {
       const deletion = indexedDB.deleteDatabase('guitarlab-local');
