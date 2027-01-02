@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { ChordDefinition, ChordString } from '../domain/music/chords';
   import type { GuitarHandedness } from '../domain/music/fretboard';
+  import { SvelteMap } from 'svelte/reactivity';
 
   let {
     chord,
@@ -16,7 +17,7 @@
     handedness === 'left' ? [...chord.strings].reverse() : [...chord.strings]
   );
   const chordBarres = $derived.by(() => {
-    const groups = new Map<string, { fret: number; finger: number; indexes: number[] }>();
+    const groups = new SvelteMap<string, { fret: number; finger: number; indexes: number[] }>();
     displayStrings.forEach((string, index) => {
       if (string.state !== 'fretted') return;
       const key = `${string.fret}:${string.finger}`;
