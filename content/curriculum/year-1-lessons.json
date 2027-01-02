@@ -247,6 +247,66 @@
           "label": "Six-string quarter-note pulse",
           "content": "Count 1–2–3–4 on each open string: string 6 E2, string 5 A2, string 4 D3, string 3 G3, string 2 B3, string 1 E4. Play one note per beat, four notes per string, keeping the beat spacing even. Success target: all six strings are correctly identified and in standard tuning, and the full 24-note sequence is completed with a steady pulse."
         }
+      ],
+      "visualAids": [
+        {
+          "id": "y1-w01-open-strings",
+          "kind": "open-string-map",
+          "title": "Standard tuning: six open strings",
+          "description": "From the thickest string to the thinnest, the open strings are E2, A2, D3, G3, B3 and E4.",
+          "interactiveTool": "fretboard",
+          "data": {
+            "tuningId": "standard-e",
+            "stringNumbers": [
+              6,
+              5,
+              4,
+              3,
+              2,
+              1
+            ],
+            "notes": [
+              "E2",
+              "A2",
+              "D3",
+              "G3",
+              "B3",
+              "E4"
+            ]
+          },
+          "accessibleAlternative": "String 6 is the thickest and lowest (E2); string 5 is A2; string 4 is D3; string 3 is G3; string 2 is B3; string 1 is the thinnest and highest (E4)."
+        },
+        {
+          "id": "y1-w01-quarter-pulse",
+          "kind": "rhythm-grid",
+          "title": "Four quarter-note beats",
+          "description": "Count one evenly spaced beat for each quarter note. Repeat the four-beat pulse on each open string.",
+          "interactiveTool": "metronome",
+          "data": {
+            "beatsPerBar": 4,
+            "subdivision": 1,
+            "events": [
+              {
+                "beat": 1,
+                "label": "1",
+                "accent": true
+              },
+              {
+                "beat": 2,
+                "label": "2"
+              },
+              {
+                "beat": 3,
+                "label": "3"
+              },
+              {
+                "beat": 4,
+                "label": "4"
+              }
+            ]
+          },
+          "accessibleAlternative": "Count aloud: one, two, three, four. Play one note at each count, leaving equal space between notes."
+        }
       ]
     },
     {
@@ -737,6 +797,55 @@
           "kind": "lesson-application",
           "label": "This week's checkpoint",
           "content": "Translate a short TAB line into string and fret movements."
+        }
+      ],
+      "visualAids": [
+        {
+          "id": "y1-w03-tab-map",
+          "kind": "tablature-map",
+          "title": "How to read a TAB staff",
+          "description": "TAB's top line is string 1 (high E) and its bottom line is string 6 (low E). Read fret numbers from left to right; zero means an open string.",
+          "interactiveTool": "fretboard",
+          "data": {
+            "tuningId": "standard-e",
+            "tabLines": [
+              "E4",
+              "B3",
+              "G3",
+              "D3",
+              "A2",
+              "E2"
+            ],
+            "example": {
+              "stringNumber": 1,
+              "frets": [
+                0,
+                1,
+                3,
+                1
+              ]
+            }
+          },
+          "accessibleAlternative": "Read the top TAB line as high E/string 1 and the bottom line as low E/string 6. A 0 means open; the numbers to its right are frets 1, 3 and 1."
+        },
+        {
+          "id": "y1-w03-em-chord-box",
+          "kind": "chord-map",
+          "title": "E minor chord box",
+          "description": "Read six strings from low E to high E. E minor uses open low and high strings, with two fingers at fret 2 on the A and D strings.",
+          "interactiveTool": "chords",
+          "data": {
+            "chordId": "e-minor",
+            "stringPattern": [
+              "0",
+              "2",
+              "2",
+              "0",
+              "0",
+              "0"
+            ]
+          },
+          "accessibleAlternative": "From string 6 to string 1, the E minor pattern is 0-2-2-0-0-0. Fret the A and D strings at fret 2; play the other four strings open."
         }
       ]
     },
