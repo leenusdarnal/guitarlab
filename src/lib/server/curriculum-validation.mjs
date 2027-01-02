@@ -114,7 +114,7 @@ export function validateCurriculum(input) {
             check(isText(aid.data.chordId) &&
               Array.isArray(aid.data.stringPattern) &&
               aid.data.stringPattern.length === 6 &&
-              aid.data.stringPattern.every((value) => value === "x" || /^\\d{1,2}$/.test(value) && Number(value) <= 24),
+              aid.data.stringPattern.every((value) => value === "x" || /^\d{1,2}$/.test(value) && Number(value) <= 24),
               `${name} ${lesson.id}: invalid six-string chord map data in ${aid.id}`);
           }
         }
