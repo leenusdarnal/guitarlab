@@ -214,6 +214,26 @@ try {
     .click();
   await page.getByRole('heading', { name: 'Meet your guitar' }).waitFor();
 
+  // Authored visual aids render in the lesson context with accessible text and tool hand-offs.
+  const visualGuideLink = page.getByRole('link', { name: 'Visual guide' });
+  await visualGuideLink.waitFor();
+  await visualGuideLink.click();
+  await page.getByRole('heading', { name: 'Explore the idea.' }).waitFor();
+  await page.getByRole('heading', { name: 'Standard tuning: six open strings' }).waitFor();
+  await page.getByRole('heading', { name: 'Four quarter-note beats' }).waitFor();
+  await page.getByText('E2, A2, D3, G3, B3 and E4.', { exact: false }).waitFor();
+  await page.getByRole('link', { name: 'Explore fretboard' }).waitFor();
+  await page.getByRole('link', { name: 'Open metronome' }).waitFor();
+  await page.goto(origin + '/learn/y1-w03-lesson', { waitUntil: 'domcontentloaded' });
+  await page.getByRole('heading', { name: 'Read guitar maps' }).waitFor();
+  await page.getByRole('heading', { name: 'How to read a TAB staff' }).waitFor();
+  await page.getByRole('heading', { name: 'E minor chord box' }).waitFor();
+  await page.getByRole('link', { name: 'Explore chord shapes' }).waitFor();
+  const staticLesson = await page.goto(origin + '/learn/y1-w02-lesson', { waitUntil: 'domcontentloaded' });
+  await page.getByRole('heading', { name: 'Clear single notes' }).waitFor();
+  assert.equal(await page.getByRole('link', { name: 'Visual guide' }).count(), 0,
+    'Lessons without authored visual aids must not expose an empty visual guide section.');
+
   // Profile-selected lesson presentation changes teaching order, not content or progress identity.
   const presentationCases = [
     {
